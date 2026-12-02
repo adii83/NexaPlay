@@ -17,13 +17,11 @@ public sealed class MetadataService : IMetadataService
     private readonly string _popularFile;
     private readonly string _newFixFile;
     private readonly string _fixGamesFile;
-    private readonly string _steamGamesFile;
     private IReadOnlyList<int>? _popularAppIds;
     private IReadOnlyList<int>? _newFixAppIds;
     private IReadOnlyDictionary<int, NexaPlayCatalogOverride> _catalogOverrides =
         new Dictionary<int, NexaPlayCatalogOverride>();
-    private IReadOnlyDictionary<int, CatalogRuntimeOverride> _runtimeOverrides =
-        new Dictionary<int, CatalogRuntimeOverride>();
+    private IReadOnlyDictionary<int, CatalogRuntimeOverride>? _runtimeOverrides;
 
     public MetadataService(
         IAppLogService log,
@@ -44,7 +42,6 @@ public sealed class MetadataService : IMetadataService
         _popularFile = _dynamicFeeds.GetLocalPath(DynamicFeedKind.Popular);
         _newFixFile = _dynamicFeeds.GetLocalPath(DynamicFeedKind.NewFix);
         _fixGamesFile = _dynamicFeeds.GetLocalPath(DynamicFeedKind.FixGames);
-        _steamGamesFile = _dynamicFeeds.GetLocalPath(DynamicFeedKind.SteamGames);
 
         ReloadFeedCachesFromDisk();
         _ = Task.Run(DeleteRetiredCoverIndexArtifacts);
@@ -132,9 +129,9 @@ public sealed class MetadataService : IMetadataService
 
         progress?.Report(80);
         var protectionFeedsChanged = (feeds.Changes &
-            (DynamicFeedChanges.NewFix | DynamicFeedChanges.FixGames | DynamicFeedChanges.SteamGames)) != 0;
+            (DynamicFeedChanges.NewFix | DynamicFeedChanges.FixGames)) != 0;
         var overlayChanged = false;
-        if (protectionFeedsChanged || overrideChanged)
+        if (_runtimeOverrides is null || protectionFeedsChanged || overrideChanged)
             overlayChanged = await RefreshCatalogOverlaysAsync(ct);
         progress?.Report(100);
         return new MetadataRefreshResult(feeds, overrideChanged, overlayChanged);
@@ -206,7 +203,7 @@ public sealed class MetadataService : IMetadataService
         try
         {
             protectedAppIds = await LoadProtectionAppIdsAsync(
-                [_fixGamesFile, _newFixFile, _steamGamesFile], ct);
+                [_fixGamesFile, _newFixFile], ct);
         }
         catch (Exception ex) when (ex is JsonException or InvalidDataException)
         {
@@ -233,10 +230,15 @@ public sealed class MetadataService : IMetadataService
                 price ?? current?.PriceNormalized,
                 ov.PriceDisplay ?? current?.PriceDisplay,
                 ov.Protection ?? current?.Protection,
-                current?.Tier);
+                current?.Tier,
+                ov.HasDenuvo,
+                ov.RequiresThirdParty);
         }
 
-        var before = JsonSerializer.Serialize(_runtimeOverrides.OrderBy(pair => pair.Key));
+        // Reconcile persisted overlays on the first refresh, even if the new set is empty.
+        var before = _runtimeOverrides is null
+            ? null
+            : JsonSerializer.Serialize(_runtimeOverrides.OrderBy(pair => pair.Key));
         var after = JsonSerializer.Serialize(runtime.OrderBy(pair => pair.Key));
         if (string.Equals(before, after, StringComparison.Ordinal))
             return false;

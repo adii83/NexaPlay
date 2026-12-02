@@ -10,6 +10,22 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
+if (args.Contains("--steam-guard-only", StringComparer.Ordinal))
+{
+    await SteamGuardCodeChecks.RunAsync();
+    return;
+}
+
+if (args.Contains("--steam-sharing-only", StringComparer.Ordinal))
+{
+    await StandardLicenseLauncherChecks.RunAsync();
+    await SteamSharingNoticeChecks.RunAsync();
+    await SharedAccountPageChecks.RunAsync();
+    await SteamGuardCodeChecks.RunAsync();
+    await SteamSharingProtectionChecks.RunAsync();
+    return;
+}
+
 if (args.Length >= 2 && args[0] == "--online-fix-archive")
 {
     OnlineFixChecks.CheckArchiveFixture(args[1..]);
@@ -37,6 +53,9 @@ if (args.Contains("--dynamic-feed-only", StringComparer.Ordinal))
 }
 
 AssertPhysicalAppDataPath();
+await StandardLicenseLauncherChecks.RunAsync();
+await SteamSharingNoticeChecks.RunAsync();
+await SteamSharingProtectionChecks.RunAsync();
 await OnlineFixChecks.RunAsync();
 await AddGameChecks.RunAsync();
 AssertImageUris();
@@ -82,29 +101,29 @@ static void AssertDetailHeroSelection()
     var game = new GameEntry
     {
         AppId = 42,
-        LibraryHero2xUrl = "catalog-hero-2x",
-        BackgroundRawImageUrl = "catalog-background",
-        HeaderImageUrl = "catalog-header"
+        LibraryHero2xUrl = "https://example.test/catalog-hero-2x",
+        BackgroundRawImageUrl = "https://example.test/catalog-background",
+        HeaderImageUrl = "https://example.test/catalog-header"
     };
 
-    static GameDetailEntry Detail(string assets, string? background = "detail-background") => new()
+    static GameDetailEntry Detail(string assets, string? background = "https://example.test/detail-background") => new()
     {
         AppId = 42,
         RawMetadataJson = $$"""{"assets":{{assets}}}""",
         BackgroundImageUrl = background
     };
 
-    var both = Detail("""{"library_hero":[{"url":"hero"}],"library_hero_2x":[{"url":"hero-2x"}]}""");
-    var only2x = Detail("""{"library_hero_2x":[{"url":"hero-2x"}]}""");
-    var onlyNormal = Detail("""{"library_hero":[{"url":"hero"}]}""");
-    var neither = Detail("""{"sgdb_hero":[{"url":"sgdb"}]}""");
+    var both = Detail("""{"library_hero":[{"url":"https://example.test/hero"}],"library_hero_2x":[{"url":"https://example.test/hero-2x"}]}""");
+    var only2x = Detail("""{"library_hero_2x":[{"url":"https://example.test/hero-2x"}]}""");
+    var onlyNormal = Detail("""{"library_hero":[{"url":"https://example.test/hero"}]}""");
+    var neither = Detail("""{"sgdb_hero":[{"url":"https://example.test/sgdb"}]}""");
     foreach (var page in new[] { "General Detail", "Bypass Detail" })
     {
-        Assert(DetailHeroSelector.Select(null, both, game) == "hero", $"{page} did not prefer library_hero");
-        Assert(DetailHeroSelector.Select(null, only2x, game) == "hero-2x", $"{page} lost library_hero_2x fallback");
-        Assert(DetailHeroSelector.Select(null, onlyNormal, game) == "hero", $"{page} did not select library_hero alone");
-        Assert(DetailHeroSelector.Select(null, neither, game) == "sgdb", $"{page} changed later hero fallback");
-        Assert(DetailHeroSelector.Select(new NexaPlayCatalogOverride { LibraryHero2x = "override" }, both, game) == "override",
+        Assert(DetailHeroSelector.Select(null, both, game) == "https://example.test/hero", $"{page} did not prefer library_hero");
+        Assert(DetailHeroSelector.Select(null, only2x, game) == "https://example.test/hero-2x", $"{page} lost library_hero_2x fallback");
+        Assert(DetailHeroSelector.Select(null, onlyNormal, game) == "https://example.test/hero", $"{page} did not select library_hero alone");
+        Assert(DetailHeroSelector.Select(null, neither, game) == "https://example.test/sgdb", $"{page} changed later hero fallback");
+        Assert(DetailHeroSelector.Select(new NexaPlayCatalogOverride { LibraryHero2x = "https://example.test/override" }, both, game) == "https://example.test/override",
             $"{page} changed NexaPlay override precedence");
     }
 
@@ -112,8 +131,16 @@ static void AssertDetailHeroSelection()
     var bypassSource = File.ReadAllText(Path.Combine("NexaPlay", "Presentation", "ViewModels", "BypassGameDetailViewModel.cs"));
     Assert(generalSource.Contains("DetailHeroSelector.Select(heroOverride, Detail, Game)", StringComparison.Ordinal),
         "General Detail does not use shared hero selector");
-    Assert(bypassSource.Contains("DetailHeroSelector.Select(heroOverride, Detail, Game)", StringComparison.Ordinal),
+    Assert(bypassSource.Contains("DetailHeroSelector.GetCandidates(heroOverride, Detail, Game)", StringComparison.Ordinal),
         "Bypass Detail does not use shared hero selector");
+    var fallback = Detail("""
+        {"library_hero":[null,{"url":""},{"url":"broken"},{"url":"https://example.test/hero"},{"url":"https://example.test/hero"}],
+         "library_hero_2x":[{"url":"https://example.test/hero-2x"}]}
+        """, background: null);
+    Assert(DetailHeroSelector.GetCandidates(new NexaPlayCatalogOverride { LibraryHero2x = "" }, fallback, game)
+        .SequenceEqual(["https://example.test/hero", "https://example.test/hero-2x", "https://example.test/catalog-hero-2x",
+            "https://example.test/catalog-background", "https://example.test/catalog-header"]),
+        "Hero candidates must skip invalid URLs and duplicates while keeping usable fallbacks in order.");
 }
 
 static async Task AssertLoadCoordinatorAsync()
@@ -415,28 +442,47 @@ static async Task InsertGameAsync(
 
 static async Task AssertCatalogUpdaterAsync(string root, string seed)
 {
-    var patch = Encoding.UTF8.GetBytes("""
+    var legacyPatch = Encoding.UTF8.GetBytes("""
         {"schema_version":1,"from_version":2,"to_version":3,"upsert":[],"delete":[]}
         """);
-    var hash = Convert.ToHexString(SHA256.HashData(patch)).ToLowerInvariant();
+    var sharingPatch = Encoding.UTF8.GetBytes("""
+        {"schema_version":2,"from_version":3,"to_version":4,"delete":[],"upsert":[
+          {"appid":777,"name":"Both flags","normalized_name":"both flags","genre":[],"tier":"standard",
+           "pc_requirements":{},"protection":true,"has_denuvo":true,"requires_third_party":true}
+        ]}
+        """);
+    var patchEntries = new[] { legacyPatch, sharingPatch }.Select((bytes, index) => new
+    {
+        version = index + 3,
+        file = $"patches/{index + 3}.json",
+        size = bytes.LongLength,
+        sha256 = Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant()
+    });
     var manifest = JsonSerializer.Serialize(new
     {
         schema_version = 1,
-        latest_version = 3,
+        latest_version = 4,
         minimum_supported_version = 2,
-        patches = new[] { new { version = 3, file = "patches/3.json", size = patch.LongLength, sha256 = hash } }
+        patches = patchEntries
     });
-    var handler = new RouteHandler(request => request.RequestUri!.AbsolutePath.EndsWith("catalog_manifest.json")
-        ? JsonResponse(manifest)
-        : BytesResponse(patch));
+    var handler = new RouteHandler(request => request.RequestUri!.AbsolutePath switch
+    {
+        "/catalog/catalog_manifest.json" => JsonResponse(manifest),
+        "/catalog/patches/3.json" => BytesResponse(legacyPatch),
+        "/catalog/patches/4.json" => BytesResponse(sharingPatch),
+        _ => throw new InvalidOperationException("Unexpected catalog request")
+    });
     using var http = new HttpClient(handler);
     var bootstrap = new CatalogBootstrapService(new NullLogService(), seed, Path.Combine(root, "update", "catalog.sqlite"));
     var repository = new SqliteCatalogRepository(bootstrap);
     var updater = new CatalogUpdateService(bootstrap, repository, new NullLogService(), http,
         new Uri("https://example.test/catalog/catalog_manifest.json"));
     var result = await updater.CheckAndApplyPatchesAsync();
-    Assert(result.Status == CatalogUpdateStatus.Applied && await repository.GetVersionAsync() == 3,
-        "catalog updater did not apply sequential patch");
+    Assert(result.Status == CatalogUpdateStatus.Applied && result.AppliedPatches == 2 && await repository.GetVersionAsync() == 4,
+        "catalog updater did not apply the legacy and Steam Sharing patches in sequence");
+    var rows = await repository.GetListingIndexByAppIdsAsync([777, 810004]);
+    Assert(rows[777] is { HasDenuvo: true, RequiresThirdParty: true } && !rows[810004].HasDenuvo,
+        "Steam Sharing patch must persist two flags and default omitted rows to false");
     Assert(handler.Requests.All(url => !url.EndsWith(".sqlite", StringComparison.OrdinalIgnoreCase)),
         "catalog updater requested remote full SQLite");
 }
@@ -536,6 +582,65 @@ static async Task AssertDynamicFeedsAsync()
     await AssertExistingFeed304Async();
     await AssertMissingFeedFailureRetryAsync();
     await AssertInvalidFeedPreservesKnownGoodAsync();
+    await AssertWebsiteFeedSyncAsync();
+}
+
+static async Task AssertWebsiteFeedSyncAsync()
+{
+    var directory = TempDirectory("website-feed-sync");
+    try
+    {
+        await WriteFeedBodiesAsync(directory, includeNewFix: true);
+        string body = "[10,20,3751950,2651280]";
+        var status = HttpStatusCode.OK;
+        var timeout = false;
+        var handler = new RouteHandler(request =>
+        {
+            if (request.RequestUri!.AbsoluteUri != SteamSharingWebsiteSettings.AppIdsUrl)
+                return new HttpResponseMessage(HttpStatusCode.NotModified);
+            if (timeout) throw new TaskCanceledException("fixture timeout");
+            var response = status == HttpStatusCode.OK ? JsonResponse(body) : new HttpResponseMessage(status);
+            response.Headers.ETag = new System.Net.Http.Headers.EntityTagHeaderValue("\"website-v1\"");
+            return response;
+        });
+        using var http = new HttpClient(handler);
+        var service = new DynamicFeedRefreshService(new NullLogService(), http, directory);
+        var path = service.GetLocalPath(DynamicFeedKind.SteamSharingWebsite);
+        var first = await service.RefreshAsync();
+        Assert(first.Changes == DynamicFeedChanges.SteamSharingWebsite && first.Failed == 0,
+            "website feed did not report an isolated availability change");
+        Assert(await File.ReadAllTextAsync(path) == body, "website feed was not persisted");
+        var count = handler.Requests.Count;
+        Assert((await service.RefreshAsync()).Suppressed && handler.Requests.Count == count,
+            "website feed repeated requests during a successful session");
+
+        status = HttpStatusCode.NotModified;
+        var before = File.GetLastWriteTimeUtc(path);
+        var unchanged = await service.RefreshAsync(force: true);
+        Assert(unchanged.NotModified == 5 && File.GetLastWriteTimeUtc(path) == before,
+            "website 304 rewrote the known-good snapshot");
+        Assert(handler.RequestDetails.Last(item => item.Url == SteamSharingWebsiteSettings.AppIdsUrl).HasIfNoneMatch,
+            "website refresh omitted ETag validation");
+
+        status = HttpStatusCode.OK;
+        body = "[2651280]";
+        Assert((await service.RefreshAsync(force: true)).Changes == DynamicFeedChanges.SteamSharingWebsite &&
+            await File.ReadAllTextAsync(path) == body, "website removals were not synchronized");
+        foreach (var invalid in new[] { "[0]", "[10,\"20\"]", "{}", "[" })
+        {
+            body = invalid;
+            Assert((await service.RefreshAsync(force: true)).Failed == 1 &&
+                await File.ReadAllTextAsync(path) == "[2651280]", "invalid website feed destroyed its cache");
+        }
+        timeout = true;
+        Assert((await service.RefreshAsync(force: true)).Failed == 1 &&
+            await File.ReadAllTextAsync(path) == "[2651280]", "website timeout destroyed its cache");
+        timeout = false;
+        body = "[]";
+        Assert((await service.RefreshAsync(force: true)).Changes == DynamicFeedChanges.SteamSharingWebsite &&
+            await File.ReadAllTextAsync(path) == "[]", "empty website feed did not remove all availability");
+    }
+    finally { Directory.Delete(directory, true); }
 }
 
 static async Task AssertMissingFeedDownloadAsync()
@@ -609,7 +714,7 @@ static async Task AssertExistingFeed304Async()
         using var http = new HttpClient(handler);
         var service = new DynamicFeedRefreshService(new NullLogService(), http, directory);
         var result = await service.RefreshAsync(force: false);
-        Assert(result.Changes == DynamicFeedChanges.None && result.NotModified == 4 && result.Failed == 0,
+        Assert(result.Changes == DynamicFeedChanges.None && result.NotModified == 5 && result.Failed == 0,
             "existing feed 304 result is wrong");
         Assert(handler.RequestDetails.Single(item => item.Url == AppConstants.NewFixGamesUrl).HasIfNoneMatch,
             "existing new_fix omitted validator");
@@ -678,6 +783,7 @@ static async Task AssertInvalidFeedPreservesKnownGoodAsync()
 
 static async Task WriteFeedBodiesAsync(string directory, bool includeNewFix)
 {
+    await File.WriteAllTextAsync(Path.Combine(directory, SteamSharingWebsiteSettings.AppIdsFileName), "[3751950,2651280]");
     await File.WriteAllTextAsync(Path.Combine(directory, "appid_populer.json"), "[1,2]");
     await File.WriteAllTextAsync(Path.Combine(directory, AppConstants.BypassGamesCacheFileName), "{\"games\":[{\"appid\":1}]}");
     await File.WriteAllTextAsync(Path.Combine(directory, AppConstants.SteamGamesCacheFileName), "[{\"appid\":3}]");

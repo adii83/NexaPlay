@@ -22,6 +22,10 @@ public sealed class SqliteCatalogRepository : ICatalogRepository
                    COALESCE(o.price_normalized, g.price_normalized) AS price_normalized,
                    COALESCE(o.price_display, g.price_display) AS price_display,
                    COALESCE(o.protection, g.protection) AS protection,
+                   COALESCE(o.has_denuvo, g.has_denuvo, CASE
+                       WHEN EXISTS (SELECT 1 FROM catalog_meta WHERE key = 'steam_sharing_flags') THEN 0
+                       ELSE COALESCE(o.protection, g.protection) END) AS has_denuvo,
+                   COALESCE(o.requires_third_party, g.requires_third_party, 0) AS requires_third_party,
                    COALESCE(o.tier, g.tier) AS tier,
                    g.pc_requirements
             FROM games g
@@ -85,6 +89,77 @@ public sealed class SqliteCatalogRepository : ICatalogRepository
         }
 
         return appIds.Where(found.ContainsKey).Select(appId => found[appId]).ToList();
+    }
+
+    public async Task<IReadOnlyDictionary<int, CatalogListingIndexEntry>> GetListingIndexByAppIdsAsync(
+        IReadOnlyList<int> appIds, CancellationToken ct = default)
+    {
+        var found = new Dictionary<int, CatalogListingIndexEntry>();
+        if (appIds.Count == 0) return found;
+        await _bootstrap.EnsureReadyAsync(ct);
+        await using var connection = await OpenAsync(ct);
+        foreach (var chunk in appIds.Where(id => id > 0).Distinct().Chunk(800))
+        {
+            await using var command = connection.CreateCommand();
+            var names = new string[chunk.Length];
+            for (var index = 0; index < chunk.Length; index++)
+            {
+                names[index] = $"@id{index}";
+                command.Parameters.AddWithValue(names[index], chunk[index]);
+            }
+            command.CommandText = $"""
+                {EffectiveCatalogSql}
+                SELECT e.appid, e.name, e.tier, e.price_normalized, e.has_denuvo, e.requires_third_party
+                FROM effective e WHERE e.appid IN ({string.Join(',', names)})
+                UNION ALL
+                SELECT o.appid, COALESCE(o.name, 'App ' || o.appid), 'premium', NULL,
+                       o.has_denuvo, COALESCE(o.requires_third_party, 0)
+                FROM catalog_runtime_overrides o
+                WHERE o.appid IN ({string.Join(',', names)})
+                  AND (o.has_denuvo IS NOT NULL OR o.requires_third_party IS NOT NULL)
+                  AND NOT EXISTS (SELECT 1 FROM games g WHERE g.appid = o.appid);
+                """;
+            await using var reader = await command.ExecuteReaderAsync(ct);
+            while (await reader.ReadAsync(ct))
+            {
+                var tier = reader.IsDBNull(2) ? null : reader.GetString(2);
+                var premium = string.Equals(tier, "premium", StringComparison.OrdinalIgnoreCase) ||
+                    (string.IsNullOrWhiteSpace(tier) && !reader.IsDBNull(3) && reader.GetInt32(3) >= 135_000);
+                var id = reader.GetInt32(0);
+                found[id] = new(id, reader.GetString(1), premium, !reader.IsDBNull(4) && reader.GetInt32(4) != 0,
+                    reader.GetInt32(5) != 0);
+            }
+        }
+        return found;
+    }
+
+    public async Task<IReadOnlyDictionary<int, bool>> GetEffectiveProtectionByAppIdsAsync(
+        IReadOnlyList<int> appIds, CancellationToken ct = default)
+    {
+        var found = new Dictionary<int, bool>();
+        if (appIds.Count == 0) return found;
+
+        await _bootstrap.EnsureReadyAsync(ct);
+        await using var connection = await OpenAsync(ct);
+        foreach (var chunk in appIds.Where(id => id > 0).Distinct().Chunk(800))
+        {
+            await using var command = connection.CreateCommand();
+            var names = new string[chunk.Length];
+            for (var index = 0; index < chunk.Length; index++)
+            {
+                names[index] = $"@id{index}";
+                command.Parameters.AddWithValue(names[index], chunk[index]);
+            }
+
+            command.CommandText = $"{EffectiveCatalogSql} SELECT e.appid, e.protection FROM effective e WHERE e.appid IN ({string.Join(',', names)});";
+            await using var reader = await command.ExecuteReaderAsync(ct);
+            while (await reader.ReadAsync(ct))
+            {
+                if (!reader.IsDBNull(1))
+                    found[reader.GetInt32(0)] = reader.GetInt32(1) != 0;
+            }
+        }
+        return found;
     }
 
     public async Task<CatalogPage> QueryAsync(CatalogQuery query, CancellationToken ct = default)
@@ -273,9 +348,11 @@ public sealed class SqliteCatalogRepository : ICatalogRepository
             insert.Transaction = transaction;
             insert.CommandText = """
                 INSERT INTO catalog_runtime_overrides
-                    (appid, name, normalized_name, library_capsule, genre, price_normalized, price_display, protection, tier)
+                    (appid, name, normalized_name, library_capsule, genre, price_normalized, price_display,
+                     protection, tier, has_denuvo, requires_third_party)
                 VALUES
-                    (@appid, @name, @normalizedName, @libraryCapsule, @genre, @priceNormalized, @priceDisplay, @protection, @tier);
+                    (@appid, @name, @normalizedName, @libraryCapsule, @genre, @priceNormalized, @priceDisplay,
+                     @protection, @tier, @hasDenuvo, @requiresThirdParty);
                 """;
             insert.Parameters.AddWithValue("@appid", pair.Key);
             AddNullable(insert, "@name", pair.Value.Name);
@@ -286,6 +363,8 @@ public sealed class SqliteCatalogRepository : ICatalogRepository
             AddNullable(insert, "@priceDisplay", pair.Value.PriceDisplay);
             AddNullable(insert, "@protection", pair.Value.Protection is null ? null : pair.Value.Protection.Value ? 1 : 0);
             AddNullable(insert, "@tier", pair.Value.Tier);
+            AddNullable(insert, "@hasDenuvo", pair.Value.HasDenuvo);
+            AddNullable(insert, "@requiresThirdParty", pair.Value.RequiresThirdParty);
             await insert.ExecuteNonQueryAsync(ct);
         }
 
@@ -299,7 +378,7 @@ public sealed class SqliteCatalogRepository : ICatalogRepository
         await using var transaction = (SqliteTransaction)await connection.BeginTransactionAsync(ct);
 
         var currentVersion = await ReadVersionAsync(connection, transaction, ct);
-        if (patch.SchemaVersion != 1 || patch.FromVersion != currentVersion || patch.ToVersion != currentVersion + 1)
+        if (patch.SchemaVersion is not (1 or 2) || patch.FromVersion != currentVersion || patch.ToVersion != currentVersion + 1)
             throw new InvalidDataException($"Patch version mismatch. local={currentVersion}, from={patch.FromVersion}, to={patch.ToVersion}");
 
         foreach (var game in patch.Upsert)
@@ -308,9 +387,11 @@ public sealed class SqliteCatalogRepository : ICatalogRepository
             command.Transaction = transaction;
             command.CommandText = """
                 INSERT INTO games
-                    (appid, name, normalized_name, library_capsule, genre, price_normalized, price_display, protection, tier, pc_requirements)
+                    (appid, name, normalized_name, library_capsule, genre, price_normalized, price_display,
+                     protection, tier, pc_requirements, has_denuvo, requires_third_party)
                 VALUES
-                    (@appid, @name, @normalizedName, @libraryCapsule, @genre, @priceNormalized, @priceDisplay, @protection, @tier, @pcRequirements)
+                    (@appid, @name, @normalizedName, @libraryCapsule, @genre, @priceNormalized, @priceDisplay,
+                     @protection, @tier, @pcRequirements, @hasDenuvo, @requiresThirdParty)
                 ON CONFLICT(appid) DO UPDATE SET
                     name = excluded.name,
                     normalized_name = excluded.normalized_name,
@@ -320,7 +401,9 @@ public sealed class SqliteCatalogRepository : ICatalogRepository
                     price_display = excluded.price_display,
                     protection = excluded.protection,
                     tier = excluded.tier,
-                    pc_requirements = excluded.pc_requirements;
+                    pc_requirements = excluded.pc_requirements,
+                    has_denuvo = COALESCE(excluded.has_denuvo, games.has_denuvo),
+                    requires_third_party = COALESCE(excluded.requires_third_party, games.requires_third_party);
                 """;
             command.Parameters.AddWithValue("@appid", game.AppId);
             command.Parameters.AddWithValue("@name", game.Name);
@@ -332,6 +415,8 @@ public sealed class SqliteCatalogRepository : ICatalogRepository
             command.Parameters.AddWithValue("@protection", game.Protection ? 1 : 0);
             command.Parameters.AddWithValue("@tier", game.Tier);
             command.Parameters.AddWithValue("@pcRequirements", game.PcRequirementsJson);
+            AddNullable(command, "@hasDenuvo", game.HasDenuvo);
+            AddNullable(command, "@requiresThirdParty", game.RequiresThirdParty);
             await command.ExecuteNonQueryAsync(ct);
         }
 
@@ -353,6 +438,13 @@ public sealed class SqliteCatalogRepository : ICatalogRepository
                 """;
             version.Parameters.AddWithValue("@version", patch.ToVersion.ToString());
             await version.ExecuteNonQueryAsync(ct);
+
+            // The first v2 patch backfills positive flags. Rows omitted from it default to false.
+            if (patch.SchemaVersion == 2)
+            {
+                version.CommandText = "INSERT OR IGNORE INTO catalog_meta(key, value) VALUES('steam_sharing_flags', '1');";
+                await version.ExecuteNonQueryAsync(ct);
+            }
         }
 
         await transaction.CommitAsync(ct);

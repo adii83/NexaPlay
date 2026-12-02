@@ -2,6 +2,7 @@ using NexaPlay.Core.Constants;
 using NexaPlay.Core.Enums;
 using NexaPlay.Core.Models;
 using NexaPlay.Infrastructure.Platform;
+using NexaPlay.Infrastructure.Services;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -17,12 +18,14 @@ public sealed class LicenseStore
     private readonly string _nexaPlayFilePath;
     private readonly string _gameHubFilePath;
     private readonly string _appLogPath;
+    private readonly bool _allowLegacyFallback;
 
     public LicenseStore()
     {
         var localAppData = AppConstants.LocalAppDataPath;
         
-        _nexaPlayDir = AppConstants.AppDataPath;
+        _allowLegacyFallback = !DevelopmentLicenseProfile.IsStandard;
+        _nexaPlayDir = DevelopmentLicenseProfile.StoreDirectory(AppConstants.AppDataPath, !_allowLegacyFallback);
         Directory.CreateDirectory(_nexaPlayDir);
         _nexaPlayFilePath = Path.Combine(_nexaPlayDir, AppConstants.LicenseFileName);
         _appLogPath = Path.Combine(_nexaPlayDir, AppConstants.LogFileName);
@@ -48,7 +51,7 @@ public sealed class LicenseStore
             // Fallback to GameHub directory if NexaPlay's license doesn't exist
             if (!File.Exists(targetPath))
             {
-                if (File.Exists(_gameHubFilePath))
+                if (_allowLegacyFallback && File.Exists(_gameHubFilePath))
                 {
                     targetPath = _gameHubFilePath;
                 }
@@ -142,7 +145,7 @@ public sealed class LicenseStore
     public async Task DeleteAsync()
     {
         try { if (File.Exists(_nexaPlayFilePath)) File.Delete(_nexaPlayFilePath); } catch { }
-        try { if (File.Exists(_gameHubFilePath)) File.Delete(_gameHubFilePath); } catch { }
+        try { if (_allowLegacyFallback && File.Exists(_gameHubFilePath)) File.Delete(_gameHubFilePath); } catch { }
         await Task.CompletedTask;
     }
 

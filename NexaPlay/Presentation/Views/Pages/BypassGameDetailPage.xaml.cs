@@ -10,6 +10,7 @@ using NexaPlay.Contracts.Services;
 using NexaPlay.Core.Helpers;
 using NexaPlay.Presentation.Helpers;
 using NexaPlay.Presentation.ViewModels;
+using NexaPlay.Presentation.Views.Controls;
 using System;
 using System.ComponentModel;
 using System.Threading.Tasks;
@@ -27,7 +28,16 @@ public sealed partial class BypassGameDetailPage : Page
     private Storyboard? _heroShimmerStoryboard;
     private Storyboard? _topIconShimmerStoryboard;
     private bool _tutorialWebViewInitialized;
+    private int _tutorialPlaybackVersion;
     private bool _tutorialVirtualHostMapped;
+    private bool _isPageActive;
+    private bool _denuvoNoticeShown;
+    private SteamSharingWebPanel? _denuvoHelpPanel;
+    private Button? _denuvoHelpInvoker;
+    private SteamSharingWebPanel? _reportInvoker;
+    private System.Threading.CancellationTokenSource? _detailLoadCts;
+    private BitmapImage? _heroBitmap;
+    private int _nextHeroCandidate;
 
     public BypassGameDetailPage()
     {
@@ -35,24 +45,366 @@ public sealed partial class BypassGameDetailPage : Page
         _nav = ((App)App.Current).GetRequiredService<INavigationService>();
         _log = ((App)App.Current).GetRequiredService<IAppLogService>();
         InitializeComponent();
+        DenuvoPlayGuide.HelpTopicsAvailable += ShowDenuvoHelpTopics;
+        DenuvoWebsiteAccount.HelpTopicsAvailable += ShowDenuvoHelpTopics;
+        DenuvoWebsiteAccount.ReportRequested += ShowAccountReport;
+        WebsitePanel.ReportRequested += ShowAccountReport;
         DataContext = ViewModel;
         ViewModel.ConfirmAsync = ShowConfirmAsync;
         ViewModel.SelectFolderAsync = SelectManualFolderAsync;
         ViewModel.ShowDialogAsync = ShowInfoDialogAsync;
         ViewModel.PropertyChanged += ViewModel_PropertyChanged;
         Unloaded += OnPageUnloaded;
+        Loaded += OnPageLoaded;
     }
 
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
-        if (e.Parameter is ValueTuple<int, Core.Models.FixEntry?> payload)
+        _isPageActive = true;
+        _denuvoNoticeShown = false;
+        _detailLoadCts = new System.Threading.CancellationTokenSource();
+        try
         {
-            await ViewModel.LoadAsync(payload.Item1, payload.Item2);
+            if (e.Parameter is ValueTuple<int, Core.Models.FixEntry?> payload)
+                await ViewModel.LoadAsync(payload.Item1, payload.Item2, _detailLoadCts.Token);
+            else if (e.Parameter is int appId)
+                await ViewModel.LoadAsync(appId, _detailLoadCts.Token);
+            if (ViewModel.IsAccessDenied)
+            {
+                if (_nav.CanGoBack) _nav.GoBack();
+                else _nav.Navigate<BypassGamesPage>(SteamSharingCategories.BypassId);
+                return;
+            }
         }
-        else if (e.Parameter is int appId)
+        catch (OperationCanceledException) { return; }
+        catch (Exception ex)
         {
-            await ViewModel.LoadAsync(appId);
+            _log.Log("BypassDetail", $"Detail load failed ({ex.GetType().Name}).");
+        }
+
+        await ShowDenuvoNoticeIfNeededAsync();
+    }
+
+    protected override void OnNavigatedFrom(NavigationEventArgs e)
+    {
+        _isPageActive = false;
+        ViewModel.CancelSteamGuardCode();
+        _detailLoadCts?.Cancel();
+        _detailLoadCts?.Dispose();
+        _detailLoadCts = null;
+        WebsitePanel.ReleaseBrowser();
+        DenuvoWebsiteAccount.ReleaseBrowser();
+        DenuvoPlayGuide.ReleaseBrowser();
+        CloseDenuvoHelp();
+        CloseDenuvoTextGuide();
+        ReleaseHeroBitmap();
+        base.OnNavigatedFrom(e);
+    }
+
+    private async void OnPageLoaded(object sender, RoutedEventArgs e)
+    {
+        UpdateWebsiteLayout();
+        UpdateSteamSharingLayout();
+        UpdateHeroCandidates();
+        await ShowDenuvoNoticeIfNeededAsync();
+    }
+
+    private void UpdateWebsiteLayout()
+    {
+        var showFullWebsite = ViewModel.ShowFullWebsitePanel;
+        DetailLayoutGrid.Margin = new Thickness(56, 16, 56, showFullWebsite ? 0 : 116);
+        DetailScrollViewer.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
+    }
+
+    private void SteamSharingContentGrid_SizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (Math.Abs(e.NewSize.Width - e.PreviousSize.Width) >= 1) UpdateSteamSharingLayout();
+    }
+
+    private void ShowDenuvoHelpTopics(IReadOnlyList<SteamSharingHelpTopic> topics)
+    {
+        if (!_isPageActive || !ViewModel.UseDenuvoLayout) return;
+        DenuvoHelpItems.ItemsSource = topics;
+        DenuvoHelpCard.Visibility = BoolToVis(topics.Count > 0);
+    }
+
+    private async void DenuvoHelp_Click(object sender, RoutedEventArgs e)
+    {
+        var appId = DenuvoPlayGuide.AppId;
+        if (_denuvoHelpPanel is not null || !_isPageActive || !ViewModel.UseDenuvoLayout || appId <= 0) return;
+        _denuvoHelpInvoker = sender as Button;
+        var panel = new SteamSharingWebPanel
+        {
+            HelpTopic = _denuvoHelpInvoker?.Tag as string ?? string.Empty,
+            AppAccess = DenuvoPlayGuide.AppAccess,
+            AppId = appId,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            Height = 240
+        };
+        _denuvoHelpPanel = panel;
+        panel.HelpClosed += CloseDenuvoHelp;
+        DetailScrollViewer.IsHitTestVisible = false;
+        UpdateHelpBounds(ActualWidth, ActualHeight);
+        DenuvoHelpOverlay.Children.Add(panel);
+        DenuvoHelpOverlay.Visibility = Visibility.Visible;
+        await panel.ShowHelpAsync();
+    }
+
+    private void DenuvoHelpOverlay_Tapped(object sender, Microsoft.UI.Xaml.Input.TappedRoutedEventArgs e)
+    {
+        if (ReferenceEquals(e.OriginalSource, DenuvoHelpOverlay)) CloseDenuvoHelp();
+    }
+
+    private async void ShowAccountReport(SteamSharingWebPanel source,string accountId)
+    {
+        if (_denuvoHelpPanel is not null || !_isPageActive) return;
+        _reportInvoker = source;
+        var panel = new SteamSharingWebPanel
+        {
+            ReportAccountId = accountId, NativeAccount = source.NativeAccount,
+            AppAccess = source.AppAccess, AppId = source.AppId,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center, Height = 480
+        };
+        _denuvoHelpPanel = panel;
+        panel.HelpClosed += CloseDenuvoHelp;
+        DetailScrollViewer.IsHitTestVisible = false;
+        UpdateHelpBounds(ActualWidth,ActualHeight);
+        DenuvoHelpOverlay.Children.Add(panel);
+        DenuvoHelpOverlay.Visibility = Visibility.Visible;
+        await panel.ShowHelpAsync();
+    }
+
+    private void DenuvoHelpOverlay_SizeChanged(object sender, SizeChangedEventArgs e) =>
+        UpdateHelpBounds(e.NewSize.Width, e.NewSize.Height);
+
+    private void UpdateHelpBounds(double width, double height)
+    {
+        if (_denuvoHelpPanel is not { } panel) return;
+        panel.Width = Math.Clamp(width - 28, 160, 540);
+        panel.MaxHeight = Math.Max(120, Math.Floor(height * .85));
+    }
+
+    private void DenuvoHelpOverlay_KeyDown(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e)
+    {
+        if (e.Key != VirtualKey.Escape) return;
+        e.Handled = true;
+        CloseDenuvoHelp();
+    }
+
+    private void CloseDenuvoHelp()
+    {
+        if (_denuvoHelpPanel is not { } panel) return;
+        _denuvoHelpPanel = null;
+        panel.HelpClosed -= CloseDenuvoHelp;
+        panel.ReleaseBrowser();
+        DenuvoHelpOverlay.Children.Remove(panel);
+        DenuvoHelpOverlay.Visibility = Visibility.Collapsed;
+        DetailScrollViewer.IsHitTestVisible = true;
+        if (_isPageActive) _denuvoHelpInvoker?.Focus(FocusState.Programmatic);
+        _denuvoHelpInvoker = null;
+        if (_isPageActive) _reportInvoker?.Focus(FocusState.Programmatic);
+        _reportInvoker = null;
+    }
+
+    private void UpdateSteamSharingLayout()
+    {
+        if (SteamSharingUsageCard is null) return;
+
+        var useDenuvoLayout = ViewModel.UseDenuvoLayout;
+        var videoOnRight = DenuvoTutorialVideoHost.Children.Contains(SteamSharingTutorialVideoCard);
+        if (useDenuvoLayout && !videoOnRight)
+        {
+            SteamSharingAccountColumn.Children.Remove(SteamSharingTutorialVideoCard);
+            DenuvoTutorialVideoHost.Children.Add(SteamSharingTutorialVideoCard);
+        }
+        else if (!useDenuvoLayout && videoOnRight)
+        {
+            DenuvoTutorialVideoHost.Children.Remove(SteamSharingTutorialVideoCard);
+            SteamSharingAccountColumn.Children.Add(SteamSharingTutorialVideoCard);
+        }
+        var guideIsInLeftColumn = SteamSharingTextGuide.Children.Contains(SteamSharingUsageCard);
+        if (useDenuvoLayout && !guideIsInLeftColumn)
+        {
+            SteamSharingTutorialColumn.Children.Remove(SteamSharingUsageCard);
+            SteamSharingTextGuide.Children.Add(SteamSharingUsageCard);
+        }
+        else if (!useDenuvoLayout && guideIsInLeftColumn)
+        {
+            SteamSharingTextGuide.Children.Remove(SteamSharingUsageCard);
+            SteamSharingTutorialColumn.Children.Add(SteamSharingUsageCard);
+        }
+
+        var stackColumns = useDenuvoLayout && SteamSharingContentGrid.ActualWidth < 768;
+        UpdateSteamSharingAccountLayout(useDenuvoLayout && ViewModel.ShowLegacySteamSection);
+        SteamSharingAccountColumn.Spacing = useDenuvoLayout ? 14 : 24;
+        SteamSharingTutorialVideoCard.Background = useDenuvoLayout ? SteamSharingAccountCard.Background : null;
+        SteamSharingTutorialVideoCard.BorderThickness = new Thickness(useDenuvoLayout ? 1 : 0);
+        SteamSharingTutorialVideoCard.Padding = new Thickness(useDenuvoLayout ? 17 : 0);
+        SteamSharingTutorialVideoTitle.FontSize = useDenuvoLayout ? 13 : 20;
+        DenuvoVideoHeaderBorder.BorderThickness = new Thickness(0, 0, 0, useDenuvoLayout ? 1 : 0);
+        DenuvoVideoHeaderBorder.Padding = new Thickness(0, 0, 0, useDenuvoLayout ? 12 : 0);
+        SteamSharingTutorialVideoTitle.Text = useDenuvoLayout ? "Cara Main Di Akun Sendiri Dengan Akun Sharing" : ViewModel.TutorialVideoTitle;
+        SteamSharingTutorialVideoIcon.Visibility = DenuvoVideoHint.Visibility = BoolToVis(useDenuvoLayout);
+        DenuvoTextGuideButton.Visibility = BoolToVis(useDenuvoLayout);
+        var videoColumnWidth = stackColumns ? SteamSharingContentGrid.ActualWidth : (SteamSharingContentGrid.ActualWidth - 18) / 1.72;
+        SteamSharingTutorialPreview.Height = useDenuvoLayout ? Math.Max(120, (videoColumnWidth - 36) * 9 / 16) : 240;
+        SteamSharingContentGrid.ColumnSpacing = useDenuvoLayout ? 18 : 28;
+        SteamSharingContentGrid.ColumnDefinitions[0].Width = new GridLength(useDenuvoLayout ? .72 : 3, GridUnitType.Star);
+        SteamSharingContentGrid.ColumnDefinitions[1].Width = new GridLength(useDenuvoLayout ? 1 : 4, GridUnitType.Star);
+        SteamSharingTextGuide.Visibility = BoolToVis(useDenuvoLayout);
+        SteamSharingUsageCard.Background = useDenuvoLayout ? null : SteamSharingAccountCard.Background;
+        SteamSharingUsageCard.BorderThickness = new Thickness(useDenuvoLayout ? 0 : 1);
+        SteamSharingUsageCard.Padding = new Thickness(useDenuvoLayout ? 0 : 20);
+        SteamSharingTutorialColumn.Visibility = InverseBoolToVis(useDenuvoLayout);
+        SteamSharingDirectPlayGuide.Visibility = BoolToVis(useDenuvoLayout);
+        Grid.SetColumnSpan(SteamSharingAccountColumn, stackColumns ? 2 : 1);
+        Grid.SetRow(SteamSharingDirectPlayGuide, stackColumns ? 1 : 0);
+        Grid.SetColumn(SteamSharingDirectPlayGuide, stackColumns ? 0 : 1);
+        Grid.SetColumnSpan(SteamSharingDirectPlayGuide, stackColumns ? 2 : 1);
+        SteamSharingDirectPlayGuide.Margin = new Thickness(0, stackColumns ? 18 : 0, 0, 0);
+    }
+
+    private void DenuvoDirectPlay_Expanding(Expander sender,ExpanderExpandingEventArgs args) =>
+        DenuvoPlayGuide.Visibility = Visibility.Visible;
+
+    private void DenuvoDirectPlay_Collapsed(Expander sender,ExpanderCollapsedEventArgs args) =>
+        DenuvoPlayGuide.Visibility = Visibility.Collapsed;
+
+    private void DenuvoTextGuide_Click(object sender,RoutedEventArgs args)
+    {
+        if (!ViewModel.UseDenuvoLayout || _denuvoHelpPanel is not null) return;
+        DenuvoTextGuideOverlay.Visibility = Visibility.Visible;
+        UpdateTextGuideBounds();
+        DenuvoTextGuideScroll.ChangeView(null,0,null,true);
+        DetailScrollViewer.IsHitTestVisible = false;
+        DenuvoTextGuideCloseButton.Focus(FocusState.Programmatic);
+    }
+
+    private void UpdateTextGuideBounds()
+    {
+        DenuvoTextGuideSurface.Width = Math.Clamp(ActualWidth-56,160,720);
+        DenuvoTextGuideSurface.MaxHeight = Math.Max(160,ActualHeight*.85);
+        DenuvoTextGuideScroll.MaxHeight = Math.Max(100,ActualHeight*.85-70);
+    }
+
+    private void DenuvoTextGuideOverlay_SizeChanged(object sender,SizeChangedEventArgs args) => UpdateTextGuideBounds();
+    private void DenuvoTextGuideClose_Click(object sender,RoutedEventArgs args) => CloseDenuvoTextGuide();
+    private void DenuvoTextGuideOverlay_Tapped(object sender,Microsoft.UI.Xaml.Input.TappedRoutedEventArgs args)
+    { if (ReferenceEquals(args.OriginalSource,DenuvoTextGuideOverlay)) CloseDenuvoTextGuide(); }
+    private void DenuvoTextGuide_KeyDown(object sender,Microsoft.UI.Xaml.Input.KeyRoutedEventArgs args)
+    {
+        if(args.Key!=VirtualKey.Escape)return;
+        args.Handled=true;CloseDenuvoTextGuide();
+    }
+
+    private void CloseDenuvoTextGuide()
+    {
+        if(DenuvoTextGuideOverlay.Visibility!=Visibility.Visible)return;
+        DenuvoTextGuideOverlay.Visibility=Visibility.Collapsed;
+        DetailScrollViewer.IsHitTestVisible=true;
+        if(_isPageActive)DenuvoTextGuideButton.Focus(FocusState.Programmatic);
+    }
+
+    private void UpdateSteamSharingAccountLayout(bool useDenuvoLayout)
+    {
+        SteamSharingCodeCard.Visibility = BoolToVis(useDenuvoLayout && ViewModel.ShowDapatkanKode);
+        var codeIsInOwnCard = ReferenceEquals(SteamSharingCodeCard.Child, SteamSharingCodeSection);
+        if (useDenuvoLayout == codeIsInOwnCard) return;
+
+        if (useDenuvoLayout)
+        {
+            SteamSharingAccountDetails.Children.Remove(SteamSharingCodeSection);
+            SteamSharingCodeCard.Child = SteamSharingCodeSection;
+            SteamSharingLegacyCodeRow.Children.Remove(SteamSharingGenerateCodeButton);
+            SteamSharingCodeAction.Content = SteamSharingGenerateCodeButton;
+        }
+        else
+        {
+            SteamSharingCodeCard.Child = null;
+            SteamSharingAccountDetails.Children.Insert(
+                SteamSharingAccountDetails.Children.IndexOf(SteamSharingReportDivider), SteamSharingCodeSection);
+            SteamSharingCodeAction.Content = null;
+            SteamSharingLegacyCodeRow.Children.Add(SteamSharingGenerateCodeButton);
+        }
+
+        SteamSharingAccountCard.Padding = new Thickness(useDenuvoLayout ? 17 : 18);
+        SteamSharingAccountCard.CornerRadius = new CornerRadius(useDenuvoLayout ? 9 : 12);
+        SteamSharingAccountCard.Background = new SolidColorBrush(Windows.UI.Color.FromArgb(255, useDenuvoLayout ? (byte)19 : (byte)20,
+            useDenuvoLayout ? (byte)19 : (byte)20, useDenuvoLayout ? (byte)19 : (byte)20));
+        SteamSharingAccountDetails.Spacing = useDenuvoLayout ? 9 : 16;
+        Grid.SetColumnSpan(SteamSharingReportHint, useDenuvoLayout ? 1 : 2);
+        Grid.SetRow(SteamSharingReportButton, useDenuvoLayout ? 0 : 1);
+        Grid.SetColumn(SteamSharingReportButton, useDenuvoLayout ? 1 : 0);
+        Grid.SetColumnSpan(SteamSharingReportButton, useDenuvoLayout ? 1 : 2);
+        SteamSharingReportButton.Margin = new Thickness(0, useDenuvoLayout ? 0 : 8, 0, 0);
+        SteamSharingReportText.Text = useDenuvoLayout ? "Laporkan Masalah" : "Laporkan Akun";
+        SteamSharingUsernameLabel.Text = useDenuvoLayout ? "Username Steam" : "Username";
+        SteamSharingPasswordLabel.Text = useDenuvoLayout ? "Password Steam" : "Password";
+        SteamSharingGenerateCodeButton.Content = useDenuvoLayout ? "Buat Kode Steam Guard" : "Dapatkan Kode";
+        SteamSharingGenerateCodeButton.MinWidth = useDenuvoLayout ? 224 : 0;
+        SteamSharingGenerateCodeButton.MinHeight = useDenuvoLayout ? 42 : 0;
+        SteamSharingGenerateCodeButton.Margin = useDenuvoLayout ? new Thickness(0, 0, 0, 16) : new Thickness(0);
+        StyleSharingField(SteamSharingUsernameField, SteamSharingUsernameLabel, SteamSharingUsernameValue, SteamSharingCopyUsername, useDenuvoLayout);
+        StyleSharingField(SteamSharingPasswordField, SteamSharingPasswordLabel, SteamSharingPasswordValue, SteamSharingCopyPassword, useDenuvoLayout);
+    }
+
+    private static void StyleSharingField(Border field, TextBlock label, TextBox value, Button copy, bool useWebsiteStyle)
+    {
+        var outline = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 52, 52, 52));
+        var transparent = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
+        field.Background = useWebsiteStyle ? new SolidColorBrush(Windows.UI.Color.FromArgb(255, 28, 28, 28)) : null;
+        field.BorderBrush = outline;
+        field.BorderThickness = new Thickness(useWebsiteStyle ? 1 : 0);
+        field.Padding = useWebsiteStyle ? new Thickness(10, 8, 10, 8) : new Thickness(0);
+        field.MinHeight = useWebsiteStyle ? 57 : 0;
+        label.FontSize = useWebsiteStyle ? 11 : 13;
+        value.Background = useWebsiteStyle ? transparent : new SolidColorBrush(Windows.UI.Color.FromArgb(255, 10, 10, 10));
+        if (useWebsiteStyle)
+        {
+            value.FontFamily = new FontFamily("Consolas");
+            value.FontWeight = Microsoft.UI.Text.FontWeights.SemiBold;
+            value.BorderThickness = new Thickness(0);
+            value.Padding = new Thickness(0);
+        }
+        else
+        {
+            value.ClearValue(Control.FontFamilyProperty);
+            value.ClearValue(Control.FontWeightProperty);
+            value.ClearValue(Control.BorderThicknessProperty);
+            value.ClearValue(Control.PaddingProperty);
+        }
+        copy.Background = useWebsiteStyle ? transparent : new SolidColorBrush(Microsoft.UI.Colors.White);
+        copy.Foreground = new SolidColorBrush(useWebsiteStyle ? Microsoft.UI.Colors.White : Microsoft.UI.Colors.Black);
+        copy.BorderThickness = new Thickness(useWebsiteStyle ? 0 : 1);
+        copy.Content = useWebsiteStyle ? new FontIcon { Glyph = "\uE8C8", FontSize = 14 } : "Copy";
+    }
+
+    private async Task ShowDenuvoNoticeIfNeededAsync()
+    {
+        var entry = ViewModel.BypassEntry;
+        if (_denuvoNoticeShown || !_isPageActive || !IsLoaded || XamlRoot is null ||
+            entry is not { IsSteamType: true, HasDenuvo: true })
+            return;
+
+        // This guard is per detail visit, shared by Loaded and entry-loading callbacks.
+        _denuvoNoticeShown = true;
+        try
+        {
+            await LicenseAccessDialogHelper.ShowAsync(
+                XamlRoot,
+                "Perhatian: Proteksi Denuvo",
+                "Game ini menggunakan proteksi Denuvo. Setiap akun memiliki batas 5 aktivasi per hari yang digunakan bersama oleh seluruh pengguna akun tersebut.\n\n" +
+                "Jika game tidak dapat dijalankan atau muncul pesan error, silakan coba akun lain yang tersedia. Jika masih belum berhasil, coba lagi besok karena kuota aktivasi akun mungkin sudah habis.",
+                "\uE7BA",
+                "Saya Mengerti");
+        }
+        catch (Exception ex)
+        {
+            _denuvoNoticeShown = false;
+            _log.Log("BypassDetail", $"Denuvo notice failed: {ex.Message}");
         }
     }
 
@@ -74,10 +426,18 @@ public sealed partial class BypassGameDetailPage : Page
 
     private void ViewModel_PropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName is nameof(BypassGameDetailViewModel.HeroBackgroundUrl) or nameof(BypassGameDetailViewModel.IsDetailLoading))
+        if (e.PropertyName == nameof(BypassGameDetailViewModel.ShowWebsiteSection)) UpdateWebsiteLayout();
+        if (e.PropertyName == nameof(BypassGameDetailViewModel.TutorialVideoTitle)) UpdateSteamSharingLayout();
+        if (e.PropertyName == nameof(BypassGameDetailViewModel.BypassEntry))
         {
-            ShowHeroSkeleton();
+            DenuvoHelpCard.Visibility = Visibility.Collapsed;
+            DenuvoHelpItems.ItemsSource = null;
+            UpdateSteamSharingLayout();
+            _ = ShowDenuvoNoticeIfNeededAsync();
         }
+
+        if (e.PropertyName == nameof(BypassGameDetailViewModel.HeroBackgroundCandidates) && IsLoaded && _isPageActive)
+            UpdateHeroCandidates();
     }
 
     private void ShimmerContainer_Loaded(object sender, RoutedEventArgs e)
@@ -265,31 +625,70 @@ public sealed partial class BypassGameDetailPage : Page
         }
     }
 
-    private void HeroImage_ImageOpened(object sender, RoutedEventArgs e)
+    private void UpdateHeroCandidates()
     {
-        HideHeroSkeleton();
+        _nextHeroCandidate = 0;
+        var candidates = ViewModel.HeroBackgroundCandidates;
+        if (candidates.Count > 0 && _heroBitmap?.UriSource?.AbsoluteUri == candidates[0])
+        {
+            _nextHeroCandidate = 1;
+            return;
+        }
+        LoadNextHeroCandidate();
     }
 
-    private void HeroImage_ImageFailed(object sender, ExceptionRoutedEventArgs e)
+    private void LoadNextHeroCandidate()
     {
-        if (HeroImage is null || HeroSkeletonOverlay is null)
+        ReleaseHeroBitmap();
+        var candidates = ViewModel.HeroBackgroundCandidates;
+        if (_nextHeroCandidate >= candidates.Count)
+        {
+            HeroImage.Opacity = 0;
+            HeroSkeletonOverlay.Visibility = Visibility.Collapsed;
+            StopHeroShimmerAnimation();
+            return;
+        }
+
+        ShowHeroSkeleton();
+        var bitmap = new BitmapImage { DecodePixelWidth = 1920 };
+        bitmap.ImageOpened += HeroBitmap_ImageOpened;
+        bitmap.ImageFailed += HeroBitmap_ImageFailed;
+        _heroBitmap = bitmap;
+        HeroImage.Source = bitmap;
+        bitmap.UriSource = new Uri(candidates[_nextHeroCandidate++]);
+    }
+
+    private void HeroBitmap_ImageOpened(object sender, RoutedEventArgs e)
+    {
+        if (ReferenceEquals(sender, _heroBitmap))
+            HideHeroSkeleton();
+    }
+
+    private void HeroBitmap_ImageFailed(object sender, ExceptionRoutedEventArgs e)
+    {
+        if (ReferenceEquals(sender, _heroBitmap))
+            LoadNextHeroCandidate();
+    }
+
+    private void ReleaseHeroBitmap()
+    {
+        if (_heroBitmap is null)
             return;
 
-        HeroImage.Visibility = Visibility.Collapsed;
-        HeroImage.Opacity = 0;
-        HeroSkeletonOverlay.Visibility = Visibility.Visible;
-        StopHeroShimmerAnimation();
-        if (HeroShimmerSweep is not null)
-        {
-            HeroShimmerSweep.Visibility = Visibility.Collapsed;
-        }
+        _heroBitmap.ImageOpened -= HeroBitmap_ImageOpened;
+        _heroBitmap.ImageFailed -= HeroBitmap_ImageFailed;
+        _heroBitmap = null;
+        HeroImage.Source = null;
     }
 
     private void OnPageUnloaded(object sender, RoutedEventArgs e)
     {
+        CloseDenuvoHelp();
+        CloseDenuvoTextGuide();
         StopTutorialVideoPlayback();
         StopHeroShimmerAnimation();
         StopTopIconShimmerAnimation();
+        ReleaseHeroBitmap();
         ViewModel.PropertyChanged -= ViewModel_PropertyChanged;
         Unloaded -= OnPageUnloaded;
     }
@@ -411,31 +810,39 @@ public sealed partial class BypassGameDetailPage : Page
 
     private async void TutorialThumbnail_Tapped(object sender, Microsoft.UI.Xaml.Input.TappedRoutedEventArgs e)
     {
-        if (!ViewModel.HasTutorialVideo || TutorialOverlayWebView is null || TutorialVideoOverlayRoot is null)
+        if (!_isPageActive || !ViewModel.HasTutorialVideo || TutorialOverlayWebView is null || TutorialVideoOverlayRoot is null)
             return;
+
+        var videoId = ExtractYouTubeVideoId(ViewModel.TutorialVideoEmbedUrl);
+        if (string.IsNullOrWhiteSpace(videoId)) return;
+        var playbackVersion = ++_tutorialPlaybackVersion;
+        // Render the host before awaiting initialization of its initially collapsed WebView.
+        TutorialVideoOverlayRoot.Visibility = Visibility.Visible;
+        TutorialVideoOverlayRoot.IsHitTestVisible = true;
+        _log.Log("BypassDetailWebView", "Tutorial player opening.");
 
         try
         {
             if (!_tutorialWebViewInitialized)
             {
                 var environment = await WebView2EnvironmentHelper.GetAsync();
+                if (!_isPageActive || playbackVersion != _tutorialPlaybackVersion) return;
                 await TutorialOverlayWebView.EnsureCoreWebView2Async(environment);
+                if (!_isPageActive || playbackVersion != _tutorialPlaybackVersion) return;
                 ConfigureTutorialWebView(TutorialOverlayWebView.CoreWebView2);
                 _tutorialWebViewInitialized = true;
             }
 
-            TutorialVideoOverlayRoot.Visibility = Visibility.Visible;
-            TutorialVideoOverlayRoot.IsHitTestVisible = true;
-            var videoId = ExtractYouTubeVideoId(ViewModel.TutorialVideoEmbedUrl);
-            if (string.IsNullOrWhiteSpace(videoId))
-                return;
+            if (!_isPageActive || playbackVersion != _tutorialPlaybackVersion) return;
 
             var playerUrl = $"https://appassets.example/youtube-player.html?videoId={Uri.EscapeDataString(videoId)}&autoplay=1";
             TutorialOverlayWebView.Source = new Uri(playerUrl);
+            _log.Log("BypassDetailWebView", "Tutorial player navigated.");
         }
         catch (Exception ex)
         {
             _log.Log("BypassDetailWebView", $"Initialization failed: {ex.GetType().Name}");
+            if (playbackVersion == _tutorialPlaybackVersion) StopTutorialVideoPlayback();
             // Keep UX safe: if embed fails, user still can use watch URL from metadata.
         }
     }
@@ -514,6 +921,7 @@ public sealed partial class BypassGameDetailPage : Page
 
     private void StopTutorialVideoPlayback()
     {
+        ++_tutorialPlaybackVersion;
         if (TutorialVideoOverlayRoot is not null)
         {
             TutorialVideoOverlayRoot.Visibility = Visibility.Collapsed;

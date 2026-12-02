@@ -1,0 +1,30 @@
+﻿[
+    {
+        "sha256":  "891329f0d30ad165341015f85cbcb35c28e1ff6c2517d0fdbb73438faca4cb62",
+        "file":  "app/v1/assets/game.html"
+    },
+    {
+        "sha256":  "f0bbb1bc94de4e1c6e03a9de909bb610b87c069965300912f35ac53a39695445",
+        "file":  "app/v1/assets/desktop.css"
+    },
+    {
+        "sha256":  "4a433eeaf615279f79fe56484464f60ff5a31fd15cc50e470301f598d38cb79c",
+        "file":  "app/v1/assets/desktop.js"
+    },
+    {
+        "sha256":  "3dc6743d70e3c67ca000eb1655534a63f4bb2ba9ec19fa4f1422de2e033ace7c",
+        "file":  "app/v1/assets/account-ui.js"
+    },
+    {
+        "sha256":  "ede24a0675c10081af1ebf65c50bd7e28f26413c5b2d4237beb18183629c3672",
+        "file":  "app/v1/assets/nexaplay-logo.png"
+    },
+    {
+        "sha256":  "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+        "file":  "app/v1/assets/font-inter-latin.woff2"
+    },
+    {
+        "sha256":  "0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d",
+        "file":  "app/v1/assets/font-space-grotesk-latin.woff2"
+    }
+]

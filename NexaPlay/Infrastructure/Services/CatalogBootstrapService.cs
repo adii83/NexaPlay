@@ -143,7 +143,9 @@ public sealed class CatalogBootstrapService : ICatalogBootstrapService
     {
         await using var connection = new SqliteConnection($"Data Source={RuntimeDatabasePath};Mode=ReadWrite");
         await connection.OpenAsync(ct);
+        await using var transaction = (SqliteTransaction)await connection.BeginTransactionAsync(ct);
         await using var command = connection.CreateCommand();
+        command.Transaction = transaction;
         command.CommandText = """
             CREATE TABLE IF NOT EXISTS catalog_runtime_overrides (
                 appid INTEGER PRIMARY KEY,
@@ -158,6 +160,26 @@ public sealed class CatalogBootstrapService : ICatalogBootstrapService
             );
             """;
         await command.ExecuteNonQueryAsync(ct);
+
+        foreach (var table in new[] { "games", "catalog_runtime_overrides" })
+        {
+            command.CommandText = $"PRAGMA table_info({table});";
+            var columns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            await using (var reader = await command.ExecuteReaderAsync(ct))
+            {
+                while (await reader.ReadAsync(ct))
+                    columns.Add(reader.GetString(1));
+            }
+
+            foreach (var column in new[] { "has_denuvo", "requires_third_party" })
+            {
+                if (columns.Contains(column)) continue;
+                command.CommandText = $"ALTER TABLE {table} ADD COLUMN {column} INTEGER NULL CHECK({column} IN (0,1));";
+                await command.ExecuteNonQueryAsync(ct);
+            }
+        }
+
+        await transaction.CommitAsync(ct);
     }
 
     private static void DeleteLegacyFilterCache()

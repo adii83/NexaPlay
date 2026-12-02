@@ -39,14 +39,20 @@ public sealed partial class BypassGameDetailViewModel : ObservableObject
     private readonly IWindowsDefenderService _defender;
     private readonly ISteamService _steam;
     private readonly IAccountReportService _accountReportService;
+    private readonly ISteamSharingWebsiteSource _steamSharingWebsite;
+    private readonly ISteamGuardService _steamGuard;
+    private CancellationTokenSource? _steamGuardCodeCts;
+    private SteamSharingAppAccess? _nativeAppReference;
+    private readonly SteamSharingAppAccess _nativeGuideReference=new(Core.Constants.SteamSharingWebsiteSettings.Origin);
     private readonly HttpClient _http = new() { Timeout = TimeSpan.FromMinutes(3) };
 
     [ObservableProperty] public partial GameEntry? Game { get; set; }
     [ObservableProperty] public partial GameDetailEntry? Detail { get; set; }
     [ObservableProperty] public partial bool IsDetailLoading { get; set; }
     [ObservableProperty] public partial bool IsDetailAvailable { get; set; }
+    public bool IsAccessDenied { get; private set; }
 
-    [ObservableProperty] public partial string HeroBackgroundUrl { get; set; }
+    [ObservableProperty] public partial IReadOnlyList<string> HeroBackgroundCandidates { get; set; } = [];
     [ObservableProperty] public partial string GameIconUrl { get; set; }
     [ObservableProperty] public partial FixEntry? BypassEntry { get; set; }
     [ObservableProperty] public partial string CoverArtUrl { get; set; }
@@ -57,20 +63,42 @@ public sealed partial class BypassGameDetailViewModel : ObservableObject
     public bool HasTutorialVideo => !string.IsNullOrWhiteSpace(TutorialVideoEmbedUrl);
 
     public IReadOnlyList<string> GenreTags => BuildGenreTags(Game?.Genre);
+    public int DisplayAppId => Game?.AppId ?? BypassEntry?.AppId ?? 0;
+    public string DisplayTitle => !string.IsNullOrWhiteSpace(Game?.Name) ? Game.Name
+        : !string.IsNullOrWhiteSpace(BypassEntry?.Title) ? BypassEntry.Title : $"App {DisplayAppId}";
     public string DisplayShortDescription => Detail?.ShortDescription ?? Game?.ShortDescription ?? string.Empty;
     public string DisplayDeveloper => Detail?.Developers.Count > 0 ? string.Join(", ", Detail.Developers) : Game?.DeveloperDisplay ?? string.Empty;
     public string DisplayPublisher => Detail?.Publishers.Count > 0 ? string.Join(", ", Detail.Publishers) : Game?.PublisherDisplay ?? string.Empty;
     public string DisplayReleaseDate => Detail?.ReleaseDate ?? Game?.ReleaseDate ?? string.Empty;
-    public string DisplayPrice => Game?.PriceNormalized > 0 ? $"Rp {Game.PriceNormalized:N0}" : "Free";
+    public string DisplayPrice => Game is null ? "—" : Game.PriceNormalized > 0 ? $"Rp {Game.PriceNormalized:N0}" : "Free";
     public bool IsPremiumGame => BypassEntry?.IsPremium ?? Game?.IsPremium == true;
     public bool ShowAktivasiOfflineBadge => BypassEntry?.AktivasiOffline == true;
-    public bool ShowSteamSharingBadge => BypassEntry?.Category == GameCategory.SteamSharing;
+    public bool ShowDenuvoBadge => BypassEntry is { IsSteamType: true, HasDenuvo: true };
+    private GameCategory TutorialCategory => _websiteTutorialCategory ?? BypassEntry?.Category ?? GameCategory.SteamAccount;
+    public bool UseSharingAccountTutorial => TutorialCategory == GameCategory.SteamSharing;
     public bool ShowThirdPartySection => BypassEntry is not null && !BypassEntry.IsSteamType;
-    public bool ShowSteamSection => BypassEntry is not null && BypassEntry.IsSteamType;
-    public bool ShowDapatkanKode => BypassEntry?.DapatkanKode == true;
+    public bool ShowSteamSection => BypassEntry is not null && BypassEntry.IsSteamType && !BypassEntry.UsesSteamSharingWebsite;
+    public bool UsesSharedNativePanel => ShowSteamSection && _steamSharingWebsite.UsesAppPages;
+    public bool ShowLegacySteamSection => ShowSteamSection && !UsesSharedNativePanel;
+    public FixEntry? NativeAccountForPanel => UsesSharedNativePanel?BypassEntry:null;
+    public bool ShowWebsiteSection => BypassEntry?.UsesSteamSharingWebsite == true;
+    public bool UseDenuvoLayout => BypassEntry is { } entry && SteamSharingCategories.Matches(entry, SteamSharingCategories.BypassId);
+    public bool ShowSteamDetailLayout => ShowLegacySteamSection || ((ShowWebsiteSection || UsesSharedNativePanel) && UseDenuvoLayout);
+    public bool ShowFullWebsitePanel => (ShowWebsiteSection || UsesSharedNativePanel) && !UseDenuvoLayout;
+    public bool ShowWebsiteAccountPanel => (ShowWebsiteSection || UsesSharedNativePanel) && UseDenuvoLayout;
+    [ObservableProperty] public partial int SteamSharingGuideAppId { get; set; }
+    public bool IsSteamSharingGuideFallback => SteamSharingGuideAppId > 0 && SteamSharingGuideAppId != BypassEntry?.AppId;
+    public int WebsiteAppId => ShowWebsiteSection || UsesSharedNativePanel ? BypassEntry!.AppId : 0;
+    public SteamSharingAppAccess? WebsiteAppAccess => _nativeAppReference ?? BypassEntry?.SharingAppAccess;
+    public SteamSharingAppAccess? PlayGuideAppAccess => UsesSharedNativePanel?_nativeGuideReference:BypassEntry?.SharingAppAccess;
+    public bool ShowDapatkanKode => ShowSteamSection;
 
     public string SteamUsername => BypassEntry?.Username ?? string.Empty;
     public string SteamPassword => BypassEntry?.Password ?? string.Empty;
+    [ObservableProperty] public partial bool RevealSteamSharingPassword { get; set; }
+    public string DisplaySteamSharingPassword => UseDenuvoLayout && !RevealSteamSharingPassword
+        ? new string('•', SteamPassword.Length) : SteamPassword;
+    public string SteamSharingPasswordToggleLabel => RevealSteamSharingPassword ? "Sembunyikan password" : "Tampilkan password";
 
     [ObservableProperty] public partial bool IsLoadingKode { get; set; }
     [ObservableProperty] public partial bool IsReportingAccount { get; set; }
@@ -81,17 +109,34 @@ public sealed partial class BypassGameDetailViewModel : ObservableObject
     [ObservableProperty] public partial string BypassProgressDetail { get; set; } = string.Empty;
     [ObservableProperty] public partial string BypassErrorMessage { get; set; } = string.Empty;
     public bool HasSteamGuardCodeResult => !string.IsNullOrEmpty(SteamGuardCode);
-    public bool IsSteamGuardCodeSuccess => !string.IsNullOrEmpty(SteamGuardCode) && !SteamGuardCode.StartsWith("Error:") && !SteamGuardCode.StartsWith("Tidak ada");
+    public bool IsSteamGuardCodeSuccess => !string.IsNullOrEmpty(SteamGuardCode) && !SteamGuardCode.StartsWith("Error:") && !SteamGuardCode.StartsWith("Tidak ada") && SteamGuardCode != SteamSharingNativeRules.NoGuardRequiredMessage;
     public bool HasBypassProgress => IsBypassProcessing || BypassProgressPercent > 0;
     public bool HasBypassError => !string.IsNullOrWhiteSpace(BypassErrorMessage);
     public string BypassProgressPercentText => $"{Math.Clamp(BypassProgressPercent, 0, 100)}%";
 
     private int _loadVersion;
+    private GameCategory? _websiteTutorialCategory;
     public Func<string, Task<bool>>? ConfirmAsync { get; set; }
     public Func<string, Task<string?>>? SelectFolderAsync { get; set; }
     public Func<string, string, Task>? ShowDialogAsync { get; set; }
 
     partial void OnGameChanged(GameEntry? value) => NotifyStatusProperties();
+    partial void OnBypassEntryChanged(FixEntry? value)
+    {
+        _nativeAppReference=value is {IsSteamType:true,UsesSteamSharingWebsite:false}&&_steamSharingWebsite.UsesAppPages?SteamSharingNativeRules.Reference(value):null;
+        RevealSteamSharingPassword = false;
+        NotifyStatusProperties();
+    }
+
+    partial void OnRevealSteamSharingPasswordChanged(bool value)
+    {
+        OnPropertyChanged(nameof(DisplaySteamSharingPassword));
+        OnPropertyChanged(nameof(SteamSharingPasswordToggleLabel));
+    }
+
+    [RelayCommand]
+    private void ToggleSteamSharingPassword() => RevealSteamSharingPassword = !RevealSteamSharingPassword;
+    partial void OnSteamSharingGuideAppIdChanged(int value) => OnPropertyChanged(nameof(IsSteamSharingGuideFallback));
 
     public BypassGameDetailViewModel(
         IMetadataService metadata,
@@ -104,7 +149,9 @@ public sealed partial class BypassGameDetailViewModel : ObservableObject
         INavigationService nav,
         IWindowsDefenderService defender,
         ISteamService steam,
-        IAccountReportService accountReportService)
+        IAccountReportService accountReportService,
+        ISteamSharingWebsiteSource steamSharingWebsite,
+        ISteamGuardService steamGuard)
     {
         _metadata = metadata;
         _storeService = storeService;
@@ -117,8 +164,9 @@ public sealed partial class BypassGameDetailViewModel : ObservableObject
         _defender = defender;
         _steam = steam;
         _accountReportService = accountReportService;
+        _steamSharingWebsite = steamSharingWebsite;
+        _steamGuard = steamGuard;
 
-        HeroBackgroundUrl = string.Empty;
         GameIconUrl = string.Empty;
         CoverArtUrl = string.Empty;
         TutorialVideoThumbnailUrl = "https://img.youtube.com/vi/lkETeFanN7c/maxresdefault.jpg";
@@ -126,24 +174,65 @@ public sealed partial class BypassGameDetailViewModel : ObservableObject
 
     public async Task LoadAsync(int appId, FixEntry? preferredBypassEntry, CancellationToken ct = default)
     {
+        CancelSteamGuardCode();
         var loadVersion = Interlocked.Increment(ref _loadVersion);
         ct.ThrowIfCancellationRequested();
+        IsAccessDenied = false;
+        BypassEntry = null;
+        Game = null;
+        Detail = null;
+        IsDetailAvailable = false;
+        HeroBackgroundCandidates = [];
+        SteamSharingGuideAppId = 0;
+        _websiteTutorialCategory = null;
+
+        var entry = preferredBypassEntry is not null && preferredBypassEntry.AppId == appId
+            ? preferredBypassEntry
+            : await ResolveBypassEntryAsync(appId, ct);
+        ct.ThrowIfCancellationRequested();
+        if (loadVersion != _loadVersion) return;
+        // Steam Sharing access is Premium-only, independent of the game's display badge.
+        if (entry is { IsSteamType: true })
+        {
+            var allowed = await EnsurePremiumAccessAsync(requiresPremium: true);
+            ct.ThrowIfCancellationRequested();
+            if (loadVersion != _loadVersion) return;
+            if (!allowed)
+            {
+                IsAccessDenied = true;
+                return;
+            }
+        }
 
         var baseGame = await _metadata.GetMetadataAsync(appId, ct);
         ct.ThrowIfCancellationRequested();
         if (loadVersion != _loadVersion) return;
-
         Game = baseGame;
-        BypassEntry = preferredBypassEntry is not null && preferredBypassEntry.AppId == appId
-            ? preferredBypassEntry
-            : await ResolveBypassEntryAsync(appId, ct);
+        if (entry is { UsesSteamSharingWebsite: true } && SteamSharingCategories.Matches(entry, SteamSharingCategories.BypassId))
+        {
+            var entries = await _bypassGamesData.GetSteamGamesAsync(ct);
+            ct.ThrowIfCancellationRequested();
+            if (loadVersion != _loadVersion) return;
+            _websiteTutorialCategory = entries.FirstOrDefault(candidate => !candidate.UsesSteamSharingWebsite &&
+                candidate.AppId == appId && SteamSharingCategories.Matches(candidate, SteamSharingCategories.BypassId))?.Category;
+        }
+        ct.ThrowIfCancellationRequested();
+        if (loadVersion != _loadVersion) return;
+        BypassEntry = entry;
+        if (UseDenuvoLayout)
+        {
+            if (ShowWebsiteSection) SteamSharingGuideAppId = appId;
+            else _ = LoadSteamSharingPlayGuideAsync(appId, loadVersion, ct);
+        }
         GameIconUrl = Game?.IconImageUrl
             ?? Game?.HeaderImageUrl
             ?? string.Empty;
+        HeroBackgroundCandidates = DetailHeroSelector.GetCandidates(null, null, Game);
         OnPropertyChanged(nameof(GenreTags));
         NotifyDisplayProperties();
 
-        IsDetailLoading = true;
+        // Website access starts from local entry data while the native hero enriches asynchronously.
+        IsDetailLoading = !ShowWebsiteSection;
         IsDetailAvailable = false;
         try
         {
@@ -155,10 +244,12 @@ public sealed partial class BypassGameDetailViewModel : ObservableObject
             IsDetailAvailable = Detail is not null;
 
             NotifyDisplayProperties();
-            var heroOverride = await _nexaPlayOverride.GetCatalogOverrideAsync(appId);
-            HeroBackgroundUrl = DetailHeroSelector.Select(heroOverride, Detail, Game);
+            var heroOverride = await _nexaPlayOverride.GetCatalogOverrideAsync(appId, ct);
+            ct.ThrowIfCancellationRequested();
+            if (loadVersion != _loadVersion) return;
+            HeroBackgroundCandidates = DetailHeroSelector.GetCandidates(heroOverride, Detail, Game);
 
-            var iconOverride = (await _nexaPlayOverride.GetCatalogOverrideAsync(appId))?.Icon;
+            var iconOverride = heroOverride?.Icon;
             GameIconUrl = iconOverride
                 ?? ReadFirstAssetUrl(Detail?.RawMetadataJson, "icon")
                 ?? Detail?.SgdbIconUrl
@@ -166,7 +257,7 @@ public sealed partial class BypassGameDetailViewModel : ObservableObject
                 ?? Game?.HeaderImageUrl
                 ?? string.Empty;
 
-            var overrideCover = (await _nexaPlayOverride.GetCatalogOverrideAsync(appId))?.LibraryCapsule;
+            var overrideCover = heroOverride?.LibraryCapsule;
             var apiCover = Detail?.LibraryCapsuleUrl;
             var sgdbGrid = Detail?.SgdbGridUrl;
 
@@ -189,12 +280,17 @@ public sealed partial class BypassGameDetailViewModel : ObservableObject
             SteamGuardCode = string.Empty;
             IsLoadingKode = false;
 
-            var tutorial = await _tutorialVideoService.GetTutorialVideoAsync(appId, BypassEntry?.Category ?? GameCategory.SteamAccount, ct);
-            TutorialVideoTitle = tutorial.Title;
-            TutorialVideoEmbedUrl = tutorial.EmbedUrl;
-            TutorialVideoWatchUrl = tutorial.WatchUrl;
-            TutorialVideoThumbnailUrl = tutorial.ThumbnailUrl;
-            OnPropertyChanged(nameof(HasTutorialVideo));
+            if (!ShowWebsiteSection || UseDenuvoLayout)
+            {
+                var tutorial = await _tutorialVideoService.GetTutorialVideoAsync(appId, TutorialCategory, ct);
+                ct.ThrowIfCancellationRequested();
+                if (loadVersion != _loadVersion) return;
+                TutorialVideoTitle = tutorial.Title;
+                TutorialVideoEmbedUrl = tutorial.EmbedUrl;
+                TutorialVideoWatchUrl = tutorial.WatchUrl;
+                TutorialVideoThumbnailUrl = tutorial.ThumbnailUrl;
+                OnPropertyChanged(nameof(HasTutorialVideo));
+            }
         }
         finally
         {
@@ -204,6 +300,17 @@ public sealed partial class BypassGameDetailViewModel : ObservableObject
 
     public Task LoadAsync(int appId, CancellationToken ct = default) =>
         LoadAsync(appId, preferredBypassEntry: null, ct);
+
+    private async Task LoadSteamSharingPlayGuideAsync(int appId, int loadVersion, CancellationToken ct)
+    {
+        try
+        {
+            var guideAppId = await _steamSharingWebsite.ResolvePlayGuideAppIdAsync(appId, ct);
+            if (!ct.IsCancellationRequested && loadVersion == _loadVersion)
+                SteamSharingGuideAppId = guideAppId;
+        }
+        catch (OperationCanceledException) { }
+    }
 
     [RelayCommand]
     private async Task StartBypassGameAsync()
@@ -490,26 +597,50 @@ public sealed partial class BypassGameDetailViewModel : ObservableObject
     [RelayCommand]
     private async Task GetSteamGuardCodeAsync()
     {
+        if (IsLoadingKode || !ShowSteamSection) return;
+        if (BypassEntry?.DapatkanKode == false)
+        {
+            SteamGuardCode = SteamSharingNativeRules.NoGuardRequiredMessage;
+            OnPropertyChanged(nameof(HasSteamGuardCodeResult));
+            OnPropertyChanged(nameof(IsSteamGuardCodeSuccess));
+            return;
+        }
         if (string.IsNullOrEmpty(SteamUsername)) return;
+
+        using var request = new CancellationTokenSource();
+        _steamGuardCodeCts = request;
         
         IsLoadingKode = true;
         SteamGuardCode = string.Empty;
         
         try
         {
-            var code = await NexaPlay.Infrastructure.Services.SteamGuardService.FetchLatestSteamGuardCodeAsync(SteamUsername);
-            SteamGuardCode = code;
+            var code = await _steamGuard.FetchLatestSteamGuardCodeAsync(SteamUsername, request.Token);
+            if (ReferenceEquals(_steamGuardCodeCts, request) && !request.IsCancellationRequested) SteamGuardCode = code;
         }
+        catch (OperationCanceledException) { }
         catch (Exception ex)
         {
-            SteamGuardCode = $"Error: {ex.Message}";
+            if (ReferenceEquals(_steamGuardCodeCts, request)) SteamGuardCode = $"Error: {ex.Message}";
         }
         finally
         {
-            IsLoadingKode = false;
-            OnPropertyChanged(nameof(HasSteamGuardCodeResult));
-            OnPropertyChanged(nameof(IsSteamGuardCodeSuccess));
+            if (ReferenceEquals(_steamGuardCodeCts, request))
+            {
+                _steamGuardCodeCts = null;
+                IsLoadingKode = false;
+                OnPropertyChanged(nameof(HasSteamGuardCodeResult));
+                OnPropertyChanged(nameof(IsSteamGuardCodeSuccess));
+            }
         }
+    }
+
+    public void CancelSteamGuardCode()
+    {
+        var pending = _steamGuardCodeCts;
+        _steamGuardCodeCts = null;
+        pending?.Cancel();
+        IsLoadingKode = false;
     }
 
     [RelayCommand]
@@ -538,6 +669,8 @@ public sealed partial class BypassGameDetailViewModel : ObservableObject
 
     private void NotifyDisplayProperties()
     {
+        OnPropertyChanged(nameof(DisplayAppId));
+        OnPropertyChanged(nameof(DisplayTitle));
         OnPropertyChanged(nameof(DisplayShortDescription));
         OnPropertyChanged(nameof(DisplayDeveloper));
         OnPropertyChanged(nameof(DisplayPublisher));
@@ -550,8 +683,22 @@ public sealed partial class BypassGameDetailViewModel : ObservableObject
     {
         OnPropertyChanged(nameof(IsPremiumGame));
         OnPropertyChanged(nameof(ShowAktivasiOfflineBadge));
-        OnPropertyChanged(nameof(ShowSteamSharingBadge));
+        OnPropertyChanged(nameof(ShowDenuvoBadge));
+        OnPropertyChanged(nameof(UseSharingAccountTutorial));
         OnPropertyChanged(nameof(ShowThirdPartySection));
+        OnPropertyChanged(nameof(ShowSteamSection));
+        OnPropertyChanged(nameof(UsesSharedNativePanel));
+        OnPropertyChanged(nameof(ShowLegacySteamSection));
+        OnPropertyChanged(nameof(NativeAccountForPanel));
+        OnPropertyChanged(nameof(PlayGuideAppAccess));
+        OnPropertyChanged(nameof(ShowWebsiteSection));
+        OnPropertyChanged(nameof(UseDenuvoLayout));
+        OnPropertyChanged(nameof(ShowSteamDetailLayout));
+        OnPropertyChanged(nameof(ShowFullWebsitePanel));
+        OnPropertyChanged(nameof(ShowWebsiteAccountPanel));
+        OnPropertyChanged(nameof(DisplaySteamSharingPassword));
+        OnPropertyChanged(nameof(WebsiteAppId));
+        OnPropertyChanged(nameof(WebsiteAppAccess));
         OnPropertyChanged(nameof(ShowDapatkanKode));
         OnPropertyChanged(nameof(HasBypassProgress));
         OnPropertyChanged(nameof(HasBypassError));
@@ -1145,7 +1292,8 @@ public sealed partial class BypassGameDetailViewModel : ObservableObject
     private async Task<FixEntry?> ResolveBypassEntryAsync(int appId, CancellationToken ct)
     {
         var steam = await _bypassGamesData.GetSteamGamesAsync(ct);
-        var steamMatch = steam.FirstOrDefault(x => x.AppId == appId);
+        var steamMatch = steam.FirstOrDefault(x => x.AppId == appId && x.UsesSteamSharingWebsite)
+            ?? steam.FirstOrDefault(x => x.AppId == appId);
         if (steamMatch is not null)
             return steamMatch;
 

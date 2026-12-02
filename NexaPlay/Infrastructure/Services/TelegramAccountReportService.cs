@@ -1,4 +1,4 @@
-using NexaPlay.Contracts.Services;
+﻿using NexaPlay.Contracts.Services;
 using NexaPlay.Core.Constants;
 using NexaPlay.Core.Enums;
 using NexaPlay.Core.Models;
@@ -10,7 +10,7 @@ namespace NexaPlay.Infrastructure.Services;
 
 public sealed class TelegramAccountReportService : IAccountReportService
 {
-    private const string BotToken = "8122332462:AAFwFdGrIA2w5WaEOWetf-bCSkz0luJ_KSo";
+    private const string BotToken = "8122332462:AAEI6rjePyDkKiSzIl6XpLRSp1H36xVUfaw";
     private const string ChatId = "8491267458";
 
     private readonly AccountReportLimitStore _limitStore;
@@ -23,7 +23,10 @@ public sealed class TelegramAccountReportService : IAccountReportService
         _log = log;
     }
 
-    public async Task<AccountReportResult> ReportAsync(FixEntry entry, CancellationToken ct = default)
+    public Task<AccountReportResult> ReportAsync(FixEntry entry, CancellationToken ct = default) =>
+        ReportDetailsAsync(entry,"credentials_invalid",string.Empty,ct);
+
+    public async Task<AccountReportResult> ReportDetailsAsync(FixEntry entry,string reason,string note,CancellationToken ct=default)
     {
         if (!entry.IsSteamType
             || entry.AppId <= 0
@@ -45,7 +48,8 @@ public sealed class TelegramAccountReportService : IAccountReportService
             $"Game  : {entry.Title} ",
             $"User  : {entry.Username} ",
             $"Pass  : {entry.Password} ",
-            "Status: Tidak bisa login (dilaporkan user)");
+            $"Kendala: {ReasonLabel(reason)} (dilaporkan user)",
+            string.IsNullOrWhiteSpace(note)?"":$"Catatan: {note}");
 
         try
         {
@@ -71,6 +75,17 @@ public sealed class TelegramAccountReportService : IAccountReportService
             return new(false, "Laporan Gagal", "Gagal mengirim laporan. Mohon coba lagi beberapa saat.");
         }
     }
+
+    internal static string ReasonLabel(string reason) => reason switch
+    {
+        "credentials_invalid" => "Username atau password tidak sesuai",
+        "guard_code_failed" => "Kode verifikasi tidak berfungsi",
+        "locked" => "Akun terkunci",
+        "banned" => "Akun diblokir",
+        "password_changed" => "Password berubah",
+        "slow_response" => "Respons lambat",
+        _ => "Kendala lain"
+    };
 
     private sealed class TelegramResponse
     {

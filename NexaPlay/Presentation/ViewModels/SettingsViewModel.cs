@@ -290,7 +290,7 @@ public sealed partial class SettingsViewModel : ObservableObject
             DownloadProgress = 82;
             DownloadProgressText = "82%";
             var bypassChanged = (metadataResult.Feeds.Changes &
-                (DynamicFeedChanges.FixGames | DynamicFeedChanges.SteamGames)) != 0;
+                (DynamicFeedChanges.FixGames | DynamicFeedChanges.SteamGames | DynamicFeedChanges.SteamSharingWebsite)) != 0;
             if (bypassChanged)
             {
                 await _fixData.RefreshAsync();
@@ -302,6 +302,8 @@ public sealed partial class SettingsViewModel : ObservableObject
             var catalogResult = await _catalogUpdate.CheckAndApplyPatchesAsync(force: true);
 
             var catalogChanged = catalogResult.Changed || metadataResult.OverlayChanged;
+            if (catalogChanged && !bypassChanged)
+                _bypassGamesViewModel.InvalidateData();
             var homeChanged = catalogChanged || (metadataResult.Feeds.Changes &
                 (DynamicFeedChanges.Popular | DynamicFeedChanges.NewFix)) != 0;
             if (catalogChanged)

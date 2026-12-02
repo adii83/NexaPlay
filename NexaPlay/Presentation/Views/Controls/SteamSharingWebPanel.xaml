@@ -1,0 +1,19 @@
+<UserControl
+    x:Class="NexaPlay.Presentation.Views.Controls.SteamSharingWebPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid x:Name="PanelSurface" Background="#080808">
+        <Grid x:Name="BrowserHost" />
+        <StackPanel x:Name="LoadingPanel" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="20,48" Spacing="14">
+            <ProgressRing x:Name="LoadingRing" IsActive="False" Width="28" Height="28" Foreground="White" />
+            <TextBlock x:Name="LoadingText" Text="Memuat akses game..." Foreground="#B9B9B9" HorizontalAlignment="Center" />
+        </StackPanel>
+        <StackPanel x:Name="ErrorPanel" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="20,48" Spacing="14" MaxWidth="480">
+            <TextBlock x:Name="ErrorText" Text="Panel akses game belum dapat dimuat." Foreground="White" FontWeight="SemiBold" TextWrapping="Wrap" HorizontalAlignment="Center" />
+            <TextBlock Text="Periksa koneksi internet, lalu coba lagi." Foreground="#B9B9B9" TextWrapping="Wrap" HorizontalAlignment="Center" />
+            <Button Content="Coba Lagi" Click="Retry_Click" HorizontalAlignment="Center" Background="White" Foreground="Black" MinHeight="44" Padding="20,8" />
+        </StackPanel>
+        <Button x:Name="CloseHelpButton" Content="Tutup" Visibility="Collapsed" HorizontalAlignment="Center"
+                VerticalAlignment="Top" Margin="0,195,0,0" Click="CloseHelp_Click" />
+    </Grid>
+</UserControl>

@@ -6,11 +6,46 @@ using System;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using System.Threading;
+using NexaPlay.Contracts.Services;
 
 namespace NexaPlay.Infrastructure.Services
 {
-    public static class SteamGuardService
+    public sealed class SteamGuardService : ISteamGuardService
     {
+        private readonly IAppLogService _log;
+        private readonly Func<string, CancellationToken, Task<string>> _fetch;
+        private readonly TimeSpan _timeout;
+
+        public SteamGuardService(IAppLogService log) : this(log, FetchFromMailAsync, TimeSpan.FromSeconds(30)) { }
+
+        internal SteamGuardService(IAppLogService log, Func<string, CancellationToken, Task<string>> fetch, TimeSpan timeout)
+        {
+            _log = log;
+            _fetch = fetch;
+            _timeout = timeout;
+        }
+
+        public async Task<string> FetchLatestSteamGuardCodeAsync(string username, CancellationToken cancellationToken = default)
+        {
+            using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            deadline.CancelAfter(_timeout);
+            var token = deadline.Token;
+            _log.Log("SteamGuard", "Native email lookup started.");
+            try
+            {
+                // Transport setup and continuations must not occupy the WinUI dispatcher.
+                var result = await Task.Run(() => _fetch(username, token), token).WaitAsync(token).ConfigureAwait(false);
+                _log.Log("SteamGuard", "Native email lookup completed.");
+                return result;
+            }
+            catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+            {
+                _log.Log("SteamGuard", "Native email lookup timed out.");
+                return "Error: Pengambilan kode melewati batas 30 detik. Periksa koneksi, lalu coba lagi.";
+            }
+        }
+
         public static Action<string>? Log { get; set; }
         
         private static void LogInfo(string message)
@@ -18,7 +53,7 @@ namespace NexaPlay.Infrastructure.Services
             try { Log?.Invoke($"[SteamGuard] {message}"); } catch { }
         }
 
-        public static async Task<string> FetchLatestSteamGuardCodeAsync(string targetEmail)
+        private static async Task<string> FetchFromMailAsync(string targetEmail, CancellationToken cancellationToken)
         {
             // Konfigurasi Email IMAP (HARAP DIGANTI dengan Email Dummy Anda)
             string imapServer = "imap.gmail.com";
@@ -43,19 +78,20 @@ namespace NexaPlay.Infrastructure.Services
             {
                 using (var client = new ImapClient())
                 {
+                    client.Timeout = 15000;
                     // For demo-purposes, accept all SSL certificates (in case the server supports STARTTLS)
                     client.ServerCertificateValidationCallback = (s, c, h, e) => true;
 
                     LogInfo($"Menghubungkan ke {imapServer} port {port}...");
-                    await client.ConnectAsync(imapServer, port, true);
+                    await client.ConnectAsync(imapServer, port, true, cancellationToken).ConfigureAwait(false);
 
                     LogInfo($"Login menggunakan {myEmail}...");
-                    await client.AuthenticateAsync(myEmail, appPassword);
+                    await client.AuthenticateAsync(myEmail, appPassword, cancellationToken).ConfigureAwait(false);
 
                     // Buka Inbox (Hanya Baca)
                     var inbox = client.Inbox;
                     if (inbox == null) return "Error: Gagal mengakses Inbox.";
-                    await inbox.OpenAsync(FolderAccess.ReadOnly);
+                    await inbox.OpenAsync(FolderAccess.ReadOnly, cancellationToken).ConfigureAwait(false);
 
                     LogInfo($"Pencarian Email Steampowered...");
                     
@@ -69,17 +105,17 @@ namespace NexaPlay.Infrastructure.Services
                         query = query.And(SearchQuery.BodyContains(targetEmail));
                     }
 
-                    var uids = await inbox.SearchAsync(query);
+                    var uids = await inbox.SearchAsync(query, cancellationToken).ConfigureAwait(false);
                     if (uids.Count == 0)
                     {
                         LogInfo("Tidak ada email kode Steam Guard terbaru dalam 30 menit terakhir.");
-                        await client.DisconnectAsync(true);
+                        await client.DisconnectAsync(true, cancellationToken).ConfigureAwait(false);
                         return "Tidak ada kode Steam yang Masuk!! Pastikan Anda sudah memicu pengiriman kode dari Steam!";
                     }
 
                     // Ambil UID terbaru (UID yang paling besar biasanya yang paling baru)
                     var latestUid = uids.OrderByDescending(x => x).First();
-                    var message = await inbox.GetMessageAsync(latestUid);
+                    var message = await inbox.GetMessageAsync(latestUid, cancellationToken).ConfigureAwait(false);
 
                     LogInfo($"Memeriksa pesan terbaru: {message.Subject}...");
 
@@ -95,17 +131,18 @@ namespace NexaPlay.Infrastructure.Services
                     if (match.Success)
                     {
                         LogInfo($"Code found: {match.Value}");
-                        await client.DisconnectAsync(true);
+                        await client.DisconnectAsync(true, cancellationToken).ConfigureAwait(false);
                         return match.Value;
                     }
                     else
                     {
                         LogInfo("Email ditemukan, tetapi gagal mengekstrak 5 karakter kode.");
-                        await client.DisconnectAsync(true);
+                        await client.DisconnectAsync(true, cancellationToken).ConfigureAwait(false);
                         return "Error: Email berhasil dibaca, namun format kode 5-huruf tidak ditemukan.";
                     }
                 }
             }
+            catch (OperationCanceledException) { throw; }
             catch (Exception ex)
             {
                 LogInfo($"Koneksi/Fetch gagal: {ex.Message}");

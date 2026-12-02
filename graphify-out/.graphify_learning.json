@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-26T15:33:51.339793+00:00",
+  "generated_at": "2026-11-03T03:36:32.094780+00:00",
   "nodes": {
     "nexaplay_core_helpers_detailheroselector_nexaplay_core_helpers_detailheroselector": {
       "code_fingerprint": "70d4d5c3e362537bba0def3b27a157e1fdf03d805ecb8245d973e61f2c396681",
@@ -12,7 +12,7 @@
           "q": "Analisis pemetaan frontend GamePageDetail dan GET keseluruhan metadata untuk implementasi HTML, JavaScript, dan CSS responsif, tanpa Add Game, Online-Fix, dan Restart Steam."
         }
       ],
-      "score": 0.396908793,
+      "score": 0.333744834,
       "source_file": "NexaPlay/Core/Helpers/DetailHeroSelector.cs",
       "status": "tentative",
       "uses": 1
@@ -28,7 +28,7 @@
           "q": "NEXAPLAY Games Browse artwork eligibility filter"
         }
       ],
-      "score": 0.386679023,
+      "score": 0.325143027,
       "source_file": "NexaPlay/Core/Models/FixEntry.cs",
       "status": "tentative",
       "uses": 1
@@ -44,8 +44,56 @@
           "q": "Analisis pemetaan frontend GamePageDetail dan GET keseluruhan metadata untuk implementasi HTML, JavaScript, dan CSS responsif, tanpa Add Game, Online-Fix, dan Restart Steam."
         }
       ],
-      "score": 0.396908793,
+      "score": 0.333744834,
       "source_file": "NexaPlay/Core/Models/GameDetailEntry.cs",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_core_models_gameentry_nexaplay_core_models_gameentry": {
+      "code_fingerprint": "1b3f78a4221c7f28d259921fb93770312772d061c1eff700a61a71f3a4e50b62",
+      "label": "GameEntry",
+      "last": "2026-11-01T15:04:22.734414+00:00",
+      "provenance": [
+        {
+          "date": "2026-11-01T15:04:22.734414+00:00",
+          "outcome": "useful",
+          "q": "tolong cekkan premium standart ini ditentukan dari price asal dari mana"
+        }
+      ],
+      "score": 0.965438087,
+      "source_file": "NexaPlay/Core/Models/GameEntry.cs",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_core_models_onlinefixmodels_nexaplay_core_models_onlinefixentry": {
+      "code_fingerprint": "6e675f4897df3a1ed0c0a45a2cff5cdac2210b7d0e7c2890c481f6f8fd380490",
+      "label": "OnlineFixEntry",
+      "last": "2026-10-28T15:07:13.927067+00:00",
+      "provenance": [
+        {
+          "date": "2026-10-28T15:07:13.927067+00:00",
+          "outcome": "useful",
+          "q": "Tambahkan password default online-fix.me dan override password pada mapping AppID untuk Online-Fix, beserta testing"
+        }
+      ],
+      "score": 0.880251912,
+      "source_file": "NexaPlay/Core/Models/OnlineFixModels.cs",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_infrastructure_persistence_appliedstatestore_nexaplay_infrastructure_persistence_appliedstatestore": {
+      "code_fingerprint": "25aa170ef91ccc5e07edf18145dccef04b3d82f64c9c1f60558d98ae23651f87",
+      "label": "AppliedStateStore",
+      "last": "2026-10-27T11:34:40.929381+00:00",
+      "provenance": [
+        {
+          "date": "2026-10-27T11:34:40.929381+00:00",
+          "outcome": "useful",
+          "q": "tolong analisa alur online fix sekarang"
+        }
+      ],
+      "score": 0.857218499,
+      "source_file": "NexaPlay/Infrastructure/Persistence/AppliedStateStore.cs",
       "status": "tentative",
       "uses": 1
     },
@@ -60,7 +108,7 @@
           "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
         }
       ],
-      "score": 0.346884096,
+      "score": 0.291681053,
       "source_file": "NexaPlay/Infrastructure/Platform/DeviceIdHelper.cs",
       "status": "tentative",
       "uses": 1
@@ -68,18 +116,23 @@
     "nexaplay_infrastructure_platform_steamplatformservice_nexaplay_infrastructure_platform_steamplatformservice": {
       "code_fingerprint": "49d8b0a082c1bd60ee3d9053d41e8c7423cfdd5c85264076112ddb8d15a1c259",
       "label": "SteamPlatformService",
-      "last": "2026-09-10T19:46:57.696388+00:00",
+      "last": "2026-10-27T11:34:40.929381+00:00",
       "provenance": [
+        {
+          "date": "2026-10-27T11:34:40.929381+00:00",
+          "outcome": "useful",
+          "q": "tolong analisa alur online fix sekarang"
+        },
         {
           "date": "2026-09-10T19:46:57.696388+00:00",
           "outcome": "useful",
           "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
         }
       ],
-      "score": 0.346884096,
+      "score": 1.148899553,
       "source_file": "NexaPlay/Infrastructure/Platform/SteamPlatformService.cs",
-      "status": "tentative",
-      "uses": 1
+      "status": "preferred",
+      "uses": 2
     },
     "nexaplay_infrastructure_platform_windowsdefenderservice_nexaplay_infrastructure_platform_windowsdefenderservice": {
       "code_fingerprint": "c56579b6fc2eaec9cd6b06534dd00c8256ab692d4a29bf27aba13469ca100087",
@@ -92,7 +145,7 @@
           "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
         }
       ],
-      "score": 0.346884096,
+      "score": 0.291681053,
       "source_file": "NexaPlay/Infrastructure/Platform/WindowsDefenderService.cs",
       "status": "tentative",
       "uses": 1
@@ -108,7 +161,7 @@
           "q": "Apakah perilaku lima API terutama SPIN0ZAi identik dengan lampiran Lightning terbaru?"
         }
       ],
-      "score": 0.999356241,
+      "score": 0.840318955,
       "source_file": "NexaPlay/Infrastructure/Services/AddGamePayloadBuilder.cs",
       "status": "tentative",
       "uses": 1
@@ -134,7 +187,7 @@
           "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
         }
       ],
-      "score": 2.344502557,
+      "score": 1.971399045,
       "source_file": "NexaPlay/Infrastructure/Services/AddGameService.cs",
       "status": "preferred",
       "uses": 3
@@ -150,7 +203,7 @@
           "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
         }
       ],
-      "score": 0.346884096,
+      "score": 0.291681053,
       "source_file": "NexaPlay/Infrastructure/Services/AppUpdateService.cs",
       "status": "tentative",
       "uses": 1
@@ -176,10 +229,26 @@
           "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
         }
       ],
-      "score": 1.041752773,
+      "score": 0.875968515,
       "source_file": "NexaPlay/Infrastructure/Services/BypassGamesDataService.cs",
       "status": "preferred",
       "uses": 3
+    },
+    "nexaplay_infrastructure_services_catalogbootstrapservice_nexaplay_infrastructure_services_catalogbootstrapservice": {
+      "code_fingerprint": "75f29dce8f96b0d4ae201d4d3d0476ff56bafc1ce77a60be77c7079d34af5e4e",
+      "label": "CatalogBootstrapService",
+      "last": "2026-10-27T13:02:02.392500+00:00",
+      "provenance": [
+        {
+          "date": "2026-10-27T13:02:02.392500+00:00",
+          "outcome": "useful",
+          "q": "Untuk release aplikasi terbaru apakah catalog.sqlite harus terbaru atau boleh lama?"
+        }
+      ],
+      "score": 0.858420872,
+      "source_file": "NexaPlay/Infrastructure/Services/CatalogBootstrapService.cs",
+      "status": "tentative",
+      "uses": 1
     },
     "nexaplay_infrastructure_services_catalogrefreshstate_nexaplay_infrastructure_services_catalogrefreshstate": {
       "code_fingerprint": "d2fe3899135566e793fed7cc78ff003b4ec20dfc2d2a8484c067d3f54da376d0",
@@ -192,8 +261,24 @@
           "q": "file ini harus terbaru apakah memakai etag seperti new games dan bagaimana penerapan terbaik agar tidak lama"
         }
       ],
-      "score": 0.34745348,
+      "score": 0.292159826,
       "source_file": "NexaPlay/Infrastructure/Services/CatalogRefreshState.cs",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_infrastructure_services_catalogupdateservice_nexaplay_infrastructure_services_catalogupdateservice": {
+      "code_fingerprint": "c9652e7f525260767d878d4fe0b8eedb11780896f8ebfdbf126444a05e03310b",
+      "label": "CatalogUpdateService",
+      "last": "2026-10-27T13:02:02.392500+00:00",
+      "provenance": [
+        {
+          "date": "2026-10-27T13:02:02.392500+00:00",
+          "outcome": "useful",
+          "q": "Untuk release aplikasi terbaru apakah catalog.sqlite harus terbaru atau boleh lama?"
+        }
+      ],
+      "score": 0.858420872,
+      "source_file": "NexaPlay/Infrastructure/Services/CatalogUpdateService.cs",
       "status": "tentative",
       "uses": 1
     },
@@ -208,7 +293,7 @@
           "q": "Fix new_fix_games missing after Clear Data and prefer LibraryHero for clicked detail hero"
         }
       ],
-      "score": 0.387110259,
+      "score": 0.325505636,
       "source_file": "NexaPlay/Infrastructure/Services/DynamicFeedRefreshService.cs",
       "status": "tentative",
       "uses": 1
@@ -224,7 +309,7 @@
           "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
         }
       ],
-      "score": 0.346884096,
+      "score": 0.291681053,
       "source_file": "NexaPlay/Infrastructure/Services/LicenseService.cs",
       "status": "tentative",
       "uses": 1
@@ -232,8 +317,13 @@
     "nexaplay_infrastructure_services_metadataservice_nexaplay_infrastructure_services_metadataservice": {
       "code_fingerprint": "8ba12a39cd84f5f8c2c19eae1b88f2d071d40eabf651cde5a81670493e982ed0",
       "label": "MetadataService",
-      "last": "2026-09-10T21:29:10.717565+00:00",
+      "last": "2026-11-01T15:04:22.734414+00:00",
       "provenance": [
+        {
+          "date": "2026-11-01T15:04:22.734414+00:00",
+          "outcome": "useful",
+          "q": "tolong cekkan premium standart ini ditentukan dari price asal dari mana"
+        },
         {
           "date": "2026-09-10T21:29:10.717565+00:00",
           "outcome": "useful",
@@ -255,10 +345,10 @@
           "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
         }
       ],
-      "score": 1.389126958,
+      "score": 2.133499752,
       "source_file": "NexaPlay/Infrastructure/Services/MetadataService.cs",
       "status": "preferred",
-      "uses": 4
+      "uses": 5
     },
     "nexaplay_infrastructure_services_nexaplayoverrideservice_nexaplay_infrastructure_services_nexaplayoverrideservice": {
       "code_fingerprint": "044296a4e9069116f59e8c904ca48f0f6e7d2272438ba73fb9d3d74e8a0d586d",
@@ -271,26 +361,84 @@
           "q": "tombol load games ini mengunduh apa saja karena sangat lama dan kenapa mengunduh itu cari tau direadme atau di doc project apakah ada yang memberikan info tersebut"
         }
       ],
-      "score": 0.347415198,
+      "score": 0.292127636,
       "source_file": "NexaPlay/Infrastructure/Services/NexaPlayOverrideService.cs",
       "status": "tentative",
       "uses": 1
     },
+    "nexaplay_infrastructure_services_onlinefixcatalogservice_nexaplay_infrastructure_services_onlinefixcatalogservice": {
+      "code_fingerprint": "ccef9c48c61e1a51ca384b7de73d74e0b7d2a504b69a48de57e9d76526aac6af",
+      "label": "OnlineFixCatalogService",
+      "last": "2026-10-28T15:07:13.927067+00:00",
+      "provenance": [
+        {
+          "date": "2026-10-28T15:07:13.927067+00:00",
+          "outcome": "useful",
+          "q": "Tambahkan password default online-fix.me dan override password pada mapping AppID untuk Online-Fix, beserta testing"
+        }
+      ],
+      "score": 0.880251912,
+      "source_file": "NexaPlay/Infrastructure/Services/OnlineFixCatalogService.cs",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_infrastructure_services_onlinefixfiletransaction_nexaplay_infrastructure_services_onlinefixfiletransaction": {
+      "code_fingerprint": "e5a643b50b3efe95df10c2cdc5f667e0e5f644ef0cf5e33fc28f6ee2dc38ce54",
+      "label": "OnlineFixFileTransaction",
+      "last": "2026-10-28T15:07:13.927067+00:00",
+      "provenance": [
+        {
+          "date": "2026-10-28T15:07:13.927067+00:00",
+          "outcome": "useful",
+          "q": "Tambahkan password default online-fix.me dan override password pada mapping AppID untuk Online-Fix, beserta testing"
+        }
+      ],
+      "score": 0.880251912,
+      "source_file": "NexaPlay/Infrastructure/Services/OnlineFixFileTransaction.cs",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_infrastructure_services_onlinefixservice_nexaplay_infrastructure_services_onlinefixservice": {
+      "code_fingerprint": "9cfba8254664b7b921b788f8af172a00d8326134d39c316786d318ba95c0e35c",
+      "label": "OnlineFixService",
+      "last": "2026-10-28T15:07:13.927067+00:00",
+      "provenance": [
+        {
+          "date": "2026-10-28T15:07:13.927067+00:00",
+          "outcome": "useful",
+          "q": "Tambahkan password default online-fix.me dan override password pada mapping AppID untuk Online-Fix, beserta testing"
+        },
+        {
+          "date": "2026-10-27T11:34:40.929381+00:00",
+          "outcome": "useful",
+          "q": "tolong analisa alur online fix sekarang"
+        }
+      ],
+      "score": 1.737470412,
+      "source_file": "NexaPlay/Infrastructure/Services/OnlineFixService.cs",
+      "status": "preferred",
+      "uses": 2
+    },
     "nexaplay_infrastructure_services_sqlitecatalogrepository_nexaplay_infrastructure_services_sqlitecatalogrepository": {
       "code_fingerprint": "76b2fbbaa0ffff2237aa1542950213436f9e1012ce52eab4846b5a23d572a477",
       "label": "SqliteCatalogRepository",
-      "last": "2026-09-15T12:35:39.530813+00:00",
+      "last": "2026-11-01T15:04:22.734414+00:00",
       "provenance": [
+        {
+          "date": "2026-11-01T15:04:22.734414+00:00",
+          "outcome": "useful",
+          "q": "tolong cekkan premium standart ini ditentukan dari price asal dari mana"
+        },
         {
           "date": "2026-09-15T12:35:39.530813+00:00",
           "outcome": "useful",
           "q": "NEXAPLAY Games Browse artwork eligibility filter"
         }
       ],
-      "score": 0.386679023,
+      "score": 1.290581114,
       "source_file": "NexaPlay/Infrastructure/Services/SqliteCatalogRepository.cs",
-      "status": "tentative",
-      "uses": 1
+      "status": "preferred",
+      "uses": 2
     },
     "nexaplay_infrastructure_services_steamstoreservice_nexaplay_infrastructure_services_steamstoreservice": {
       "code_fingerprint": "6b9457cb382dfa369b8b277208ad506da87f28cc9fea4ed579dfaef5c3a1ac12",
@@ -308,7 +456,7 @@
           "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
         }
       ],
-      "score": 0.743792889,
+      "score": 0.625425887,
       "source_file": "NexaPlay/Infrastructure/Services/SteamStoreService.cs",
       "status": "preferred",
       "uses": 2
@@ -324,8 +472,24 @@
           "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
         }
       ],
-      "score": 0.346884096,
+      "score": 0.291681053,
       "source_file": "NexaPlay/Infrastructure/Services/TelegramAccountReportService.cs",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_migration_parity_matrix_catalog_premium_tier_rule": {
+      "code_fingerprint": "58ca423fce72fad302daf081c80fef494923e861a32c47f863e3cf240dacdef8",
+      "label": "Catalog Premium Tier Rule",
+      "last": "2026-11-01T15:04:22.734414+00:00",
+      "provenance": [
+        {
+          "date": "2026-11-01T15:04:22.734414+00:00",
+          "outcome": "useful",
+          "q": "tolong cekkan premium standart ini ditentukan dari price asal dari mana"
+        }
+      ],
+      "score": 0.965438087,
+      "source_file": "NexaPlay/MIGRATION_PARITY_MATRIX.md",
       "status": "tentative",
       "uses": 1
     },
@@ -340,16 +504,37 @@
           "q": "Fix new_fix_games missing after Clear Data and prefer LibraryHero for clicked detail hero"
         }
       ],
-      "score": 0.387110259,
+      "score": 0.325505636,
       "source_file": "NexaPlay/Presentation/ViewModels/BypassGameDetailViewModel.cs",
       "status": "tentative",
       "uses": 1
     },
-    "nexaplay_presentation_viewmodels_gamedetailviewmodel_nexaplay_presentation_viewmodels_gamedetailviewmodel": {
-      "code_fingerprint": "db217866c9f6cde3292b5cabdd389afabf870f129cc76185ce7c893ac8850066",
-      "label": "GameDetailViewModel",
-      "last": "2026-09-16T15:43:02.821015+00:00",
+    "nexaplay_presentation_viewmodels_bypassgamesviewmodel_nexaplay_presentation_viewmodels_bypassgamesviewmodel": {
+      "code_fingerprint": "2df1a6f4b37a1359c3e5875aeccae3d650e28451f863429961e03a71bd95fc87",
+      "label": "BypassGamesViewModel",
+      "last": "2026-10-27T11:34:40.929381+00:00",
       "provenance": [
+        {
+          "date": "2026-10-27T11:34:40.929381+00:00",
+          "outcome": "useful",
+          "q": "tolong analisa alur online fix sekarang"
+        }
+      ],
+      "score": 0.857218499,
+      "source_file": "NexaPlay/Presentation/ViewModels/BypassGamesViewModel.cs",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_presentation_viewmodels_gamedetailviewmodel_nexaplay_presentation_viewmodels_gamedetailviewmodel": {
+      "code_fingerprint": "6f57e8b78f4dbeb185acfd0c7ff091356ed44d9ab2b01969ccdaf93479967c9a",
+      "label": "GameDetailViewModel",
+      "last": "2026-10-27T11:34:40.929381+00:00",
+      "provenance": [
+        {
+          "date": "2026-10-27T11:34:40.929381+00:00",
+          "outcome": "useful",
+          "q": "tolong analisa alur online fix sekarang"
+        },
         {
           "date": "2026-09-16T15:43:02.821015+00:00",
           "outcome": "useful",
@@ -361,10 +546,10 @@
           "q": "Fix new_fix_games missing after Clear Data and prefer LibraryHero for clicked detail hero"
         }
       ],
-      "score": 0.784019053,
+      "score": 1.516468969,
       "source_file": "NexaPlay/Presentation/ViewModels/GameDetailViewModel.cs",
       "status": "preferred",
-      "uses": 2
+      "uses": 3
     },
     "nexaplay_presentation_viewmodels_gamesviewmodel_nexaplay_presentation_viewmodels_gamesviewmodel": {
       "code_fingerprint": "6993ed90468d69a68a2cc1c38e3bb176f782865b59d25698a6af70499884ddca",
@@ -377,7 +562,7 @@
           "q": "NEXAPLAY Games Browse artwork eligibility filter"
         }
       ],
-      "score": 0.386679023,
+      "score": 0.325143027,
       "source_file": "NexaPlay/Presentation/ViewModels/GamesViewModel.cs",
       "status": "tentative",
       "uses": 1
@@ -393,7 +578,7 @@
           "q": "Fix new_fix_games missing after Clear Data and prefer LibraryHero for clicked detail hero"
         }
       ],
-      "score": 0.387110259,
+      "score": 0.325505636,
       "source_file": "NexaPlay/Presentation/ViewModels/HomeViewModel.cs",
       "status": "tentative",
       "uses": 1
@@ -419,13 +604,13 @@
           "q": "pas ngunduh data apakah dia mengunduh juga file data ini new_games.json atau file tersebut hanya diunduh saat load game saja yang berada di setting?"
         }
       ],
-      "score": 1.042242862,
+      "score": 0.876380612,
       "source_file": "NexaPlay/Presentation/ViewModels/SettingsViewModel.cs",
       "status": "preferred",
       "uses": 3
     },
     "nexaplay_presentation_views_pages_gamedetailpage_xaml_nexaplay_presentation_views_pages_gamedetailpage": {
-      "code_fingerprint": "000601ec58d0dbc042f4483201127d9dadc182aec5b0f5d71f760b55ffa9bad0",
+      "code_fingerprint": "025bce7aea11ba10e3bb1395f178f3b9318971948676c49e1a9742f3c243bae2",
       "label": "GameDetailPage",
       "last": "2026-09-16T15:43:02.821015+00:00",
       "provenance": [
@@ -435,8 +620,40 @@
           "q": "Analisis pemetaan frontend GamePageDetail dan GET keseluruhan metadata untuk implementasi HTML, JavaScript, dan CSS responsif, tanpa Add Game, Online-Fix, dan Restart Steam."
         }
       ],
-      "score": 0.396908793,
+      "score": 0.333744834,
       "source_file": "NexaPlay/Presentation/Views/Pages/GameDetailPage.xaml.cs",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_release_sign_build": {
+      "code_fingerprint": "0a52ecdf9bff0bf88cce7c9573db89a27a764f60aa02cf30078e1c5052c337ae",
+      "label": "sign-build.ps1",
+      "last": "2026-10-27T13:30:09.644496+00:00",
+      "provenance": [
+        {
+          "date": "2026-10-27T13:30:09.644496+00:00",
+          "outcome": "useful",
+          "q": "System.Management.dll signing fails with SignerSign 0x80093102 while other files succeed"
+        }
+      ],
+      "score": 0.85880828,
+      "source_file": "NexaPlay/release/sign-build.ps1",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_selfcheck_onlinefixchecks_onlinefixchecks": {
+      "code_fingerprint": "fca20adc026ad3355cefd1127c1ab9a760a1a04436806a325b1bbda782eb6480",
+      "label": "OnlineFixChecks",
+      "last": "2026-10-28T15:07:13.927067+00:00",
+      "provenance": [
+        {
+          "date": "2026-10-28T15:07:13.927067+00:00",
+          "outcome": "useful",
+          "q": "Tambahkan password default online-fix.me dan override password pada mapping AppID untuk Online-Fix, beserta testing"
+        }
+      ],
+      "score": 0.880251912,
+      "source_file": "NexaPlay.SelfCheck/OnlineFixChecks.cs",
       "status": "tentative",
       "uses": 1
     }

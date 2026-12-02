@@ -28,13 +28,13 @@ internal static class LicenseAccessDialogHelper
             "Verifikasi license gagal. Pastikan aplikasi berjalan dengan benar.",
             "\uEA39");
 
-    public static async Task ShowAsync(XamlRoot xamlRoot, string title, string message, string glyph)
+    public static async Task ShowAsync(XamlRoot xamlRoot, string title, string message, string glyph, string primaryButtonText = "OK")
     {
         var dialog = new ContentDialog
         {
             XamlRoot = xamlRoot,
             Title = string.Empty,
-            PrimaryButtonText = "OK",
+            PrimaryButtonText = primaryButtonText,
             DefaultButton = ContentDialogButton.Primary,
             Background = new SolidColorBrush(Color.FromArgb(255, 17, 17, 17)),
             BorderThickness = new Thickness(1),

@@ -19,6 +19,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Include="Assets\Web\steam-sharing\**\*" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\Icons\app.ico">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -40,6 +41,10 @@
     </Content>
     <Content Include="data\api.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="data\steam_web_appids.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
     <Content Include="data\catalog\catalog_seed.sqlite">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

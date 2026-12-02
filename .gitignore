@@ -67,6 +67,7 @@ NexaPlay/release/nexaplay.pfx
 *.db-wal
 
 .env
+/.private/
 agents/rules/antigravity-rtk-rules.md
 build
 

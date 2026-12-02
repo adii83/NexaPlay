@@ -235,6 +235,8 @@ public sealed class NexaPlayOverrideService : INexaPlayOverrideService
             PriceNormalized = ReadNullableInt(node, "price_normalized"),
             PriceDisplay = ReadStr(node, "price_display"),
             Protection = ReadNullableBool(node, "protection"),
+            HasDenuvo = ReadNullableBool(node, "has_denuvo"),
+            RequiresThirdParty = ReadNullableBool(node, "requires_third_party"),
             Header = ReadStr(node, "header"),
             Icon = ReadStr(node, "icon"),
             LibraryCapsule = ReadStr(node, "library_capsule") ?? ReadStr(node, "library_capsule_2x"),

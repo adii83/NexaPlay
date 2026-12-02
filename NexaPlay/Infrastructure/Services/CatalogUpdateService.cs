@@ -175,7 +175,7 @@ public sealed class CatalogUpdateService : ICatalogUpdateService
     {
         var document = JsonSerializer.Deserialize<CatalogPatchDocument>(bytes)
             ?? throw new JsonException("Catalog patch is empty.");
-        if (document.SchemaVersion != 1 || document.FromVersion <= 0 || document.ToVersion != document.FromVersion + 1)
+        if (document.SchemaVersion is not (1 or 2) || document.FromVersion <= 0 || document.ToVersion != document.FromVersion + 1)
             throw new InvalidDataException("Catalog patch version fields are invalid.");
 
         var upsert = new List<CatalogPatchGame>(document.Upsert.Count);
@@ -184,7 +184,8 @@ public sealed class CatalogUpdateService : ICatalogUpdateService
         {
             if (row.AppId <= 0 || string.IsNullOrWhiteSpace(row.Name) || string.IsNullOrWhiteSpace(row.NormalizedName) ||
                 row.Genre.ValueKind != JsonValueKind.Array || row.PcRequirements.ValueKind != JsonValueKind.Object ||
-                row.Tier is not ("standard" or "premium") || !appIds.Add(row.AppId))
+                row.Tier is not ("standard" or "premium") || !appIds.Add(row.AppId) ||
+                (document.SchemaVersion == 2 && (row.HasDenuvo is null || row.RequiresThirdParty is null)))
             {
                 throw new InvalidDataException("Catalog patch contains an invalid or duplicate upsert row.");
             }
@@ -199,7 +200,9 @@ public sealed class CatalogUpdateService : ICatalogUpdateService
                 row.PriceDisplay ?? "Free",
                 row.Protection,
                 row.Tier,
-                row.PcRequirements.GetRawText()));
+                row.PcRequirements.GetRawText(),
+                row.HasDenuvo,
+                row.RequiresThirdParty));
         }
 
         if (document.Delete.Any(appId => appId <= 0) || document.Delete.Count != document.Delete.Distinct().Count() ||
@@ -251,5 +254,7 @@ public sealed class CatalogUpdateService : ICatalogUpdateService
         [JsonPropertyName("protection")] public bool Protection { get; init; }
         [JsonPropertyName("tier")] public string Tier { get; init; } = string.Empty;
         [JsonPropertyName("pc_requirements")] public JsonElement PcRequirements { get; init; }
+        [JsonPropertyName("has_denuvo")] public bool? HasDenuvo { get; init; }
+        [JsonPropertyName("requires_third_party")] public bool? RequiresThirdParty { get; init; }
     }
 }

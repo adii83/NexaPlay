@@ -11,10 +11,13 @@ using NexaPlay.Core.Enums;
 using NexaPlay.Core.Helpers;
 using NexaPlay.Presentation.Helpers;
 using NexaPlay.Presentation.ViewModels;
+using NexaPlay.Presentation.Views.Dialogs;
 using System.ComponentModel;
 using System.Collections.Generic;
 using System;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace NexaPlay.Presentation.Views.Pages;
 
@@ -23,6 +26,11 @@ public sealed partial class BypassGamesPage : Page
     public BypassGamesViewModel ViewModel { get; }
     private readonly INavigationService _nav;
     private readonly ILicenseService _licenseService;
+    private readonly ISteamSharingNoticeService _sharingNotice;
+    private readonly IAppLogService _log;
+    private CancellationTokenSource? _pageCts;
+    private Task<bool>? _noticeEntryTask;
+    private SteamSharingRulesDialog? _noticeDialog;
     private int _lastColumns = -1;
     private DispatcherTimer? _gridResizeDebounceTimer;
 
@@ -31,29 +39,140 @@ public sealed partial class BypassGamesPage : Page
         ViewModel = ((App)App.Current).GetRequiredService<BypassGamesViewModel>();
         _nav      = ((App)App.Current).GetRequiredService<INavigationService>();
         _licenseService = ((App)App.Current).GetRequiredService<ILicenseService>();
+        _sharingNotice = ((App)App.Current).GetRequiredService<ISteamSharingNoticeService>();
+        _log = ((App)App.Current).GetRequiredService<IAppLogService>();
         InitializeComponent();
         DataContext = ViewModel;
         SetupGridResizeDebounce();
+        ViewModel.PropertyChanged += (_, args) =>
+        {
+            if (args.PropertyName == nameof(BypassGamesViewModel.DisplayGames))
+                DispatcherQueue.TryEnqueue(() => FindDescendant<ScrollViewer>(GamesGrid)?.ChangeView(null, 0, null, true));
+        };
     }
 
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
-        
-        if (e.NavigationMode != NavigationMode.Back && ViewModel.DisplayGames.Count == 0)
+        _pageCts = new CancellationTokenSource();
+        var ct = _pageCts.Token;
+        _noticeEntryTask = null;
+        try
         {
-            await ViewModel.LoadAsync();
-        }
-        
-        if (e.Parameter is string categoryFromSidebar && !string.IsNullOrWhiteSpace(categoryFromSidebar))
-        {
-            ViewModel.SetCategory(categoryFromSidebar);
-        }
+            if (e.NavigationMode != NavigationMode.Back)
+                ViewModel.SetCategory(e.Parameter is string category && !string.IsNullOrWhiteSpace(category) ? category : "all");
+            if (SteamSharingCategories.IsSteamCategory(ViewModel.ActiveCategory))
+            {
+                var accepted = await EnsureSteamSharingEntryAsync(ct);
+                ct.ThrowIfCancellationRequested();
+                if (!accepted) { LeaveUnacceptedSteamSharing(); return; }
+            }
+            else _sharingNotice.EndVisit();
 
-        if (ApplyGamesGridLayout() && _lastColumns > 0)
-        {
-            ViewModel.UpdateGridColumns(_lastColumns);
+            await ViewModel.LoadAsync();
+            ct.ThrowIfCancellationRequested();
+            if (ApplyGamesGridLayout() && _lastColumns > 0)
+                ViewModel.UpdateGridColumns(_lastColumns);
         }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            _log.Log("SharingNotice", $"Listing entry failed ({ex.GetType().Name}).");
+            if (!ct.IsCancellationRequested && SteamSharingCategories.IsSteamCategory(ViewModel.ActiveCategory))
+                LeaveUnacceptedSteamSharing();
+        }
+    }
+
+    protected override void OnNavigatedFrom(NavigationEventArgs e)
+    {
+        _pageCts?.Cancel();
+        _noticeDialog?.Hide();
+        _pageCts?.Dispose();
+        _pageCts = null;
+        _gridResizeDebounceTimer?.Stop();
+        ViewModel.CancelPendingWork();
+        base.OnNavigatedFrom(e);
+    }
+
+    private Task<bool> EnsureSteamSharingEntryAsync(CancellationToken ct) =>
+        _noticeEntryTask ??= ConfirmSteamSharingEntryAsync(ct);
+
+    private async Task<bool> ConfirmSteamSharingEntryAsync(CancellationToken ct)
+    {
+        if (!await _sharingNotice.NeedsAcknowledgementAsync(ct)) return true;
+        await WaitForPageRootAsync(ct);
+        var dialog = new SteamSharingRulesDialog { XamlRoot = XamlRoot };
+        _noticeDialog = dialog;
+        try
+        {
+            var result = await dialog.ShowAsync();
+            ct.ThrowIfCancellationRequested();
+            if (result != ContentDialogResult.Primary || !dialog.HasRead) return false;
+            var saved = await _sharingNotice.AcknowledgeAsync(dialog.HasRead, dialog.SuppressTwoDays, ct);
+            ct.ThrowIfCancellationRequested();
+            if (!saved && _sharingNotice.IsVisitAccepted)
+                await LicenseAccessDialogHelper.ShowAsync(XamlRoot, "Pengingat Belum Tersimpan",
+                    "Anda tetap bisa melanjutkan. Pilihan pengingat belum dapat disimpan dan mungkin muncul kembali.", "\uE946");
+            return _sharingNotice.IsVisitAccepted;
+        }
+        finally
+        {
+            if (ReferenceEquals(_noticeDialog, dialog)) _noticeDialog = null;
+        }
+    }
+
+    private async Task WaitForPageRootAsync(CancellationToken ct)
+    {
+        if (XamlRoot is not null) return;
+        var ready = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        RoutedEventHandler handler = (_, _) => ready.TrySetResult();
+        Loaded += handler;
+        try
+        {
+            if (XamlRoot is null) await ready.Task.WaitAsync(ct);
+            ct.ThrowIfCancellationRequested();
+        }
+        finally { Loaded -= handler; }
+    }
+
+    private void LeaveUnacceptedSteamSharing()
+    {
+        _sharingNotice.EndVisit();
+        var previous = Frame?.BackStack.LastOrDefault()?.SourcePageType;
+        if (_nav.CanGoBack && previous != typeof(BypassGamesPage) && previous != typeof(BypassGameDetailPage))
+            _nav.GoBack();
+        else _nav.Navigate<HomePage>();
+    }
+
+    private async void OnSharingRulesClicked(object sender, RoutedEventArgs e)
+    {
+        if (_noticeDialog is not null || _pageCts is null) return;
+        var dialog = new SteamSharingRulesDialog(readOnly: true) { XamlRoot = XamlRoot };
+        _noticeDialog = dialog;
+        try { await dialog.ShowAsync(); }
+        catch (Exception ex) { _log.Log("SharingNotice", $"Rules could not be reopened ({ex.GetType().Name})."); }
+        finally { if (ReferenceEquals(_noticeDialog, dialog)) _noticeDialog = null; }
+    }
+
+    private void GamesGrid_ContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args)
+    {
+        var image = FindDescendant<Image>(args.ItemContainer.ContentTemplateRoot);
+        if (image is null) return;
+        if (args.InRecycleQueue || args.Phase == 0)
+        {
+            image.Source = null;
+            var root = args.ItemContainer.ContentTemplateRoot as FrameworkElement;
+            if (root?.FindName("HoverTitleLayer") is UIElement hover)
+            {
+                hover.Opacity = 0;
+                if (hover.RenderTransform is TranslateTransform transform) transform.Y = 14;
+            }
+        }
+        if (args.InRecycleQueue) return;
+        if (args.Phase == 0)
+            args.RegisterUpdateCallback(GamesGrid_ContainerContentChanging);
+        else if (args.Item is NexaPlay.Core.Models.FixEntry entry)
+            image.Source = ToImageSource(entry.PosterUrl);
     }
 
     private void GamesGrid_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -141,16 +260,18 @@ public sealed partial class BypassGamesPage : Page
 
     private async void OnGameCardClicked(object sender, RoutedEventArgs e)
     {
-        if (sender is Button button && button.Tag is int appId)
+        if (sender is Button { DataContext: NexaPlay.Core.Models.FixEntry selectedEntry })
         {
-            var selectedEntry = ViewModel.DisplayGames.FirstOrDefault(x => x.AppId == appId);
-            if (selectedEntry is not null &&
-                string.Equals(ViewModel.ActiveCategory, "steam-sharing", StringComparison.OrdinalIgnoreCase) &&
-                selectedEntry.IsPremium)
+            if (selectedEntry.IsSteamType)
             {
                 try
                 {
+                    if (_pageCts is null) return;
+                    var ct = _pageCts.Token;
+                    if (!await EnsureSteamSharingEntryAsync(ct)) return;
+                    ct.ThrowIfCancellationRequested();
                     var license = await _licenseService.LoadAsync();
+                    ct.ThrowIfCancellationRequested();
                     if (!license.IsValid)
                     {
                         await LicenseAccessDialogHelper.ShowLicenseInvalidAsync(XamlRoot);
@@ -163,6 +284,7 @@ public sealed partial class BypassGamesPage : Page
                         return;
                     }
                 }
+                catch (OperationCanceledException) { return; }
                 catch
                 {
                     await LicenseAccessDialogHelper.ShowVerificationFailedAsync(XamlRoot);
@@ -170,7 +292,7 @@ public sealed partial class BypassGamesPage : Page
                 }
             }
 
-            _nav.Navigate<BypassGameDetailPage>((appId, selectedEntry));
+            _nav.Navigate<BypassGameDetailPage>((selectedEntry.AppId, selectedEntry));
         }
     }
 
@@ -255,19 +377,28 @@ public sealed partial class BypassGamesPage : Page
         v ? Microsoft.UI.Xaml.Visibility.Collapsed : Microsoft.UI.Xaml.Visibility.Visible;
 
     public static Microsoft.UI.Xaml.Visibility IsSteamMode(string? category) =>
-        string.Equals(category, "steam-sharing", StringComparison.OrdinalIgnoreCase)
+        SteamSharingCategories.IsSteamCategory(category)
             ? Microsoft.UI.Xaml.Visibility.Visible
             : Microsoft.UI.Xaml.Visibility.Collapsed;
 
     public static Microsoft.UI.Xaml.Visibility IsThirdPartyMode(string? category) =>
-        string.Equals(category, "steam-sharing", StringComparison.OrdinalIgnoreCase)
+        SteamSharingCategories.IsSteamCategory(category)
             ? Microsoft.UI.Xaml.Visibility.Collapsed
             : Microsoft.UI.Xaml.Visibility.Visible;
 
     public static ImageSource? ToImageSource(string? raw)
     {
         if (!ImageUriResolver.TryCreate(raw, out var uri)) return null;
-        try { return new BitmapImage(uri); } catch { return null; }
+        try
+        {
+            return new BitmapImage
+            {
+                DecodePixelType = DecodePixelType.Logical,
+                DecodePixelWidth = 280,
+                UriSource = uri
+            };
+        }
+        catch { return null; }
     }
 
     // Category Buttons Styling
@@ -276,6 +407,11 @@ public sealed partial class BypassGamesPage : Page
 
     public static Brush CategoryButtonForeground(string activeCategory, string currentCategory) =>
         activeCategory == currentCategory ? new SolidColorBrush(Microsoft.UI.Colors.Black) : new SolidColorBrush(Microsoft.UI.Colors.White);
+
+    public static Brush PageButtonBackground(bool selected) =>
+        new SolidColorBrush(selected ? Microsoft.UI.Colors.White : Windows.UI.Color.FromArgb(255, 18, 18, 18));
+    public static Brush PageButtonForeground(bool selected) =>
+        new SolidColorBrush(selected ? Microsoft.UI.Colors.Black : Microsoft.UI.Colors.White);
 
     private void OnCategoryClicked(object sender, RoutedEventArgs e)
     {

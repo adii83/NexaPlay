@@ -61,15 +61,20 @@ public partial class App : Application
         services.AddSingleton<ICatalogRepository, SqliteCatalogRepository>();
         services.AddSingleton<ICatalogUpdateService, CatalogUpdateService>();
         services.AddSingleton(TimeProvider.System);
+        services.AddSingleton<ISteamSharingNoticeService, SteamSharingNoticeService>();
         services.AddSingleton<IDynamicFeedRefreshService, DynamicFeedRefreshService>();
         services.AddSingleton<IMetadataService, MetadataService>();
         services.AddSingleton<ICatalogRefreshState, CatalogRefreshState>();
         services.AddSingleton<ICoverImageCacheService, CoverImageCacheService>();
+        services.AddSingleton<ISteamSharingWebsiteSource, SteamSharingWebsiteSource>();
+        services.AddSingleton<ISteamGuardService, SteamGuardService>();
+        services.AddSingleton<INativeSharingPageService, NativeSharingPageService>();
         services.AddSingleton<IBypassGamesDataService, BypassGamesDataService>();
         services.AddSingleton<IOnlineFixCatalogService, OnlineFixCatalogService>();
         services.AddSingleton<IOnlineFixService, OnlineFixService>();
         services.AddSingleton<IAddGameService, AddGameService>();
         services.AddSingleton<ILicenseService, LicenseService>();
+        services.AddSingleton<IStandardLicenseLauncher, StandardLicenseLauncher>();
         services.AddSingleton<ISteamStoreService, SteamStoreService>();
         services.AddSingleton<IAccountReportService, TelegramAccountReportService>();
 

@@ -1,9 +1,259 @@
+## Checkpoint terbaru — masalah akses/kode ditunda (3 Desember 2026)
+
+Pengguna sudah mengetahui penyebab dan meminta masalah ini ditunda. Penyebab versi
+pengguna belum dirinci dalam chat; temuan teknis sebelumnya belum menjadi diagnosis
+final. Perubahan lokal dipertahankan, tanpa investigasi/deploy lanjutan. Catatan
+pesan, 75 pemetaan tanpa akun aktif, batas diagnosis, dan status tes:
+[STEAM_SHARING_DEFERRED_2026-12-03.md](STEAM_SHARING_DEFERRED_2026-12-03.md).
+
+## Checkpoint terbaru — diagnosis hang dan penolakan kode website
+
+Pemeriksaan provider read-only menemukan `is_revoked=true` pada akses sampel game
+712100, 2379780, 334210, meskipun snapshot katalog masih tersedia. Game yang dicoba
+pengguna belum diketahui, sehingga temuan sampel tidak boleh digeneralisasi ke semua
+akun. API lokal kini membedakan penolakan akses permanen dari gangguan layanan.
+Belum deploy VPS atau sinkronisasi database produksi; pesan VPS masih versi lama.
+
+Native memproses pesan WebView melalui DispatcherQueue setelah callback kembali,
+dengan clone JSON dan guard generasi/browser; log ukuran pertama v1 ditambahkan.
+Ini mitigasi reentrancy, belum konfirmasi hang selesai. Proses UI memang teramati
+Not Responding dengan CPU tinggi; stack managed belum menunjukkan penyebab native
+tepat. Uji desktop tetap dilakukan pengguna. Build normal sempat terkunci proses
+15284; build Debug x64 lulus pada output privat terpisah (0 error), lalu BAT biasa membangun
+output normal setelah pengguna menutup proses lama.
+
+Rincian bukti, tes, batas diagnosis, dan tindak lanjut:
+[STEAM_ACCOUNT_HANG_ANALYSIS_2026-12-02.md](<E:/MyProjectt/steam-sharing/STEAM_ACCOUNT_HANG_ANALYSIS_2026-12-02.md>).
+
+
+## Checkpoint terbaru — BAT Standard dan menu utama Steam Sharing
+
+- `run_nexaplay_standard.bat` memakai profil lisensi Debug terpisah. Kunci pengguna
+  tersimpan pada file pribadi `.private/standard-license-key.txt` yang diabaikan Git.
+  Aktivasi/validasi server asli dilakukan saat pengguna menjalankan BAT; agent belum
+  mengaktifkan kunci asli. Jangan menyalin nilai kunci ke dokumen/output.
+- File lisensi profil Standard terpisah dari profil biasa; fallback/hapus lisensi
+  GameHub dimatikan untuk profil ini. BAT biasa tetap memakai profil semula. Release
+  mengabaikan pilihan profil pengembangan. Status/tier tidak dipalsukan.
+- Steam Sharing menjadi menu utama sejajar Bypass, dengan submenu Denuvo, 3rd-Party,
+  Reguler. Tab atas tetap ada dan penanda aktif disinkronkan tanpa navigasi ganda.
+- Pindah antar-submenu/tab/Back detail tetap satu kunjungan; keluar ke menu lain
+  lalu masuk lagi memeriksa pop-up, mengikuti pilihan 48 jam. Standard boleh daftar,
+  detail tetap Premium. Semua aturan kartu/sumber/panduan sebelumnya tetap berlaku.
+- Build Debug x64 dan self-check Debug/Release lulus, termasuk 11 tes launcher,
+  27 tes pengingat, serta 8 pemeriksaan struktur. Validasi BAT tanpa aktivasi lulus.
+  Pengujian desktop dilakukan pengguna; perubahan lokal tanpa deploy VPS.
+
+Rincian: [STANDARD_LAUNCHER_STEAM_MENU_2026-12-02.md](<E:/MyProjectt/steam-sharing/STANDARD_LAUNCHER_STEAM_MENU_2026-12-02.md>).
+
+## Checkpoint — akun JSON tanpa Steam Guard
+
+Akun `steam_games.json` dengan `dapatkan_kode=false` tetap menampilkan ikon dan tombol
+Steam Guard seperti biasa. Klik menghasilkan **Tidak Diperlukan Kode Steam Guard
+Untuk Mengakses Akun Ini.** sebagai informasi netral, tanpa email/IMAP/VPS, kode
+palsu, tombol salin, countdown atau polling. Flag true tetap memakai email native.
+Snapshot lokal memakai `code.required=false`; respons memakai `status=not_required`.
+Renderer sumber web dan bundle native sudah disinkronkan; fallback native legacy
+juga mengikuti pesan yang sama. Provider web unavailable tetap berbeda dari akun
+tanpa Guard. Extension kompatibel dengan web existing; batch ini tidak deploy VPS.
+Akses Premium, pop-up aturan 48 jam dan kartu tanpa badge tetap berlaku.
+Build Debug x64, self-check Debug/Release, 34 tes browser headless dan JS legacy
+lulus. Pengujian desktop langsung tetap dilakukan pengguna.
+
+Rincian: [JSON_NO_STEAM_GUARD_2026-12-02.md](<E:/MyProjectt/steam-sharing/JSON_NO_STEAM_GUARD_2026-12-02.md>).
+
+## Checkpoint — pop-up aturan Steam Sharing
+
+- Panel peringatan di detail dihapus. Saat masuk ke area Steam Sharing, ContentDialog
+  aturan muncul dengan pemisah judul/isi serta persetujuan wajib sudah baca.
+- Lanjutkan awalnya nonaktif. Opsi opsional **Jangan tampilkan pengingat selama 2 hari**
+  menyimpan waktu UTC selama 48 jam lintas restart. Tanpanya, muncul pada kunjungan
+  berikutnya dari menu lain. Pindah subtab dan Back detail tidak mengulang satu kunjungan.
+- Kembali/Escape tidak menyimpan pilihan. Tautan **Aturan Penggunaan** membuka baca ulang
+  tanpa mereset atau memperpanjang tenggat. Pop-up Denuvo existing tetap terpisah.
+- Persetujuan bukan izin akses: Standard boleh melihat daftar, tetapi semua detail
+  Steam Sharing tetap Premium. Badge kartu dan filter tier tetap disembunyikan.
+- Pengingat memakai ISteamSharingNoticeService, state/aturan Core, TimeProvider dan
+  penyimpanan atomik lokal. Jika isi aturan berubah, naikkan CurrentVersion.
+- Build final Debug x64 dan self-check Debug/Release lulus; 27 pemeriksaan pengingat
+  serta 11 pemeriksaan struktur lulus. Graphify native diperbarui tanpa API/LLM.
+- Pengujian desktop dilakukan pengguna; agent hanya pemeriksaan otomatis. Native saja,
+  tanpa perubahan website/API/database/VPS atau installer/feed publik.
+
+Rincian: [STEAM_SHARING_RULES_POPUP_2026-12-02.md](<E:/MyProjectt/steam-sharing/STEAM_SHARING_RULES_POPUP_2026-12-02.md>).
+
+## Riwayat — Reguler dan panduan web, 2 Desember 2026
+
+- Tab **Steam Sharing Akun** kini bernama **Steam Sharing Reguler**. Ini perubahan
+  label tampilan; kategori internal Akun, pagination, acakan harian dan prioritas
+  klasifikasi tetap. Setiap akun tetap mendapat kartu sendiri, tanpa badge Akun 1/2/3.
+- Judul video **Cara Main Di Akun Sendiri Dengan Akun Sharing** memakai garis
+  pemisah di bawah header. Tombol buku **Panduan Teks** di kanan membuka dialog
+  native tengah dengan garis antar langkah. Judul panduan langsung memakai ikon
+  buku dan garis pemisah di awal isi; Expander tetap tertutup saat awal.
+- Isi **Cara Main Di Akun Sharing Langsung** dikembalikan ke tampilan web asli,
+  termasuk judul **Cara Main**, kartu, jarak, serta format nomor aslinya. Tidak ada
+  lagi fungsi pemangkasan judul atau override CSS khusus yang meratakan panduan.
+- Web dan bundle JSON disinkronkan. Backend kode/laporan, identitas akun, dan
+  gulir native tetap mengikuti mekanisme existing.
+- Pengguna mengambil alih seluruh pengujian desktop langsung selanjutnya. Jangan
+  mengoperasikan GUI, agent-desktop maupun Computer Use untuk smoke UI tanpa
+  permintaan baru. Izin fisik terdahulu tidak menjadi alasan melanjutkan QA desktop.
+  Build dan pemeriksaan otomatis tetap boleh; smoke interaksi EXE batch ini oleh pengguna.
+
+Rincian: [REGULER_GUIDE_UI_2026-12-02.md](<E:/MyProjectt/steam-sharing/REGULER_GUIDE_UI_2026-12-02.md>).
+
+## Riwayat 2026-12-02 — Kartu per Steam dan UI akun bersama
+
+- Pakai `run_nexaplay.bat` biasa: Debug x64/VPS v1 dan sinkronisasi aset lokal otomatis.
+- Setiap Steam/access menjadi kartu; EA/Ubisoft tertaut tetap bersama Steam. Web/JSON
+  berdampingan, label Akun 1/2, tanpa dropdown. Bulk API indeks hanya membawa referensi;
+  access/account dipatok per kartu dan dipertahankan saat hydration/Back/refresh.
+- `account-ui.js`, CSS website yang dibekukan dan SVG dipakai VPS serta bundle native.
+  JSON dilayani `INativeSharingPageService` di origin virtual, tanpa HTTP server/folder
+  mapping; email dan laporan tetap native. Web tetap provider/API VPS. VM tidak I/O.
+- Steam Guard native memakai DI/deadline 30 detik/off-dispatcher/cancellation; late result
+  diabaikan. Uji email nyata selesai sekitar 4 detik tanpa email kode baru; tidak claim
+  atau kirim laporan. Jangan menyatakan OTP baru sudah berhasil login Steam.
+- Build Debug x64 dan smoke EXE; self-check Debug/Release, JS legacy, backend 226 tes,
+  browser 31+10, smoke HTTPS 27+5, audit isolasi VPS 12 pemeriksaan. Lihat
+  [STEAM_SHARING.md](STEAM_SHARING.md) dan
+  [catatan perubahan/deployment](<E:/MyProjectt/steam-sharing/SHARED_ACCOUNT_UI_2026-12-02.md>).
+- Backup/artifact di proyek web `.private/backups/shared-account-ui-20261202` dan
+  `.private/backups/steamguard-hang-20261201`. VPS hanya Steam Sharing; proyek lain
+  tidak disentuh. Installer/version/feed/lisensi tidak diubah; Release DI masih legacy.
+- Untuk edit tema kedua sumber: ubah desktop-v1 web, sync aset native, build/smoke,
+  deploy desktop-v1 VPS. Mengubah website legacy saja tidak mengubah Debug v1.
+
+## Riwayat 2026-12-01 — Debug NexaPlay terhubung ke VPS v1
+
+- Backend v1 sudah dideploy atas permintaan pengguna. Setelah pengguna meminta
+  integrasi aplikasi, website cards Debug kini memakai origin HTTPS VPS dan route
+  `/app/v1/steam-sharing/{appid}` tanpa adaptor DOM legacy. Release DI tetap legacy.
+- Launcher baru `run_nexaplay_vps.bat` / `tools/Run-SteamSharingVps.ps1` membuild Debug,
+  menghapus manifest lokal hanya dari environment proses anak, dan memakai VPS v1.
+  `-LegacyWebsite` menguji route lama; fixture `run_nexaplay_local.bat` tetap tersedia.
+- `SteamSharingAppAccess.AccessId` boleh null hanya untuk pemilihan default awal VPS.
+  Backend `ready` menyimpan UUID; dictionary per App ID di website source mempertahankan
+  referensi saat listing dimuat ulang. Tidak ada fetch snapshot massal saat listing,
+  duplikasi password ke feed, atau fallback dari UUID eksplisit yang tidak valid.
+- Rules menerima origin VPS HTTPS yang tepat dan loopback fixture; Basic Auth hanya
+  menjawab origin HTTPS yang sudah dipercaya, termasuk v1. Pesan dari URL awal tanpa
+  access tetap diterima setelah UUID tersimpan, tanpa melonggarkan game/panel/query.
+- Build Debug x64 sukses; self-check Debug/Release Steam Sharing serta JS legacy lulus.
+  Native: Counter-Strike v1 akun/panduan, bantuan/Escape, scroll, Back/pencarian dan
+  reopen; Persona 3 Reload panel accounts/guide dan popup bantuan bridge v1 siap.
+  Tidak meminta OTP/claim atau mengirim laporan. Lihat [STEAM_SHARING.md](STEAM_SHARING.md).
+- Backup source/build log: proyek web `.private/backups/native-vps-v1-20261201`.
+  Tidak ada perubahan VPS atau proyek server lain pada sesi integrasi native ini.
+  Installer, versi aplikasi, feed GitHub dan lisensi tetap tidak diterbitkan/diubah.
+  Lanjutkan penyempurnaan UI desktop-v1/native dengan menjaga kontrak v1.
+
+## Checkpoint 2026-12-01 — Pemeriksaan seluruh alur lokal selesai
+
+- Permintaan pengguna: periksa pencarian, tiga kategori, pagination Akun, detail,
+  bantuan, video, scroll, Back, dan jalur lama; tetap lokal. Hasil:
+  [LOCAL_ACCEPTANCE.md](<E:/MyProjectt/steam-sharing/LOCAL_ACCEPTANCE.md>).
+- Fixture mendukung `--account-cards 70`; launcher `-AccountCards 70 -Port 8028` membuat
+  70 kartu Akun tiruan di salinan sementara. Default tetap dua kartu. Database asal dan
+  salinan pengembangan tidak ditambahi akun QA; hash serta integritas tetap cocok.
+- Dua perbaikan hasil uji native: fallback judul/App ID dari kartu dan harga `—` bila
+  metadata Game kosong; overlay video ditampilkan sebelum await inisialisasi WebView.
+  Playback version membatalkan kelanjutan async lama saat ditutup/keluar halaman.
+- Build Debug x64 0 error; self-check Steam Sharing dan JS legacy lulus; web: 223 tes
+  (222 lulus, 1 skip khusus Linux); browser: 30 lulus, termasuk renderer legacy localhost.
+  Uji EXE: pager 60/10, Back tetap halaman 2, pencarian kosong/judul/App ID, tiga tab,
+  bantuan/Escape, lightbox, video benar-benar diputar dan ditutup, detail 3rd-Party,
+  serta akun native Gotham Knights tanpa dokumen website. Tidak ada OTP/laporan nyata.
+- Backup di proyek web `.private/backups/local-acceptance-20261201-034541` berisi data
+  sebelum perubahan, snapshot kode, `data-check.json`, dan `native-qa.json`.
+  Artifact browser di `.private/local-acceptance-qa/`. Server fixture ditutup setelah EXE.
+- Lokal siap untuk penyempurnaan UI; rilis publik/VPS, installer/version, seed, feed GitHub,
+  dan lisensi tetap ditunda. Checkpoint di bawah adalah riwayat.
+
+## Checkpoint 2026-12-01 — Tahap 4 kartu aplikasi v1 selesai lokal
+
+- Pengguna melanjutkan tahap 4, tetap lokal dan database salinan. Hasil lengkap:
+  [LOCAL_STAGE4.md](<E:/MyProjectt/steam-sharing/LOCAL_STAGE4.md>). Tahap 5 publik ditunda.
+- `run_nexaplay_local.bat` menjalankan `tools/Run-SteamSharingLocal.ps1`: build Debug,
+  fixture loopback, manifest privat, EXE; tutup EXE membersihkan server/database sementara.
+  Default memakai dua akun tiruan untuk App 101, Persona 3 Reload 2161700, dan Dragon Age
+  Inquisition 1222690. Cari "Lokal". Mode `-UseDevelopmentData -AppId @(...)` memakai
+  `.private/dev/steam-sharing.stage1.sqlite3` secara eksplisit; tombol kode/laporan mode
+  tersebut dapat menghubungi layanan nyata. Sesi implementasi hanya menguji fixture.
+- `FixEntry.SharingAppAccess` mempertahankan origin/access awal/pilihan terakhir melalui
+  hidrasi dan navigasi; daftar lokal additive, bukan perubahan parser/feed GitHub. Akun
+  ID/revisi tetap dikelola halaman/API untuk kode dan laporan. Environment manifest hanya
+  dibaca Debug. Release, kartu JSON dan website existing tetap jalur sebelumnya.
+- `SteamSharingWebPanel` membuka v1 lokal untuk kartu percobaan tanpa injeksi adaptor DOM.
+  URL/protokol/version/App ID serta generasi browser divalidasi; Basic produksi tidak
+  dikirim ke localhost. Bridge mengatur size/scroll/help/dispose. Denuvo memakai akun dan
+  panduan terpisah; hero/video/Panduan Teks native tetap. Helper lama jangan dihapus.
+- Build Debug x64 0 error; self-check Steam Sharing dan checks JS legacy lulus. Web: 223 tes
+  (222 lulus/1 skip), browser: 26 lulus. Smoke native dua kartu Persona: test_user/TESTA dan
+  second_user/TESTB, Back/search, laporan pending yang tepat, bantuan/Escape serta panduan
+  diperiksa. Backup `.private/backups/stage4-20261201-030957` di proyek web.
+- Tidak mengubah VPS, database asal, data rilis/seed/version, atau lisensi. Berikutnya
+  tinjau UI lokal bersama pengguna; dokumentasi checkpoint lama di bawah adalah riwayat.
+
 # AI Handoff Prompt - NexaPlay
 
 Dokumen ini adalah checkpoint terbaru untuk AI/engineer yang melanjutkan NexaPlay.
 Tujuannya: AI baru bisa langsung paham posisi terakhir tanpa user menjelaskan ulang dari awal.
 
 Jika ada perubahan konteks besar, keputusan desain, fitur selesai, atau build result penting, update dokumen ini sebelum mengakhiri sesi.
+
+## Checkpoint 2026-12-01 — Tahap 3 halaman aplikasi web terpisah selesai lokal
+
+- Acuan hasil: [LOCAL_STAGE3.md](<E:/MyProjectt/steam-sharing/LOCAL_STAGE3.md>). Route `/app/v1/steam-sharing/{appid}` tersedia di kode web lokal dengan query access/panel tervalidasi. HTML/CSS/JS dan salinan logo/font di `sharing-site/desktop-v1/`, tidak mengimpor renderer/CSS website biasa. Halaman lama dan asetnya tidak diubah.
+- Halaman menyediakan pemilih akses, akun/launcher, kode, laporan akun terpilih, bantuan, dan Cara Main; hero/video/Panduan Teks native tidak ditambahkan lagi. API v1 mendapat route bantuan/panduan dan laporan akun/revisi; kolom nullable access_id/account_id ditambahkan ke reports pada salinan. Kode email native tetap jalur lama, tanpa fallback otomatis.
+- Bridge baru memakai protocol=nexaplay-sharing, version=1, appid, kind; ready/size/dialog-state/scroll-boundary/error/disposed serta host-state/help-request/dispose didokumentasikan. Scroll normal tidak mengirim boundary, mode host eksplisit, modal/zoom tidak dicegat, dan lifecycle membersihkan request/timer/listener.
+- Tetap database salinan `.private/dev/steam-sharing.stage1.sqlite3`; snapshot tahap 3 `.private/backups/stage3-20261201-024123` di proyek web. Legacy data, hash database asal, serta HTML/CSS/JS browser lama terjaga. Integritas/foreign key baik; GET halaman/aset/API salinan HTTP 200 tanpa provider.
+- Validasi: 223 tes Python (222 lulus, satu dilewati), Node syntax check, 23 pemeriksaan Chromium headless tanpa error JS, termasuk dua akses, hasil request terlambat, laporan, modal, gambar, responsive, dan bridge. Fixture memakai salinan privat sementara/provider tiruan; tidak ada OTP nyata atau pengiriman Telegram live. Packager diuji offline dengan dependency tiruan, tanpa upload.
+- **EXE NexaPlay belum berubah/berpindah ke route baru.** Tahap berikutnya 4: model/referensi kartu, route/whitelist/handler bridge v1, dan kepemilikan panel native yang konsisten. Jangan memasang adaptor DOM website biasa pada halaman desktop-v1. Klien lama masih bergantung pada DOM lama. VPS, feed GitHub, installer, dan rilis publik tetap ditunda.
+
+## Checkpoint 2026-12-01 — Tahap 2 API akun/kode web selesai lokal
+
+- Pengguna mengizinkan API/pemetaan tahap 2 pada database salinan yang sama, tanpa VPS. Acuan aktual: [LOCAL_STAGE2.md](<E:/MyProjectt/steam-sharing/LOCAL_STAGE2.md>).
+- GET `/api/app/v1/steam-sharing/{appid}` mengembalikan akses/akun/revisi/kemampuan kode dari snapshot lokal tanpa memanggil provider. POST `/api/app/v1/steam-sharing/{appid}/accesses/{access_id}/accounts/{account_id}/code` menerima hanya revision dan method; order/linked ID diselesaikan server.
+- Validasi hubungan game–akses–akun dan revisi dilakukan sebelum/sesudah refresh serta sebelum hasil dikembalikan. Client provider mendapat expected_account untuk pemeriksaan terakhir sebelum POST kode. Pemilihan namespace eksplisit; sumber lain tidak jatuh ke sesi default. Email native tetap `legacy_client_required`, belum dipindahkan ke IMAP server.
+- Error v1 bertipe, pending email tanpa kode palsu, pembatasan request per akun, dan no-store tersedia. Halaman/API legacy tetap tersedia. UI NexaPlay belum memakai kontrak baru; route HTML `/app/v1/...` juga belum dibuat.
+- Salinan: `E:\MyProjectt\steam-sharing\.private\dev\steam-sharing.stage1.sqlite3`. Snapshot tahap 2 di `.private/backups/stage2-20261201-021753` proyek web. Database asal hash-nya tetap sama; integritas/foreign key salinan baik; jumlah baris tetap. Suite: 215 tes, 214 lulus, satu dilewati. GET salinan HTTP 200 tanpa provider; tidak ada OTP nyata, klaim, laporan, atau deploy.
+- Titik lanjut: tahap 3 (halaman aplikasi dengan template/asset terpisah), lalu tahap 4 integrasi UI NexaPlay lokal. Kode native, katalog lokal NexaPlay, GitHub feed, dan VPS tidak berubah pada tahap 2.
+
+## Checkpoint 2026-12-01 — Tahap 1 backend web selesai pada database salinan lokal
+
+- Pengguna mengizinkan tahap 1 di `E:\MyProjectt\steam-sharing`, khusus backup, database salinan, penyimpanan multiakses, tes, dan dokumentasi. Tidak ada deploy VPS, perubahan feed, atau perubahan kode UI NexaPlay.
+- Acuan hasil: [LOCAL_STAGE1.md](<E:/MyProjectt/steam-sharing/LOCAL_STAGE1.md>). Database asal web `.private/steam-sharing.sqlite3` tetap sama (hash diperiksa); salinan termigrasi `.private/dev/steam-sharing.stage1.sqlite3`; backup dan uji restore berada di `.private/backups/stage1-20261201-020750` pada proyek web.
+- `sharing_db.py` menambahkan `accesses`, `game_accesses`, dan `access_accounts` dengan ID stabil/revisi akun. Impor/order refresh hanya menyinkronkan sumber default; akses sumber lain terpisah. Halaman/API legacy masih memakai `games`/`accounts` dan akses default eksplisit; UI belum menampilkan akses tambahan.
+- Salinan mempertahankan 1078 game, 1088 baris akun legacy, dan 2 laporan. Struktur baru berisi 189 akses, 1078 relasi/default, dan 192 akun akses karena order bersama dapat memberi beberapa game. Integritas, foreign key, idempotence, serta restore backup lulus. Full suite: 192 tes; 191 lulus, satu dilewati; tanpa OTP nyata.
+- Selanjutnya tahap 2 (API/pemetaan akun dan kode), bukan langsung route aplikasi atau deploy. `code_provider` baru metadata penyimpanan, belum adapter baru yang aktif. Gunakan `--db` salinan untuk eksperimen; launcher web lama masih menunjuk database asal dan constructor akan memigrasikannya jika dibuka dengan kode baru.
+- Catatan dokumentasi dahulu di bawah merupakan riwayat keputusan yang sudah dilanjutkan oleh pengguna. Database katalog lokal NexaPlay tetap master Builder dari checkpoint terpisah; migrasi akun web tidak mengubahnya.
+
+## Checkpoint 2026-12-01 — Rencana integrasi akun dan halaman web, dokumentasi saja
+
+- Pengguna memilih **dokumentasi dan urutan kerja dahulu**, bukan implementasi pada sesi ini. Fokus berikutnya tetap lokal; deploy VPS dan rilis publik ditunda.
+- Acuan utama berada di proyek web: [NEXAPLAY_INTEGRATION_PLAN.md](<E:/MyProjectt/steam-sharing/NEXAPLAY_INTEGRATION_PLAN.md>). README dan WEBSITE.md proyek web menautkan dokumen tersebut.
+- Panduan perawatan: [NEXAPLAY_COMPATIBILITY_GUIDE.md](<E:/MyProjectt/steam-sharing/NEXAPLAY_COMPATIBILITY_GUIDE.md>) memetakan file web yang dipakai bersama, usulan template/asset aplikasi terpisah, kontrak route/API/pesan/origin, dan kapan update EXE diperlukan. Perpindahan awal memerlukan update NexaPlay; route baru di server tidak otomatis memindahkan app. Klien lama tetap bergantung pada halaman/DOM lama sampai dimigrasikan.
+- Temuan aktual: backend web menyimpan satu game/satu order per App ID, dengan akun utama/launcher pada `(appid, slot)`. Kode web bergantung pada order dan akun terkait; kode native lama membaca email berdasarkan username. Username/password sama tidak cukup untuk menyamakan sumber kode.
+- Urutan yang direncanakan: (1) backend lokal dengan identitas akses/akun stabil dan migrasi additive, (2) API berversi serta pemetaan sumber kode, (3) halaman aplikasi dengan template/CSS terpisah, (4) integrasi NexaPlay lokal dan regresi, (5) rilis publik nanti. Tahap implementasi belum dimulai.
+- Contoh route `/app/v1/steam-sharing/{appid}` dan penanda sumber kode baru masih rancangan, belum tersedia/didukung parser. Jangan mengubah feed GitHub terlebih dahulu. Halaman aplikasi dan website dapat berbagi backend, tetapi isolasi tampilan memerlukan template/asset serta tes regresi; perubahan backend bersama tetap harus kompatibel.
+- Titik lanjut: tahap 1 pada salinan database privat lokal proyek web. Tidak ada perubahan kode, database, konfigurasi aktif, atau VPS dalam batch dokumentasi ini. Database katalog runtime NexaPlay tetap memakai master Builder yang disiapkan pada checkpoint di bawah.
+
+## Checkpoint 2026-12-01 — Local Steam Sharing catalog ready for UI work
+
+- User scope: local development only; public release, R2 manifests/patches, app version, and bundled seed are unchanged.
+- Closed NexaPlay before replacing runtime `C:\Users\ADMIN\AppData\Local\NexaPlay\Data\catalog.sqlite` with an SHA-256-verified copy of `E:\Program NexaPlay\NexaPlay Catalog Builder\output\catalog.sqlite` (catalog version 11, 163267 rows). Both sharing flags are populated: 207 Denuvo rows and 1932 third-party rows in the full master.
+- Original database and any existing SQLite sidecars were backed up under `C:\Users\ADMIN\AppData\Local\NexaPlay\Data\backups\before-builder-master-20261201-000331`. `catalog.consistent.sqlite` is a standalone SQLite backup; `backup-info.json` records file hashes and source. Backup and replacement passed SQLite quick_check.
+- Debug x64 build succeeded. Launched the executable under the repository's `bin\x64\Debug\...\win-x64` directory and verified Home, Steam Sharing Denuvo, and Steam Sharing 3rd-Party in the UI. The third-party tab displays Black Flag Resynced, A Way Out, Anno, Assassin's Creed, and Avatar. App left open on the third-party tab for UI development.
+- Important: runtime and Builder now both report catalog version 11, but the runtime contains the full Builder data; the earlier two-game schema-1 runtime was the backup. The public 1.0.6/1.0.7 migration and schema-2 patch distribution remain deferred.
+
+## Checkpoint 2026-11-15 — Steam Sharing 3rd-Party
+
+- Catalog Builder membaca metadata lokal dan menyimpan `has_denuvo` serta `requires_third_party` secara terpisah. Patch schema 2 membawa hasil backfill melalui manifest yang sama.
+- Steam Sharing memakai satu tab per kartu dengan prioritas 3rd-Party, Denuvo, lalu Akun. Detail tetap menunjukkan badge dan peringatan sesuai status Denuvo, termasuk untuk kartu 3rd-Party. Daftar membaca SQLite secara batch. Field `catalog` di `nexaplay_override.json` dapat mengoreksi kedua status.
+- Build aplikasi yang mendukung schema 2 diperlukan sebelum patch diunggah. Cara koreksi, fallback katalog lama, dan rute tab didokumentasikan di [STEAM_SHARING.md](STEAM_SHARING.md).
+- Detail native di tab Denuvo menempatkan Kendala Game, Informasi Akun, Steam Guard, video, dan Panduan Teks terbuka di kiri. WebView kanan menampilkan Cara Main dengan gambar dan mengirim daftar topik bantuan ke kartu native. Klik topik membuka popup asli website dalam dialog NexaPlay. WebView untuk popup dibuat saat dibuka. Gulir memakai halaman native dan perubahan tinggi isi dibatasi per frame. App ID asal dipakai jika endpoint `/instructions` menyediakan panduan. Jika panduan kosong atau tidak dapat dimuat, pakai panduan umum Denuvo dari App ID `2161700`. Tampilan akun native memakai sumber dan command NexaPlay yang sama.
 
 ## 1. Prompt Siap Pakai Untuk AI Baru
 
@@ -101,9 +351,38 @@ Yang sudah diarahkan:
 - Price di Game Detail harus dari runtime catalog/source metadata repo, terutama `price_normalized`, bukan dari API detail Steam.
 - Sticky action/status bar bawah sudah mulai diterapkan agar action penting tetap terlihat saat scroll.
 - Terminologi UI terbaru untuk area bypass:
-  - `Steam Sharing` diganti menjadi `Akun Steam` (display only).
-  - Label di card dan detail menggunakan `AKUN STEAM`.
-  - Tag/data backend tetap `steam-sharing` (source field asli tidak diubah).
+  - Area `Steam Sharing` memiliki tab `Steam Sharing Denuvo` (sebelumnya Bypass) dan `Steam Sharing Akun` (update 2026-11-03).
+  - Badge `AKUN STEAM` di card dan detail dihapus. Pengelompokan terbaru memakai status proteksi, bukan badge/category lama.
+  - Prioritas klasifikasi terbaru: `steam_games.json.protection` boolean eksplisit > status akhir SQLite yang sama dengan Games (`COALESCE(runtime_override.protection, games.protection)`) > game tidak ditemukan masuk Akun. Pembacaan batch lokal; tanpa download detail semua game. Menggantikan implementasi awal yang membaca nilai dasar saja.
+  - Kategori backend `SteamAccount`/`SteamSharing` tetap utuh untuk jenis halaman dan tutorial. Kategori tersebut tidak lagi menentukan kelompok Denuvo/Akun.
+  - Route sidebar `steam-sharing` membuka Bypass; `steam-sharing-akun` membuka Akun. Filter pencarian/tier dan pemeriksaan Premium tetap berlaku pada kedua tab.
+  - Warning `Perhatian: Proteksi Denuvo` hanya muncul di detail entri Steam yang teridentifikasi Denuvo, satu kali per kunjungan detail; daftar/tab tidak menampilkan warning. Tombol `Saya Mengerti`.
+  - Detail sumber, format JSON, dan pemisahan jenis halaman ada di `STEAM_SHARING.md`.
+  - Update 2026-11-04 final: sumber GitHub `steam_games/appid_steam_sharing.json` masuk DynamicFeedRefreshService sebagai feed tersendiri (ETag, startup background, Settings force refresh, cache last-known-good). File prototype `steam_web_appids.json` tidak lagi menjadi sumber runtime aktif; seed hanya fallback cache kosong. Feed website tidak memicu auto-protection lama.
+  - Hanya Steam Sharing Akun dipaginasi (10 baris × 3–6 kolom) dan diacak per hari lokal dengan seed stabil seperti Games. Denuvo tetap alfabetis, Denuvo/3rd Party tanpa pager. Entri hanya App ID di belakang game bernama. Pager tanpa teks halaman.
+  - Indeks website hanya App ID/judul/tier/proteksi akhir; poster Akun dihidrasi per halaman. SQLite/sort awal di worker, search App ID/judul global dengan debounce/cancellation, Grid virtualized dengan bounded image decode dan recycle cleanup.
+  - `UsesSteamSharingWebsite` mengalihkan bagian di bawah divider ke `SteamSharingWebPanel`; hero/metadata tetap native. Browser kini viewport-sized dengan scroll Chromium asli, komunikasi hanya saat batas header; DOM-height resize loop dihapus. Basic authentication otomatis exact origin. Detail dan batas adaptor DOM: `STEAM_SHARING.md`.
+
+Checkpoint 2026-11-04 — sinkronisasi dan kinerja Steam Sharing:
+
+- GitHub availability feed live berisi 1078 ID; startup mengunduh cache 9120 bytes dan
+  menyimpan ETag. Settings `Load Games` diuji langsung dan selesai tanpa kegagalan feed.
+- Scope final pengguna: pagination + daily shuffle hanya Akun; Denuvo/3rd Party
+  tanpa pagination, Denuvo alfabetis. App-ID-only selalu terakhir. UI pager sama
+  dengan Games, tanpa teks halaman. Indeks SQLite sempit tanpa poster/genre/details.
+- Native smoke: 1080 entri Steam setelah merge legacy, 211 Denuvo + 869 Akun;
+  Akun 60 kartu/halaman pada 6 kolom, 15 halaman. Next, search 2651280 dari halaman 2,
+  detail non-Denuvo tanpa warning, dan Back mempertahankan tab/search sudah diuji.
+- Fixed viewport WebView menampilkan help/login/guide tanpa hero website. Scroll
+  Chromium turun/naik, perpindahan header, modal panduan dan salin berhasil. Runtime
+  sample ready 953ms pada viewport 828 logical px; ini bukan benchmark semua device.
+  Semua proses browser milik NexaPlay berhenti setelah Back. Tidak ada OTP/report POST.
+- CSP website menolak injected style tag tanpa nonce: gunakan CSSOM element.style,
+  jangan mengembalikan style tag biasa. Browser tidak lagi setinggi dokumen/panduan.
+- Debug x64, full SelfCheck dan Node embed checks lulus. Node checks memastikan
+  scroll normal tidak mengirim pesan host, boundary dibatch per frame, dialog/zoom
+  tidak dicegat, dan pesan dibatasi origin/App ID. Pengujian FPS pada perangkat fisik
+  low-end belum dilakukan; jangan menjanjikan bebas frame drop pada semua perangkat.
 
 Update UI Game Detail 2026-05-19:
 
@@ -756,6 +1035,51 @@ Tanggal: 11 September 2026
   build ulang Debug x64 dan Release x64 berhasil. Paket publish/installer
   dan versi rilis belum diubah oleh revisi footer ini.
 - Detail: `ADD_GAME_PAYLOAD.md`. Tidak ada game yang dipasang ke Steam pengguna.
+
+### 2026-11-03 — Steam Sharing Bypass dan Akun
+
+- Steam Sharing kini memiliki tepat dua tab: Bypass (route sidebar lama `steam-sharing`) dan Akun (`steam-sharing-akun`). `SteamSharingCategories` memetakan kategori asli tanpa mengubah feed atau alur detail.
+- Snapshot lokal: 17 entri Bypass dan satu Akun, Resident Evil Requiem. Entri yang dulunya berbadge `AKUN STEAM` masuk Akun; badge tersebut di kartu/detail dihapus.
+- Filter pencarian/tier tetap diterapkan sesudah pembagian kategori. Premium gate mencakup kedua tab. Klik kartu membawa entri yang dipilih agar akun dengan App ID sama tidak tertukar.
+- Validasi: MSBuild Debug x64 sukses; self-check `--steam-sharing-only` lulus untuk format array/wrapper, pembagian, duplikasi App ID, tier, aktivasi offline, dan data detail. Smoke pada executable lokal berhasil: tab Bypass menampilkan 17 kartu, tab Akun satu kartu tanpa badge lama. Graph diperbarui dengan `graphify update .` (AST-only).
+
+### 2026-11-03 — Nama Denuvo dan popup aktivasi
+
+- Revisi nama tab Bypass menjadi `Steam Sharing Denuvo`; route dan pemetaan data tetap sama.
+- Popup muncul pertama kali membuka tab Denuvo pada setiap sesi aplikasi, dengan penjelasan proteksi, kuota bersama 5 aktivasi per akun per hari, serta saran mencoba akun lain atau besok. Acknowledgement melalui `Saya Mengerti`; dibuka ulang setelah aplikasi direstart.
+- Popup menunggu page Loaded/XamlRoot, dibatasi untuk page aktif, dan memiliki guard sebelum await agar event navigasi/Loaded/klik tidak menampilkan dialog ganda.
+- Validasi: Debug x64 build dan self-check Steam Sharing lulus; smoke popup pada build lokal dan dismissal melalui Enter berhasil.
+
+### 2026-11-03 — Klasifikasi berdasarkan proteksi dan warning di detail
+
+- Menggantikan pembagian berdasarkan badge lama: Denuvo ditentukan oleh boolean `protection` eksplisit di feed, lalu cached NexaPlay override, lalu proteksi asli SQLite. Unknown/non-Denuvo masuk Akun. Field lama `category` tetap mengontrol halaman/panduan/tutorial.
+- Repository menyediakan batch App ID -> base protection yang melewati overlay inferred feed-membership agar semua anggota Steam feed tidak otomatis dianggap Denuvo. Klasifikasi berada di data service, tanpa akses detail/network dari ViewModel.
+- Warning dipindah seluruhnya dari daftar ke detail, satu kali per kunjungan detail Denuvo. Loaded/navigation guard mencegah dialog ganda; tidak menunggu fetch metadata detail.
+- Cache update membedakan username/category/title agar akun dengan App ID sama tidak tertimpa ketika cover dihidrasi. Home dan listing mempertahankan nilai proteksi saat menyalin entri.
+- Debug x64 build dan seluruh self-check lulus, termasuk fixture prioritas JSON/override/SQLite, unknown, runtime overlay, bentuk halaman asli, duplikasi akun, refresh, dan cancellation. Rincian: `STEAM_SHARING.md`.
+
+### 2026-11-03 — Koreksi validasi agar sama dengan Games
+
+- Atas permintaan pengguna, klasifikasi tanpa field JSON eksplisit kini memakai status akhir Games, termasuk `catalog_runtime_overrides.protection`, melalui `GetEffectiveProtectionByAppIdsAsync`. Tidak lagi membaca nilai dasar `games.protection` secara terpisah.
+- Crimson Desert: base 0 + runtime override 1 menghasilkan status akhir Denuvo. Field `category`/jenis halaman akun dan warning khusus detail tetap dipertahankan.
+- Data service tidak lagi menerapkan cached NexaPlay override secara terpisah karena nilai final SQLite sudah memuatnya. Field JSON `protection` eksplisit tetap didukung sebagai prioritas pertama.
+- Regression check membandingkan klasifikasi setiap entri tanpa field eksplisit dengan `GetByAppIdAsync` yang dipakai Games, termasuk base-false/runtime-true, unknown, explicit false, akun duplikat, refresh, dan cancellation. Build Debug x64 dan seluruh self-check lulus.
+- Smoke build lokal: halaman daftar menampilkan 18 entri Denuvo termasuk Crimson Desert dan tidak menampilkan warning. Dengan snapshot/status Games saat ini, tab Akun kosong karena seluruh 18 entri memiliki status akhir Denuvo.
+
+### 2026-11-04 — Sumber website Steam Sharing
+
+- Sumber App ID website terpisah, seed `data/steam_web_appids.json` berisi 3751950 dan 2651280. Seed disalin sekali ke file runtime bernama sama di LocalAppData/runtime_catalog_sources; add/remove dibaca ulang saat masuk menu Steam Sharing. `[]` menonaktifkan website source. Remote feed permanen menyusul.
+- `ISteamSharingWebsiteSource` + `SteamSharingWebsiteSource` menghidrasi listing dari SQLite lokal tanpa full-detail/network; ID website tidak ikut overlay auto-Denuvo lama. Entry website menggantikan legacy card dengan App ID sama, dan flag source dipertahankan saat clone/enrichment.
+- `SteamSharingWebPanel` membuka halaman website langsung sesudah divider native. Header/footer website disembunyikan, JavaScript/API bisnis website tetap asli. HTTP Basic default otomatis hanya untuk exact HTTPS origin; kredensial tidak ada di URL, JS, entri akun, atau log.
+- WebView lazy/shared environment; async init, batas waktu+retry, verifikasi source pesan, batas tinggi, resize observer, native wheel/PageUp/PageDown scroll, posisi modal/toast mengikuti viewport. Navigasi keluar membatalkan load detail dan menutup WebView serta timer/event.
+- Native hero/metadata diperkaya paralel dengan panel; tutorial/akun native lama tetap khusus legacy. Kedua contoh lulus: Black Flag di Denuvo dengan warning detail; Spider-Man 2 di Akun tanpa warning. Panel Spider-Man terukur ready 1235 ms pada uji lokal, tanpa login prompt.
+- Smoke: header website hilang, panel mulai dari bantuan/Cara Main, scroll dan modal bantuan bekerja, salin username berhasil, seluruh proses WebView panel berhenti saat kembali ke daftar. Build Debug x64 dan seluruh self-check lulus; sumber add/remove, dedup, unknown, isolasi protection, route dan exact-origin diuji. Skrip JS lolos `node --check`.
+- Kontrak file aktif, cara edit, fallback legacy, dan ketergantungan selector website: `STEAM_SHARING.md`. Klaim bebas freeze di semua perangkat belum dibuat; pengujian dilakukan pada mesin ini.
+
+### 2026-11-04 — Sumber overlay proteksi SQLite
+
+- Overlay proteksi katalog memakai keanggotaan App ID di `fix_games.json` dan `new_fix_games.json`, dengan prioritas tertinggi pada boolean `catalog.protection` dari `nexaplay_override.json`.
+- `steam_games.json` dipakai untuk daftar Steam Sharing dan boolean `protection` eksplisit per entri. Refresh overlay pertama mengganti data lama di SQLite, termasuk jika hasilnya kosong.
 
 ## 10. Update Log Ringkas
 

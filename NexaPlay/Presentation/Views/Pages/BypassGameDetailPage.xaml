@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Page
     x:Class="NexaPlay.Presentation.Views.Pages.BypassGameDetailPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -6,6 +6,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:local="using:NexaPlay.Presentation.Views.Pages"
+    xmlns:controls="using:NexaPlay.Presentation.Views.Controls"
     mc:Ignorable="d"
     Background="{ThemeResource NexaSurfaceBrush}">
 
@@ -130,6 +131,7 @@
         </Grid>
 
         <ScrollViewer
+            x:Name="DetailScrollViewer"
             Visibility="{x:Bind local:BypassGameDetailPage.InverseBoolToVis(ViewModel.IsDetailLoading), Mode=OneWay}"
             VerticalScrollBarVisibility="Auto">
 
@@ -145,18 +147,9 @@
                         Stretch="UniformToFill"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
-                        Opacity="0"
-                        ImageOpened="HeroImage_ImageOpened"
-                        ImageFailed="HeroImage_ImageFailed">
-                        <Image.Source>
-                            <BitmapImage
-                                UriSource="{x:Bind local:BypassGameDetailPage.SafeUri(ViewModel.HeroBackgroundUrl), Mode=OneWay}"
-                                DecodePixelWidth="3840"
-                                DecodePixelHeight="1240" />
-                        </Image.Source>
-                    </Image>
+                        Opacity="0" />
 
-                    <Grid x:Name="HeroSkeletonOverlay" IsHitTestVisible="False" Background="#22000000">
+                    <Grid x:Name="HeroSkeletonOverlay" IsHitTestVisible="False" Background="#22000000" Visibility="Collapsed">
                         <Border Background="#22FFFFFF" />
                         <Border x:Name="HeroShimmerSweep" Width="560" HorizontalAlignment="Left">
                             <Border.RenderTransform>
@@ -298,6 +291,17 @@
                             </Grid>
 
                             <Border
+                                Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.ShowDenuvoBadge), Mode=OneWay}"
+                                Background="#16000000"
+                                BorderBrush="#70FFFFFF"
+                                BorderThickness="1"
+                                CornerRadius="5"
+                                Padding="12,6">
+                                <TextBlock Text="DENUVO" FontSize="11" FontWeight="Bold"
+                                           Foreground="{ThemeResource NexaTextPrimaryBrush}" />
+                            </Border>
+
+                            <Border
                                 Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.ShowAktivasiOfflineBadge), Mode=OneWay}"
                                 Background="#0F766E"
                                 BorderBrush="#5EEAD4"
@@ -313,27 +317,11 @@
                                 </StackPanel>
                             </Border>
 
-                            <Border
-                                Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.ShowSteamSharingBadge), Mode=OneWay}"
-                                Background="#0F766E"
-                                BorderBrush="#5EEAD4"
-                                BorderThickness="1"
-                                CornerRadius="4"
-                                Padding="8,4">
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <TextBlock
-                                        Text="AKUN STEAM"
-                                        FontSize="10"
-                                        FontWeight="Bold"
-                                        Foreground="#FFFFFF" />
-                                </StackPanel>
-                            </Border>
-
                         </StackPanel>
 
                         <StackPanel Grid.Column="1" Spacing="5">
                             <TextBlock Text="APP ID" Foreground="{ThemeResource NexaTextMutedBrush}" CharacterSpacing="80" FontSize="10" FontWeight="SemiBold" />
-                            <TextBlock Text="{x:Bind ViewModel.Game.AppId, Mode=OneWay}" Foreground="{ThemeResource NexaTextPrimaryBrush}" FontSize="14.5" FontWeight="SemiBold" TextWrapping="WrapWholeWords" />
+                            <TextBlock Text="{x:Bind ViewModel.DisplayAppId, Mode=OneWay}" Foreground="{ThemeResource NexaTextPrimaryBrush}" FontSize="14.5" FontWeight="SemiBold" TextWrapping="WrapWholeWords" />
                         </StackPanel>
 
                         <StackPanel Grid.Column="2" Spacing="5">
@@ -371,6 +359,15 @@
                         Background="#18FFFFFF" />
 
                     <!-- 3rd Party Games Section -->
+                    <controls:SteamSharingWebPanel
+                        x:Name="WebsitePanel"
+                        NativeAccount="{x:Bind ViewModel.NativeAccountForPanel, Mode=OneWay}"
+                        AppAccess="{x:Bind ViewModel.WebsiteAppAccess, Mode=OneWay}"
+                        Grid.Row="2"
+                        Margin="0,24,0,0"
+                        AppId="{x:Bind ViewModel.WebsiteAppId, Mode=OneWay}"
+                        Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.ShowFullWebsitePanel), Mode=OneWay}" />
+
                     <StackPanel
                         Grid.Column="0"
                         Grid.Row="2"
@@ -684,29 +681,123 @@
                     </StackPanel>
 
                     <!-- STEAM SHARING SECTION -->
-                        <StackPanel Grid.Row="2" Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.ShowSteamSection), Mode=OneWay}" Spacing="24" Margin="0,24,0,0">
-                            <Grid ColumnSpacing="28">
+                        <StackPanel Grid.Row="2" Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.ShowSteamDetailLayout), Mode=OneWay}" Spacing="24" Margin="0,24,0,0">
+                            <Grid x:Name="SteamSharingContentGrid" ColumnSpacing="28" SizeChanged="SteamSharingContentGrid_SizeChanged">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="3*" /> <!-- Account & Video -->
                                     <ColumnDefinition Width="4*" /> <!-- Instructions -->
                                 </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
 
                                 <!-- LEFT: Account Info & Video -->
-                                <StackPanel Grid.Column="0" Spacing="24">
-                                    <StackPanel Spacing="16">
-                                        <TextBlock Text="Informasi Akun" Foreground="{ThemeResource NexaTextPrimaryBrush}" FontSize="20" FontWeight="SemiBold" CharacterSpacing="-10" />
+                                <StackPanel x:Name="SteamSharingAccountColumn" Grid.Column="0" Spacing="24">
+                                    <Border x:Name="DenuvoHelpCard" Background="#131313" BorderBrush="#2E2E2E" BorderThickness="1"
+                                            CornerRadius="9" Padding="14,13" Visibility="Collapsed">
+                                        <StackPanel Spacing="8">
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid ColumnSpacing="7" VerticalAlignment="Center">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Viewbox Width="17" Height="17" IsHitTestVisible="False">
+                                                        <Canvas Width="24" Height="24">
+                                                            <Ellipse Width="18" Height="18" Canvas.Left="3" Canvas.Top="3" Stroke="#BDBDBD" StrokeThickness="1.6" />
+                                                            <Ellipse Width="8" Height="8" Canvas.Left="8" Canvas.Top="8" Stroke="#BDBDBD" StrokeThickness="1.6" />
+                                                            <Path Data="M5.6,5.6 L9.2,9.2 M14.8,14.8 L18.4,18.4 M5.6,18.4 L9.2,14.8 M14.8,9.2 L18.4,5.6"
+                                                                  Stroke="#BDBDBD" StrokeThickness="1.6" />
+                                                        </Canvas>
+                                                    </Viewbox>
+                                                    <TextBlock Grid.Column="1" Text="Ada kendala? Cek ini dulu" Foreground="#B6B6B6" FontSize="12" FontWeight="SemiBold"
+                                                               TextWrapping="Wrap" VerticalAlignment="Center" />
+                                                </Grid>
+                                                <Button Grid.Column="1" Click="DenuvoHelp_Click" AutomationProperties.Name="Semua panduan" Background="Transparent" Foreground="#E1E1E1"
+                                                        BorderThickness="0" CornerRadius="5" Padding="5,6" MinHeight="32">
+                                                    <StackPanel Orientation="Horizontal" Spacing="5">
+                                                        <TextBlock Text="Semua panduan" FontSize="11" FontWeight="SemiBold" />
+                                                        <Viewbox Width="13" Height="13" IsHitTestVisible="False">
+                                                            <Canvas Width="24" Height="24">
+                                                                <Path Data="M4,12 H20 M14,6 L20,12 L14,18" Stroke="#E1E1E1" StrokeThickness="1.6"
+                                                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                                            </Canvas>
+                                                        </Viewbox>
+                                                    </StackPanel>
+                                                </Button>
+                                            </Grid>
+                                            <ItemsRepeater x:Name="DenuvoHelpItems">
+                                                <ItemsRepeater.Layout>
+                                                    <UniformGridLayout MinItemWidth="145" MinItemHeight="44" MinColumnSpacing="5" MinRowSpacing="5"
+                                                                       MaximumRowsOrColumns="2" ItemsStretch="Fill" />
+                                                </ItemsRepeater.Layout>
+                                                <ItemsRepeater.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Button Click="DenuvoHelp_Click" Tag="{Binding Slug}" ToolTipService.ToolTip="{Binding Title}"
+                                                                AutomationProperties.Name="{Binding Title}" HorizontalAlignment="Stretch"
+                                                                HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center"
+                                                                Background="Transparent" Foreground="#BEBEBE"
+                                                                BorderBrush="#333333" CornerRadius="6" Padding="8" MinHeight="44">
+                                                            <Grid ColumnSpacing="6">
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                    <ColumnDefinition Width="*" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <Viewbox Width="13" Height="16" VerticalAlignment="Top" Margin="0,1,0,0" IsHitTestVisible="False">
+                                                                    <Canvas Width="24" Height="24">
+                                                                        <Path Data="M14,2 H5 A2,2 0 0 0 3,4 V20 A2,2 0 0 0 5,22 H19 A2,2 0 0 0 21,20 V9 Z M14,2 V9 H21 M7,13 H17 M7,17 H14"
+                                                                              Stroke="#A8A8A8" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
+                                                                    </Canvas>
+                                                                </Viewbox>
+                                                                <TextBlock Grid.Column="1" Text="{Binding Title}" FontSize="11" FontWeight="Medium" TextWrapping="Wrap"
+                                                                           VerticalAlignment="Center" />
+                                                            </Grid>
+                                                        </Button>
+                                                    </DataTemplate>
+                                                </ItemsRepeater.ItemTemplate>
+                                            </ItemsRepeater>
+                                        </StackPanel>
+                                    </Border>
+                                    <controls:SteamSharingWebPanel x:Name="DenuvoWebsiteAccount"
+                                                                  NativeAccount="{x:Bind ViewModel.NativeAccountForPanel, Mode=OneWay}"
+                                                                  AppAccess="{x:Bind ViewModel.WebsiteAppAccess, Mode=OneWay}"
+                                                                  ShowAccountOnly="True"
+                                                                  AppId="{x:Bind ViewModel.WebsiteAppId, Mode=OneWay}"
+                                                                  Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.ShowWebsiteAccountPanel), Mode=OneWay}" />
+                                    <StackPanel Spacing="16"
+                                                Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.ShowLegacySteamSection), Mode=OneWay}">
+                                        <TextBlock Text="Informasi Akun" Foreground="{ThemeResource NexaTextPrimaryBrush}" FontSize="20" FontWeight="SemiBold" CharacterSpacing="-10"
+                                                   Visibility="{x:Bind local:BypassGameDetailPage.InverseBoolToVis(ViewModel.UseDenuvoLayout), Mode=OneWay}" />
                                         
-                                        <Border Background="#141414" BorderBrush="#2E2E2E" BorderThickness="1" CornerRadius="12" Padding="18">
-                                            <StackPanel Spacing="16">
+                                        <Border x:Name="SteamSharingAccountCard" Background="#141414" BorderBrush="#2E2E2E" BorderThickness="1" CornerRadius="12" Padding="18">
+                                            <StackPanel x:Name="SteamSharingAccountDetails" Spacing="16">
+                                                <StackPanel Spacing="6" Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.UseDenuvoLayout), Mode=OneWay}">
+                                                    <StackPanel Orientation="Horizontal" Spacing="7" Margin="0,0,0,7">
+                                                        <FontIcon Glyph="&#xE192;" FontSize="14" Foreground="#E0E0E0" />
+                                                        <TextBlock Text="Informasi Akun" Foreground="#E0E0E0" FontSize="13" FontWeight="SemiBold" />
+                                                    </StackPanel>
+                                                    <TextBlock Text="Mohon Dibaca Sampai Tuntas" Foreground="#FFFFFF" FontWeight="SemiBold" TextWrapping="WrapWholeWords" />
+                                                    <TextBlock Foreground="#C8C8C8" FontSize="13" TextWrapping="WrapWholeWords">
+                                                        <Run Text="Catatan: " FontWeight="SemiBold" />
+                                                        <Run Text="Ikuti video tutorial atau Panduan Teks di bawah. Lihat Cara Main di samping dan Kendala Game di atas jika perlu bantuan." />
+                                                    </TextBlock>
+                                                    <Border Height="1" Background="#28FFFFFF" Margin="0,6,0,0" />
+                                                </StackPanel>
+                                                <Border x:Name="SteamSharingUsernameField" CornerRadius="8">
                                                 <StackPanel Spacing="6">
-                                                    <TextBlock Text="Username" Foreground="#C8C8C8" FontSize="13" />
+                                                    <TextBlock x:Name="SteamSharingUsernameLabel" Text="Username" Foreground="#C8C8C8" FontSize="13" />
                                                     <Grid ColumnSpacing="8">
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="*" />
                                                             <ColumnDefinition Width="Auto" />
                                                         </Grid.ColumnDefinitions>
-                                                        <TextBox Grid.Column="0" Text="{x:Bind ViewModel.SteamUsername, Mode=OneWay}" IsReadOnly="True" Background="#0A0A0A" BorderBrush="#33FFFFFF" Foreground="#FFFFFF" />
-                                                        <Button Grid.Column="1" Command="{x:Bind ViewModel.CopySteamUsernameCommand}" Click="CopyButton_Click" Content="Copy" Background="#FFFFFF" Foreground="#000000" BorderBrush="#33FFFFFF">
+                                                        <TextBox x:Name="SteamSharingUsernameValue" Grid.Column="0" Text="{x:Bind ViewModel.SteamUsername, Mode=OneWay}" IsReadOnly="True" Background="#0A0A0A" BorderBrush="#33FFFFFF" Foreground="#FFFFFF" AutomationProperties.Name="Username" />
+                                                        <Button x:Name="SteamSharingCopyUsername" Grid.Column="1" Command="{x:Bind ViewModel.CopySteamUsernameCommand}" Click="CopyButton_Click" Content="Copy" Background="#FFFFFF" Foreground="#000000" BorderBrush="#33FFFFFF" AutomationProperties.Name="Salin username" ToolTipService.ToolTip="Salin username">
                                                             <Button.Resources>
                                                                 <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#E5E5E5" />
                                                                 <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#CCCCCC" />
@@ -716,16 +807,26 @@
                                                         </Button>
                                                     </Grid>
                                                 </StackPanel>
+                                                </Border>
 
+                                                <Border x:Name="SteamSharingPasswordField" CornerRadius="8">
                                                 <StackPanel Spacing="6">
-                                                    <TextBlock Text="Password" Foreground="#C8C8C8" FontSize="13" />
+                                                    <TextBlock x:Name="SteamSharingPasswordLabel" Text="Password" Foreground="#C8C8C8" FontSize="13" />
                                                     <Grid ColumnSpacing="8">
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="*" />
                                                             <ColumnDefinition Width="Auto" />
+                                                            <ColumnDefinition Width="Auto" />
                                                         </Grid.ColumnDefinitions>
-                                                        <TextBox Grid.Column="0" Text="{x:Bind ViewModel.SteamPassword, Mode=OneWay}" IsReadOnly="True" Background="#0A0A0A" BorderBrush="#33FFFFFF" Foreground="#FFFFFF" />
-                                                        <Button Grid.Column="1" Command="{x:Bind ViewModel.CopySteamPasswordCommand}" Click="CopyButton_Click" Content="Copy" Background="#FFFFFF" Foreground="#000000" BorderBrush="#33FFFFFF">
+                                                        <TextBox x:Name="SteamSharingPasswordValue" Grid.Column="0" Text="{x:Bind ViewModel.DisplaySteamSharingPassword, Mode=OneWay}" IsReadOnly="True" Background="#0A0A0A" BorderBrush="#33FFFFFF" Foreground="#FFFFFF" AutomationProperties.Name="Password" />
+                                                        <Button Grid.Column="1" Command="{x:Bind ViewModel.ToggleSteamSharingPasswordCommand}"
+                                                                Background="Transparent" BorderThickness="0" Foreground="#E0E0E0" Padding="6" MinWidth="32"
+                                                                AutomationProperties.Name="{x:Bind ViewModel.SteamSharingPasswordToggleLabel, Mode=OneWay}"
+                                                                ToolTipService.ToolTip="{x:Bind ViewModel.SteamSharingPasswordToggleLabel, Mode=OneWay}"
+                                                                Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.UseDenuvoLayout), Mode=OneWay}">
+                                                            <FontIcon Glyph="&#xE890;" FontSize="16" />
+                                                        </Button>
+                                                        <Button x:Name="SteamSharingCopyPassword" Grid.Column="2" Command="{x:Bind ViewModel.CopySteamPasswordCommand}" Click="CopyButton_Click" Content="Copy" Background="#FFFFFF" Foreground="#000000" BorderBrush="#33FFFFFF" AutomationProperties.Name="Salin password" ToolTipService.ToolTip="Salin password">
                                                             <Button.Resources>
                                                                 <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#E5E5E5" />
                                                                 <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#CCCCCC" />
@@ -735,13 +836,28 @@
                                                         </Button>
                                                     </Grid>
                                                 </StackPanel>
+                                                </Border>
 
                                                 <!-- Dapatkan Kode Section -->
-                                                <StackPanel Spacing="16" Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.ShowDapatkanKode), Mode=OneWay}">
-                                                    <Border Height="1" Background="#28FFFFFF" />
-                                                    
-                                                    <!-- Title and Button side-by-side -->
-                                                    <Grid ColumnSpacing="16">
+                                                <StackPanel x:Name="SteamSharingCodeSection" Spacing="16" Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.ShowDapatkanKode), Mode=OneWay}">
+                                                    <Border Height="1" Background="#28FFFFFF" Visibility="{x:Bind local:BypassGameDetailPage.InverseBoolToVis(ViewModel.UseDenuvoLayout), Mode=OneWay}" />
+
+                                                    <StackPanel Spacing="16" Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.UseDenuvoLayout), Mode=OneWay}">
+                                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                                            <FontIcon Glyph="&#xEA18;" FontSize="16" Foreground="#E0E0E0" />
+                                                            <TextBlock Text="Kode Steam Guard" FontSize="14" FontWeight="SemiBold" Foreground="#E0E0E0" />
+                                                        </StackPanel>
+                                                        <Border Width="82" Height="82" CornerRadius="41" Background="#1F1F1F" BorderBrush="#343434"
+                                                                BorderThickness="1" HorizontalAlignment="Center" Margin="0,14,0,2">
+                                                            <FontIcon Glyph="&#xEA18;" FontSize="30" Foreground="#E0E0E0" />
+                                                        </Border>
+                                                        <TextBlock Text="Butuh kode Steam Guard?" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="WrapWholeWords" />
+                                                        <TextBlock Text="Saat Steam meminta kode verifikasi, gunakan tombol di bawah."
+                                                                   MaxWidth="330" LineHeight="21" Foreground="#A0A0A0" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="WrapWholeWords" />
+                                                    </StackPanel>
+
+                                                    <Grid x:Name="SteamSharingLegacyCodeRow" ColumnSpacing="16"
+                                                          Visibility="{x:Bind local:BypassGameDetailPage.InverseBoolToVis(ViewModel.UseDenuvoLayout), Mode=OneWay}">
                                                         <Grid.ColumnDefinitions>
                                                             <ColumnDefinition Width="*" />
                                                             <ColumnDefinition Width="Auto" />
@@ -752,7 +868,7 @@
                                                             <TextBlock Text="Jika diminta kode verifikasi 2FA saat login, klik tombol di samping ini untuk mendapatkannya." Foreground="#C8C8C8" FontSize="13" TextWrapping="WrapWholeWords" />
                                                         </StackPanel>
                                                         
-                                                        <Button Grid.Column="1" Command="{x:Bind ViewModel.GetSteamGuardCodeCommand}" Content="Dapatkan Kode" Background="#FFFFFF" Foreground="#000000" BorderBrush="#33FFFFFF" VerticalAlignment="Bottom">
+                                                        <Button x:Name="SteamSharingGenerateCodeButton" Grid.Column="1" Command="{x:Bind ViewModel.GetSteamGuardCodeCommand}" Content="Dapatkan Kode" Background="#FFFFFF" Foreground="#000000" BorderBrush="#33FFFFFF" VerticalAlignment="Bottom">
                                                             <Button.Resources>
                                                                 <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#E5E5E5" />
                                                                 <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#CCCCCC" />
@@ -761,9 +877,11 @@
                                                             </Button.Resources>
                                                         </Button>
                                                     </Grid>
+                                                    <ContentPresenter x:Name="SteamSharingCodeAction" HorizontalAlignment="Center"
+                                                                      Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.UseDenuvoLayout), Mode=OneWay}" />
                                                 
                                                     <StackPanel Orientation="Horizontal" Spacing="8" Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.IsLoadingKode), Mode=OneWay}">
-                                                        <ProgressRing IsActive="True" Width="16" Height="16" Foreground="#FFFFFF" />
+                                                        <ProgressRing IsActive="{x:Bind ViewModel.IsLoadingKode, Mode=OneWay}" Width="20" Height="20" Foreground="#FFFFFF" />
                                                         <TextBlock Text="Sedang Mendapatkan Kode Steam..." Foreground="#C8C8C8" FontSize="12" VerticalAlignment="Center" />
                                                     </StackPanel>
                                                 
@@ -791,24 +909,59 @@
                                                 </StackPanel>
 
                                                 <!-- Divider for Laporkan Akun -->
-                                                <Border Height="1" Background="#28FFFFFF" />
-                                                
-                                                <TextBlock Text="Jika akun tidak berhasil login, Laporkan akun dengan tombol dibawah ini !!" Foreground="#FFFFFF" FontWeight="Bold" FontSize="13" TextWrapping="WrapWholeWords" />
-                                                
-                                                <Button Command="{x:Bind ViewModel.ReportAccountCommand}" HorizontalAlignment="Stretch" Background="#141414" BorderBrush="#33FFFFFF" Foreground="#FFFFFF">
-                                                    <StackPanel Orientation="Horizontal" Spacing="8">
-                                                        <ProgressRing Width="16" Height="16" IsActive="True" Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.IsReportingAccount), Mode=OneWay}" />
-                                                        <TextBlock Text="Laporkan Akun" />
-                                                    </StackPanel>
-                                                </Button>
+                                                <Border x:Name="SteamSharingReportDivider" Height="1" Background="#28FFFFFF" />
+                                                <Grid ColumnSpacing="13">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto" />
+                                                        <RowDefinition Height="Auto" />
+                                                    </Grid.RowDefinitions>
+                                                    <TextBlock x:Name="SteamSharingReportHint" Grid.ColumnSpan="2" VerticalAlignment="Center" Text="Jika akun tidak bisa digunakan, laporkan akun ini." Foreground="#C8C8C8" FontSize="13" TextWrapping="WrapWholeWords" />
+                                                    <Button x:Name="SteamSharingReportButton" Grid.Row="1" Grid.ColumnSpan="2" Margin="0,8,0,0"
+                                                            Command="{x:Bind ViewModel.ReportAccountCommand}" HorizontalAlignment="Stretch" Background="#1E1E1E" BorderBrush="#2E2E2E" Foreground="#FAFAFA">
+                                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                                            <ProgressRing Width="16" Height="16" IsActive="True" Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.IsReportingAccount), Mode=OneWay}" />
+                                                            <FontIcon Glyph="&#xE7C1;" FontSize="13"
+                                                                      Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.UseDenuvoLayout), Mode=OneWay}" />
+                                                            <TextBlock x:Name="SteamSharingReportText" Text="Laporkan Akun" />
+                                                        </StackPanel>
+                                                    </Button>
+                                                </Grid>
                                             </StackPanel>
                                         </Border>
+                                        <Border x:Name="SteamSharingCodeCard" Background="#131313" BorderBrush="#2E2E2E" BorderThickness="1"
+                                                CornerRadius="9" Padding="17" Visibility="Collapsed" />
                                     </StackPanel>
                                     
                                     <!-- Video Embed -->
-                                    <StackPanel Spacing="16">
-                                        <TextBlock Text="{x:Bind ViewModel.TutorialVideoTitle, Mode=OneWay}" Foreground="{ThemeResource NexaTextPrimaryBrush}" FontSize="20" FontWeight="SemiBold" CharacterSpacing="-10" />
-                                        <Border CornerRadius="12" BorderBrush="#2E2E2E" BorderThickness="1" Background="#141414" Height="240">
+                                    <Border x:Name="SteamSharingTutorialVideoCard" CornerRadius="9" BorderBrush="#2E2E2E">
+                                        <StackPanel Spacing="12">
+                                        <Border x:Name="DenuvoVideoHeaderBorder" BorderBrush="#2E2E2E">
+                                        <Grid ColumnSpacing="8">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <FontIcon x:Name="SteamSharingTutorialVideoIcon" Glyph="&#xE714;" FontSize="17" Foreground="#BDBDBD" Visibility="Collapsed" />
+                                        <TextBlock x:Name="SteamSharingTutorialVideoTitle" Grid.Column="1"
+                                                   Foreground="#E0E0E0" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                        <Button x:Name="DenuvoTextGuideButton" Grid.Column="2" Click="DenuvoTextGuide_Click"
+                                                Visibility="Collapsed" Background="Transparent" Foreground="#E0E0E0"
+                                                BorderBrush="#393939" BorderThickness="1" CornerRadius="6" Padding="10,7" MinHeight="36"
+                                                AutomationProperties.Name="Buka Panduan Teks" ToolTipService.ToolTip="Buka Panduan Teks">
+                                            <StackPanel Orientation="Horizontal" Spacing="7">
+                                                <Viewbox Width="17" Height="17"><Canvas Width="24" Height="24"><Path
+                                                    Data="M12 5v16 M2 3c4-1 7 0 10 2 3-2 6-3 10-2v16c-4-1-7 0-10 2-3-2-6-3-10-2Z"
+                                                    Stroke="#BDBDBD" StrokeThickness="1.6" StrokeLineJoin="Round" /></Canvas></Viewbox>
+                                                <TextBlock Text="Panduan Teks" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </Button>
+                                        </Grid>
+                                        </Border>
+                                        <TextBlock x:Name="DenuvoVideoHint" Text="Mulai dari video ini untuk bermain di akun sendiri dengan bantuan akun sharing."
+                                                   Foreground="#B5B5B5" FontSize="12" TextWrapping="Wrap" Visibility="Collapsed" />
+                                        <Border x:Name="SteamSharingTutorialPreview" CornerRadius="9" BorderBrush="#2E2E2E" BorderThickness="1"
+                                                Background="#141414" Height="240">
                                             <Grid x:Name="TutorialVideoContainer">
                                                 <Grid x:Name="TutorialThumbnailOverlay" Background="Black" Tapped="TutorialThumbnail_Tapped" CornerRadius="11">
                                                 <Image Source="{x:Bind ViewModel.TutorialVideoThumbnailUrl, Mode=OneWay}" Stretch="UniformToFill" Opacity="0.75" />
@@ -818,15 +971,43 @@
                                             </Grid>
                                         </Grid>
                                     </Border>
+                                        </StackPanel>
+                                    </Border>
                                 </StackPanel>
-                            </StackPanel>
 
-                            <!-- RIGHT: Instructions -->
-                                <StackPanel Grid.Column="1" Spacing="16">
+                                <StackPanel x:Name="SteamSharingDirectPlayGuide" Grid.Column="1" Spacing="14" Visibility="Collapsed">
+                                    <StackPanel x:Name="DenuvoTutorialVideoHost" />
+                                    <Expander x:Name="DenuvoDirectPlayExpander" IsExpanded="False" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                              Expanding="DenuvoDirectPlay_Expanding" Collapsed="DenuvoDirectPlay_Collapsed"
+                                              Background="#131313" BorderBrush="#2E2E2E" BorderThickness="1" CornerRadius="9">
+                                        <Expander.Header><StackPanel Orientation="Horizontal" Spacing="8">
+                                            <Viewbox Width="17" Height="17"><Canvas Width="24" Height="24"><Path
+                                                Data="M12 5v16 M2 3c4-1 7 0 10 2 3-2 6-3 10-2v16c-4-1-7 0-10 2-3-2-6-3-10-2Z"
+                                                Stroke="#BDBDBD" StrokeThickness="1.6" StrokeLineJoin="Round" /></Canvas></Viewbox>
+                                            <TextBlock Text="Cara Main Di Akun Sharing Langsung" Foreground="#E0E0E0" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                        </StackPanel></Expander.Header>
+                                    <StackPanel Spacing="10">
+                                    <Border Height="1" Background="#2E2E2E" Margin="0,0,0,4" />
+                                    <TextBlock Text="Alternatif: ikuti langkah ini bila ingin bermain langsung di akun sharing."
+                                               Foreground="#B5B5B5" FontSize="12" TextWrapping="Wrap" />
+                                    <TextBlock Text="Panduan umum Steam Sharing Denuvo"
+                                               Foreground="{ThemeResource NexaTextSecondaryBrush}" FontSize="12" TextWrapping="WrapWholeWords"
+                                               Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.IsSteamSharingGuideFallback), Mode=OneWay}" />
+                                    <controls:SteamSharingWebPanel x:Name="DenuvoPlayGuide"
+                                                                  AppAccess="{x:Bind ViewModel.PlayGuideAppAccess, Mode=OneWay}"
+                                                                  ShowGuideOnly="True"
+                                                                  Visibility="Collapsed"
+                                                                  AppId="{x:Bind ViewModel.SteamSharingGuideAppId, Mode=OneWay}" />
+                                    </StackPanel>
+                                    </Expander>
+                                </StackPanel>
+
+                                <StackPanel x:Name="SteamSharingTutorialColumn" Grid.Column="1" Spacing="16">
                                     <TextBlock Text="Instruksi Penggunaan" Foreground="{ThemeResource NexaTextPrimaryBrush}" FontSize="20" FontWeight="SemiBold" CharacterSpacing="-10" />
                                     
-                                    <Border Background="#141414" BorderBrush="#2E2E2E" BorderThickness="1" CornerRadius="12" Padding="20">
+                                    <Border x:Name="SteamSharingUsageCard" Background="#141414" BorderBrush="#2E2E2E" BorderThickness="1" CornerRadius="12" Padding="20">
                                         <StackPanel Spacing="16">
+                                            <StackPanel Spacing="16" Visibility="{x:Bind local:BypassGameDetailPage.InverseBoolToVis(ViewModel.UseDenuvoLayout), Mode=OneWay}">
                                             <StackPanel Orientation="Horizontal" Spacing="8">
                                                 <FontIcon Glyph="&#xE7BA;" FontFamily="Segoe Fluent Icons" Foreground="#FFFFFF" FontSize="16" />
                                                 <TextBlock Text="Mohon Dibaca Sampai Tuntas Demi Kenyamanan Bersama" Foreground="#FFFFFF" FontSize="14.5" FontWeight="Bold" />
@@ -836,32 +1017,33 @@
                                             
                                             <Grid>
                                                 <!-- Steam Sharing Note (Actually Non-Sharing / Family Sharing) -->
-                                                <TextBlock Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" Visibility="{x:Bind local:BypassGameDetailPage.InverseBoolToVis(ViewModel.ShowSteamSharingBadge), Mode=OneWay}">
+                                                <TextBlock Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" Visibility="{x:Bind local:BypassGameDetailPage.InverseBoolToVis(ViewModel.UseSharingAccountTutorial), Mode=OneWay}">
                                                     <Run Text="Catatan:" FontWeight="Bold" Foreground="#FFFFFF" />
                                                     <Run Text=" Game bisa dimainkan di akun pribadi kalian masing-masing. Gunakan akun ini sebagai akun pancingan seperti di video tutorial." />
                                                 </TextBlock>
                                                 
                                                 <!-- Steam Account Note (Actually Steam Sharing) -->
-                                                <TextBlock Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.ShowSteamSharingBadge), Mode=OneWay}">
+                                                <TextBlock Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.UseSharingAccountTutorial), Mode=OneWay}">
                                                     <Run Text="Catatan:" FontWeight="Bold" Foreground="#FFFFFF" />
                                                     <Run Text=" Karena ini akun sharing, game hanya bisa dijalankan dari akun ini dan tidak dapat dimainkan dari akun pribadi Anda." />
                                                 </TextBlock>
                                             </Grid>
                                             
                                             <Border Height="1" Background="#28FFFFFF" Margin="0,-4,0,4" />
+                                            </StackPanel>
 
                                             <!-- STEAM SHARING INSTRUCTIONS (Original 1-12 now for Inverse SteamSharing) -->
-                                            <StackPanel Spacing="12" Visibility="{x:Bind local:BypassGameDetailPage.InverseBoolToVis(ViewModel.ShowSteamSharingBadge), Mode=OneWay}">
-                                                <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="1" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Login ke akun Steam tersebut menggunakan username dan password yang sudah di-copy." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid>
-                                                <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="2" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Jangan lupa centang Remember Me." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid>
-                                                <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="3" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Cek apakah ada game yang sesuai di library akun tersebut." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid>
-                                                <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="4" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Jika ada game, logout dan kembali ke akun pribadi kalian." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid>
-                                                <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="5" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Add game tersebut ke library akun pribadi kalian terlebih dahulu." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid>
-                                                <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="6" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Download game seperti biasa di akun pribadi kalian." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid>
-                                                <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="7" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Setelah download selesai, login kembali ke akun Steam tersebut." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid>
-                                                <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="8" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Jalankan game dari akun tersebut." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid>
-                                                <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="9" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Biarkan game berjalan sampai masuk ke menu utama game." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid>
-                                                <Grid ColumnSpacing="12">
+                                            <StackPanel Spacing="12" Visibility="{x:Bind local:BypassGameDetailPage.InverseBoolToVis(ViewModel.UseSharingAccountTutorial), Mode=OneWay}">
+                                                <Border BorderBrush="#2E2E2E" BorderThickness="0,0,0,1" Padding="0,10,0,14"><Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="1" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Login ke akun Steam tersebut menggunakan username dan password yang sudah di-copy." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid></Border>
+                                                <Border BorderBrush="#2E2E2E" BorderThickness="0,0,0,1" Padding="0,10,0,14"><Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="2" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Jangan lupa centang Remember Me." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid></Border>
+                                                <Border BorderBrush="#2E2E2E" BorderThickness="0,0,0,1" Padding="0,10,0,14"><Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="3" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Cek apakah ada game yang sesuai di library akun tersebut." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid></Border>
+                                                <Border BorderBrush="#2E2E2E" BorderThickness="0,0,0,1" Padding="0,10,0,14"><Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="4" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Jika ada game, logout dan kembali ke akun pribadi kalian." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid></Border>
+                                                <Border BorderBrush="#2E2E2E" BorderThickness="0,0,0,1" Padding="0,10,0,14"><Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="5" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Add game tersebut ke library akun pribadi kalian terlebih dahulu." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid></Border>
+                                                <Border BorderBrush="#2E2E2E" BorderThickness="0,0,0,1" Padding="0,10,0,14"><Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="6" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Download game seperti biasa di akun pribadi kalian." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid></Border>
+                                                <Border BorderBrush="#2E2E2E" BorderThickness="0,0,0,1" Padding="0,10,0,14"><Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="7" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Setelah download selesai, login kembali ke akun Steam tersebut." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid></Border>
+                                                <Border BorderBrush="#2E2E2E" BorderThickness="0,0,0,1" Padding="0,10,0,14"><Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="8" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Jalankan game dari akun tersebut." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid></Border>
+                                                <Border BorderBrush="#2E2E2E" BorderThickness="0,0,0,1" Padding="0,10,0,14"><Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="9" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Biarkan game berjalan sampai masuk ke menu utama game." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid></Border>
+                                                <Border BorderBrush="#2E2E2E" BorderThickness="0,0,0,1" Padding="0,10,0,14"><Grid ColumnSpacing="12">
                                                     <Grid.ColumnDefinitions>
                                                         <ColumnDefinition Width="Auto"/>
                                                         <ColumnDefinition Width="*"/>
@@ -880,14 +1062,14 @@
                                                             <Run Text="." />
                                                         </Paragraph>
                                                     </RichTextBlock>
-                                                </Grid>
-                                                <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="11" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Logout dari akun tersebut dan kembali ke akun pribadi kalian." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid>
-                                                <Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="12" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Mainkan game dari akun pribadi kalian seperti biasa." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid>
+                                                </Grid></Border>
+                                                <Border BorderBrush="#2E2E2E" BorderThickness="0,0,0,1" Padding="0,10,0,14"><Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="11" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Logout dari akun tersebut dan kembali ke akun pribadi kalian." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid></Border>
+                                                <Border BorderBrush="#2E2E2E" BorderThickness="0,0,0,1" Padding="0,10,0,14"><Grid ColumnSpacing="12"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="12" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Grid.Column="1" Text="Mainkan game dari akun pribadi kalian seperti biasa." Foreground="#FFFFFF" FontSize="13.5" TextWrapping="WrapWholeWords" VerticalAlignment="Center" /></Grid></Border>
                                             </StackPanel>
                                             
                                             <!-- STEAM ACCOUNT (NON-SHARING) INSTRUCTIONS (Original 1-6 now for SteamSharing) -->
-                                            <StackPanel Spacing="16" Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.ShowSteamSharingBadge), Mode=OneWay}">
-                                                <Grid ColumnSpacing="12">
+                                            <StackPanel Spacing="16" Visibility="{x:Bind local:BypassGameDetailPage.BoolToVis(ViewModel.UseSharingAccountTutorial), Mode=OneWay}">
+                                                <Border BorderBrush="#2E2E2E" BorderThickness="0,0,0,1" Padding="0,10,0,14"><Grid ColumnSpacing="12">
                                                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                                                     <Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="1" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
                                                     <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
@@ -901,8 +1083,8 @@
                                                             <Run Text="Jika diminta kode verifikasi, gunakan tombol Dapatkan Kode." />
                                                         </TextBlock>
                                                     </StackPanel>
-                                                </Grid>
-                                                <Grid ColumnSpacing="12">
+                                                </Grid></Border>
+                                                <Border BorderBrush="#2E2E2E" BorderThickness="0,0,0,1" Padding="0,10,0,14"><Grid ColumnSpacing="12">
                                                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                                                     <Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="2" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
                                                     <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
@@ -913,8 +1095,8 @@
                                                             <Run Text="Bisa diinstall langsung dari akun ini, atau dari akun yang sudah Anda tambahkan gamenya melalui tools yang tersedia." />
                                                         </TextBlock>
                                                     </StackPanel>
-                                                </Grid>
-                                                <Grid ColumnSpacing="12">
+                                                </Grid></Border>
+                                                <Border BorderBrush="#2E2E2E" BorderThickness="0,0,0,1" Padding="0,10,0,14"><Grid ColumnSpacing="12">
                                                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                                                     <Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="3" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
                                                     <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
@@ -925,8 +1107,8 @@
                                                             <Run Text="Tunggu sampai muncul logo Game tersebut." />
                                                         </TextBlock>
                                                     </StackPanel>
-                                                </Grid>
-                                                <Grid ColumnSpacing="12">
+                                                </Grid></Border>
+                                                <Border BorderBrush="#2E2E2E" BorderThickness="0,0,0,1" Padding="0,10,0,14"><Grid ColumnSpacing="12">
                                                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                                                     <Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="4" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
                                                     <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
@@ -945,10 +1127,10 @@
                                                             </Paragraph>
                                                         </RichTextBlock>
                                                     </StackPanel>
-                                                </Grid>
+                                                </Grid></Border>
                                                 
                                                 <Border Background="#1A1A1A" BorderBrush="#4DFFFFFF" BorderThickness="3,1,1,1" CornerRadius="4" Padding="14">
-                                                    <Grid ColumnSpacing="12">
+                                                    <Border BorderBrush="#2E2E2E" BorderThickness="0,0,0,1" Padding="0,10,0,14"><Grid ColumnSpacing="12">
                                                         <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                                                         <Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="4" VerticalAlignment="Top"><TextBlock Text="5" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
                                                         <StackPanel Grid.Column="1" Spacing="10" VerticalAlignment="Top">
@@ -974,21 +1156,22 @@
                                                                 </Grid>
                                                             </StackPanel>
                                                         </StackPanel>
-                                                    </Grid>
+                                                    </Grid></Border>
                                                 </Border>
                                                 
-                                                <Grid ColumnSpacing="12">
+                                                <Border BorderBrush="#2E2E2E" BorderThickness="0,0,0,1" Padding="0,10,0,14"><Grid ColumnSpacing="12">
                                                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                                                     <Border Background="#FFFFFF" Width="24" Height="24" CornerRadius="12" VerticalAlignment="Top"><TextBlock Text="6" Foreground="#000000" FontWeight="Bold" FontSize="12.5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
                                                     <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
                                                         <TextBlock Text="Mainkan Game" Foreground="#FFFFFF" FontWeight="Bold" FontSize="13.5" TextWrapping="WrapWholeWords" />
                                                         <TextBlock Text="Jalankan kembali game dari akun tersebut." Foreground="#C8C8C8" FontSize="13.5" TextWrapping="WrapWholeWords" />
                                                     </StackPanel>
-                                                </Grid>
+                                                </Grid></Border>
                                             </StackPanel>
                                         </StackPanel>
                                     </Border>
                                 </StackPanel>
+
                             </Grid>
                         </StackPanel>
 
@@ -1081,7 +1264,7 @@
                 <TextBlock x:Name="HeroTitleText"
                     Grid.Column="2"
                     Margin="2,0,0,0"
-                    Text="{x:Bind ViewModel.Game.Name, Mode=OneWay}"
+                    Text="{x:Bind ViewModel.DisplayTitle, Mode=OneWay}"
                     Foreground="{ThemeResource NexaTextPrimaryBrush}"
                     FontWeight="SemiBold"
                     FontSize="19"
@@ -1089,6 +1272,39 @@
                     TextTrimming="CharacterEllipsis" />
             </Grid>
         </Border>
+
+        <Grid x:Name="DenuvoHelpOverlay" Background="#AA000000" Visibility="Collapsed"
+              TabFocusNavigation="Cycle" KeyDown="DenuvoHelpOverlay_KeyDown"
+              Tapped="DenuvoHelpOverlay_Tapped" SizeChanged="DenuvoHelpOverlay_SizeChanged" />
+
+        <Grid x:Name="DenuvoTextGuideOverlay" Background="#AA000000" Visibility="Collapsed"
+              TabFocusNavigation="Cycle" KeyDown="DenuvoTextGuide_KeyDown" Tapped="DenuvoTextGuideOverlay_Tapped"
+              SizeChanged="DenuvoTextGuideOverlay_SizeChanged">
+            <Border x:Name="DenuvoTextGuideSurface" Width="720" MaxHeight="720" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Background="#131313" BorderBrush="#393939" BorderThickness="1" CornerRadius="12"
+                    AutomationProperties.Name="Panduan Teks">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <Border BorderBrush="#2E2E2E" BorderThickness="0,0,0,1" Padding="18,12">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Viewbox Width="17" Height="17"><Canvas Width="24" Height="24"><Path
+                                    Data="M12 5v16 M2 3c4-1 7 0 10 2 3-2 6-3 10-2v16c-4-1-7 0-10 2-3-2-6-3-10-2Z"
+                                    Stroke="#BDBDBD" StrokeThickness="1.6" StrokeLineJoin="Round" /></Canvas></Viewbox>
+                                <TextBlock Text="Panduan Teks" Foreground="#E0E0E0" FontSize="13" FontWeight="SemiBold" />
+                            </StackPanel>
+                            <Button x:Name="DenuvoTextGuideCloseButton" Grid.Column="1" Content="Tutup" Click="DenuvoTextGuideClose_Click"
+                                    Background="#1C1C1C" Foreground="#E0E0E0" BorderBrush="#393939" CornerRadius="6" MinHeight="36" Padding="14,7" />
+                        </Grid>
+                    </Border>
+                    <ScrollViewer x:Name="DenuvoTextGuideScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled" Padding="22,6,22,18" MaxHeight="650">
+                        <StackPanel x:Name="SteamSharingTextGuide" />
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
 
         <Grid x:Name="TutorialVideoOverlayRoot"
               Visibility="Collapsed"
@@ -1117,6 +1333,7 @@
                         VerticalAlignment="Top"
                         Margin="0,44,42,0"
                         Click="TutorialVideoOverlayCloseBtn_Click"
+                        AutomationProperties.Name="Tutup video tutorial"
                         Background="#1F1F1F"
                         BorderBrush="#4AFFFFFF"
                         BorderThickness="1"

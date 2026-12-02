@@ -10,6 +10,8 @@ namespace NexaPlay.Infrastructure.Services;
 public sealed class BypassGamesDataService : IBypassGamesDataService
 {
     private readonly IAppLogService _log;
+    private readonly ICatalogRepository _catalog;
+    private readonly ISteamSharingWebsiteSource? _websiteSource;
     private readonly string _cacheFile;
     private readonly string _newCacheFile;
     private readonly string _steamGamesFile;
@@ -18,10 +20,17 @@ public sealed class BypassGamesDataService : IBypassGamesDataService
     private IReadOnlyList<FixEntry>? _steamCached;
     private readonly SemaphoreSlim _lock = new(1, 1);
 
-    public BypassGamesDataService(IAppLogService log)
+    public BypassGamesDataService(IAppLogService log, ICatalogRepository catalog, ISteamSharingWebsiteSource websiteSource)
+        : this(log, catalog, Path.Combine(AppConstants.AppDataPath, "runtime_catalog_sources"), websiteSource)
+    {
+    }
+
+    public BypassGamesDataService(IAppLogService log, ICatalogRepository catalog, string sourceDirectory, ISteamSharingWebsiteSource? websiteSource = null)
     {
         _log = log;
-        var dir = Path.Combine(AppConstants.AppDataPath, "runtime_catalog_sources");
+        _catalog = catalog;
+        _websiteSource = websiteSource;
+        var dir = sourceDirectory;
         Directory.CreateDirectory(dir);
         _cacheFile = Path.Combine(dir, AppConstants.BypassGamesCacheFileName);
         _newCacheFile = Path.Combine(dir, AppConstants.NewFixGamesCacheFileName);
@@ -50,8 +59,49 @@ public sealed class BypassGamesDataService : IBypassGamesDataService
     public async Task<IReadOnlyList<FixEntry>> GetSteamGamesAsync(CancellationToken ct = default)
     {
         await EnsureSteamLoadedAsync(ct);
-        return _steamCached!;
+        var website = _websiteSource is null ? Array.Empty<FixEntry>() : await _websiteSource.GetGamesAsync(ct);
+        var entries = _steamCached!.Concat(website).ToList();
+        var appIds = entries.Where(entry => !entry.UsesSteamSharingWebsite && entry.AppId > 0)
+            .Select(entry => entry.AppId).Distinct().ToArray();
+        IReadOnlyDictionary<int, CatalogListingIndexEntry> flags = new Dictionary<int, CatalogListingIndexEntry>();
+        if (appIds.Length > 0)
+        {
+            try
+            {
+                flags = await _catalog.GetListingIndexByAppIdsAsync(appIds, ct);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                _log.Log("FixData", $"Steam protection catalog unavailable; unknown entries use Akun: {ex.Message}");
+            }
+        }
+
+        ct.ThrowIfCancellationRequested();
+        var resolved = entries.Select(entry =>
+        {
+            if (entry.UsesSteamSharingWebsite) return entry;
+            flags.TryGetValue(entry.AppId, out var game);
+            return CopyWithSharingFlags(entry, entry.ProtectionOverride ?? game?.HasDenuvo ?? false,
+                game?.RequiresThirdParty ?? false);
+        }).ToList();
+        foreach(var group in resolved.GroupBy(e=>e.AppId))
+        {
+            var number=0;var count=group.Count();
+            foreach(var card in group) card.AccountLabel=count>1?$"Akun {++number}":string.Empty;
+        }
+        return resolved;
     }
+
+    private static FixEntry CopyWithSharingFlags(FixEntry entry, bool hasDenuvo, bool requiresThirdParty) => new()
+    {
+        AppId = entry.AppId, Title = entry.Title, Publisher = entry.Publisher, Category = entry.Category,
+        PosterUrl = entry.PosterUrl, Username = entry.Username, Password = entry.Password,
+        IsPremium = entry.IsPremium, HasDenuvo = hasDenuvo, ProtectionOverride = entry.ProtectionOverride,
+        RequiresThirdParty = requiresThirdParty,
+        UsesSteamSharingWebsite = entry.UsesSteamSharingWebsite,
+        AktivasiOffline = entry.AktivasiOffline, DapatkanKode = entry.DapatkanKode,
+        ExeHint = entry.ExeHint, LaunchOption = entry.LaunchOption, UseShortcut = entry.UseShortcut, Files = entry.Files
+    };
 
     public async Task RefreshAsync(CancellationToken ct = default)
     {
@@ -79,7 +129,8 @@ public sealed class BypassGamesDataService : IBypassGamesDataService
         if (_steamCached is not null)
         {
             var list = _steamCached.ToList();
-            var idx = list.FindIndex(f => f.AppId == updatedEntry.AppId && (updatedEntry.AppId != 0 || f.Title == updatedEntry.Title));
+            var idx = list.FindIndex(f => f.AppId == updatedEntry.AppId && f.Category == updatedEntry.Category &&
+                f.Username == updatedEntry.Username && f.Title == updatedEntry.Title);
             if (idx >= 0)
             {
                 list[idx] = updatedEntry;
@@ -211,6 +262,7 @@ public sealed class BypassGamesDataService : IBypassGamesDataService
                         }
                     }
 
+                    var protection = ReadProtection(g);
                     var category = catStr.ToLowerInvariant() switch
                     {
                         "ubisoft"       => GameCategory.Ubisoft,
@@ -226,6 +278,7 @@ public sealed class BypassGamesDataService : IBypassGamesDataService
                     list.Add(new FixEntry
                     {
                         AppId = appId, Title = title, Publisher = pub, Category = category,
+                        HasDenuvo = protection == true, ProtectionOverride = protection,
                         PosterUrl = poster, Username = username, Password = password, IsPremium = premium,
                         AktivasiOffline = offline, ExeHint = exeHint, LaunchOption = launchOption, UseShortcut = shortcut, Files = files
                     });
@@ -278,6 +331,7 @@ public sealed class BypassGamesDataService : IBypassGamesDataService
                     var dk       = g.TryGetProperty("dapatkan_kode", out var dkProp) && dkProp.GetBoolean();
 
                     var catStr   = g.TryGetProperty("category", out var catProp) ? catProp.GetString() ?? "" : "";
+                    var protection = ReadProtection(g);
                     var category = catStr.ToLowerInvariant() switch
                     {
                         "steam-sharing" => GameCategory.SteamSharing,
@@ -288,7 +342,8 @@ public sealed class BypassGamesDataService : IBypassGamesDataService
                     {
                         AppId = appId, Title = title, Publisher = pub, Category = category,
                         PosterUrl = poster, Username = username, Password = password, IsPremium = premium,
-                        AktivasiOffline = offline, DapatkanKode = dk, Files = Array.Empty<FixFile>()
+                        AktivasiOffline = offline, DapatkanKode = dk, Files = Array.Empty<FixFile>(),
+                        HasDenuvo = protection == true, ProtectionOverride = protection
                     });
                 }
                 catch { /* skip malformed entries */ }
@@ -302,4 +357,7 @@ public sealed class BypassGamesDataService : IBypassGamesDataService
         }
         catch { return Array.Empty<FixEntry>(); }
     }
+    private static bool? ReadProtection(JsonElement game) =>
+        game.TryGetProperty("protection", out var value) && value.ValueKind is JsonValueKind.True or JsonValueKind.False
+            ? value.GetBoolean() : null;
 }

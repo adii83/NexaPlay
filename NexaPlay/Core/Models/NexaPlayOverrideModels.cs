@@ -17,6 +17,8 @@ public sealed class NexaPlayCatalogOverride
     public int? PriceNormalized { get; init; }
     public string? PriceDisplay { get; init; }
     public bool? Protection { get; init; }
+    public bool? HasDenuvo { get; init; }
+    public bool? RequiresThirdParty { get; init; }
     public string? Header { get; init; }
     public string? Icon { get; init; }
     public string? LibraryCapsule { get; init; }

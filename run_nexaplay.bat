@@ -11,6 +11,11 @@ set "APP_DATA_DIR=%LOCALAPPDATA%\NexaPlay"
 set "CRASH_LOG=%APP_DATA_DIR%\crash.txt"
 set "CRASH_CONTEXT=%ROOT_DIR%nexaplay_crash_context.log"
 set "APP_LOG=%APP_DATA_DIR%\nexaplay.log"
+:: Launcher utama selalu membuka mode VPS, terlepas dari environment fixture/legacy sebelumnya.
+set "NEXAPLAY_SHARING_LOCAL_CONFIG="
+set "NEXAPLAY_SHARING_VPS_V1=1"
+set "NEXAPLAY_LICENSE_PROFILE="
+set "NEXAPLAY_STANDARD_KEY_FILE="
 
 echo.
 echo ==================================================
@@ -31,10 +36,14 @@ if not exist "%PROJECT_FILE%" (
 )
 
 :: --- Kill NexaPlay yang sedang jalan ---
-taskkill /IM NexaPlay.exe /F >nul 2>&1
+powershell.exe -NoProfile -Command "Get-Process NexaPlay -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $env:EXE_PATH } | Stop-Process -Force" >nul 2>&1
 timeout /t 1 /nobreak >nul 2>&1
 
 :: --- Build ---
+if exist "E:\MyProjectt\steam-sharing\sharing-site\desktop-v1\account-ui.js" (
+    powershell.exe -NoProfile -File "%ROOT_DIR%tools\Sync-SteamSharingAssets.ps1"
+    if errorlevel 1 exit /b 1
+)
 echo [BUILD] Memulai build...
 echo.
 "%MSBUILD%" "%PROJECT_FILE%" /restore /p:Configuration=Debug /p:Platform=x64 /v:minimal
@@ -58,6 +67,7 @@ if not exist "%EXE_PATH%" (
 
 :: --- Run dan tunggu sampai exit ---
 echo [RUN]   Launching NexaPlay...
+echo [RUN]   Steam Sharing: halaman aplikasi v1 VPS.
 echo.
 start /wait "" "%EXE_PATH%"
 set "EXIT_CODE=%ERRORLEVEL%"

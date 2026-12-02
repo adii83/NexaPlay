@@ -5,7 +5,8 @@ public enum DynamicFeedKind
     Popular,
     NewFix,
     FixGames,
-    SteamGames
+    SteamGames,
+    SteamSharingWebsite
 }
 
 [Flags]
@@ -15,7 +16,8 @@ public enum DynamicFeedChanges
     Popular = 1,
     NewFix = 2,
     FixGames = 4,
-    SteamGames = 8
+    SteamGames = 8,
+    SteamSharingWebsite = 16
 }
 
 public sealed record DynamicFeedRefreshResult(

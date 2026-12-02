@@ -3,7 +3,6 @@ using CommunityToolkit.Mvvm.Input;
 using NexaPlay.Contracts.Services;
 using NexaPlay.Core.Enums;
 using NexaPlay.Core.Models;
-using System.Collections.ObjectModel;
 using System.Threading;
 using System.Threading.Tasks;
 using NexaPlay.Core.Helpers;
@@ -18,17 +17,35 @@ public sealed partial class BypassGamesViewModel : ObservableObject
     private readonly ISteamService _steam;
     private readonly IMetadataService _metadata;
     private readonly IAppLogService _log;
+    private readonly TimeProvider _timeProvider;
+    private int _daySeed;
 
     // ── Catalog state ────────────────────────────────────────────
-    [ObservableProperty] public partial ObservableCollection<FixEntry> DisplayGames { get; set; }
+    [ObservableProperty] public partial IReadOnlyList<FixEntry> DisplayGames { get; set; }
     [ObservableProperty] public partial bool IsLoading { get; set; }
     [ObservableProperty] public partial bool IsEmpty { get; set; }
     [ObservableProperty] public partial string SearchQuery { get; set; }
+    [ObservableProperty] public partial int CurrentPage { get; set; } = 1;
+    [ObservableProperty] public partial int TotalPages { get; set; } = 1;
+    [ObservableProperty] public partial int TotalCount { get; set; }
+    [ObservableProperty] public partial string CurrentPageLabel { get; set; } = "Halaman 1";
+    public bool ShowPager => ActiveCategory == SteamSharingCategories.AccountId && TotalPages > 1;
+    public bool CanGoPrevious => !IsLoading && CurrentPage > 1;
+    public bool CanGoNext => !IsLoading && CurrentPage < TotalPages;
+    public int PageSlot1 => TotalPages <= 3 ? 1 : Math.Clamp(CurrentPage - 1, 1, TotalPages - 2);
+    public int PageSlot2 => TotalPages <= 3 ? Math.Min(2, TotalPages) : PageSlot1 + 1;
+    public int PageSlot3 => TotalPages <= 3 ? Math.Min(3, TotalPages) : PageSlot1 + 2;
+    public bool IsPage1Selected => CurrentPage == PageSlot1;
+    public bool IsPage2Selected => CurrentPage == PageSlot2;
+    public bool IsPage3Selected => CurrentPage == PageSlot3;
+    public bool ShowPage1 => TotalPages >= 1;
+    public bool ShowPage2 => TotalPages >= 2;
+    public bool ShowPage3 => TotalPages >= 3;
 
     // ── Filter state ──────────────────────────────────────────────
     [ObservableProperty] public partial bool FilterStandard { get; set; }
     [ObservableProperty] public partial bool FilterPremium { get; set; }
-    [ObservableProperty] public partial string ActiveCategory { get; set; }  // "all","ubisoft","ea","rockstar","playstation","other","steam-sharing"
+    [ObservableProperty] public partial string ActiveCategory { get; set; }  // Third-party category or SteamSharingCategories tab ID.
 
     // ── AV scan ───────────────────────────────────────────────────
     [ObservableProperty] public partial IReadOnlyList<AntivirusInfo> AntivirusList { get; set; }
@@ -43,20 +60,26 @@ public sealed partial class BypassGamesViewModel : ObservableObject
     [ObservableProperty] public partial BypassStatus CurrentBypassStatus { get; set; }
 
     // ── Raw data ──────────────────────────────────────────────────
-    private List<FixEntry> _allFixes = new();
-    private List<FixEntry> _steamGames = new();
+    private BypassListingIndex? _index;
     private CancellationTokenSource? _fixCts;
+    private CancellationTokenSource? _listingCts;
+    private CancellationTokenSource? _searchCts;
+    private CancellationTokenSource? _pageCts;
+    private bool _needsPageReload;
+    private bool _loaded;
+    private int _loadVersion;
     private int _gridColumns = 5;
 
     // ── Category labels (untuk UI) ────────────────────────────────
-    public static readonly string[] CategoryIds  = { "all", "ubisoft", "ea", "rockstar", "playstation", "other", "steam-sharing" };
-    public static readonly string[] CategoryLabels = { "Semua", "Ubisoft", "EA", "Rockstar", "PlayStation", "Other", "Akun Steam" };
+    public static readonly string[] CategoryIds = { "all", "ubisoft", "ea", "rockstar", "playstation", "other",
+        SteamSharingCategories.BypassId, SteamSharingCategories.ThirdPartyId, SteamSharingCategories.AccountId };
+    public static readonly string[] CategoryLabels = { "Semua", "Ubisoft", "EA", "Rockstar", "PlayStation", "Other", "Steam Sharing Denuvo", "Steam Sharing Reguler" };
 
     public BypassGamesViewModel(
         IBypassGamesDataService fixData, IOnlineFixService onlineFix,
         IWindowsDefenderService defender, ISteamService steam,
         IMetadataService metadata,
-        IAppLogService log)
+        IAppLogService log, TimeProvider timeProvider)
     {
         _fixData          = fixData;
         _onlineFix        = onlineFix;
@@ -64,8 +87,9 @@ public sealed partial class BypassGamesViewModel : ObservableObject
         _steam            = steam;
         _metadata         = metadata;
         _log              = log;
+        _timeProvider     = timeProvider;
 
-        DisplayGames        = new ObservableCollection<FixEntry>();
+        DisplayGames        = Array.Empty<FixEntry>();
         AntivirusList       = Array.Empty<AntivirusInfo>();
         FixPhase            = string.Empty;
         BypassStatusMessage = string.Empty;
@@ -80,35 +104,66 @@ public sealed partial class BypassGamesViewModel : ObservableObject
 
     public async Task LoadAsync()
     {
-        if (_allFixes.Count > 0) return; // sudah loaded (kembali dari navigasi)
-
+        var date = _timeProvider.GetLocalNow();
+        var seed = date.Year * 10_000 + date.Month * 100 + date.Day;
+        if (_daySeed != seed)
+        {
+            _daySeed = seed;
+            _needsPageReload = true;
+        }
+        if (_loaded)
+        {
+            if (_needsPageReload) await ApplyFiltersAndPaginationAsync(resetPage: false);
+            return;
+        }
+        _listingCts?.Cancel();
+        _pageCts?.Cancel();
+        _pageCts = null;
+        using var cts = new CancellationTokenSource();
+        _listingCts = cts;
+        var version = ++_loadVersion;
+        var started = Environment.TickCount64;
         IsLoading = true;
         IsEmpty   = false;
         try
         {
-            _allFixes   = (await _fixData.GetAllFixesAsync()).ToList();
-            _steamGames = (await _fixData.GetSteamGamesAsync()).ToList();
-            await HydrateMissingListingCoversAsync();
-            _log.Log("BypassGames", $"Loaded {_allFixes.Count} fixes + {_steamGames.Count} steam games");
+            // Microsoft.Data.Sqlite's async APIs still execute SQLite work synchronously.
+            // Keep disk reads, row materialization and the one-time sort off the UI thread.
+            var data = await Task.Run(async () =>
+            {
+                var fixes = (await _fixData.GetAllFixesAsync(cts.Token)).ToList();
+                var steam = (await _fixData.GetSteamGamesAsync(cts.Token)).ToList();
+                return (Index: new BypassListingIndex(fixes, steam), FixCount: fixes.Count, SteamCount: steam.Count);
+            }, cts.Token);
+            if (version != _loadVersion || cts.IsCancellationRequested) return;
+            _index = data.Index;
+            _loaded = true;
+            _log.Log("BypassGames", $"Indexed {data.FixCount} fixes + {data.SteamCount} steam games in {Environment.TickCount64 - started}ms (without website posters).");
         }
+        catch (OperationCanceledException) { }
         catch (Exception ex)
         {
             _log.Log("BypassGames", $"Load failed: {ex.Message}");
         }
         finally
         {
-            IsLoading = false;
+            if (version == _loadVersion) IsLoading = false;
+            if (ReferenceEquals(_listingCts, cts)) _listingCts = null;
         }
-
-        ApplyFilters();
+        if (version == _loadVersion && !cts.IsCancellationRequested) await ApplyFiltersAndPaginationAsync();
     }
 
     public void InvalidateData()
     {
         _fixCts?.Cancel();
-        _allFixes.Clear();
-        _steamGames.Clear();
-        DisplayGames.Clear();
+        _listingCts?.Cancel();
+        _pageCts?.Cancel();
+        _pageCts = null;
+        CancelSearch();
+        ++_loadVersion;
+        _loaded = false;
+        _index = null;
+        DisplayGames = Array.Empty<FixEntry>();
         IsEmpty = true;
     }
 
@@ -130,73 +185,64 @@ public sealed partial class BypassGamesViewModel : ObservableObject
         ApplyFilters();
     }
 
-    public void ApplyFilters()
-    {
-        IEnumerable<FixEntry> source;
+    public void ApplyFilters() => _ = ApplyFiltersAndPaginationAsync();
 
-        // Steam Sharing tab → dari steam_games.json (sama seperti GameHub)
-        if (ActiveCategory == "steam-sharing")
+    private async Task ApplyFiltersAndPaginationAsync(bool resetPage = true)
+    {
+        CancelSearch();
+        _pageCts?.Cancel();
+        if (_index is null) return;
+        using var cts = new CancellationTokenSource();
+        _pageCts = cts;
+        _needsPageReload = true;
+        var version = _loadVersion;
+        var page = _index.GetPage(ActiveCategory, SearchQuery, FilterStandard, FilterPremium,
+            resetPage ? 1 : CurrentPage, _gridColumns * 10, _daySeed);
+        IsLoading = true;
+        IsEmpty = false;
+        try
         {
-            source = _steamGames;
+            var items = await Task.Run(() => HydratePageCoversAsync(page.Items, cts.Token), cts.Token);
+            if (cts.IsCancellationRequested || version != _loadVersion) return;
+            DisplayGames = items;
+            TotalCount = page.TotalCount;
+            TotalPages = page.TotalPages;
+            CurrentPage = page.Page;
+            CurrentPageLabel = $"Halaman {CurrentPage}";
+            RaisePagerProperties();
+            _needsPageReload = false;
+            _log.Log("BypassGames", $"Page {CurrentPage}/{TotalPages}: {items.Count}/{TotalCount} cards (page-only metadata).");
         }
-        else
+        catch (OperationCanceledException) { }
+        catch (Exception ex) { _log.Log("BypassGames", $"Page load failed: {ex.GetType().Name}"); }
+        finally
         {
-            source = _allFixes;
-            // 3rd Party area hanya untuk non-steam categories.
-            source = source.Where(f => !f.IsSteamType);
-            if (ActiveCategory != "all")
+            if (ReferenceEquals(_pageCts, cts))
             {
-                var catEnum = ActiveCategory switch
-                {
-                    "ubisoft"     => GameCategory.Ubisoft,
-                    "ea"          => GameCategory.EA,
-                    "rockstar"    => GameCategory.Rockstar,
-                    "playstation" => GameCategory.PlayStation,
-                    "other"       => GameCategory.Other,
-                    _             => GameCategory.Other
-                };
-                source = source.Where(f => f.Category == catEnum);
+                _pageCts = null;
+                IsLoading = false;
+                IsEmpty = DisplayGames.Count == 0;
             }
         }
-
-        // Filter Standard/Premium
-        if (!FilterStandard) source = source.Where(f => f.IsPremium);
-        if (!FilterPremium)  source = source.Where(f => !f.IsPremium);
-
-        // Filter search
-        if (!string.IsNullOrWhiteSpace(SearchQuery))
-        {
-            var q = SearchQuery.NormalizeForSearch();
-            source = source.Where(f =>
-                f.Title.NormalizeForSearch().Contains(q, StringComparison.Ordinal) ||
-                (f.Publisher ?? "").NormalizeForSearch().Contains(q, StringComparison.Ordinal) ||
-                f.AppId.ToString().Contains(q, StringComparison.Ordinal));
-        }
-
-        var filtered = source
-            .OrderBy(f => System.Text.RegularExpressions.Regex.Replace(f.Title, @"[®™:]", "").Trim(),
-                     StringComparer.OrdinalIgnoreCase)
-            .ToList();
-
-        // Re-assign list baru agar WinUI me-reset visual tree dan ImageBrush
-        // Ini menghindari bug gambar hitam/hilang akibat Clear() dan Add() massal beruntun.
-        DisplayGames = new ObservableCollection<FixEntry>(filtered);
-
-        IsEmpty = DisplayGames.Count == 0 && !IsLoading;
     }
 
-    private async Task HydrateMissingListingCoversAsync()
+    private async Task<IReadOnlyList<FixEntry>> HydratePageCoversAsync(IReadOnlyList<FixEntry> page, CancellationToken ct)
     {
-        var missingAppIds = _allFixes
-            .Concat(_steamGames)
+        var missingAppIds = page
             .Where(entry => entry.AppId > 0 && string.IsNullOrWhiteSpace(entry.PosterUrl))
             .Select(entry => entry.AppId)
             .Distinct()
             .ToList();
         if (missingAppIds.Count == 0)
-            return;
+            return page;
 
-        var metadata = await _metadata.GetMetadataBatchAsync(missingAppIds);
+        IReadOnlyList<GameEntry> metadata;
+        try { metadata = await _metadata.GetMetadataBatchAsync(missingAppIds, ct); }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            _log.Log("BypassGames", $"Page covers unavailable: {ex.GetType().Name}");
+            return page;
+        }
         var covers = metadata.ToDictionary(
             game => game.AppId,
             game => FirstNonEmpty(
@@ -204,44 +250,11 @@ public sealed partial class BypassGamesViewModel : ObservableObject
                 game.RawHeaderImageUrl,
                 $"https://steamcdn-a.akamaihd.net/steam/apps/{game.AppId}/library_600x900_2x.jpg"));
 
-        Hydrate(_allFixes, covers);
-        Hydrate(_steamGames, covers);
-
-        void Hydrate(List<FixEntry> entries, IReadOnlyDictionary<int, string?> coverByAppId)
-        {
-            for (var index = 0; index < entries.Count; index++)
-            {
-                var entry = entries[index];
-                if (!string.IsNullOrWhiteSpace(entry.PosterUrl) ||
-                    !coverByAppId.TryGetValue(entry.AppId, out var cover) ||
-                    string.IsNullOrWhiteSpace(cover))
-                    continue;
-
-                var hydrated = CopyWithPoster(entry, cover);
-                entries[index] = hydrated;
-                _fixData.UpdateCacheItem(hydrated);
-            }
-        }
+        ct.ThrowIfCancellationRequested();
+        return page.Select(entry => string.IsNullOrWhiteSpace(entry.PosterUrl) &&
+            covers.TryGetValue(entry.AppId, out var cover) && !string.IsNullOrWhiteSpace(cover)
+                ? entry.CopyForListing(cover, entry.IsPremium) : entry).ToArray();
     }
-
-    private static FixEntry CopyWithPoster(FixEntry entry, string poster) => new()
-    {
-        AppId = entry.AppId,
-        Title = entry.Title,
-        Publisher = entry.Publisher,
-        Category = entry.Category,
-        PosterUrl = poster,
-        Username = entry.Username,
-        Password = entry.Password,
-        IsPremium = entry.IsPremium,
-        HasDenuvo = entry.HasDenuvo,
-        AktivasiOffline = entry.AktivasiOffline,
-        DapatkanKode = entry.DapatkanKode,
-        ExeHint = entry.ExeHint,
-        LaunchOption = entry.LaunchOption,
-        UseShortcut = entry.UseShortcut,
-        Files = entry.Files
-    };
 
     private static string? FirstNonEmpty(params string?[] values) =>
         values.FirstOrDefault(value => !string.IsNullOrWhiteSpace(value));
@@ -250,12 +263,67 @@ public sealed partial class BypassGamesViewModel : ObservableObject
 
     public void UpdateGridColumns(int columns)
     {
-        _gridColumns = Math.Clamp(columns, 3, 6);
+        var normalized = Math.Clamp(columns, 3, 6);
+        if (_gridColumns == normalized) return;
+        _gridColumns = normalized;
+        _ = ApplyFiltersAndPaginationAsync(resetPage: false);
+    }
+
+    [RelayCommand]
+    private Task NextPage() => CanGoNext ? GoToPage(CurrentPage + 1) : Task.CompletedTask;
+
+    [RelayCommand]
+    private Task PreviousPage() => CanGoPrevious ? GoToPage(CurrentPage - 1) : Task.CompletedTask;
+
+    [RelayCommand]
+    private Task GoToPage(object? value)
+    {
+        var page = value switch { int number => number, string text when int.TryParse(text, out var number) => number, _ => 0 };
+        if (page < 1 || page > TotalPages || IsLoading) return Task.CompletedTask;
+        CurrentPage = page;
+        return ApplyFiltersAndPaginationAsync(resetPage: false);
+    }
+
+    private void RaisePagerProperties()
+    {
+        foreach (var name in new[] { nameof(ShowPager), nameof(CanGoPrevious), nameof(CanGoNext),
+            nameof(PageSlot1), nameof(PageSlot2), nameof(PageSlot3), nameof(ShowPage1), nameof(ShowPage2),
+            nameof(ShowPage3), nameof(IsPage1Selected), nameof(IsPage2Selected), nameof(IsPage3Selected) })
+            OnPropertyChanged(name);
+    }
+
+    partial void OnIsLoadingChanged(bool value) => RaisePagerProperties();
+
+    public void CancelPendingWork()
+    {
+        CancelSearch();
+        _listingCts?.Cancel();
+        _pageCts?.Cancel();
     }
 
     // ── Search & filter partial callbacks ────────────────────────
 
-    partial void OnSearchQueryChanged(string value) => ApplyFilters();
+    public void CancelSearch() { _searchCts?.Cancel(); _searchCts = null; }
+
+    private async Task DebounceSearchAsync()
+    {
+        CancelSearch();
+        using var cts = new CancellationTokenSource();
+        _searchCts = cts;
+        try
+        {
+            await Task.Delay(250, cts.Token);
+            if (!cts.IsCancellationRequested) await ApplyFiltersAndPaginationAsync();
+        }
+        catch (OperationCanceledException) { }
+        finally { if (ReferenceEquals(_searchCts, cts)) _searchCts = null; }
+    }
+
+    partial void OnSearchQueryChanged(string value)
+    {
+        _pageCts?.Cancel();
+        _ = DebounceSearchAsync();
+    }
     partial void OnFilterStandardChanged(bool value) => ApplyFilters();
     partial void OnFilterPremiumChanged(bool value)  => ApplyFilters();
 

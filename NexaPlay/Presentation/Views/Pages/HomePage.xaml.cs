@@ -271,7 +271,7 @@ public sealed partial class HomePage : Page
     {
         if (sender is FrameworkElement { Tag: FixEntry entry } && entry.AppId > 0)
         {
-            if (entry.IsSteamType && entry.IsPremium)
+            if (entry.IsSteamType)
             {
                 try
                 {

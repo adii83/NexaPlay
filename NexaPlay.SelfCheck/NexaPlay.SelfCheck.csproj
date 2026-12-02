@@ -8,8 +8,39 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.20" />
     <PackageReference Include="SharpCompress" Version="0.48.1" />
+    <PackageReference Include="MailKit" Version="4.16.0" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\NexaPlay\Contracts\Services\ISteamGuardService.cs" Link="ISteamGuardService.cs" />
+    <Compile Include="..\NexaPlay\Contracts\Services\IStandardLicenseLauncher.cs" Link="IStandardLicenseLauncher.cs" />
+    <Compile Include="..\NexaPlay\Contracts\Services\ILicenseService.cs" Link="ILicenseService.cs" />
+    <Compile Include="..\NexaPlay\Core\Models\LicenseInfo.cs" Link="LicenseInfo.cs" />
+    <Compile Include="..\NexaPlay\Core\Enums\LicensePlan.cs" Link="LicensePlan.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Services\DevelopmentLicenseProfile.cs" Link="DevelopmentLicenseProfile.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Services\StandardLicenseLauncher.cs" Link="StandardLicenseLauncher.cs" />
+    <Compile Include="..\NexaPlay\Contracts\Services\ISteamSharingNoticeService.cs" Link="ISteamSharingNoticeService.cs" />
+    <Compile Include="..\NexaPlay\Core\Models\SteamSharingNoticeState.cs" Link="SteamSharingNoticeState.cs" />
+    <Compile Include="..\NexaPlay\Core\Helpers\SteamSharingNoticeRules.cs" Link="SteamSharingNoticeRules.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Services\SteamSharingNoticeService.cs" Link="SteamSharingNoticeService.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Services\SteamGuardService.cs" Link="SteamGuardService.cs" />
+    <Compile Include="..\NexaPlay\Core\Enums\GameCategory.cs" Link="GameCategory.cs" />
+    <Compile Include="..\NexaPlay\Core\Models\FixEntry.cs" Link="FixEntry.cs" />
+    <Compile Include="..\NexaPlay\Core\Models\SteamSharingAppAccess.cs" Link="SteamSharingAppAccess.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Services\SteamSharingLocalManifest.cs" Link="SteamSharingLocalManifest.cs" />
+    <Compile Include="..\NexaPlay\Core\Constants\SteamSharingWebsiteSettings.cs" Link="SteamSharingWebsiteSettings.cs" />
+    <Compile Include="..\NexaPlay\Core\Helpers\SteamSharingWebsiteRules.cs" Link="SteamSharingWebsiteRules.cs" />
+    <Compile Include="..\NexaPlay\Core\Helpers\SteamSharingNativeRules.cs" Link="SteamSharingNativeRules.cs" />
+    <Compile Include="..\NexaPlay\Core\Models\NativeSharingResponse.cs" Link="NativeSharingResponse.cs" />
+    <Compile Include="..\NexaPlay\Core\Models\AccountReportResult.cs" Link="AccountReportResult.cs" />
+    <Compile Include="..\NexaPlay\Contracts\Services\IAccountReportService.cs" Link="IAccountReportService.cs" />
+    <Compile Include="..\NexaPlay\Contracts\Services\INativeSharingPageService.cs" Link="INativeSharingPageService.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Services\NativeSharingPageService.cs" Link="NativeSharingPageService.cs" />
+    <Compile Include="..\NexaPlay\Contracts\Services\ISteamSharingWebsiteSource.cs" Link="ISteamSharingWebsiteSource.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Services\SteamSharingWebsiteSource.cs" Link="SteamSharingWebsiteSource.cs" />
+    <Compile Include="..\NexaPlay\Core\Helpers\SteamSharingCategories.cs" Link="SteamSharingCategories.cs" />
+    <Compile Include="..\NexaPlay\Core\Helpers\BypassListingIndex.cs" Link="BypassListingIndex.cs" />
+    <Compile Include="..\NexaPlay\Contracts\Services\IBypassGamesDataService.cs" Link="IBypassGamesDataService.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Services\BypassGamesDataService.cs" Link="BypassGamesDataService.cs" />
     <Compile Include="..\NexaPlay\Core\Models\OnlineFixModels.cs" Link="OnlineFixModels.cs" />
     <Compile Include="..\NexaPlay\Contracts\Services\IOnlineFixService.cs" Link="IOnlineFixService.cs" />
     <Compile Include="..\NexaPlay\Contracts\Services\IOnlineFixCatalogService.cs" Link="IOnlineFixCatalogService.cs" />

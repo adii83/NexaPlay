@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Steam Sharing — NexaPlay</title>
+<link rel="icon" href="/app/v1/assets/nexaplay-logo.png">
+<link rel="stylesheet" href="/app/v1/assets/desktop.css">
+<script src="/app/v1/assets/account-ui.js" defer></script>
+<script src="/app/v1/assets/desktop.js" defer></script>
+</head><body>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="7" width="11" height="14" rx="2"/><path d="M15 7V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M10.6 5.1 12 5c6.5 0 10 7 10 7a20 20 0 0 1-3.1 3.9M6.3 6.3A21 21 0 0 0 2 12s3.5 7 10 7a12 12 0 0 0 5.1-1.1M10 10a3 3 0 0 0 4 4"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="15.5" cy="7.5" r="5.5"/><path d="m11.5 11.5-9 9V23H6v-3h3v-3h3l2-2"/><circle cx="17" cy="6" r=".6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2c2.5 2.3 5.5 3.5 9 4-1 8-3.5 12-9 16C6.5 18 4 14 3 6c3.5-.5 6.5-1.7 9-4Z"/><path d="M12 9v6m-2-4h4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v16M2 3c4-1 7 0 10 2 3-2 6-3 10-2v16c-4-1-7 0-10 2-3-2-6-3-10-2Z"/></symbol>
+    <symbol id="i-life" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6M5.6 18.4l3.6-3.6m5.6-5.6 3.6-3.6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9Z"/><path d="M14 2v7h7M7 13h10M7 17h7"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V3c6-4 10 4 16 0v12c-6 4-10-4-16 0"/></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4m-3 14h2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 5 9 8 9-8"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7A9 9 0 1 0 21 15M20 2v5h-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><path d="M7 6h10a4 4 0 0 1 4 3l2 9a2 2 0 0 1-3 2l-4-3H8l-4 3a2 2 0 0 1-3-2l2-9a4 4 0 0 1 4-3Z"/><path d="M7 9v6m-3-3h6m7-2v.1m3 3v.1"/></symbol>
+  </defs></svg>
+<main id="desktop-app" class="desktop-page" aria-busy="true">
+<section class="card"><h1>Menyiapkan akses game…</h1><p role="status">Memuat informasi akun.</p></section>
+</main>
+<dialog id="desktop-help" class="modal help-modal" aria-labelledby="desktop-help-title" closedby="any">
+<header class="modal-header"><h1 id="desktop-help-title">Kendala Game</h1>
+<form method="dialog"><button class="button small" autofocus>Tutup</button></form></header>
+<div id="desktop-help-body" class="modal-body rich"></div></dialog>
+<dialog id="desktop-media" class="modal media-modal" aria-labelledby="desktop-media-title" closedby="any">
+<header class="modal-header"><h1 id="desktop-media-title">Gambar panduan</h1>
+<form method="dialog"><button class="button small" autofocus>Tutup</button></form></header>
+<img id="desktop-media-image" alt="Gambar panduan diperbesar"></dialog>
+<dialog id="desktop-report" class="modal" aria-labelledby="desktop-report-title">
+<header class="modal-header"><h1 id="desktop-report-title">Laporkan Akun</h1>
+<form method="dialog"><button class="button small" autofocus>Tutup</button></form></header>
+<form id="desktop-report-form" class="modal-body">
+<p id="desktop-report-account" class="muted"></p>
+<label class="form-label" for="desktop-reason">Kendala akun</label>
+<select id="desktop-reason" name="reason"><option value="credentials_invalid">Username atau password tidak sesuai</option>
+<option value="guard_code_failed">Kode verifikasi tidak berfungsi</option><option value="locked">Akun terkunci</option>
+<option value="banned">Akun diblokir</option><option value="password_changed">Password berubah</option>
+<option value="slow_response">Respons lambat</option><option value="other">Kendala lain</option></select>
+<label class="form-label" for="desktop-note">Catatan (opsional)</label>
+<textarea id="desktop-note" name="note" maxlength="2000" rows="3"></textarea>
+<p id="desktop-report-message" role="status"></p><button class="button primary" id="desktop-report-send">Kirim Laporan</button>
+</form></dialog>
+<div id="desktop-toast" class="toast" role="status"></div>
+</body></html>

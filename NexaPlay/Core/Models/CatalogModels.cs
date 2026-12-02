@@ -12,6 +12,9 @@ public sealed record CatalogQuery(
 
 public sealed record CatalogPage(IReadOnlyList<GameEntry> Items, int TotalCount);
 
+/// <summary>Small local search/classification index, without posters or detail metadata.</summary>
+public sealed record CatalogListingIndexEntry(int AppId, string Title, bool IsPremium, bool HasDenuvo, bool RequiresThirdParty);
+
 public sealed record CatalogRuntimeOverride(
     string? Name = null,
     string? NormalizedName = null,
@@ -20,7 +23,9 @@ public sealed record CatalogRuntimeOverride(
     int? PriceNormalized = null,
     string? PriceDisplay = null,
     bool? Protection = null,
-    string? Tier = null);
+    string? Tier = null,
+    bool? HasDenuvo = null,
+    bool? RequiresThirdParty = null);
 
 public sealed record CatalogPatchGame(
     int AppId,
@@ -32,7 +37,9 @@ public sealed record CatalogPatchGame(
     string PriceDisplay,
     bool Protection,
     string Tier,
-    string PcRequirementsJson);
+    string PcRequirementsJson,
+    bool? HasDenuvo = null,
+    bool? RequiresThirdParty = null);
 
 public sealed record CatalogPatch(
     int SchemaVersion,

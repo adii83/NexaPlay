@@ -5,6 +5,7 @@ using NexaPlay.Contracts.Navigation;
 using NexaPlay.Contracts.Services;
 using NexaPlay.Core.Constants;
 using NexaPlay.Core.Enums;
+using NexaPlay.Core.Helpers;
 using NexaPlay.Core.Models;
 using NexaPlay.Presentation.ViewModels;
 using NexaPlay.Presentation.Views.Pages;
@@ -16,6 +17,8 @@ namespace NexaPlay;
 
 public sealed partial class MainWindow : Window
 {
+    private bool _syncingNavigationSelection;
+    private BypassGamesViewModel? _sidebarBypassViewModel;
     private const uint WM_SETICON = 0x0080;
     private const int ICON_SMALL = 0;
     private const int ICON_BIG = 1;
@@ -99,7 +102,7 @@ public sealed partial class MainWindow : Window
         _nav.Initialize(ContentFrame);
         ContentFrame.Navigated += ContentFrame_Navigated;
         this.Activated += OnFirstActivated;
-        SetBypassSubmenuActive("all");
+        SetSteamSharingSubmenuActive(SteamSharingCategories.BypassId);
         UpdateShellChrome();
     }
 
@@ -178,11 +181,32 @@ public sealed partial class MainWindow : Window
         try
         {
             LogLicenseFlow($"RunStartupLicenseFlowAsync started from {source}");
-            await ValidateLicenseAsync();
+            var standardLauncher = ((App)Application.Current).GetRequiredService<IStandardLicenseLauncher>();
+            if (standardLauncher.IsEnabled)
+            {
+                using var ct = new System.Threading.CancellationTokenSource(AppConstants.LicenseOnlineTimeout);
+                var result = await standardLauncher.PrepareAsync(ct.Token);
+                if (result is not { IsValid: true, Plan: LicensePlan.Standard })
+                {
+                    await ShowStyledDialogAsync("Launcher Lisensi Standard",
+                        result?.Message ?? "Lisensi Standard belum dapat diverifikasi. Silakan jalankan kembali BAT Standard.", "Tutup");
+                    Close();
+                    return;
+                }
+                UpdateLicenseBadge(result.Plan);
+            }
+            else await ValidateLicenseAsync();
         }
         catch (Exception ex)
         {
             LogLicenseFlow($"Startup license flow exception from {source}: {ex}");
+            if (((App)Application.Current).GetRequiredService<IStandardLicenseLauncher>().IsEnabled)
+            {
+                await ShowStyledDialogAsync("Launcher Lisensi Standard",
+                    "Lisensi Standard belum dapat diverifikasi. Periksa koneksi lalu jalankan kembali BAT Standard.", "Tutup");
+                Close();
+                return;
+            }
             await ShowLicenseActivationFallbackAsync();
         }
 
@@ -356,7 +380,7 @@ public sealed partial class MainWindow : Window
         }
 
         var bypassChanged = (metadataResult.Feeds.Changes &
-            (DynamicFeedChanges.FixGames | DynamicFeedChanges.SteamGames)) != 0;
+            (DynamicFeedChanges.FixGames | DynamicFeedChanges.SteamGames | DynamicFeedChanges.SteamSharingWebsite)) != 0;
         if (bypassChanged)
             await _bypassGamesDataService.RefreshAsync();
 
@@ -395,7 +419,7 @@ public sealed partial class MainWindow : Window
                     _homeViewModel.InvalidateDerivedCache();
                 }
 
-                if (bypassChanged)
+                if (bypassChanged || catalogChanged)
                 {
                     if (currentPage == typeof(BypassGamesPage))
                         await _bypassGamesViewModel.ReloadAsync();
@@ -737,7 +761,7 @@ public sealed partial class MainWindow : Window
         MenuHeader.Visibility = Visibility.Visible;
         AccountHeader.Visibility = Visibility.Visible;
         VersionGrid.Visibility = Visibility.Visible;
-        UpdateBypassSubmenuVisibility();
+        UpdateSteamSharingSubmenuVisibility();
 
         AnimateNavWidth(200);
     }
@@ -748,7 +772,7 @@ public sealed partial class MainWindow : Window
         MenuHeader.Visibility = Visibility.Collapsed;
         AccountHeader.Visibility = Visibility.Collapsed;
         VersionGrid.Visibility = Visibility.Collapsed;
-        BypassSubmenuPanel.Visibility = Visibility.Collapsed;
+        SteamSharingSubmenuPanel.Visibility = Visibility.Collapsed;
 
         AnimateNavWidth(68);
     }
@@ -907,11 +931,15 @@ public sealed partial class MainWindow : Window
 
     private void OnNavChecked(object sender, RoutedEventArgs e)
     {
-        if (sender is RadioButton rb) NavigateTo(rb);
+        if (!_syncingNavigationSelection && sender is RadioButton rb) NavigateTo(rb);
     }
 
     private void ContentFrame_Navigated(object sender, Microsoft.UI.Xaml.Navigation.NavigationEventArgs e)
     {
+        if (_sidebarBypassViewModel is not null) _sidebarBypassViewModel.PropertyChanged -= SidebarCategoryChanged;
+        _sidebarBypassViewModel = (ContentFrame.Content as BypassGamesPage)?.ViewModel;
+        if (_sidebarBypassViewModel is not null) _sidebarBypassViewModel.PropertyChanged += SidebarCategoryChanged;
+        SyncSidebarSelection(e.SourcePageType);
         UpdateShellChrome(e.SourcePageType);
     }
 
@@ -980,50 +1008,37 @@ public sealed partial class MainWindow : Window
         SetNavStyle(NavLibrary,  LblLibrary,  rb == NavLibrary);
         SetNavStyle(NavBypass, LblBypassGames, rb == NavBypass);
         SetNavStyle(NavSettings, LblSettings, rb == NavSettings);
-        UpdateBypassSubmenuVisibility();
+        SetNavStyle(NavSteamSharing, LblSteamSharing, rb == NavSteamSharing);
+        UpdateSteamSharingSubmenuVisibility();
 
         Type? targetPage = null;
 
         if (rb == NavHome)      { targetPage = typeof(HomePage); }
         else if (rb == NavGames)    { targetPage = typeof(GamesPage); }
         else if (rb == NavLibrary)  { targetPage = typeof(LibraryPage); }
-        else if (rb == NavBypass) { targetPage = typeof(BypassGamesPage); }
+        else if (rb == NavBypass || rb == NavSteamSharing) { targetPage = typeof(BypassGamesPage); }
         else if (rb == NavSettings) { targetPage = typeof(SettingsPage); }
 
         if (targetPage is not null)
         {
-            if (rb == NavBypass)
-            {
-                SetBypassSubmenuActive("all");
-            }
-
-            ContentFrame.Navigate(targetPage, null, new SlideNavigationTransitionInfo
+            var category = rb == NavSteamSharing ? SteamSharingCategories.BypassId : rb == NavBypass ? "all" : null;
+            ContentFrame.Navigate(targetPage, category, new SlideNavigationTransitionInfo
             {
                 Effect = SlideNavigationTransitionEffect.FromRight
             });
         }
     }
 
-    private void OnBypassSubmenuClicked(object sender, RoutedEventArgs e)
+    private void OnSteamSharingSubmenuClicked(object sender, RoutedEventArgs e)
     {
-        if (sender is not Button btn || btn.Tag is not string category)
-            return;
-
-        if (NavBypass is not null)
-        {
-            NavBypass.IsChecked = true;
-            SetNavStyle(NavHome, LblHome, false);
-            SetNavStyle(NavGames, LblGames, false);
-            SetNavStyle(NavLibrary, LblLibrary, false);
-            SetNavStyle(NavBypass, LblBypassGames, true);
-            SetNavStyle(NavSettings, LblSettings, false);
-        }
-
+        if (sender is not Button { Tag: string category } || !SteamSharingCategories.IsSteamCategory(category)) return;
+        _syncingNavigationSelection = true;
+        try { NavSteamSharing.IsChecked = true; }
+        finally { _syncingNavigationSelection = false; }
         ContentFrame.Navigate(typeof(BypassGamesPage), category, new SlideNavigationTransitionInfo
         {
             Effect = SlideNavigationTransitionEffect.FromRight
         });
-        SetBypassSubmenuActive(category);
     }
 
     private static void SetNavStyle(RadioButton? rb, TextBlock? label, bool active)
@@ -1034,45 +1049,47 @@ public sealed partial class MainWindow : Window
             : (Microsoft.UI.Xaml.Style)Application.Current.Resources["NavLabelStyle"];
     }
 
-    private void UpdateBypassSubmenuVisibility()
+    private void UpdateSteamSharingSubmenuVisibility()
     {
-        if (BypassSubmenuPanel is null)
-            return;
-
-        BypassSubmenuPanel.Visibility = RootSplitView.IsPaneOpen
-            ? Visibility.Visible
-            : Visibility.Collapsed;
+        if (SteamSharingSubmenuPanel is null) return;
+        SteamSharingSubmenuPanel.Visibility = RootSplitView.IsPaneOpen && NavSteamSharing.IsChecked == true
+            ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private void SetBypassSubmenuActive(string category)
+    private void SetSteamSharingSubmenuActive(string category)
     {
-        if (BypassSubmenuThirdParty is null || BypassSubmenuSteam is null)
-            return;
-
-        var isSteam = string.Equals(category, "steam-sharing", StringComparison.OrdinalIgnoreCase);
-
-        // Active background: #1AFFFFFF, Inactive: Transparent
-        BypassSubmenuThirdParty.Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(
-            isSteam ? Windows.UI.Color.FromArgb(0x00, 0x00, 0x00, 0x00) : Windows.UI.Color.FromArgb(0x1A, 0xFF, 0xFF, 0xFF));
-        BypassSubmenuSteam.Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(
-            isSteam ? Windows.UI.Color.FromArgb(0x1A, 0xFF, 0xFF, 0xFF) : Windows.UI.Color.FromArgb(0x00, 0x00, 0x00, 0x00));
-
-        // Active foreground: Primary (White), Inactive: Secondary (Gray)
-        var activeBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["NexaTextPrimaryBrush"];
-        var inactiveBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["NexaTextSecondaryBrush"];
-
-        BypassSubmenuThirdParty.Foreground = isSteam ? inactiveBrush : activeBrush;
-        BypassSubmenuSteam.Foreground = isSteam ? activeBrush : inactiveBrush;
-
-        // Also update icon colors
-        if (BypassSubmenuThirdParty.Content is StackPanel sp3rd && sp3rd.Children.Count > 0 && sp3rd.Children[0] is FontIcon icon3rd)
+        foreach (var button in new[] { SteamSharingSubmenuDenuvo, SteamSharingSubmenuThirdParty, SteamSharingSubmenuReguler })
         {
-            icon3rd.Foreground = BypassSubmenuThirdParty.Foreground;
+            var active = button.Tag as string == category;
+            button.Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(active ? (byte)0x1A : (byte)0, 255, 255, 255));
+            button.Foreground = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources[active ? "NexaTextPrimaryBrush" : "NexaTextSecondaryBrush"];
         }
-        if (BypassSubmenuSteam.Content is StackPanel spSteam && spSteam.Children.Count > 0 && spSteam.Children[0] is FontIcon iconSteam)
-        {
-            iconSteam.Foreground = BypassSubmenuSteam.Foreground;
-        }
+        UpdateSteamSharingSubmenuVisibility();
+    }
+
+    private void SyncSidebarSelection(Type? pageType)
+    {
+        RadioButton? selected = pageType == typeof(BypassGamesPage)
+            ? SteamSharingCategories.IsSteamCategory(_sidebarBypassViewModel?.ActiveCategory) ? NavSteamSharing : NavBypass
+            : pageType == typeof(HomePage) ? NavHome : pageType == typeof(GamesPage) ? NavGames
+            : pageType == typeof(LibraryPage) ? NavLibrary : pageType == typeof(SettingsPage) ? NavSettings : null;
+        if (selected is null) return;
+        _syncingNavigationSelection = true;
+        try { selected.IsChecked = true; }
+        finally { _syncingNavigationSelection = false; }
+        SetNavStyle(NavHome, LblHome, selected == NavHome);
+        SetNavStyle(NavGames, LblGames, selected == NavGames);
+        SetNavStyle(NavLibrary, LblLibrary, selected == NavLibrary);
+        SetNavStyle(NavBypass, LblBypassGames, selected == NavBypass);
+        SetNavStyle(NavSteamSharing, LblSteamSharing, selected == NavSteamSharing);
+        SetNavStyle(NavSettings, LblSettings, selected == NavSettings);
+        SetSteamSharingSubmenuActive(_sidebarBypassViewModel?.ActiveCategory ?? "");
+    }
+
+    private void SidebarCategoryChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(BypassGamesViewModel.ActiveCategory))
+            SyncSidebarSelection(ContentFrame.CurrentSourcePageType);
     }
 
     private System.Threading.Tasks.TaskCompletionSource<bool>? _licenseTcs;

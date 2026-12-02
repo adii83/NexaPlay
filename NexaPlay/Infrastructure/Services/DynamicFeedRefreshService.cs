@@ -19,7 +19,9 @@ public sealed class DynamicFeedRefreshService : IDynamicFeedRefreshService
         new(DynamicFeedKind.Popular, DynamicFeedChanges.Popular, AppConstants.PopularGamesUrl, "appid_populer.json"),
         new(DynamicFeedKind.NewFix, DynamicFeedChanges.NewFix, AppConstants.NewFixGamesUrl, AppConstants.NewFixGamesCacheFileName),
         new(DynamicFeedKind.FixGames, DynamicFeedChanges.FixGames, AppConstants.BypassGamesUrl, AppConstants.BypassGamesCacheFileName),
-        new(DynamicFeedKind.SteamGames, DynamicFeedChanges.SteamGames, AppConstants.SteamGamesUrl, AppConstants.SteamGamesCacheFileName)
+        new(DynamicFeedKind.SteamGames, DynamicFeedChanges.SteamGames, AppConstants.SteamGamesUrl, AppConstants.SteamGamesCacheFileName),
+        new(DynamicFeedKind.SteamSharingWebsite, DynamicFeedChanges.SteamSharingWebsite,
+            SteamSharingWebsiteSettings.AppIdsUrl, SteamSharingWebsiteSettings.AppIdsFileName)
     ];
 
     private readonly IAppLogService _log;
@@ -124,7 +126,7 @@ public sealed class DynamicFeedRefreshService : IDynamicFeedRefreshService
                 response.Dispose();
             }
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
         {
             _log.Log("DynamicFeed", $"{feed.FileName} refresh failed: {ex.Message}");
             return (DynamicFeedChanges.None, false, true);
@@ -146,6 +148,14 @@ public sealed class DynamicFeedRefreshService : IDynamicFeedRefreshService
     {
         using var document = JsonDocument.Parse(json);
         var root = document.RootElement;
+        if (kind == DynamicFeedKind.SteamSharingWebsite)
+        {
+            // [] intentionally removes all website games. Validate before replacing the cache.
+            if (root.ValueKind != JsonValueKind.Array || root.EnumerateArray().Any(item =>
+                item.ValueKind != JsonValueKind.Number || !item.TryGetInt32(out var id) || id <= 0))
+                throw new JsonException("Website availability must be an array of positive integer App IDs.");
+            return;
+        }
         if (kind == DynamicFeedKind.Popular)
         {
             if (!ContainsPositiveAppId(root))
