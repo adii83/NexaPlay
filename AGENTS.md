@@ -10,3 +10,9 @@ Rules:
 - If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+
+## Pesan antarmuka pengguna
+
+- Tulis status proses dan hasil secara ringkas, berorientasi pada aksi/hasil yang dipahami pengguna. Jangan menyebut mekanisme internal seperti clear cache, ekstraksi, sinkronisasi, API, worker, atau path pada pesan status/sukses.
+- Pesan sukses Restart Steam wajib `Berhasil Restart Steam.`; gunakan `GameOperationFeedback.RestartSteamSuccess` agar konsisten antarhalaman.
+- Pesan gagal cukup menyebut kendala dan satu langkah pemulihan singkat yang relevan. Simpan diagnostik serta mekanisme teknis di log/dokumentasi pengembang.

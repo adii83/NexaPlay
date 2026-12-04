@@ -46,7 +46,7 @@ public sealed class SteamSharingWebsiteSource : ISteamSharingWebsiteSource
 #if DEBUG
         return Environment.GetEnvironmentVariable("NEXAPLAY_SHARING_VPS_V1") != "0";
 #else
-        return false;
+        return true;
 #endif
     }
 
@@ -92,7 +92,7 @@ public sealed class SteamSharingWebsiteSource : ISteamSharingWebsiteSource
         response.TryGetProperty("html", out var html) && html.ValueKind == JsonValueKind.String &&
         !string.IsNullOrWhiteSpace(html.GetString());
 
-    internal sealed record CardReference(int AppId,string AccessId,string? AccountId);
+    internal sealed record CardReference(int AppId,string AccessId,string? AccountId,string? Category=null);
     internal static IReadOnlyList<CardReference> ParseCards(string json)
     {
         using var doc=JsonDocument.Parse(json);
@@ -105,7 +105,9 @@ public sealed class SteamSharingWebsiteSource : ISteamSharingWebsiteSource
             var account=row.GetProperty("account_id").GetString();
             if(appId<=0||!Guid.TryParseExact(access,"D",out _)||account is not null&&!Guid.TryParseExact(account,"D",out _)||cards.Count>=20000)
                 throw new JsonException("Invalid account card reference.");
-            if(seen.Add((appId,access!,account)))cards.Add(new(appId,access!,account));
+            var category=row.TryGetProperty("category",out var kind)?kind.GetString():null;
+            if(category is not (null or "denuvo" or "third-party" or "regular"))throw new JsonException("Invalid manual category.");
+            if(seen.Add((appId,access!,account)))cards.Add(new(appId,access!,account,category));
         }
         return cards;
     }
@@ -186,16 +188,20 @@ public sealed class SteamSharingWebsiteSource : ISteamSharingWebsiteSource
     {
         try
         {
-            if (!File.Exists(_sourcePath))
+            if (!File.Exists(_sourcePath) && File.Exists(_seedPath))
             {
-                if (!File.Exists(_seedPath)) return Array.Empty<FixEntry>();
                 Directory.CreateDirectory(Path.GetDirectoryName(_sourcePath)!);
                 try { File.Copy(_seedPath, _sourcePath, overwrite: false); }
                 catch (IOException) when (File.Exists(_sourcePath)) { }
             }
-            var ids = SteamSharingWebsiteRules.ParseAppIds(await File.ReadAllTextAsync(_sourcePath, ct));
-            if (ids.Count == 0) return Array.Empty<FixEntry>();
+            IReadOnlyList<int> ids = File.Exists(_sourcePath)
+                ? SteamSharingWebsiteRules.ParseAppIds(await File.ReadAllTextAsync(_sourcePath, ct))
+                : Array.Empty<int>();
             var accountCards=await GetCardsAsync(ct);
+            // A valid VPS index is authoritative, including an intentionally empty catalog.
+            // Keep the older feed only when neither a live nor a cached index is available.
+            if (accountCards is not null) ids = accountCards.Select(c => c.AppId).Distinct().ToArray();
+            if (ids.Count == 0) return Array.Empty<FixEntry>();
             IReadOnlyDictionary<int, CatalogListingIndexEntry> metadata = new Dictionary<int, CatalogListingIndexEntry>();
             try { metadata = await _catalog.GetListingIndexByAppIdsAsync(ids, ct); }
             catch (Exception ex) when (ex is not OperationCanceledException)
@@ -209,14 +215,18 @@ public sealed class SteamSharingWebsiteSource : ISteamSharingWebsiteSource
                 var references=variants is {Length:>0}?variants.Select(c=>_cardAccesses.GetOrAdd($"{id}:{c.AccessId}:{c.AccountId}",
                     _=>new(SteamSharingWebsiteSettings.Origin,c.AccessId,c.AccountId))).ToArray():
                     new SteamSharingAppAccess?[]{_useVpsAppPages?_vpsAccesses.GetOrAdd(id,_=>new(SteamSharingWebsiteSettings.Origin)):null};
-                return references.Select(reference=>new FixEntry
+                return references.Select(reference=>
                 {
+                    var category=variants?.FirstOrDefault(c=>c.AccessId==reference?.AccessId&&c.AccountId==reference?.AccountId)?.Category;
+                    return new FixEntry
+                    {
                     AppId = id, Title = game?.Title ?? $"App {id}",
                     Category = GameCategory.SteamAccount, UsesSteamSharingWebsite = true,
                     SharingAppAccess = reference,
                     IsPremium = game?.IsPremium ?? true,
-                    HasDenuvo = game?.HasDenuvo ?? false,
-                    RequiresThirdParty = game?.RequiresThirdParty ?? false
+                    HasDenuvo = category is null ? game?.HasDenuvo ?? false : category=="denuvo",
+                    RequiresThirdParty = category is null ? game?.RequiresThirdParty ?? false : category=="third-party"
+                    };
                 });
             }).ToList();
         }

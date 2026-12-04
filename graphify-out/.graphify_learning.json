@@ -1,8 +1,61 @@
 {
-  "generated_at": "2026-11-03T03:36:32.094780+00:00",
+  "generated_at": "2026-12-04T18:27:11.855373+00:00",
   "nodes": {
+    "nexaplay_contracts_services_iaddgameservice_nexaplay_contracts_services_iaddgameservice": {
+      "code_fingerprint": "ff3fe9d4a921b964d0bcb591fc52cc63e9a0f83b98e537e153d6650be6c505a5",
+      "label": "IAddGameService",
+      "last": "2026-12-03T15:08:00.206739+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-03T15:08:00.206739+00:00",
+          "outcome": "useful",
+          "q": "Pindahkan clear cache Steam dari Add Game ke tombol Restart Steam; Add Game hanya menulis Lua/manifest dan sukses meminta Restart Steam"
+        }
+      ],
+      "score": 0.974041868,
+      "source_file": "NexaPlay/Contracts/Services/IAddGameService.cs",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_core_helpers_bypassappidrules_nexaplay_core_helpers_bypassappidrules": {
+      "code_fingerprint": "38f095d61684c67f7cc1b3a51c751fb39aef93f3a28f2c4e3fb93516d21605b9",
+      "label": "BypassAppIdRules",
+      "last": "2026-12-03T15:26:21.708044+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-03T15:26:21.708044+00:00",
+          "outcome": "useful",
+          "q": "saya ingin memberikan gate atau aturan baru, namun cuman sekadar popup peringatan, dimana disini untuk game yang berlabel denuvo dia mengecek bypass dan steamsharing kan saat add game namun disini steam sharing sudah berbeda dengan ada 3 kategory. apakah ini sudah sesuai atau belum, ini dulu. popup kondisi peringatannya nanti"
+        },
+        {
+          "date": "2026-12-03T14:11:21.965830+00:00",
+          "outcome": "useful",
+          "q": "oke tolong kalau gitu sekarang terapkan mekanisme ini dilokal, saya akan update ini jika sudah semuanya aman digithub nanti"
+        }
+      ],
+      "score": 1.947485934,
+      "source_file": "NexaPlay/Core/Helpers/BypassAppIdRules.cs",
+      "status": "preferred",
+      "uses": 2
+    },
+    "nexaplay_core_helpers_bypasslistingindex_nexaplay_core_helpers_bypasslistingindex": {
+      "code_fingerprint": "17836c1283a8298c0f504e905ff3c4e6cca991d5b59f0af70394e57bc849d1c9",
+      "label": "BypassListingIndex",
+      "last": "2026-12-03T15:41:52.474413+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-03T15:41:52.474413+00:00",
+          "outcome": "useful",
+          "q": "Bagaimana tujuan Cek dahulu/Cek Bypass bila Steam Sharing memiliki beberapa entri dengan AppID sama; berikan opsi terbaik"
+        }
+      ],
+      "score": 0.974571369,
+      "source_file": "NexaPlay/Core/Helpers/BypassListingIndex.cs",
+      "status": "tentative",
+      "uses": 1
+    },
     "nexaplay_core_helpers_detailheroselector_nexaplay_core_helpers_detailheroselector": {
-      "code_fingerprint": "70d4d5c3e362537bba0def3b27a157e1fdf03d805ecb8245d973e61f2c396681",
+      "code_fingerprint": "9d49c03b18f121c745e3ade7f584f5df8652ef20a80b137d6f62f99d0575a2dd",
       "label": "DetailHeroSelector",
       "last": "2026-09-16T15:43:02.821015+00:00",
       "provenance": [
@@ -12,24 +65,94 @@
           "q": "Analisis pemetaan frontend GamePageDetail dan GET keseluruhan metadata untuk implementasi HTML, JavaScript, dan CSS responsif, tanpa Add Game, Online-Fix, dan Restart Steam."
         }
       ],
-      "score": 0.333744834,
+      "score": 0.160747353,
       "source_file": "NexaPlay/Core/Helpers/DetailHeroSelector.cs",
       "status": "tentative",
       "uses": 1
     },
-    "nexaplay_core_models_fixentry_nexaplay_core_models_fixentry": {
-      "code_fingerprint": "5845244e3e25af5ae48982da31df2a5e03ded56c952386dd0c1816b816841540",
-      "label": "FixEntry",
-      "last": "2026-09-15T12:35:39.530813+00:00",
+    "nexaplay_core_helpers_gameavailabilityrules_nexaplay_core_helpers_gameavailabilityrules": {
+      "code_fingerprint": "a9cbe731049797672b380c972c8c54d098af8b03b934df1172e308932e99f33a",
+      "label": "GameAvailabilityRules",
+      "last": "2026-12-03T16:22:06.246092+00:00",
       "provenance": [
+        {
+          "date": "2026-12-03T16:22:06.246092+00:00",
+          "outcome": "useful",
+          "q": "oke sekarang terapkan sesuai diagram final ini di lokal, ingat popup hanya untuk game berlabel Denuvo, cek dahulu langsung buka satu detail sesuai AppID. uji sampai berhasil dan tetap ringan, jangan push github dulu"
+        }
+      ],
+      "score": 0.975200644,
+      "source_file": "NexaPlay/Core/Helpers/GameAvailabilityRules.cs",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_core_helpers_steamsharingcategories_nexaplay_core_helpers_steamsharingcategories": {
+      "code_fingerprint": "c6d72566e7902b2f4260c5654257b8ece7aa62d0a54e3c702c885880a5ec92b8",
+      "label": "SteamSharingCategories",
+      "last": "2026-12-03T15:26:21.708044+00:00",
+      "neg": 1,
+      "provenance": [
+        {
+          "date": "2026-12-03T15:26:21.708044+00:00",
+          "outcome": "useful",
+          "q": "saya ingin memberikan gate atau aturan baru, namun cuman sekadar popup peringatan, dimana disini untuk game yang berlabel denuvo dia mengecek bypass dan steamsharing kan saat add game namun disini steam sharing sudah berbeda dengan ada 3 kategory. apakah ini sudah sesuai atau belum, ini dulu. popup kondisi peringatannya nanti"
+        },
+        {
+          "date": "2026-11-03T04:17:07.005751+00:00",
+          "outcome": "corrected",
+          "q": "Samakan validasi kategori Steam Sharing dengan status Denuvo di halaman Games"
+        },
+        {
+          "date": "2026-11-03T04:05:49.207528+00:00",
+          "outcome": "useful",
+          "q": "Bagaimana memisahkan Steam Sharing Denuvo berdasarkan metadata lokal tanpa mengunduh semua detail dan menjaga halaman akun asli?"
+        }
+      ],
+      "score": 0.974241475,
+      "source_file": "NexaPlay/Core/Helpers/SteamSharingCategories.cs",
+      "status": "contested",
+      "uses": 2,
+      "verdict": "useful"
+    },
+    "nexaplay_core_models_fixentry_nexaplay_core_models_fixentry": {
+      "code_fingerprint": "d3ff6409c791109ec6bc09d903e75255bd822c210c236cb6e44d6c82dd696038",
+      "label": "FixEntry",
+      "last": "2026-12-03T14:11:21.965830+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-03T14:11:21.965830+00:00",
+          "outcome": "useful",
+          "q": "oke tolong kalau gitu sekarang terapkan mekanisme ini dilokal, saya akan update ini jika sudah semuanya aman digithub nanti"
+        },
+        {
+          "date": "2026-11-03T03:42:29.046921+00:00",
+          "outcome": "useful",
+          "q": "saya ingin menambahkan kategori bypass dari steam sharing dan membaginya menjadi, Steam Sharing Bypass, dan juga Steam Sharing Akun, semua sekarang yang ada di steam sharing biasa, itu masuk kategori Steam Sharing Bypass kecuali 1 yang ada label Akun Steam itu masuk Steam Sharing Akun, saya ingin menghapus labelnya dan hanya membuat 2 kategori ini dulu. tolong untuk buatkan ini dan pelajari terlebih dahulu"
+        },
         {
           "date": "2026-09-15T12:35:39.530813+00:00",
           "outcome": "useful",
           "q": "NEXAPLAY Games Browse artwork eligibility filter"
         }
       ],
-      "score": 0.325143027,
+      "score": 1.611454865,
       "source_file": "NexaPlay/Core/Models/FixEntry.cs",
+      "status": "preferred",
+      "uses": 3
+    },
+    "nexaplay_core_models_gameavailability_nexaplay_core_models_gameavailability": {
+      "code_fingerprint": "4d50726798cc6c527f1d26da93032acc2a890c062c9bd63653cd84b2bbb2786b",
+      "label": "GameAvailability",
+      "last": "2026-12-03T16:22:06.246092+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-03T16:22:06.246092+00:00",
+          "outcome": "useful",
+          "q": "oke sekarang terapkan sesuai diagram final ini di lokal, ingat popup hanya untuk game berlabel Denuvo, cek dahulu langsung buka satu detail sesuai AppID. uji sampai berhasil dan tetap ringan, jangan push github dulu"
+        }
+      ],
+      "score": 0.975200644,
+      "source_file": "NexaPlay/Core/Models/GameAvailability.cs",
       "status": "tentative",
       "uses": 1
     },
@@ -44,7 +167,7 @@
           "q": "Analisis pemetaan frontend GamePageDetail dan GET keseluruhan metadata untuk implementasi HTML, JavaScript, dan CSS responsif, tanpa Add Game, Online-Fix, dan Restart Steam."
         }
       ],
-      "score": 0.333744834,
+      "score": 0.160747353,
       "source_file": "NexaPlay/Core/Models/GameDetailEntry.cs",
       "status": "tentative",
       "uses": 1
@@ -60,7 +183,7 @@
           "q": "tolong cekkan premium standart ini ditentukan dari price asal dari mana"
         }
       ],
-      "score": 0.965438087,
+      "score": 0.465000806,
       "source_file": "NexaPlay/Core/Models/GameEntry.cs",
       "status": "tentative",
       "uses": 1
@@ -76,8 +199,24 @@
           "q": "Tambahkan password default online-fix.me dan override password pada mapping AppID untuk Online-Fix, beserta testing"
         }
       ],
-      "score": 0.880251912,
+      "score": 0.423971101,
       "source_file": "NexaPlay/Core/Models/OnlineFixModels.cs",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_core_models_steamsharingappaccess_nexaplay_core_models_steamsharingappaccess": {
+      "code_fingerprint": "ea73f9a24452d1369102c6d1bd563bc795813c8da8c4342372ff2c3c192558be",
+      "label": "SteamSharingAppAccess",
+      "last": "2026-12-03T15:41:52.474413+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-03T15:41:52.474413+00:00",
+          "outcome": "useful",
+          "q": "Bagaimana tujuan Cek dahulu/Cek Bypass bila Steam Sharing memiliki beberapa entri dengan AppID sama; berikan opsi terbaik"
+        }
+      ],
+      "score": 0.974571369,
+      "source_file": "NexaPlay/Core/Models/SteamSharingAppAccess.cs",
       "status": "tentative",
       "uses": 1
     },
@@ -92,8 +231,40 @@
           "q": "tolong analisa alur online fix sekarang"
         }
       ],
-      "score": 0.857218499,
+      "score": 0.412877116,
       "source_file": "NexaPlay/Infrastructure/Persistence/AppliedStateStore.cs",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_infrastructure_platform_addgamesteamservice_nexaplay_infrastructure_platform_addgamesteamservice": {
+      "code_fingerprint": "921a6a842d7cc409d77b8ff297e01faed06288fad6333f1d2a3aa56a83fcfc61",
+      "label": "AddGameSteamService",
+      "last": "2026-12-02T18:13:56.239002+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-02T18:13:56.239002+00:00",
+          "outcome": "useful",
+          "q": "Terapkan Add Game dua folder Lua, Clear Download Cache Steam, dan API otomatis dari atas seperti NexaPlay Tools dengan pengujian stabilitas."
+        }
+      ],
+      "score": 0.954638471,
+      "source_file": "NexaPlay/Infrastructure/Platform/AddGameSteamService.cs",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_infrastructure_platform_bypasssteamservice_nexaplay_infrastructure_platform_bypasssteamservice": {
+      "code_fingerprint": "1adfa36b16f58e064fc566911008cca82d6c20648345c8a3d7515600c1632114",
+      "label": "BypassSteamService",
+      "last": "2026-12-03T13:46:05.284383+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-03T13:46:05.284383+00:00",
+          "outcome": "useful",
+          "q": "Samakan Mulai Bypass dengan NexaPlay Tools: worker, embedded UnRAR, sinkronisasi Steam yang aman dan ringan."
+        }
+      ],
+      "score": 0.972762488,
+      "source_file": "NexaPlay/Infrastructure/Platform/BypassSteamService.cs",
       "status": "tentative",
       "uses": 1
     },
@@ -108,16 +279,21 @@
           "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
         }
       ],
-      "score": 0.291681053,
+      "score": 0.14048744,
       "source_file": "NexaPlay/Infrastructure/Platform/DeviceIdHelper.cs",
       "status": "tentative",
       "uses": 1
     },
     "nexaplay_infrastructure_platform_steamplatformservice_nexaplay_infrastructure_platform_steamplatformservice": {
-      "code_fingerprint": "49d8b0a082c1bd60ee3d9053d41e8c7423cfdd5c85264076112ddb8d15a1c259",
+      "code_fingerprint": "d8050551ae6a6daa1b2bba1cf4fa93ef39a3e9e82f3a50ee771717b1d7657549",
       "label": "SteamPlatformService",
-      "last": "2026-10-27T11:34:40.929381+00:00",
+      "last": "2026-12-03T13:10:39.157980+00:00",
       "provenance": [
+        {
+          "date": "2026-12-03T13:10:39.157980+00:00",
+          "outcome": "useful",
+          "q": "Apakah mekanisme tombol Mulai Bypass NexaPlay sama dengan NexaPlay Tools, dan apa perbedaannya?"
+        },
         {
           "date": "2026-10-27T11:34:40.929381+00:00",
           "outcome": "useful",
@@ -129,13 +305,13 @@
           "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
         }
       ],
-      "score": 1.148899553,
+      "score": 1.525574124,
       "source_file": "NexaPlay/Infrastructure/Platform/SteamPlatformService.cs",
       "status": "preferred",
-      "uses": 2
+      "uses": 3
     },
     "nexaplay_infrastructure_platform_windowsdefenderservice_nexaplay_infrastructure_platform_windowsdefenderservice": {
-      "code_fingerprint": "c56579b6fc2eaec9cd6b06534dd00c8256ab692d4a29bf27aba13469ca100087",
+      "code_fingerprint": "fd877b2722dd1bbbe266efd549658da9caa04427ef8c9a4cf3c20511bb7ca316",
       "label": "WindowsDefenderService",
       "last": "2026-09-10T19:46:57.696388+00:00",
       "provenance": [
@@ -145,13 +321,29 @@
           "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
         }
       ],
-      "score": 0.291681053,
+      "score": 0.14048744,
       "source_file": "NexaPlay/Infrastructure/Platform/WindowsDefenderService.cs",
       "status": "tentative",
       "uses": 1
     },
+    "nexaplay_infrastructure_services_addgamefileinstaller_nexaplay_infrastructure_services_addgamefileinstaller": {
+      "code_fingerprint": "9b0e3d603b06dc5da9f52da85d5c13bb6915c9595a490a03848b9e1c514ecb84",
+      "label": "AddGameFileInstaller",
+      "last": "2026-12-02T18:13:56.239002+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-02T18:13:56.239002+00:00",
+          "outcome": "useful",
+          "q": "Terapkan Add Game dua folder Lua, Clear Download Cache Steam, dan API otomatis dari atas seperti NexaPlay Tools dengan pengujian stabilitas."
+        }
+      ],
+      "score": 0.954638471,
+      "source_file": "NexaPlay/Infrastructure/Services/AddGameFileInstaller.cs",
+      "status": "tentative",
+      "uses": 1
+    },
     "nexaplay_infrastructure_services_addgamepayloadbuilder_nexaplay_infrastructure_services_addgamepayloadbuilder": {
-      "code_fingerprint": "5cabb0587c39df2d9b1d33cf14d9569a8454e945cd23b7ee2ee797c849d64597",
+      "code_fingerprint": "c73cc87af396b14eb57c7abce509f45761700cae5be88381335ff9bcde8f0e68",
       "label": "AddGamePayloadBuilder",
       "last": "2026-10-26T14:53:43.249525+00:00",
       "provenance": [
@@ -161,16 +353,31 @@
           "q": "Apakah perilaku lima API terutama SPIN0ZAi identik dengan lampiran Lightning terbaru?"
         }
       ],
-      "score": 0.840318955,
+      "score": 0.404737494,
       "source_file": "NexaPlay/Infrastructure/Services/AddGamePayloadBuilder.cs",
       "status": "tentative",
       "uses": 1
     },
     "nexaplay_infrastructure_services_addgameservice_nexaplay_infrastructure_services_addgameservice": {
-      "code_fingerprint": "8c069f66f5f6ba7832b8f4f5a6e71a81e965413600c0f6405e1344e75c139987",
+      "code_fingerprint": "28451734d77bc9f38847abcf7c4fbb90a2540b454a4e5cedf6bb2c2aa5591c2b",
       "label": "AddGameService",
-      "last": "2026-10-26T14:24:54.306835+00:00",
+      "last": "2026-12-03T15:08:00.206739+00:00",
       "provenance": [
+        {
+          "date": "2026-12-03T15:08:00.206739+00:00",
+          "outcome": "useful",
+          "q": "Pindahkan clear cache Steam dari Add Game ke tombol Restart Steam; Add Game hanya menulis Lua/manifest dan sukses meminta Restart Steam"
+        },
+        {
+          "date": "2026-12-02T18:13:56.239002+00:00",
+          "outcome": "useful",
+          "q": "Terapkan Add Game dua folder Lua, Clear Download Cache Steam, dan API otomatis dari atas seperti NexaPlay Tools dengan pengujian stabilitas."
+        },
+        {
+          "date": "2026-12-02T17:41:34.720745+00:00",
+          "outcome": "useful",
+          "q": "Apa konteks NexaPlay Tools portable di project bot_tele_nexaplay sebagai referensi Add Game dan Bypass?"
+        },
         {
           "date": "2026-10-26T14:24:54.306835+00:00",
           "outcome": "useful",
@@ -180,6 +387,22 @@
           "date": "2026-10-26T14:14:17.355837+00:00",
           "outcome": "useful",
           "q": "Analisa alur masing-masing API di api.json mendapatkan appid.zip dan pemrosesan manifest serta Lua sebelum dipindahkan"
+        }
+      ],
+      "score": 3.832342645,
+      "source_file": "NexaPlay/Infrastructure/Services/AddGameService.cs",
+      "status": "preferred",
+      "uses": 6
+    },
+    "nexaplay_infrastructure_services_appupdateservice_nexaplay_infrastructure_services_appupdateservice": {
+      "code_fingerprint": "9baa15855751c88f22f62f8837034f566c7c0dc480c4ea62836fcabbce99b195",
+      "label": "AppUpdateService",
+      "last": "2026-12-03T17:25:24.714162+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-03T17:25:24.714162+00:00",
+          "outcome": "useful",
+          "q": "NexaPlay utama mengambil paket GitHub; update berkala hanya 10 file root legacy, tidak mengelola Deploy-Local.ps1 folder dll atau UnRAR; bagaimana release dan seleksi file yang perlu diupdate tanpa menghapus setting?"
         },
         {
           "date": "2026-09-10T19:46:57.696388+00:00",
@@ -187,32 +410,53 @@
           "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
         }
       ],
-      "score": 1.971399045,
-      "source_file": "NexaPlay/Infrastructure/Services/AddGameService.cs",
+      "score": 1.116679175,
+      "source_file": "NexaPlay/Infrastructure/Services/AppUpdateService.cs",
       "status": "preferred",
-      "uses": 3
+      "uses": 2
     },
-    "nexaplay_infrastructure_services_appupdateservice_nexaplay_infrastructure_services_appupdateservice": {
-      "code_fingerprint": "9baa15855751c88f22f62f8837034f566c7c0dc480c4ea62836fcabbce99b195",
-      "label": "AppUpdateService",
-      "last": "2026-09-10T19:46:57.696388+00:00",
+    "nexaplay_infrastructure_services_bypassexecutionservice_nexaplay_infrastructure_services_bypassexecutionservice": {
+      "code_fingerprint": "ba8f5b0af00a1bb1048a464774e44650c258b96215c4846c84136d6dda06b6fe",
+      "label": "BypassExecutionService",
+      "last": "2026-12-03T14:11:21.965830+00:00",
       "provenance": [
         {
-          "date": "2026-09-10T19:46:57.696388+00:00",
+          "date": "2026-12-03T14:11:21.965830+00:00",
           "outcome": "useful",
-          "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
+          "q": "oke tolong kalau gitu sekarang terapkan mekanisme ini dilokal, saya akan update ini jika sudah semuanya aman digithub nanti"
+        },
+        {
+          "date": "2026-12-03T13:46:05.284383+00:00",
+          "outcome": "useful",
+          "q": "Samakan Mulai Bypass dengan NexaPlay Tools: worker, embedded UnRAR, sinkronisasi Steam yang aman dan ringan."
         }
       ],
-      "score": 0.291681053,
-      "source_file": "NexaPlay/Infrastructure/Services/AppUpdateService.cs",
-      "status": "tentative",
-      "uses": 1
+      "score": 1.945919597,
+      "source_file": "NexaPlay/Infrastructure/Services/BypassExecutionService.cs",
+      "status": "preferred",
+      "uses": 2
     },
     "nexaplay_infrastructure_services_bypassgamesdataservice_nexaplay_infrastructure_services_bypassgamesdataservice": {
-      "code_fingerprint": "231c5793e60135be47c1461a3c5330bfbd595eb57a165c6cf44240be90b0914c",
+      "code_fingerprint": "2e63630e18aed4052c610594cc0b5468f78732c108bdb39718d17fcc28c69931",
       "label": "BypassGamesDataService",
-      "last": "2026-09-10T21:29:10.717565+00:00",
+      "last": "2026-12-03T15:26:21.708044+00:00",
+      "neg": 1,
       "provenance": [
+        {
+          "date": "2026-12-03T15:26:21.708044+00:00",
+          "outcome": "useful",
+          "q": "saya ingin memberikan gate atau aturan baru, namun cuman sekadar popup peringatan, dimana disini untuk game yang berlabel denuvo dia mengecek bypass dan steamsharing kan saat add game namun disini steam sharing sudah berbeda dengan ada 3 kategory. apakah ini sudah sesuai atau belum, ini dulu. popup kondisi peringatannya nanti"
+        },
+        {
+          "date": "2026-11-03T04:17:07.005751+00:00",
+          "outcome": "corrected",
+          "q": "Samakan validasi kategori Steam Sharing dengan status Denuvo di halaman Games"
+        },
+        {
+          "date": "2026-11-03T04:05:49.207528+00:00",
+          "outcome": "useful",
+          "q": "Bagaimana memisahkan Steam Sharing Denuvo berdasarkan metadata lokal tanpa mengunduh semua detail dan menjaga halaman akun asli?"
+        },
         {
           "date": "2026-09-10T21:29:10.717565+00:00",
           "outcome": "useful",
@@ -222,20 +466,16 @@
           "date": "2026-09-10T21:22:18.685633+00:00",
           "outcome": "useful",
           "q": "tombol load games ini mengunduh apa saja karena sangat lama dan kenapa mengunduh itu cari tau direadme atau di doc project apakah ada yang memberikan info tersebut"
-        },
-        {
-          "date": "2026-09-10T19:46:57.696388+00:00",
-          "outcome": "useful",
-          "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
         }
       ],
-      "score": 0.875968515,
+      "score": 1.396149489,
       "source_file": "NexaPlay/Infrastructure/Services/BypassGamesDataService.cs",
-      "status": "preferred",
-      "uses": 3
+      "status": "contested",
+      "uses": 5,
+      "verdict": "useful"
     },
     "nexaplay_infrastructure_services_catalogbootstrapservice_nexaplay_infrastructure_services_catalogbootstrapservice": {
-      "code_fingerprint": "75f29dce8f96b0d4ae201d4d3d0476ff56bafc1ce77a60be77c7079d34af5e4e",
+      "code_fingerprint": "297feded6430ee290ed871de1eb1b487f3f4f626812ac7f9d86cd193aefd0417",
       "label": "CatalogBootstrapService",
       "last": "2026-10-27T13:02:02.392500+00:00",
       "provenance": [
@@ -245,7 +485,7 @@
           "q": "Untuk release aplikasi terbaru apakah catalog.sqlite harus terbaru atau boleh lama?"
         }
       ],
-      "score": 0.858420872,
+      "score": 0.413456236,
       "source_file": "NexaPlay/Infrastructure/Services/CatalogBootstrapService.cs",
       "status": "tentative",
       "uses": 1
@@ -261,13 +501,13 @@
           "q": "file ini harus terbaru apakah memakai etag seperti new games dan bagaimana penerapan terbaik agar tidak lama"
         }
       ],
-      "score": 0.292159826,
+      "score": 0.140718039,
       "source_file": "NexaPlay/Infrastructure/Services/CatalogRefreshState.cs",
       "status": "tentative",
       "uses": 1
     },
     "nexaplay_infrastructure_services_catalogupdateservice_nexaplay_infrastructure_services_catalogupdateservice": {
-      "code_fingerprint": "c9652e7f525260767d878d4fe0b8eedb11780896f8ebfdbf126444a05e03310b",
+      "code_fingerprint": "c621e3f7c5a0a60192a29aff04e1f23e21bf74fa098a57bad8a3bb28ccd93b67",
       "label": "CatalogUpdateService",
       "last": "2026-10-27T13:02:02.392500+00:00",
       "provenance": [
@@ -277,13 +517,13 @@
           "q": "Untuk release aplikasi terbaru apakah catalog.sqlite harus terbaru atau boleh lama?"
         }
       ],
-      "score": 0.858420872,
+      "score": 0.413456236,
       "source_file": "NexaPlay/Infrastructure/Services/CatalogUpdateService.cs",
       "status": "tentative",
       "uses": 1
     },
     "nexaplay_infrastructure_services_dynamicfeedrefreshservice_nexaplay_infrastructure_services_dynamicfeedrefreshservice": {
-      "code_fingerprint": "e51e679e291c6d7668482f63f48910cbb6b2815606712408c1aa24060ddbc0e5",
+      "code_fingerprint": "72eb3817fc9680c4eb576810b07738731786891417cfa73630a112de46e6da99",
       "label": "DynamicFeedRefreshService",
       "last": "2026-09-15T13:45:07.573460+00:00",
       "provenance": [
@@ -293,10 +533,47 @@
           "q": "Fix new_fix_games missing after Clear Data and prefer LibraryHero for clicked detail hero"
         }
       ],
-      "score": 0.325505636,
+      "score": 0.156778964,
       "source_file": "NexaPlay/Infrastructure/Services/DynamicFeedRefreshService.cs",
       "status": "tentative",
       "uses": 1
+    },
+    "nexaplay_infrastructure_services_embeddedbypassextractor_nexaplay_infrastructure_services_embeddedbypassextractor": {
+      "code_fingerprint": "97ea8a877c5d3ef935c9b882b74048d25eda105f6342924d8602f2017ddc9579",
+      "label": "EmbeddedBypassExtractor",
+      "last": "2026-12-03T13:46:05.284383+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-03T13:46:05.284383+00:00",
+          "outcome": "useful",
+          "q": "Samakan Mulai Bypass dengan NexaPlay Tools: worker, embedded UnRAR, sinkronisasi Steam yang aman dan ringan."
+        }
+      ],
+      "score": 0.972762488,
+      "source_file": "NexaPlay/Infrastructure/Services/EmbeddedBypassExtractor.cs",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_infrastructure_services_gameoperationlease_nexaplay_infrastructure_services_gameoperationlease": {
+      "code_fingerprint": "52401d12583269c13271005ab0eebfebc75eecf6d008f608623a5058e11b4c86",
+      "label": "GameOperationLease",
+      "last": "2026-12-03T17:25:24.714162+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-03T17:25:24.714162+00:00",
+          "outcome": "useful",
+          "q": "NexaPlay utama mengambil paket GitHub; update berkala hanya 10 file root legacy, tidak mengelola Deploy-Local.ps1 folder dll atau UnRAR; bagaimana release dan seleksi file yang perlu diupdate tanpa menghapus setting?"
+        },
+        {
+          "date": "2026-12-03T13:46:05.284383+00:00",
+          "outcome": "useful",
+          "q": "Samakan Mulai Bypass dengan NexaPlay Tools: worker, embedded UnRAR, sinkronisasi Steam yang aman dan ringan."
+        }
+      ],
+      "score": 1.948954224,
+      "source_file": "NexaPlay/Infrastructure/Services/GameOperationLease.cs",
+      "status": "preferred",
+      "uses": 2
     },
     "nexaplay_infrastructure_services_licenseservice_nexaplay_infrastructure_services_licenseservice": {
       "code_fingerprint": "b8440cd5156a82a6ead71a03bdbabebedf1c923e44f984ce64d4fd7149a43fe7",
@@ -309,13 +586,13 @@
           "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
         }
       ],
-      "score": 0.291681053,
+      "score": 0.14048744,
       "source_file": "NexaPlay/Infrastructure/Services/LicenseService.cs",
       "status": "tentative",
       "uses": 1
     },
     "nexaplay_infrastructure_services_metadataservice_nexaplay_infrastructure_services_metadataservice": {
-      "code_fingerprint": "8ba12a39cd84f5f8c2c19eae1b88f2d071d40eabf651cde5a81670493e982ed0",
+      "code_fingerprint": "02f2c556f3761131fb6762bceaad13f29a6b2b5be9f1696647b3a972185c09bc",
       "label": "MetadataService",
       "last": "2026-11-01T15:04:22.734414+00:00",
       "provenance": [
@@ -345,13 +622,29 @@
           "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
         }
       ],
-      "score": 2.133499752,
+      "score": 1.027594745,
       "source_file": "NexaPlay/Infrastructure/Services/MetadataService.cs",
       "status": "preferred",
       "uses": 5
     },
+    "nexaplay_infrastructure_services_nativesharingpageservice_nexaplay_infrastructure_services_nativesharingpageservice": {
+      "code_fingerprint": "85a13eed1b0eb09783337864f8cec18bc42f9e485689917de304436402785258",
+      "label": "NativeSharingPageService",
+      "last": "2026-12-02T17:20:03.070242+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-02T17:20:03.070242+00:00",
+          "outcome": "useful",
+          "q": "pahami project ini dahulu dan konteks terakhirnya sebelum lanjut dan bilang siap jika sudah paham"
+        }
+      ],
+      "score": 0.953813441,
+      "source_file": "NexaPlay/Infrastructure/Services/NativeSharingPageService.cs",
+      "status": "tentative",
+      "uses": 1
+    },
     "nexaplay_infrastructure_services_nexaplayoverrideservice_nexaplay_infrastructure_services_nexaplayoverrideservice": {
-      "code_fingerprint": "044296a4e9069116f59e8c904ca48f0f6e7d2272438ba73fb9d3d74e8a0d586d",
+      "code_fingerprint": "d8a57a05cb42e02b21851ac7173ff1288d5a5c9e2f271cab823a662507756ae8",
       "label": "NexaPlayOverrideService",
       "last": "2026-09-10T21:22:18.685633+00:00",
       "provenance": [
@@ -361,7 +654,7 @@
           "q": "tombol load games ini mengunduh apa saja karena sangat lama dan kenapa mengunduh itu cari tau direadme atau di doc project apakah ada yang memberikan info tersebut"
         }
       ],
-      "score": 0.292127636,
+      "score": 0.140702535,
       "source_file": "NexaPlay/Infrastructure/Services/NexaPlayOverrideService.cs",
       "status": "tentative",
       "uses": 1
@@ -377,7 +670,7 @@
           "q": "Tambahkan password default online-fix.me dan override password pada mapping AppID untuk Online-Fix, beserta testing"
         }
       ],
-      "score": 0.880251912,
+      "score": 0.423971101,
       "source_file": "NexaPlay/Infrastructure/Services/OnlineFixCatalogService.cs",
       "status": "tentative",
       "uses": 1
@@ -393,13 +686,13 @@
           "q": "Tambahkan password default online-fix.me dan override password pada mapping AppID untuk Online-Fix, beserta testing"
         }
       ],
-      "score": 0.880251912,
+      "score": 0.423971101,
       "source_file": "NexaPlay/Infrastructure/Services/OnlineFixFileTransaction.cs",
       "status": "tentative",
       "uses": 1
     },
     "nexaplay_infrastructure_services_onlinefixservice_nexaplay_infrastructure_services_onlinefixservice": {
-      "code_fingerprint": "9cfba8254664b7b921b788f8af172a00d8326134d39c316786d318ba95c0e35c",
+      "code_fingerprint": "22e0c99f7b46d917d5e872b69a0bfdf7de9819c9b071d5249309fcf7d397680c",
       "label": "OnlineFixService",
       "last": "2026-10-28T15:07:13.927067+00:00",
       "provenance": [
@@ -414,16 +707,27 @@
           "q": "tolong analisa alur online fix sekarang"
         }
       ],
-      "score": 1.737470412,
+      "score": 0.836848218,
       "source_file": "NexaPlay/Infrastructure/Services/OnlineFixService.cs",
       "status": "preferred",
       "uses": 2
     },
     "nexaplay_infrastructure_services_sqlitecatalogrepository_nexaplay_infrastructure_services_sqlitecatalogrepository": {
-      "code_fingerprint": "76b2fbbaa0ffff2237aa1542950213436f9e1012ce52eab4846b5a23d572a477",
+      "code_fingerprint": "c00e9811bb0fb49c13ef61d6295594a81d7c8c1ff428aace993dacc72f612556",
       "label": "SqliteCatalogRepository",
-      "last": "2026-11-01T15:04:22.734414+00:00",
+      "last": "2026-11-03T04:17:07.005751+00:00",
+      "neg": 1,
       "provenance": [
+        {
+          "date": "2026-11-03T04:17:07.005751+00:00",
+          "outcome": "corrected",
+          "q": "Samakan validasi kategori Steam Sharing dengan status Denuvo di halaman Games"
+        },
+        {
+          "date": "2026-11-03T04:05:49.207528+00:00",
+          "outcome": "useful",
+          "q": "Bagaimana memisahkan Steam Sharing Denuvo berdasarkan metadata lokal tanpa mengunduh semua detail dan menjaga halaman akun asli?"
+        },
         {
           "date": "2026-11-01T15:04:22.734414+00:00",
           "outcome": "useful",
@@ -435,10 +739,27 @@
           "q": "NEXAPLAY Games Browse artwork eligibility filter"
         }
       ],
-      "score": 1.290581114,
+      "score": 0.62151777,
       "source_file": "NexaPlay/Infrastructure/Services/SqliteCatalogRepository.cs",
-      "status": "preferred",
-      "uses": 2
+      "status": "contested",
+      "uses": 3,
+      "verdict": "useful"
+    },
+    "nexaplay_infrastructure_services_standardlicenselauncher_nexaplay_infrastructure_services_standardlicenselauncher": {
+      "code_fingerprint": "c4cb1d345d4c2733de10480047544a6deb95230641b23cb7be603cde56bc92d9",
+      "label": "StandardLicenseLauncher",
+      "last": "2026-12-02T17:20:03.070242+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-02T17:20:03.070242+00:00",
+          "outcome": "useful",
+          "q": "pahami project ini dahulu dan konteks terakhirnya sebelum lanjut dan bilang siap jika sudah paham"
+        }
+      ],
+      "score": 0.953813441,
+      "source_file": "NexaPlay/Infrastructure/Services/StandardLicenseLauncher.cs",
+      "status": "tentative",
+      "uses": 1
     },
     "nexaplay_infrastructure_services_steamstoreservice_nexaplay_infrastructure_services_steamstoreservice": {
       "code_fingerprint": "6b9457cb382dfa369b8b277208ad506da87f28cc9fea4ed579dfaef5c3a1ac12",
@@ -456,13 +777,13 @@
           "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
         }
       ],
-      "score": 0.625425887,
+      "score": 0.301234792,
       "source_file": "NexaPlay/Infrastructure/Services/SteamStoreService.cs",
       "status": "preferred",
       "uses": 2
     },
     "nexaplay_infrastructure_services_telegramaccountreportservice_nexaplay_infrastructure_services_telegramaccountreportservice": {
-      "code_fingerprint": "125d9d7c85b610ac60a71a4ea842b61de5a382365bdb28379e3615e4501c370e",
+      "code_fingerprint": "7fdb762a49b5eabbab031334eaf269e041d3b5fc3affcd4efdc0edeaadb94b05",
       "label": "TelegramAccountReportService",
       "last": "2026-09-10T19:46:57.696388+00:00",
       "provenance": [
@@ -472,84 +793,114 @@
           "q": "saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
         }
       ],
-      "score": 0.291681053,
+      "score": 0.14048744,
       "source_file": "NexaPlay/Infrastructure/Services/TelegramAccountReportService.cs",
       "status": "tentative",
       "uses": 1
     },
-    "nexaplay_migration_parity_matrix_catalog_premium_tier_rule": {
-      "code_fingerprint": "58ca423fce72fad302daf081c80fef494923e861a32c47f863e3cf240dacdef8",
-      "label": "Catalog Premium Tier Rule",
-      "last": "2026-11-01T15:04:22.734414+00:00",
+    "nexaplay_presentation_helpers_gameoperationfeedback_nexaplay_presentation_helpers_gameoperationfeedback": {
+      "code_fingerprint": "fa7e8390e64f321dcb8e288ef549688f9e706695206d08bc9e047cfa6fb5981b",
+      "label": "GameOperationFeedback",
+      "last": "2026-12-03T14:35:53.819734+00:00",
       "provenance": [
         {
-          "date": "2026-11-01T15:04:22.734414+00:00",
+          "date": "2026-12-03T14:35:53.819734+00:00",
           "outcome": "useful",
-          "q": "tolong cekkan premium standart ini ditentukan dari price asal dari mana"
+          "q": "Ringkas setiap proses menjadi sedang memproses, berhasil atau nama aksi gagal dengan solusi sederhana sesuai penyebab; cek Add Game, Mulai Bypass dan tombol lain yang terlalu detail"
         }
       ],
-      "score": 0.965438087,
-      "source_file": "NexaPlay/MIGRATION_PARITY_MATRIX.md",
+      "score": 0.973540219,
+      "source_file": "NexaPlay/Presentation/Helpers/GameOperationFeedback.cs",
       "status": "tentative",
       "uses": 1
     },
     "nexaplay_presentation_viewmodels_bypassgamedetailviewmodel_nexaplay_presentation_viewmodels_bypassgamedetailviewmodel": {
-      "code_fingerprint": "06a124fd90088d18bb38c1a380e5007c1395e712dbd88b00a47522d017670834",
+      "code_fingerprint": "de6195c6afd040e7891266acfc1f999f4e7c27f9f69843faef336db6fee68ed6",
       "label": "BypassGameDetailViewModel",
-      "last": "2026-09-15T13:45:07.573460+00:00",
+      "last": "2026-12-03T14:35:53.819734+00:00",
       "provenance": [
+        {
+          "date": "2026-12-03T14:35:53.819734+00:00",
+          "outcome": "useful",
+          "q": "Ringkas setiap proses menjadi sedang memproses, berhasil atau nama aksi gagal dengan solusi sederhana sesuai penyebab; cek Add Game, Mulai Bypass dan tombol lain yang terlalu detail"
+        },
+        {
+          "date": "2026-12-03T13:10:39.157980+00:00",
+          "outcome": "useful",
+          "q": "Apakah mekanisme tombol Mulai Bypass NexaPlay sama dengan NexaPlay Tools, dan apa perbedaannya?"
+        },
+        {
+          "date": "2026-12-02T17:41:34.720745+00:00",
+          "outcome": "useful",
+          "q": "Apa konteks NexaPlay Tools portable di project bot_tele_nexaplay sebagai referensi Add Game dan Bypass?"
+        },
         {
           "date": "2026-09-15T13:45:07.573460+00:00",
           "outcome": "useful",
           "q": "Fix new_fix_games missing after Clear Data and prefer LibraryHero for clicked detail hero"
         }
       ],
-      "score": 0.325505636,
+      "score": 3.056671706,
       "source_file": "NexaPlay/Presentation/ViewModels/BypassGameDetailViewModel.cs",
-      "status": "tentative",
-      "uses": 1
+      "status": "preferred",
+      "uses": 4
     },
     "nexaplay_presentation_viewmodels_bypassgamesviewmodel_nexaplay_presentation_viewmodels_bypassgamesviewmodel": {
-      "code_fingerprint": "2df1a6f4b37a1359c3e5875aeccae3d650e28451f863429961e03a71bd95fc87",
+      "code_fingerprint": "ba3687a565c595bb74dc5cb65ff4f613dcfd0266901062c59d43e90f261b7272",
       "label": "BypassGamesViewModel",
-      "last": "2026-10-27T11:34:40.929381+00:00",
+      "last": "2026-11-03T03:42:29.046921+00:00",
       "provenance": [
+        {
+          "date": "2026-11-03T03:42:29.046921+00:00",
+          "outcome": "useful",
+          "q": "saya ingin menambahkan kategori bypass dari steam sharing dan membaginya menjadi, Steam Sharing Bypass, dan juga Steam Sharing Akun, semua sekarang yang ada di steam sharing biasa, itu masuk kategori Steam Sharing Bypass kecuali 1 yang ada label Akun Steam itu masuk Steam Sharing Akun, saya ingin menghapus labelnya dan hanya membuat 2 kategori ini dulu. tolong untuk buatkan ini dan pelajari terlebih dahulu"
+        },
         {
           "date": "2026-10-27T11:34:40.929381+00:00",
           "outcome": "useful",
           "q": "tolong analisa alur online fix sekarang"
         }
       ],
-      "score": 0.857218499,
+      "score": 0.894570559,
       "source_file": "NexaPlay/Presentation/ViewModels/BypassGamesViewModel.cs",
-      "status": "tentative",
-      "uses": 1
+      "status": "preferred",
+      "uses": 2
     },
     "nexaplay_presentation_viewmodels_gamedetailviewmodel_nexaplay_presentation_viewmodels_gamedetailviewmodel": {
-      "code_fingerprint": "6f57e8b78f4dbeb185acfd0c7ff091356ed44d9ab2b01969ccdaf93479967c9a",
+      "code_fingerprint": "6e23765ac1c340acbb45f37d3802b965cd942e3d799fe54f401e636e5309774d",
       "label": "GameDetailViewModel",
-      "last": "2026-10-27T11:34:40.929381+00:00",
+      "last": "2026-12-03T16:22:06.246092+00:00",
       "provenance": [
+        {
+          "date": "2026-12-03T16:22:06.246092+00:00",
+          "outcome": "useful",
+          "q": "oke sekarang terapkan sesuai diagram final ini di lokal, ingat popup hanya untuk game berlabel Denuvo, cek dahulu langsung buka satu detail sesuai AppID. uji sampai berhasil dan tetap ringan, jangan push github dulu"
+        },
+        {
+          "date": "2026-12-03T15:26:21.708044+00:00",
+          "outcome": "useful",
+          "q": "saya ingin memberikan gate atau aturan baru, namun cuman sekadar popup peringatan, dimana disini untuk game yang berlabel denuvo dia mengecek bypass dan steamsharing kan saat add game namun disini steam sharing sudah berbeda dengan ada 3 kategory. apakah ini sudah sesuai atau belum, ini dulu. popup kondisi peringatannya nanti"
+        },
+        {
+          "date": "2026-12-03T15:08:00.206739+00:00",
+          "outcome": "useful",
+          "q": "Pindahkan clear cache Steam dari Add Game ke tombol Restart Steam; Add Game hanya menulis Lua/manifest dan sukses meminta Restart Steam"
+        },
+        {
+          "date": "2026-12-03T14:35:53.819734+00:00",
+          "outcome": "useful",
+          "q": "Ringkas setiap proses menjadi sedang memproses, berhasil atau nama aksi gagal dengan solusi sederhana sesuai penyebab; cek Add Game, Mulai Bypass dan tombol lain yang terlalu detail"
+        },
         {
           "date": "2026-10-27T11:34:40.929381+00:00",
           "outcome": "useful",
           "q": "tolong analisa alur online fix sekarang"
-        },
-        {
-          "date": "2026-09-16T15:43:02.821015+00:00",
-          "outcome": "useful",
-          "q": "Analisis pemetaan frontend GamePageDetail dan GET keseluruhan metadata untuk implementasi HTML, JavaScript, dan CSS responsif, tanpa Add Game, Online-Fix, dan Restart Steam."
-        },
-        {
-          "date": "2026-09-15T13:45:07.573460+00:00",
-          "outcome": "useful",
-          "q": "Fix new_fix_games missing after Clear Data and prefer LibraryHero for clicked detail hero"
         }
       ],
-      "score": 1.516468969,
+      "score": 4.62751499,
       "source_file": "NexaPlay/Presentation/ViewModels/GameDetailViewModel.cs",
       "status": "preferred",
-      "uses": 3
+      "uses": 7
     },
     "nexaplay_presentation_viewmodels_gamesviewmodel_nexaplay_presentation_viewmodels_gamesviewmodel": {
       "code_fingerprint": "6993ed90468d69a68a2cc1c38e3bb176f782865b59d25698a6af70499884ddca",
@@ -562,13 +913,13 @@
           "q": "NEXAPLAY Games Browse artwork eligibility filter"
         }
       ],
-      "score": 0.325143027,
+      "score": 0.156604314,
       "source_file": "NexaPlay/Presentation/ViewModels/GamesViewModel.cs",
       "status": "tentative",
       "uses": 1
     },
     "nexaplay_presentation_viewmodels_homeviewmodel_nexaplay_presentation_viewmodels_homeviewmodel": {
-      "code_fingerprint": "97e73a9076cede9d64739b6e5a0b44364881dd03d4969a95973bfb31f9294fb8",
+      "code_fingerprint": "02b94d8c2a15569422e9060c9b71d9adef45ff0c77b7cc69ff808fc90d5acc92",
       "label": "HomeViewModel",
       "last": "2026-09-15T13:45:07.573460+00:00",
       "provenance": [
@@ -578,13 +929,13 @@
           "q": "Fix new_fix_games missing after Clear Data and prefer LibraryHero for clicked detail hero"
         }
       ],
-      "score": 0.325505636,
+      "score": 0.156778964,
       "source_file": "NexaPlay/Presentation/ViewModels/HomeViewModel.cs",
       "status": "tentative",
       "uses": 1
     },
     "nexaplay_presentation_viewmodels_settingsviewmodel_nexaplay_presentation_viewmodels_settingsviewmodel": {
-      "code_fingerprint": "797b2130cf9693a4508556adf0829b8a8d447c4e083b8a47955053aa8b01df45",
+      "code_fingerprint": "7019e7c427bd06a1b53dcd957eea080b38085d5dca4314f7c7abf796d050eaaa",
       "label": "SettingsViewModel",
       "last": "2026-09-10T21:29:10.717565+00:00",
       "provenance": [
@@ -604,26 +955,68 @@
           "q": "pas ngunduh data apakah dia mengunduh juga file data ini new_games.json atau file tersebut hanya diunduh saat load game saja yang berada di setting?"
         }
       ],
-      "score": 0.876380612,
+      "score": 0.422106499,
       "source_file": "NexaPlay/Presentation/ViewModels/SettingsViewModel.cs",
       "status": "preferred",
       "uses": 3
     },
-    "nexaplay_presentation_views_pages_gamedetailpage_xaml_nexaplay_presentation_views_pages_gamedetailpage": {
-      "code_fingerprint": "025bce7aea11ba10e3bb1395f178f3b9318971948676c49e1a9742f3c243bae2",
-      "label": "GameDetailPage",
-      "last": "2026-09-16T15:43:02.821015+00:00",
+    "nexaplay_presentation_views_pages_bypassgamedetailpage_xaml_nexaplay_presentation_views_pages_bypassgamedetailpage": {
+      "code_fingerprint": "a3238c87ff85d8a9b1e894b6c22b26694211c177f5987eb6d1675333e4cfaf53",
+      "label": "BypassGameDetailPage",
+      "last": "2026-11-03T04:05:49.207528+00:00",
       "provenance": [
+        {
+          "date": "2026-11-03T04:05:49.207528+00:00",
+          "outcome": "useful",
+          "q": "Bagaimana memisahkan Steam Sharing Denuvo berdasarkan metadata lokal tanpa mengunduh semua detail dan menjaga halaman akun asli?"
+        }
+      ],
+      "score": 0.481873835,
+      "source_file": "NexaPlay/Presentation/Views/Pages/BypassGameDetailPage.xaml.cs",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_presentation_views_pages_bypassgamespage_xaml_nexaplay_presentation_views_pages_bypassgamespage": {
+      "code_fingerprint": "92ff1c5dbfd7b77614d3f42a4a653f0252fed35bac58326cff8c19f790c2528c",
+      "label": "BypassGamesPage",
+      "last": "2026-12-03T15:41:52.474413+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-03T15:41:52.474413+00:00",
+          "outcome": "useful",
+          "q": "Bagaimana tujuan Cek dahulu/Cek Bypass bila Steam Sharing memiliki beberapa entri dengan AppID sama; berikan opsi terbaik"
+        },
+        {
+          "date": "2026-11-03T03:42:29.046921+00:00",
+          "outcome": "useful",
+          "q": "saya ingin menambahkan kategori bypass dari steam sharing dan membaginya menjadi, Steam Sharing Bypass, dan juga Steam Sharing Akun, semua sekarang yang ada di steam sharing biasa, itu masuk kategori Steam Sharing Bypass kecuali 1 yang ada label Akun Steam itu masuk Steam Sharing Akun, saya ingin menghapus labelnya dan hanya membuat 2 kategori ini dulu. tolong untuk buatkan ini dan pelajari terlebih dahulu"
+        }
+      ],
+      "score": 1.456264811,
+      "source_file": "NexaPlay/Presentation/Views/Pages/BypassGamesPage.xaml.cs",
+      "status": "preferred",
+      "uses": 2
+    },
+    "nexaplay_presentation_views_pages_gamedetailpage_xaml_nexaplay_presentation_views_pages_gamedetailpage": {
+      "code_fingerprint": "261430742de561519fa0aa595e544fe0c30b26f592fc8b81bb1b21b1081bf159",
+      "label": "GameDetailPage",
+      "last": "2026-12-03T16:22:06.246092+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-03T16:22:06.246092+00:00",
+          "outcome": "useful",
+          "q": "oke sekarang terapkan sesuai diagram final ini di lokal, ingat popup hanya untuk game berlabel Denuvo, cek dahulu langsung buka satu detail sesuai AppID. uji sampai berhasil dan tetap ringan, jangan push github dulu"
+        },
         {
           "date": "2026-09-16T15:43:02.821015+00:00",
           "outcome": "useful",
           "q": "Analisis pemetaan frontend GamePageDetail dan GET keseluruhan metadata untuk implementasi HTML, JavaScript, dan CSS responsif, tanpa Add Game, Online-Fix, dan Restart Steam."
         }
       ],
-      "score": 0.333744834,
+      "score": 1.135947997,
       "source_file": "NexaPlay/Presentation/Views/Pages/GameDetailPage.xaml.cs",
-      "status": "tentative",
-      "uses": 1
+      "status": "preferred",
+      "uses": 2
     },
     "nexaplay_release_sign_build": {
       "code_fingerprint": "0a52ecdf9bff0bf88cce7c9573db89a27a764f60aa02cf30078e1c5052c337ae",
@@ -636,8 +1029,56 @@
           "q": "System.Management.dll signing fails with SignerSign 0x80093102 while other files succeed"
         }
       ],
-      "score": 0.85880828,
+      "score": 0.41364283,
       "source_file": "NexaPlay/release/sign-build.ps1",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_selfcheck_addgamesafetychecks_addgamesafetychecks": {
+      "code_fingerprint": "22050a90f352b2b97af5a0cd66253a3d9df38f94b922e170ef35db3a6d07ae0c",
+      "label": "AddGameSafetyChecks",
+      "last": "2026-12-03T15:08:00.206739+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-03T15:08:00.206739+00:00",
+          "outcome": "useful",
+          "q": "Pindahkan clear cache Steam dari Add Game ke tombol Restart Steam; Add Game hanya menulis Lua/manifest dan sukses meminta Restart Steam"
+        }
+      ],
+      "score": 0.974041868,
+      "source_file": "NexaPlay.SelfCheck/AddGameSafetyChecks.cs",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_selfcheck_bypasstargetappidchecks_bypasstargetappidchecks": {
+      "code_fingerprint": "1ee245d94b0f95a190a4b2d9b8479073dce3a690bd9a005be458cbcf9c7ae164",
+      "label": "BypassTargetAppIdChecks",
+      "last": "2026-12-03T14:11:21.965830+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-03T14:11:21.965830+00:00",
+          "outcome": "useful",
+          "q": "oke tolong kalau gitu sekarang terapkan mekanisme ini dilokal, saya akan update ini jika sudah semuanya aman digithub nanti"
+        }
+      ],
+      "score": 0.973157109,
+      "source_file": "NexaPlay.SelfCheck/BypassTargetAppIdChecks.cs",
+      "status": "tentative",
+      "uses": 1
+    },
+    "nexaplay_selfcheck_gameavailabilitychecks_gameavailabilitychecks": {
+      "code_fingerprint": "f0c28ee30d96ae91b2abb633c1e3ea09450cb5e63d1196942c4b71114d9c41fa",
+      "label": "GameAvailabilityChecks",
+      "last": "2026-12-03T16:22:06.246092+00:00",
+      "provenance": [
+        {
+          "date": "2026-12-03T16:22:06.246092+00:00",
+          "outcome": "useful",
+          "q": "oke sekarang terapkan sesuai diagram final ini di lokal, ingat popup hanya untuk game berlabel Denuvo, cek dahulu langsung buka satu detail sesuai AppID. uji sampai berhasil dan tetap ringan, jangan push github dulu"
+        }
+      ],
+      "score": 0.975200644,
+      "source_file": "NexaPlay.SelfCheck/GameAvailabilityChecks.cs",
       "status": "tentative",
       "uses": 1
     },
@@ -652,7 +1093,7 @@
           "q": "Tambahkan password default online-fix.me dan override password pada mapping AppID untuk Online-Fix, beserta testing"
         }
       ],
-      "score": 0.880251912,
+      "score": 0.423971101,
       "source_file": "NexaPlay.SelfCheck/OnlineFixChecks.cs",
       "status": "tentative",
       "uses": 1

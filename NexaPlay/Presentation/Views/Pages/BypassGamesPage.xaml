@@ -99,6 +99,9 @@
                     <Button Content="PlayStation" Tag="playstation" Click="OnCategoryClicked" Padding="12,7" CornerRadius="8" FontWeight="Bold"
                             Background="{x:Bind local:BypassGamesPage.CategoryButtonBackground(ViewModel.ActiveCategory, 'playstation'), Mode=OneWay}"
                             Foreground="{x:Bind local:BypassGamesPage.CategoryButtonForeground(ViewModel.ActiveCategory, 'playstation'), Mode=OneWay}" />
+                    <Button Content="Denuvo" Tag="denuvo" Click="OnCategoryClicked" Padding="12,7" CornerRadius="8" FontWeight="Bold"
+                            Background="{x:Bind local:BypassGamesPage.CategoryButtonBackground(ViewModel.ActiveCategory, 'denuvo'), Mode=OneWay}"
+                            Foreground="{x:Bind local:BypassGamesPage.CategoryButtonForeground(ViewModel.ActiveCategory, 'denuvo'), Mode=OneWay}" />
                     <Button Content="Other" Tag="other" Click="OnCategoryClicked" Padding="12,7" CornerRadius="8" FontWeight="Bold"
                             Background="{x:Bind local:BypassGamesPage.CategoryButtonBackground(ViewModel.ActiveCategory, 'other'), Mode=OneWay}"
                             Foreground="{x:Bind local:BypassGamesPage.CategoryButtonForeground(ViewModel.ActiveCategory, 'other'), Mode=OneWay}" />

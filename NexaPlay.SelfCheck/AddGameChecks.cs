@@ -20,6 +20,7 @@ internal static class AddGameChecks
             await CheckFallbackAsync(root);
             await CheckLegacyBytesAsync(root);
             await CheckCancellationAsync(root);
+            await AddGameSafetyChecks.RunAsync();
         }
         finally { Directory.Delete(root, recursive: true); }
     }
@@ -37,6 +38,7 @@ internal static class AddGameChecks
         Check(!AddGameService.IsSuccessStatus(206, codes.RootElement[0]), "numeric 200 accepts 206");
         Check(!AddGameService.IsSuccessStatus(404, codes.RootElement[1]), "2xx accepts 404");
         Check(AddGamePayloadBuilder.ResolveMode("auto", "https://github.com/SPIN0ZAi/repo") == "spin0zai", "SPIN0ZAi mode not resolved");
+        Check(AddGamePayloadBuilder.ResolveMode("auto", "https://github.com/spin0zai/repo") == "spin0zai", "case-insensitive Tools mode lost");
         Check(AddGamePayloadBuilder.ResolveMode("standard", "https://github.com/SPIN0ZAi/repo") == "standard", "explicit mode ignored");
     }
 
@@ -65,7 +67,7 @@ internal static class AddGameChecks
             var steam = Path.Combine(root, "steam-" + mode);
             var installed = AddGameService.InstallLuaFromZip("42", output, steam);
             Check(File.ReadAllBytes(installed).SequenceEqual(ReadEntry(archive, "42.lua")), "installer rewrites Lua");
-            Check(File.ReadAllBytes(Path.Combine(steam, "depotcache", "44_111.manifest")).SequenceEqual(ReadEntry(archive, "44_111.manifest")), "installer changes manifest");
+            Check(File.ReadAllBytes(Path.Combine(steam, "config", "depotcache", "44_111.manifest")).SequenceEqual(ReadEntry(archive, "44_111.manifest")), "installer changes manifest");
         }
 
         var collisionSource = Path.Combine(root, "collisions.zip");
@@ -129,7 +131,7 @@ internal static class AddGameChecks
         var config = WriteConfig(root, "fallback", new[] { "missing", "broken", "no-lua", "valid", "unused" }, true);
         var steam = new FakeSteam(Path.Combine(root, "fallback-steam"));
         var downloads = Path.Combine(root, "fallback-downloads");
-        var service = new AddGameService(new NullLogService(), steam, http, config, downloads);
+        var service = new AddGameService(new NullLogService(), steam, http, config, downloads, new FakeSteamOperations());
         var states = new CaptureProgress();
         await service.AddGameAsync("42", states);
         Check(calls.SequenceEqual(new[] { "missing", "broken", "no-lua", "valid" }), "fallback did not reject invalid source or stop at success");
@@ -146,7 +148,7 @@ internal static class AddGameChecks
         using var http = new HttpClient(new RouteHandler(_ => new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(bytes) }));
         var config = WriteConfig(root, "legacy", new[] { "r2" }, false);
         var steam = new FakeSteam(Path.Combine(root, "legacy-steam"));
-        var service = new AddGameService(new NullLogService(), steam, http, config, Path.Combine(root, "legacy-downloads"));
+        var service = new AddGameService(new NullLogService(), steam, http, config, Path.Combine(root, "legacy-downloads"), new FakeSteamOperations());
         var states = new CaptureProgress();
         await service.AddGameAsync("42", states);
         Check(states.Items.Last().Status == BypassStatus.Applied, "ready-made payload failed");
@@ -166,7 +168,7 @@ internal static class AddGameChecks
         var config = WriteConfig(root, "cancel", new[] { "slow", "unused" }, true);
         var steam = new FakeSteam(Path.Combine(root, "cancel-steam"));
         var downloads = Path.Combine(root, "cancel-downloads");
-        var service = new AddGameService(new NullLogService(), steam, http, config, downloads);
+        var service = new AddGameService(new NullLogService(), steam, http, config, downloads, new FakeSteamOperations());
         var states = new CaptureProgress();
         var running = service.AddGameAsync("42", states);
         await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
@@ -241,6 +243,12 @@ internal static class AddGameChecks
             catch (OperationCanceledException) { cancelled.TrySetResult(); throw; }
             throw new Exception("blocking handler unexpectedly resumed");
         }
+    }
+
+    private sealed class FakeSteamOperations : IAddGameSteamService
+    {
+        public Task StopAsync(string path, CancellationToken ct = default) => Task.CompletedTask;
+        public Task ClearDownloadCacheAndRestartAsync(string path, CancellationToken ct = default) => Task.CompletedTask;
     }
 
     private sealed class FakeSteam(string root) : ISteamService

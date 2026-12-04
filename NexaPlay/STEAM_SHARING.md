@@ -1,5 +1,43 @@
 # Steam Sharing: sumber data, kategori, dan halaman detail
 
+## Checkpoint terbaru — akun manual dan kesamaan UI (4 Desember 2026)
+
+BAT `tambah_akun_steam_sharing.bat` meminta AppID, username, password tersembunyi,
+dan kategori Denuvo/3rd-Party/Reguler. Master privat terpisah dari steam_games.json;
+sumber kode otomatis website, dipetakan ke akses/order akun yang cocok, termasuk
+AppID sama dan launcher tertaut. Kategori dapat berbeda per kartu. VPS sharing
+sudah mendukung upsert dengan backup dan tanpa menghapus entri manual saat impor.
+
+Renderer/ikon akun JSON dan website disamakan; Kendala dipulihkan dan dua teks
+pengantar yang diminta dihapus. Desktop langsung sudah diuji dengan agent-desktop.
+252 tes Linux, 36 pemeriksaan browser, self-check Debug/Release dan build Debug x64
+lulus. Data/config serta service proyek VPS lain terjaga. Validasi akun nyata
+masih terhalang sesi provider kedaluwarsa: perbarui Cookie sebelum memakai BAT.
+Transport wizard teruji sampai CLI; tidak ada akun percobaan/OTP/laporan nyata
+dibuat. Detail field, hasil tes, backup dan batas verifikasi:
+[MANUAL_ACCOUNT_WIZARD_UI_2026-12-04.md](MANUAL_ACCOUNT_WIZARD_UI_2026-12-04.md).
+
+## Checkpoint terbaru — pesan email dan laporan akun (3 Desember 2026)
+
+Pesan email tanpa kode disamakan. Form laporan memakai Mengirim → Selesai, dapat
+ditutup tanpa kiriman ulang. Batas per akun Steam: jeda 5 menit, maksimal 3 per hari,
+reset 00.00 WIB. Website menyimpan quota di server; akun JSON memakai penyimpanan
+native lokal yang terpisah. Web/API sudah dideploy, data akun dan lima laporan lama
+terjaga. Indeks VPS valid kini menjadi daftar resmi agar kartu yang ditarik tidak
+muncul dari feed lama. Detail implementasi, cakupan quota, tes, backup dan rollback:
+[STEAM_REPORT_EMAIL_FIX_2026-12-03.md](STEAM_REPORT_EMAIL_FIX_2026-12-03.md).
+
+## Checkpoint terbaru — VPS dan indeks NexaPlay diperbarui (3 Desember 2026)
+
+Pengguna telah memperbarui klaim/data. Seluruh 1.197 baris ekspor cocok dengan VPS;
+database tidak diimpor ulang. Web/API VPS terbaru sudah dipasang hanya pada service
+Steam Sharing. NexaPlay kini menggabungkan feed 1.078 AppID dengan indeks VPS 1.254
+AppID, mencakup 176 game yang sebelumnya tidak masuk feed lokal. Build Debug x64,
+self-check Debug/Release, 229 tes Linux dan pemeriksaan HTTPS lulus. Penundaan lama
+sudah dicabut untuk pekerjaan ini; uji desktop tetap dilakukan pengguna.
+Rincian, backup, batas verifikasi, dan rollback:
+[STEAM_SHARING_VPS_REFRESH_2026-12-03.md](STEAM_SHARING_VPS_REFRESH_2026-12-03.md).
+
 ## Checkpoint terbaru — masalah akses/kode ditunda (3 Desember 2026)
 
 Pengguna sudah mengetahui penyebab dan meminta masalah ini ditunda. Penyebab versi
@@ -277,6 +315,28 @@ dan satu kartu untuk tiap entri akun dari `steam_games.json`. Klik kartu membuka
 tampilan yang sesuai dengan entri tersebut. Penghapusan App ID dari feed website
 menghapus kartu website. `UsesSteamSharingWebsite` dipertahankan saat kartu disalin
 atau saat gambar sampulnya dimuat.
+
+### Penyamaan artwork kartu berdasarkan App ID (4 Desember 2026)
+
+Kartu website memakai `poster` milik `steam_games.json` bila App ID persis cocok.
+Jika beberapa entri native memiliki poster berbeda, poster pertama yang dapat
+dipakai dalam urutan daftar native dipilih secara stabil untuk kartu website;
+poster masing-masing akun native tetap dipertahankan. Nilai kosong/whitespace dan
+`NO CONTENT` tidak menjadi sumber artwork. Tanpa poster native yang dapat dipakai,
+poster website dan hidrasi library capsule halaman aktif tetap memakai alur lama.
+
+Penyamaan dilakukan saat daftar digabung di `BypassGamesDataService`, sebelum
+hidrasi cover, sehingga poster pilihan tidak ditimpa metadata katalog. Hanya gambar
+yang disamakan: judul, tier, kategori/proteksi, kredensial dan referensi akses akun
+website tetap milik sumbernya. `SharingAppAccess` dipertahankan sebagai referensi
+yang sama agar pilihan akun tidak hilang saat Back atau refresh. Tidak ada penulisan
+ke feed/SQLite atau fetch gambar/detail tambahan untuk pencocokan; indeks kecil
+App ID → poster dibangun dari feed native yang sudah dimuat.
+
+Regresi mencakup 13 assertion artwork ditambah pemeriksaan sumber website yang
+sudah ada: akun ganda, prioritas poster, placeholder, fallback, refresh, routing
+akun dan pelestarian file. Smoke desktop memverifikasi tiga kartu Hogwarts Legacy
+memakai gambar identik, serta Mad Max tanpa entri native tetap memakai fallback.
 
 ## Panel website dan akses otomatis
 

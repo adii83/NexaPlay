@@ -18,6 +18,7 @@ public sealed class WindowsDefenderService : IWindowsDefenderService
         return await Task.Run(() =>
         {
             var results = new List<AntivirusInfo>();
+            if (!OperatingSystem.IsWindows()) return (IReadOnlyList<AntivirusInfo>)results;
             try
             {
                 // WMI Security Center 2 (Windows 8+)
@@ -91,19 +92,15 @@ public sealed class WindowsDefenderService : IWindowsDefenderService
         var result = new DefenderExclusionResult();
         try
         {
-            if (await IsPathExcludedAsync(path))
-            {
-                result.Success = true;
-                return result;
-            }
-
             // Keep this non-elevated to detect true "needs admin" condition like GameHub flow.
             var escapedPath = EscapePs(path);
             var command =
                 "$p='" + escapedPath + "';" +
                 "if (-not (Get-Command Get-MpPreference -ErrorAction SilentlyContinue)) { Write-Output 'DEFENDER_MISSING'; exit 0 };" +
-                "try { $existing = Get-MpPreference -ErrorAction Stop | Select-Object -ExpandProperty ExclusionPath; if ($existing -contains $p) { Write-Output 'ALREADY'; exit 0 } } catch { Write-Output 'DEFENDER_MISSING'; exit 0 };" +
-                "try { Add-MpPreference -ExclusionPath $p -ErrorAction Stop; Write-Output 'ADDED'; exit 0 } catch { Write-Output ('ADD_FAILED:' + $_.Exception.Message); exit 1 }";
+                "$svc=Get-Service WinDefend -ErrorAction SilentlyContinue;if(-not $svc -or $svc.Status -ne 'Running'){Write-Output 'DEFENDER_MISSING';exit 0};" +
+                "try { $s=Get-MpComputerStatus -ErrorAction Stop;if(-not $s.AntivirusEnabled -or ($s.PSObject.Properties['AMRunningMode'] -and $s.AMRunningMode -ne 'Normal')){Write-Output 'DEFENDER_MISSING';exit 0};" +
+                "$existing=@((Get-MpPreference -ErrorAction Stop).ExclusionPath);if($existing -contains $p){Write-Output 'ALREADY';exit 0};" +
+                "Add-MpPreference -ExclusionPath $p -ErrorAction Stop;$after=@((Get-MpPreference -ErrorAction Stop).ExclusionPath);if($after -contains $p){Write-Output 'ADDED';exit 0};Write-Output 'UNVERIFIED';exit 1 } catch { if($_.Exception -is [UnauthorizedAccessException] -or $_.Exception.HResult -eq -2147024891){Write-Output 'ACCESS_DENIED'};Write-Output ('ADD_FAILED:' + $_.Exception.Message); exit 1 }";
 
             var psi = new ProcessStartInfo
             {
@@ -122,9 +119,12 @@ public sealed class WindowsDefenderService : IWindowsDefenderService
                 return result;
             }
 
-            var output = await proc.StandardOutput.ReadToEndAsync();
-            var error = await proc.StandardError.ReadToEndAsync();
-            await proc.WaitForExitAsync();
+            var stdout = proc.StandardOutput.ReadToEndAsync();
+            var stderr = proc.StandardError.ReadToEndAsync();
+            using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(45));
+            try { await proc.WaitForExitAsync(deadline.Token); }
+            catch { try { proc.Kill(true); } catch { } throw; }
+            var output = await stdout; var error = await stderr;
             var merged = $"{output}\n{error}".Trim();
 
             if (merged.Contains("DEFENDER_MISSING", StringComparison.OrdinalIgnoreCase))
@@ -142,13 +142,13 @@ public sealed class WindowsDefenderService : IWindowsDefenderService
             }
 
             var lower = merged.ToLowerInvariant();
-            if (lower.Contains("access is denied") ||
+            if (lower.Contains("access_denied") || lower.Contains("0x80070005") || lower.Contains("access is denied") ||
                 lower.Contains("requested operation requires elevation") ||
                 lower.Contains("administrator") ||
                 lower.Contains("unauthorizedaccess"))
             {
                 result.NeedsAdmin = true;
-                result.Error = "Aplikasi perlu dijalankan sebagai Administrator untuk menambahkan exclusion.";
+                result.Error = "Izin Administrator diperlukan untuk pengecualian Defender.";
                 return result;
             }
 

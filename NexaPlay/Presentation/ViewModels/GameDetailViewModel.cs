@@ -5,6 +5,7 @@ using NexaPlay.Contracts.Services;
 using NexaPlay.Core.Enums;
 using NexaPlay.Core.Helpers;
 using NexaPlay.Core.Models;
+using NexaPlay.Presentation.Helpers;
 using NexaPlay.Presentation.Views.Pages;
 using System;
 using System.Collections.Generic;
@@ -32,7 +33,6 @@ public sealed partial class GameDetailViewModel : ObservableObject
     private readonly ISteamStoreService _storeService;
     private readonly IOnlineFixService _onlineFix;
     private readonly IAddGameService _addGame;
-    private readonly ISteamService _steam;
     private readonly IBypassGamesDataService _fixData;
     private readonly ILicenseService _licenseService;
     private readonly IAppLogService _log;
@@ -58,6 +58,8 @@ public sealed partial class GameDetailViewModel : ObservableObject
     // —— Action states ————————————————————————————————————————————————————————
     [ObservableProperty] public partial bool IsApplyingFix { get; set; }
     [ObservableProperty] public partial bool IsAddingGame { get; set; }
+    [ObservableProperty] public partial bool IsRestartingSteam { get; set; }
+    [ObservableProperty] public partial bool IsCheckingAvailability { get; set; }
     [ObservableProperty] public partial int ActionPercent { get; set; }
     [ObservableProperty] public partial string ActionStatus { get; set; }
     [ObservableProperty] public partial BypassStatus CurrentBypassStatus { get; set; }
@@ -167,13 +169,17 @@ public sealed partial class GameDetailViewModel : ObservableObject
     public string PlanLabel => IsPremiumGame ? "PREMIUM" : "STANDARD";
     public string AddGameButtonText => IsGameInstalled ? "Remove Game" : IsAddingGame ? "Adding..." : "Add Game";
     public string OnlineFixButtonText => IsFixApplied ? "Remove Online-Fix" : (IsApplyingFix ? "Memproses..." : "Online-Fix");
-    public bool CanAddGame => Game is not null && !IsAddingGame && !IsApplyingFix;
-    public bool CanApplyOnlineFix => Game is not null && !IsApplyingFix && !IsAddingGame;
-    public bool CanRestartSteam => !IsAddingGame && !IsApplyingFix;
+    public bool CanAddGame => Game is not null && !IsAddingGame && !IsApplyingFix && !IsRestartingSteam && !IsCheckingAvailability;
+    public bool CanApplyOnlineFix => Game is not null && !IsApplyingFix && !IsAddingGame && !IsRestartingSteam && !IsCheckingAvailability;
+    public bool CanRestartSteam => !IsAddingGame && !IsApplyingFix && !IsRestartingSteam && !IsCheckingAvailability;
+    public bool CanCheckBypass => Game is not null && CanRestartSteam;
+    public bool CanCloseUiInfoDialog => !IsRestartingSteam;
     public string AddGameDialogPercentText => $"{Math.Max(0, AddGameDialogPercent)}%";
     public string AddGameDialogActionText => CanCloseAddGameDialog ? "Mengerti" : "Batal";
     public string OnlineFixDialogPercentText => $"{Math.Max(0, OnlineFixDialogPercent)}%";
     public Func<string, Task>? ShowLicenseGateDialogAsync { get; set; }
+    public Func<GameAvailability, CancellationToken, Task<GameAvailabilityAction>>? ShowAvailabilityDialogAsync { get; set; }
+    public Func<CancellationToken, Task<bool>>? ConfirmSteamSharingNavigationAsync { get; set; }
 
     private CancellationTokenSource? _fixCts;
     private bool _fixRequestRunning;
@@ -181,6 +187,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
     private CancellationTokenSource? _addGameCts;
     private OnlineFixDialogMode _onlineFixDialogMode = OnlineFixDialogMode.Idle;
     private int _loadVersion;
+    private CancellationTokenSource? _availabilityCts;
 
     partial void OnGameChanged(GameEntry? value) => NotifyStatusProperties();
     partial void OnHasFixAvailableChanged(bool value) => NotifyStatusProperties();
@@ -188,6 +195,12 @@ public sealed partial class GameDetailViewModel : ObservableObject
     partial void OnIsGameInstalledChanged(bool value) => NotifyStatusProperties();
     partial void OnIsApplyingFixChanged(bool value) => NotifyStatusProperties();
     partial void OnIsAddingGameChanged(bool value) => NotifyStatusProperties();
+    partial void OnIsCheckingAvailabilityChanged(bool value) => NotifyStatusProperties();
+    partial void OnIsRestartingSteamChanged(bool value)
+    {
+        NotifyStatusProperties();
+        OnPropertyChanged(nameof(CanCloseUiInfoDialog));
+    }
     partial void OnAddGameDialogPercentChanged(int value) => OnPropertyChanged(nameof(AddGameDialogPercentText));
     partial void OnCanCloseAddGameDialogChanged(bool value) => OnPropertyChanged(nameof(AddGameDialogActionText));
     partial void OnOnlineFixDialogPercentChanged(int value) => OnPropertyChanged(nameof(OnlineFixDialogPercentText));
@@ -207,7 +220,6 @@ public sealed partial class GameDetailViewModel : ObservableObject
         ISteamStoreService storeService,
         IOnlineFixService onlineFix,
         IAddGameService addGame,
-        ISteamService steam,
         IBypassGamesDataService fixData,
         ILicenseService licenseService,
         INexaPlayOverrideService nexaPlayOverride,
@@ -218,7 +230,6 @@ public sealed partial class GameDetailViewModel : ObservableObject
         _storeService = storeService;
         _onlineFix    = onlineFix;
         _addGame      = addGame;
-        _steam        = steam;
         _fixData      = fixData;
         _licenseService = licenseService;
         _nexaPlayOverride = nexaPlayOverride;
@@ -233,7 +244,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
         GameIconUrl         = string.Empty;
         RemoveBlockedDialogMessage = string.Empty;
         RemoveGameConfirmMessage = string.Empty;
-        AddGameDialogTitle = "Mengunduh & Memasang";
+        AddGameDialogTitle = "Sedang Memproses";
         AddGameDialogStatus = string.Empty;
         ShowAddGameDialogProgress = true;
         UiInfoDialogTitle = string.Empty;
@@ -255,6 +266,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
     /// </summary>
     public async Task LoadAsync(int appId, CancellationToken ct = default)
     {
+        CancelAvailabilityOnNavigation();
         if (Game?.AppId != appId) CancelOnlineFixOnNavigation();
         _ = RefreshOnlineFixCatalogSafelyAsync(ct);
         var loadVersion = Interlocked.Increment(ref _loadVersion);
@@ -276,7 +288,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
         var fixes = await _fixData.GetAllFixesAsync(ct);
         ct.ThrowIfCancellationRequested();
         if (loadVersion != _loadVersion) return;
-        FixEntry = fixes.FirstOrDefault(f => f.AppId == appId);
+        FixEntry = BypassAppIdRules.Find(fixes, appId);
         HasFixAvailable = FixEntry is not null;
         IsFixApplied    = _onlineFix.IsApplied(appId);
         IsGameInstalled = _addGame.IsGameInstalled(appId.ToString());
@@ -335,7 +347,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
     [RelayCommand]
     private async Task ApplyFixAsync()
     {
-        if (Game is null || IsApplyingFix || IsAddingGame) return;
+        if (Game is null || IsApplyingFix || IsAddingGame || IsRestartingSteam) return;
         IsFixApplied = _onlineFix.IsApplied(Game.AppId);
         if (IsFixApplied) { await RemoveFixAsync(); return; }
         var targetAppId = Game.AppId;
@@ -346,7 +358,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
         _fixRequestRunning = true;
         IsApplyingFix = true;
         ActionPercent = 0;
-        ActionStatus = "Memeriksa ketersediaan Online-Fix...";
+        ActionStatus = GameOperationFeedback.Processing;
         CurrentBypassStatus = BypassStatus.Pending;
         var awaitingConfirmation = false;
         try
@@ -358,7 +370,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
             if (!available)
             {
                 SetOnlineFixDialogUnavailable();
-                ActionStatus = "Online-Fix belum tersedia di online_fix.json.";
+                ActionStatus = "Online-Fix belum tersedia.";
                 CurrentBypassStatus = BypassStatus.NotAvailable;
                 return;
             }
@@ -397,7 +409,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
     [RelayCommand]
     private async Task RemoveFixAsync()
     {
-        if (Game is null || IsApplyingFix || IsAddingGame) return;
+        if (Game is null || IsApplyingFix || IsAddingGame || IsRestartingSteam) return;
         var targetAppId = Game.AppId;
         var version = ++_fixUiVersion;
         var cts = new CancellationTokenSource();
@@ -405,24 +417,22 @@ public sealed partial class GameDetailViewModel : ObservableObject
         _fixRequestRunning = true;
         IsApplyingFix = true;
         CurrentBypassStatus = BypassStatus.Applying;
-        ActionStatus = "Menghapus Online-Fix dan memulihkan file asli...";
+        ActionStatus = GameOperationFeedback.Processing;
         SetOnlineFixDialogUnfixing();
         try
         {
             var result = await _onlineFix.UnfixAsync(targetAppId, cts.Token);
             if (!IsFixUiCurrent(targetAppId, version)) return;
             IsFixApplied = _onlineFix.IsApplied(targetAppId);
-            ActionStatus = result.Message;
+            ActionStatus = GameOperationFeedback.Processing;
             if (result.Outcome == OnlineFixOutcome.Removed)
             {
                 SetOnlineFixDialogUnfixDone();
-                OnlineFixDialogMessage = result.Message;
                 CurrentBypassStatus = BypassStatus.Unknown;
             }
             else if (result.Outcome == OnlineFixOutcome.Cancelled)
             {
                 SetOnlineFixDialogCancelled();
-                OnlineFixDialogMessage = result.Message;
                 CurrentBypassStatus = BypassStatus.Cancelled;
             }
             else
@@ -430,6 +440,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
                 SetOnlineFixDialogUnfixFailed(result.Message);
                 CurrentBypassStatus = BypassStatus.Failed;
             }
+            ActionStatus = OnlineFixDialogMessage;
         }
         catch (Exception ex)
         {
@@ -437,6 +448,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
             {
                 SetOnlineFixDialogUnfixFailed(ex.Message);
                 CurrentBypassStatus = BypassStatus.Failed;
+                ActionStatus = OnlineFixDialogMessage;
             }
             _log.Log("OnlineFix", $"Remove failed appId={targetAppId}: {ex}");
         }
@@ -471,134 +483,148 @@ public sealed partial class GameDetailViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private async Task AddGameAsync()
+    private Task AddGameAsync() => AddGameCoreAsync();
+
+    private async Task AddGameCoreAsync(bool availabilityApproved = false)
     {
-        if (Game is null || IsAddingGame || IsApplyingFix) return;
+        if (!CanAddGame || Game is null) return;
+        var requestedAppId = Game.AppId;
+        var requestVersion = _loadVersion;
+        var dispatcher = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+        if (dispatcher is null) return;
+        Task OnUiAsync(Action action)
+        {
+            var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            if (!dispatcher.TryEnqueue(() =>
+            {
+                try { if (Game?.AppId == requestedAppId) action(); completion.TrySetResult(); }
+                catch (Exception ex) { completion.TrySetException(ex); }
+            })) completion.TrySetResult();
+            return completion.Task;
+        }
         if (!await EnsurePremiumAccessAsync(Game.IsPremium))
             return;
+        if (Game?.AppId != requestedAppId || _loadVersion != requestVersion) return;
 
         if (IsGameInstalled)
         {
+            if (availabilityApproved)
+            {
+                UiInfoDialogTitle = "Game sudah ditambahkan";
+                UiInfoDialogMessage = "Silahkan Restart Steam";
+                IsUiInfoDialogOpen = true;
+                return;
+            }
             OpenRemoveGameConfirmDialog();
             return;
         }
 
-        if (Game.HasDenuvo)
-        {
-            var steamGames = await _fixData.GetSteamGamesAsync(CancellationToken.None);
-            var hasSteamBypass = steamGames.Any(f => f.AppId == Game.AppId);
-            if (!HasFixAvailable && !hasSteamBypass)
-            {
-                UiInfoDialogTitle = "Game Belum Dapat Dimainkan";
-                UiInfoDialogMessage = "Game ini memakai proteksi Denuvo dan saat ini belum tersedia di daftar Bypass Games kami. Pantau terus pembaruan pada halaman Bypass Games.";
-                IsUiInfoDialogOpen = true;
-                ActionStatus = "Belum tersedia di Bypass Games.";
-                return;
-            }
-        }
+        if (!availabilityApproved && Game.HasDenuvo && !await CheckGameAvailabilityAsync(addingGame: true, dispatcher)) return;
+        if (Game?.AppId != requestedAppId || _loadVersion != requestVersion) return;
 
-        IsAddingGame  = true;
-        ActionPercent = 0;
-        ActionStatus  = "Starting...";
-        AddGameDialogTitle = "Mengunduh & Memasang";
-        AddGameDialogStatus = "Menyiapkan proses...";
-        AddGameDialogPercent = 0;
-        ShowAddGameDialogProgress = true;
-        CanCloseAddGameDialog = false;
-        IsAddGameCancelRequested = false;
-        IsAddGameDialogOpen = true;
-        _addGameCts?.Dispose();
-        _addGameCts = new CancellationTokenSource();
-        var addGameUnavailableFromApi = false;
-
-        var progress = new Progress<BypassProgressState>(state =>
+        CancellationTokenSource? addRequest = null;
+        await OnUiAsync(() =>
         {
+            IsAddingGame  = true;
+            ActionPercent = 0;
+            ActionStatus = GameOperationFeedback.Processing;
+            AddGameDialogTitle = "Sedang Memproses";
+            AddGameDialogStatus = "Mohon tunggu...";
+            AddGameDialogPercent = 0;
+            ShowAddGameDialogProgress = true;
+            CanCloseAddGameDialog = false;
+            IsAddGameCancelRequested = false;
+            IsAddGameDialogOpen = true;
+            _addGameCts?.Dispose();
+            _addGameCts = addRequest = new CancellationTokenSource();
+        });
+        if (addRequest is null) return;
+        BypassProgressState? lastState = null;
+        var acceptingProgress = true;
+
+        void ApplyProgress(BypassProgressState state)
+        {
+            if (!acceptingProgress || Game?.AppId != requestedAppId) return;
             ActionPercent = state.Percent;
             AddGameDialogPercent = state.Percent < 0 ? AddGameDialogPercent : state.Percent;
+            ActionStatus = IsAddGameCancelRequested ? "Membatalkan..." : GameOperationFeedback.Processing;
             if (state.Status == BypassStatus.Failed)
             {
-                var err = state.Error ?? state.Message ?? string.Empty;
-                if (err.Contains("tidak tersedia", StringComparison.OrdinalIgnoreCase) ||
-                    err.Contains("semua api gagal", StringComparison.OrdinalIgnoreCase))
-                {
-                    addGameUnavailableFromApi = true;
-                }
+                AddGameDialogTitle = "Add Game Gagal";
+                AddGameDialogStatus = GameOperationFeedback.FailureMessage(state.Error ?? state.Message, state.Phase);
+                ActionStatus = AddGameDialogStatus;
+                ShowAddGameDialogProgress = false;
             }
-            ActionStatus  = state.Phase switch
-            {
-                "download" when state.Status == BypassStatus.Failed => state.Error ?? "Game belum tersedia.",
-                "download" => $"Downloading... {state.Percent}%",
-                "validate" when state.Status == BypassStatus.Failed => state.Error ?? "Validasi gagal.",
-                "validate" => "Validating...",
-                "install" or "done" => state.Status == BypassStatus.Applied
-                                       ? "Installed." : state.Error ?? "Failed.",
-                _ => state.Message ?? state.Status.ToString()
-            };
-
-            AddGameDialogStatus = state.Phase switch
-            {
-                "download" when state.Status == BypassStatus.Failed =>
-                    "Game ini belum tersedia di sumber unduhan kami saat ini.",
-                "download" => state.Percent >= 0 ? $"Sedang mengunduh... {state.Percent}%" : "Sedang mengunduh...",
-                "validate" => "Memverifikasi file unduhan...",
-                "install" => "Memasang file game ke Steam...",
-                "done" => state.Status == BypassStatus.Applied ? "Pemasangan selesai." : (state.Error ?? "Proses selesai."),
-                "cancel" => "Proses dibatalkan.",
-                _ => state.Message ?? "Memproses..."
-            };
-
-            ShowAddGameDialogProgress = !(state.Phase == "download" && state.Status == BypassStatus.Failed);
-            if (!ShowAddGameDialogProgress && AddGameDialogStatus.Contains("belum tersedia", StringComparison.OrdinalIgnoreCase))
-            {
-                AddGameDialogTitle = "Game Belum Tersedia";
-                AddGameDialogStatus = "Game ini belum tersedia. Silakan request ke admin melalui WhatsApp atau forum Discord yang sudah disediakan.";
-            }
+        }
+        var progress = new AddGameProgress(state =>
+        {
+            Interlocked.Exchange(ref lastState, state);
+            dispatcher.TryEnqueue(() => ApplyProgress(state));
         });
 
         try
         {
-            await _addGame.AddGameAsync(Game.AppId.ToString(), progress, _addGameCts.Token);
-            IsGameInstalled = _addGame.IsGameInstalled(Game.AppId.ToString());
-            CanCloseAddGameDialog = true;
-            if (IsAddGameCancelRequested || (_addGameCts?.IsCancellationRequested ?? false))
+            await _addGame.AddGameAsync(requestedAppId.ToString(), progress, addRequest.Token);
+            var installed = await Task.Run(() => _addGame.IsGameInstalled(requestedAppId.ToString()));
+            await OnUiAsync(() =>
             {
-                AddGameDialogStatus = "Proses dibatalkan. Game tidak jadi ditambahkan.";
-                AddGameDialogPercent = Math.Max(0, AddGameDialogPercent);
-                ActionStatus = "Proses add game dibatalkan.";
-            }
-            else if (addGameUnavailableFromApi)
+                IsGameInstalled = installed;
+                CanCloseAddGameDialog = true;
+                var finalState = Volatile.Read(ref lastState);
+                if (finalState?.Status == BypassStatus.Failed)
+                {
+                    AddGameDialogTitle = "Add Game Gagal";
+                    AddGameDialogStatus = GameOperationFeedback.FailureMessage(finalState.Error ?? finalState.Message, finalState.Phase);
+                    ActionStatus = AddGameDialogStatus;
+                    ShowAddGameDialogProgress = false;
+                }
+                else if (finalState?.Status == BypassStatus.Applied)
+                {
+                    AddGameDialogPercent = 100;
+                    AddGameDialogTitle = "Berhasil";
+                    AddGameDialogStatus = "Game ditambahkan. Silahkan Restart Steam";
+                    ActionStatus = GameOperationFeedback.Success;
+                }
+                else if (IsAddGameCancelRequested || (_addGameCts?.IsCancellationRequested ?? false))
+                {
+                    AddGameDialogTitle = "Dibatalkan";
+                    AddGameDialogStatus = GameOperationFeedback.Cancelled;
+                    AddGameDialogPercent = Math.Max(0, AddGameDialogPercent);
+                    ShowAddGameDialogProgress = false;
+                    ActionStatus = GameOperationFeedback.Cancelled;
+                }
+                else
+                {
+                    AddGameDialogTitle = "Add Game Gagal";
+                    AddGameDialogStatus = "Silakan coba lagi.";
+                    ShowAddGameDialogProgress = false;
+                    ActionStatus = AddGameDialogStatus;
+                }
+                acceptingProgress = false;
+            });
+        }
+        catch (Exception ex)
+        {
+            _log.Log("AddGame", $"Command failed appid={requestedAppId}: {ex}");
+            await OnUiAsync(() =>
             {
-                AddGameDialogTitle = "Game Belum Tersedia";
-                AddGameDialogStatus = "Game ini belum tersedia di sumber unduhan kami saat ini.";
+                acceptingProgress = false;
+                CanCloseAddGameDialog = true;
                 ShowAddGameDialogProgress = false;
-                UiInfoDialogTitle = "Game belum tersedia.";
-                UiInfoDialogMessage = "Game ini belum tersedia. Silakan request ke admin melalui WhatsApp atau forum Discord yang sudah disediakan.";
-                IsAddGameDialogOpen = false;
-                IsUiInfoDialogOpen = true;
-                ActionStatus = "Game belum tersedia di semua sumber API.";
-            }
-            else if (IsGameInstalled)
-            {
-                AddGameDialogPercent = 100;
-                AddGameDialogStatus = "Berhasil dipasang. Anda bisa menutup dialog ini.";
-            }
-            else if (string.IsNullOrWhiteSpace(AddGameDialogStatus) || AddGameDialogStatus.Contains("Memasang", StringComparison.OrdinalIgnoreCase))
-            {
-                AddGameDialogStatus = "Proses belum berhasil. Silakan cek koneksi atau coba lagi.";
-            }
-
-            if (AddGameDialogStatus.Contains("belum tersedia", StringComparison.OrdinalIgnoreCase))
-            {
-                AddGameDialogTitle = "Game Belum Tersedia";
-                AddGameDialogStatus = "Game ini belum tersedia. Silakan request ke admin melalui WhatsApp atau forum Discord yang sudah disediakan.";
-                ShowAddGameDialogProgress = false;
-            }
+                AddGameDialogTitle = "Add Game Gagal";
+                AddGameDialogStatus = GameOperationFeedback.FailureMessage(ex.Message);
+                ActionStatus = AddGameDialogStatus;
+            });
         }
         finally
         {
-            _addGameCts?.Dispose();
-            _addGameCts = null;
-            IsAddingGame = false;
+            await OnUiAsync(() =>
+            {
+                acceptingProgress = false;
+                _addGameCts?.Dispose();
+                _addGameCts = null;
+                IsAddingGame = false;
+            });
         }
     }
 
@@ -610,20 +636,23 @@ public sealed partial class GameDetailViewModel : ObservableObject
         if (result.Success)
         {
             IsGameInstalled = false;
-            ActionStatus = "Game script removed.";
+            ActionStatus = GameOperationFeedback.Success;
             return;
         }
 
         if (result.BlockedByInstalledGame)
         {
-            RemoveBlockedDialogMessage = result.Error ?? "Game masih terinstall.";
+            RemoveBlockedDialogMessage = "Uninstall game dari Steam terlebih dahulu.";
             RemoveBlockedDialogRequestToken++;
             IsRemoveBlockedDialogOpen = true;
-            ActionStatus = "Remove diblokir: game masih terinstall.";
+            ActionStatus = RemoveBlockedDialogMessage;
             return;
         }
 
-        ActionStatus = result.Error ?? "Gagal remove game script.";
+        UiInfoDialogTitle = "Remove Game Gagal";
+        UiInfoDialogMessage = GameOperationFeedback.FailureMessage(result.Error);
+        IsUiInfoDialogOpen = true;
+        ActionStatus = UiInfoDialogMessage;
     }
 
     public void CloseAddGameDialog()
@@ -673,6 +702,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
 
     public void CloseUiInfoDialog()
     {
+        if (!CanCloseUiInfoDialog) return;
         IsUiInfoDialogOpen = false;
     }
 
@@ -689,7 +719,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
         var cts = _fixCts;
         _fixRequestRunning = true;
         SetOnlineFixDialogApplying();
-        ActionStatus = "Memulai penerapan Online-Fix...";
+        ActionStatus = GameOperationFeedback.Processing;
         CurrentBypassStatus = BypassStatus.Downloading;
         OnlineFixDialogPercent = 0;
         var acceptingProgress = true;
@@ -699,13 +729,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
             CurrentBypassStatus = state.Status;
             ActionPercent = Math.Clamp(state.Percent, 0, 100);
             OnlineFixDialogPercent = ActionPercent;
-            OnlineFixDialogMessage = state.Phase switch
-            {
-                "download" => state.Message ?? "Mengunduh paket Online-Fix...",
-                "extract" => "Memeriksa dan mengekstrak arsip ke folder sementara...",
-                "install" => "Membackup file asli dan memasang Online-Fix...",
-                _ => state.Message ?? "Memproses Online-Fix..."
-            };
+            OnlineFixDialogMessage = "Mohon tunggu...";
             ActionStatus = OnlineFixDialogMessage;
         });
         try
@@ -714,7 +738,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
             acceptingProgress = false;
             if (!IsFixUiCurrent(targetAppId, version)) return;
             IsFixApplied = _onlineFix.IsApplied(targetAppId);
-            ActionStatus = result.Message;
+            ActionStatus = GameOperationFeedback.Processing;
             switch (result.Outcome)
             {
                 case OnlineFixOutcome.Applied:
@@ -739,7 +763,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
                     CurrentBypassStatus = BypassStatus.Failed;
                     break;
             }
-            OnlineFixDialogMessage = result.Message;
+            ActionStatus = OnlineFixDialogMessage;
         }
         catch (Exception ex)
         {
@@ -749,7 +773,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
                 IsFixApplied = _onlineFix.IsApplied(targetAppId);
                 SetOnlineFixDialogFailed(ex.Message);
                 CurrentBypassStatus = BypassStatus.Failed;
-                ActionStatus = ex.Message;
+                ActionStatus = OnlineFixDialogMessage;
             }
             _log.Log("OnlineFix", $"Apply failed appId={targetAppId}: {ex}");
         }
@@ -763,8 +787,8 @@ public sealed partial class GameDetailViewModel : ObservableObject
             _fixCts?.Cancel();
             IsOnlineFixDialogPrimaryEnabled = false;
             IsOnlineFixDialogSecondaryEnabled = false;
-            OnlineFixDialogTitle = "Membatalkan Online-Fix";
-            OnlineFixDialogMessage = "Menunggu proses berhenti dan memulihkan perubahan...";
+            OnlineFixDialogTitle = "Sedang Memproses";
+            OnlineFixDialogMessage = "Membatalkan...";
             ActionStatus = OnlineFixDialogMessage;
             return;
         }
@@ -782,9 +806,49 @@ public sealed partial class GameDetailViewModel : ObservableObject
     [RelayCommand]
     private async Task RestartSteamAsync()
     {
-        ActionStatus = "Restarting Steam...";
-        await _steam.RestartAsync();
-        ActionStatus = "Steam restarted.";
+        if (!CanRestartSteam) return;
+        var dispatcher = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+        if (dispatcher is null) return;
+        var version = _loadVersion;
+        Task OnUiAsync(Action action)
+        {
+            var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            if (!dispatcher.TryEnqueue(() =>
+            {
+                try { action(); completion.TrySetResult(); }
+                catch (Exception ex) { completion.TrySetException(ex); }
+            })) completion.TrySetResult();
+            return completion.Task;
+        }
+        IsRestartingSteam = true;
+        ActionStatus = GameOperationFeedback.Processing;
+        UiInfoDialogTitle = "Sedang Memproses";
+        UiInfoDialogMessage = "Mohon tunggu...";
+        IsUiInfoDialogOpen = true;
+        try
+        {
+            await _addGame.RestartSteamAsync();
+            await OnUiAsync(() =>
+            {
+                if (_loadVersion != version) return;
+                UiInfoDialogTitle = "Berhasil";
+                UiInfoDialogMessage = GameOperationFeedback.RestartSteamSuccess;
+                ActionStatus = GameOperationFeedback.Success;
+            });
+        }
+        catch (Exception ex)
+        {
+            _log.Log("Steam", $"Restart failed: {ex}");
+            await OnUiAsync(() =>
+            {
+                if (_loadVersion != version) return;
+                UiInfoDialogTitle = "Restart Steam Gagal";
+                UiInfoDialogMessage = GameOperationFeedback.FailureMessage(ex.Message);
+                IsUiInfoDialogOpen = true;
+                ActionStatus = UiInfoDialogMessage;
+            });
+        }
+        finally { await OnUiAsync(() => IsRestartingSteam = false); }
     }
 
     [RelayCommand]
@@ -794,14 +858,154 @@ public sealed partial class GameDetailViewModel : ObservableObject
     private void SelectRecommendedRequirements() => ShowRecommendedRequirements = true;
 
     [RelayCommand]
-    private void CheckBypass()
+    private async Task CheckBypassAsync()
     {
-        if (Game is not null)
+        if (!CanCheckBypass || Game is null) return;
+        var appId = Game.AppId;
+        var version = _loadVersion;
+        var dispatcher = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+        if (dispatcher is null) return;
+        if (!await CheckGameAvailabilityAsync(addingGame: false, dispatcher)) return;
+        var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        if (!dispatcher.TryEnqueue(async () =>
         {
-            _nav.Navigate<BypassGamesPage>();
-            // If BypassGamesPage handles parameters (like searching for the specific game), we can pass Game.AppId:
-            // _nav.Navigate<BypassGamesPage>(Game.AppId);
+            try
+            {
+                if (Game?.AppId == appId && _loadVersion == version) await AddGameCoreAsync(availabilityApproved: true);
+                completion.TrySetResult();
+            }
+            catch (Exception ex) { completion.TrySetException(ex); }
+        })) completion.TrySetResult();
+        await completion.Task;
+    }
+
+    public void CancelAvailabilityOnNavigation()
+    {
+        try { _availabilityCts?.Cancel(); } catch (ObjectDisposedException) { }
+    }
+
+    private async Task<bool> CheckGameAvailabilityAsync(bool addingGame, Microsoft.UI.Dispatching.DispatcherQueue dispatcher)
+    {
+        var game = Game;
+        if (game is null || IsCheckingAvailability) return false;
+        if (addingGame && !game.HasDenuvo) return true;
+        var version = _loadVersion;
+        using var request = new CancellationTokenSource();
+        var ct = request.Token;
+        bool IsCurrent() => !ct.IsCancellationRequested && _loadVersion == version && Game?.AppId == game.AppId;
+        Task OnUiAsync(Func<Task> action)
+        {
+            var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            if (!dispatcher.TryEnqueue(async () =>
+            {
+                try { await action(); completion.TrySetResult(); }
+                catch (Exception ex) { completion.TrySetException(ex); }
+            })) completion.TrySetResult();
+            return completion.Task;
         }
+        var started = false;
+        await OnUiAsync(() =>
+        {
+            if (IsCurrent() && !IsCheckingAvailability)
+            {
+                _availabilityCts = request;
+                IsCheckingAvailability = true;
+                started = true;
+            }
+            return Task.CompletedTask;
+        });
+        if (!started) return false;
+        try
+        {
+            var fixes = await Task.Run(() => _fixData.GetAllFixesAsync(ct), ct);
+            ct.ThrowIfCancellationRequested();
+            var availability = GameAvailabilityRules.Resolve(game.AppId, fixes, Array.Empty<FixEntry>());
+            if (availability.Route == GameAvailabilityRoute.Unavailable)
+            {
+                var steam = await Task.Run(() => _fixData.GetSteamGamesAsync(ct), ct);
+                ct.ThrowIfCancellationRequested();
+                availability = GameAvailabilityRules.Resolve(game.AppId, fixes, steam);
+            }
+            if (!IsCurrent()) return false;
+            var step = availability.NextStep(game.HasDenuvo, addingGame);
+            if (step == GameAvailabilityStep.ContinueAdd) return true;
+            if (step == GameAvailabilityStep.Unavailable)
+            {
+                await OnUiAsync(() =>
+                {
+                    if (IsCurrent())
+                    {
+                        UiInfoDialogTitle = addingGame ? "Add Game Gagal" : "Bypass belum tersedia";
+                        UiInfoDialogMessage = "Belum ada Bypass atau Steam Sharing untuk game ini.";
+                        IsUiInfoDialogOpen = true;
+                    }
+                    return Task.CompletedTask;
+                });
+                return false;
+            }
+            var choice = GameAvailabilityAction.OpenDetail;
+            if (step != GameAvailabilityStep.OpenSteamSharing)
+            {
+                choice = GameAvailabilityAction.Cancel;
+                await OnUiAsync(async () =>
+                {
+                    if (IsCurrent() && ShowAvailabilityDialogAsync is not null)
+                        choice = await ShowAvailabilityDialogAsync(availability, ct);
+                });
+            }
+            if (!IsCurrent()) return false;
+            if (choice == GameAvailabilityAction.AddGame) return true;
+            if (choice != GameAvailabilityAction.OpenDetail || availability.Entry is not { } selected) return false;
+            var allowed = true;
+            if (selected.IsSteamType)
+            {
+                await OnUiAsync(async () =>
+                {
+                    allowed = IsCurrent() && await EnsurePremiumAccessAsync(requiresPremium: true);
+                });
+                if (!allowed || !IsCurrent()) return false;
+                allowed = false;
+                await OnUiAsync(async () =>
+                {
+                    if (IsCurrent() && ConfirmSteamSharingNavigationAsync is not null)
+                        allowed = await ConfirmSteamSharingNavigationAsync(ct);
+                });
+            }
+            if (!allowed || !IsCurrent()) return false;
+            await OnUiAsync(() =>
+            {
+                if (IsCurrent()) _nav.Navigate<BypassGameDetailPage>((selected.AppId, selected));
+                return Task.CompletedTask;
+            });
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested) { }
+        catch (Exception ex)
+        {
+            _log.Log("GameAvailability", $"Check failed appid={game.AppId}: {ex.GetType().Name}");
+            await OnUiAsync(() =>
+            {
+                if (IsCurrent())
+                {
+                    UiInfoDialogTitle = "Pemeriksaan Gagal";
+                    UiInfoDialogMessage = GameOperationFeedback.FailureMessage(ex.Message);
+                    IsUiInfoDialogOpen = true;
+                }
+                return Task.CompletedTask;
+            });
+        }
+        finally
+        {
+            await OnUiAsync(() =>
+            {
+                if (ReferenceEquals(_availabilityCts, request))
+                {
+                    _availabilityCts = null;
+                    IsCheckingAvailability = false;
+                }
+                return Task.CompletedTask;
+            });
+        }
+        return false;
     }
 
     public void SelectScreenshot(string? fullUrl)
@@ -873,6 +1077,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
         OnPropertyChanged(nameof(CanAddGame));
         OnPropertyChanged(nameof(CanApplyOnlineFix));
         OnPropertyChanged(nameof(CanRestartSteam));
+        OnPropertyChanged(nameof(CanCheckBypass));
     }
 
     private async Task<bool> EnsurePremiumAccessAsync(bool requiresPremium)
@@ -916,8 +1121,8 @@ public sealed partial class GameDetailViewModel : ObservableObject
         ShowOnlineFixDialogSecondaryButton = true;
         IsOnlineFixDialogPrimaryEnabled = false;
         IsOnlineFixDialogSecondaryEnabled = true;
-        OnlineFixDialogTitle = "Memeriksa Ketersediaan";
-        OnlineFixDialogMessage = $"Sedang memeriksa Online-Fix untuk App ID {appId}...";
+        OnlineFixDialogTitle = "Sedang Memproses";
+        OnlineFixDialogMessage = "Mohon tunggu...";
         OnlineFixDialogPrimaryText = "Terapkan Online-Fix";
         OnlineFixDialogSecondaryText = "Kembali";
         OnlineFixDialogPercent = 0;
@@ -932,7 +1137,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
         IsOnlineFixDialogPrimaryEnabled = true;
         IsOnlineFixDialogSecondaryEnabled = true;
         OnlineFixDialogTitle = "Online-Fix Tersedia";
-        OnlineFixDialogMessage = $"Online-Fix untuk App ID {appId} tersedia. Ingin menerapkan sekarang?";
+        OnlineFixDialogMessage = "Terapkan Online-Fix sekarang?";
         OnlineFixDialogPrimaryText = "Terapkan Online-Fix";
         OnlineFixDialogSecondaryText = "Kembali";
     }
@@ -945,8 +1150,8 @@ public sealed partial class GameDetailViewModel : ObservableObject
         ShowOnlineFixDialogSecondaryButton = true;
         IsOnlineFixDialogPrimaryEnabled = false;
         IsOnlineFixDialogSecondaryEnabled = true;
-        OnlineFixDialogTitle = "Menerapkan Online-Fix";
-        OnlineFixDialogMessage = "Menyiapkan proses...";
+        OnlineFixDialogTitle = "Sedang Memproses";
+        OnlineFixDialogMessage = "Mohon tunggu...";
         OnlineFixDialogSecondaryText = "Batal";
     }
 
@@ -958,7 +1163,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
         ShowOnlineFixDialogSecondaryButton = false;
         IsOnlineFixDialogPrimaryEnabled = true;
         IsOnlineFixDialogSecondaryEnabled = false;
-        OnlineFixDialogTitle = "Online-Fix";
+        OnlineFixDialogTitle = "Online-Fix Gagal";
         OnlineFixDialogMessage = "Online-Fix pada game ini belum tersedia.";
         OnlineFixDialogPrimaryText = "Mengerti";
     }
@@ -971,8 +1176,8 @@ public sealed partial class GameDetailViewModel : ObservableObject
         ShowOnlineFixDialogSecondaryButton = false;
         IsOnlineFixDialogPrimaryEnabled = true;
         IsOnlineFixDialogSecondaryEnabled = false;
-        OnlineFixDialogTitle = "Game Tidak Terpasang";
-        OnlineFixDialogMessage = "Game belum Anda install di Steam. Install dulu game aslinya, lalu coba Online-Fix lagi.";
+        OnlineFixDialogTitle = "Online-Fix Gagal";
+        OnlineFixDialogMessage = "Install game di Steam terlebih dahulu.";
         OnlineFixDialogPrimaryText = "Mengerti";
     }
 
@@ -984,8 +1189,8 @@ public sealed partial class GameDetailViewModel : ObservableObject
         ShowOnlineFixDialogSecondaryButton = false;
         IsOnlineFixDialogPrimaryEnabled = true;
         IsOnlineFixDialogSecondaryEnabled = false;
-        OnlineFixDialogTitle = "Online-Fix Berhasil";
-        OnlineFixDialogMessage = "Online-Fix berhasil diterapkan.";
+        OnlineFixDialogTitle = "Berhasil";
+        OnlineFixDialogMessage = "Online-Fix diterapkan.";
         OnlineFixDialogPrimaryText = "Mengerti";
         OnlineFixDialogPercent = 100;
     }
@@ -998,8 +1203,8 @@ public sealed partial class GameDetailViewModel : ObservableObject
         ShowOnlineFixDialogSecondaryButton = false;
         IsOnlineFixDialogPrimaryEnabled = false;
         IsOnlineFixDialogSecondaryEnabled = false;
-        OnlineFixDialogTitle = "Menghapus Online-Fix";
-        OnlineFixDialogMessage = "Sedang menghapus file Online-Fix dari folder game...";
+        OnlineFixDialogTitle = "Sedang Memproses";
+        OnlineFixDialogMessage = "Mohon tunggu...";
         OnlineFixDialogPrimaryText = "Mengerti";
     }
 
@@ -1011,8 +1216,8 @@ public sealed partial class GameDetailViewModel : ObservableObject
         ShowOnlineFixDialogSecondaryButton = false;
         IsOnlineFixDialogPrimaryEnabled = true;
         IsOnlineFixDialogSecondaryEnabled = false;
-        OnlineFixDialogTitle = "Remove Online-Fix Berhasil";
-        OnlineFixDialogMessage = "File Online-Fix berhasil dihapus.";
+        OnlineFixDialogTitle = "Berhasil";
+        OnlineFixDialogMessage = "Online-Fix dihapus.";
         OnlineFixDialogPrimaryText = "Mengerti";
     }
 
@@ -1025,9 +1230,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
         IsOnlineFixDialogPrimaryEnabled = true;
         IsOnlineFixDialogSecondaryEnabled = false;
         OnlineFixDialogTitle = "Remove Online-Fix Gagal";
-        OnlineFixDialogMessage = string.IsNullOrWhiteSpace(message)
-            ? "Terjadi kendala saat menghapus Online-Fix. Silakan coba lagi."
-            : message;
+        OnlineFixDialogMessage = GameOperationFeedback.FailureMessage(message);
         OnlineFixDialogPrimaryText = "Mengerti";
     }
 
@@ -1053,9 +1256,7 @@ public sealed partial class GameDetailViewModel : ObservableObject
         IsOnlineFixDialogPrimaryEnabled = true;
         IsOnlineFixDialogSecondaryEnabled = false;
         OnlineFixDialogTitle = "Online-Fix Gagal";
-        OnlineFixDialogMessage = string.IsNullOrWhiteSpace(message)
-            ? "Terjadi kendala saat menerapkan Online-Fix. Silakan coba lagi."
-            : message;
+        OnlineFixDialogMessage = GameOperationFeedback.FailureMessage(message);
         OnlineFixDialogPrimaryText = "Mengerti";
     }
 
@@ -1160,4 +1361,9 @@ public sealed partial class GameDetailViewModel : ObservableObject
         if (!string.IsNullOrWhiteSpace(value))
             set.Add(value);
     }
+    private sealed class AddGameProgress(Action<BypassProgressState> report) : IProgress<BypassProgressState>
+    {
+        public void Report(BypassProgressState state) => report(state);
+    }
+
 }

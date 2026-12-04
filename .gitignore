@@ -1,78 +1,159 @@
-# Ignore copied legacy workspace
-gamehub/
+# Local-only workspace, private records, backups and copied legacy project
+/.private/
+**/.private/
+/gamehub/
+/build/
+backups/
+*.bak
+*.backup
+*.old
+*~
+/recovered_edits.md
+/NexaPlay/scratch_steam_html.txt
 
-# Visual Studio / Rider / VS Code
+# IDE and machine-specific state
 .vs/
 .vscode/
 .idea/
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+*.lscache
+.DS_Store
+Thumbs.db
+desktop.ini
 
-# Build outputs
+# Build/publish outputs; keep source scripts under NexaPlay/release versioned
 **/bin/
 **/obj/
-**/x64/
-**/x86/
-**/ARM64/
-**/Debug/
-**/Release/
 **/publish/
 **/artifacts/
 **/AppPackages/
 **/BundleArtifacts/
-!NexaPlay/release/
-!NexaPlay/release/**
+/x64/
+/x86/
+/ARM64/
+/Debug/
+/Release/
 
-# User-specific files
-*.user
-*.suo
-*.userosscache
-*.sln.docstates
+# NuGet and optional local tool runtimes
+packages/
+*.nupkg
+*.snupkg
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
 
-# Logs and temp
+# Logs, crash reports and temporary files
 *.log
 *.tmp
+*.temp
 *.cache
+*.dmp
+*.mdmp
 crash.txt
 nexaplay_crash_context.log
 nexaplay_run.log
-readgz.exe
-recovered_edits.md
-NexaPlay/scratch_steam_html.txt
 
-# NuGet
-*.nupkg
-*.snupkg
-packages/
-
-# Test and coverage
+# Test output and coverage (test source and fixtures remain versioned)
 TestResults/
+coverage/
 *.trx
 *.coverage
 *.coveragexml
 
-# Installer / release artifacts that should not go to repo
+# Private keys/certificates and environment credentials
+*.pfx
+*.p12
+*.pem
+*.key
+*.ppk
+*.snk
+*.cer
+*.crt
+.ssh/
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+.env
+.env.*
+*.env
+!.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+!*.env.example
+*.publishsettings
+secrets.json
+secrets.*.json
+!secrets.example.json
+!secrets.sample.json
+r2_config.json
+cookies.json
+cookies.txt
+session.json
+manual_accounts.json
+standard-license-key.txt
+license.dat
+*.license
+/NexaPlay/release/nexaplay.pfx
+
+# Generated databases; release seed is prepared locally from Catalog Builder
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
+*.sqlite3-shm
+*.sqlite3-wal
+*.sqlite3-journal
+*.db-shm
+*.db-wal
+*.db-journal
+/NexaPlay/data/catalog/catalog_seed.sqlite
+
+# Generated binaries, installer packages and archives
+*.exe
+*.dll
+*.pdb
+*.lib
+*.exp
 *.msi
 *.appx
 *.appxbundle
 *.msix
 *.msixbundle
-*.cer
-release/output/
-NexaPlay/release/output/
-NexaPlay/release/update-stable.generated.json
-NexaPlay/release/nexaplay.pfx
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+/release/output/
+/NexaPlay/release/output/
+/NexaPlay/release/update-stable.generated.json
 
-# Personal AI/orchestration tools and runtime state
+# Required embedded extractor and small, inert archive fixtures
+!/NexaPlay/Assets/Tools/UnRAR.exe
+!/NexaPlay.SelfCheck/Fixtures/**/*.zip
+!/NexaPlay.SelfCheck/Fixtures/**/*.rar
+!/NexaPlay.SelfCheck/Fixtures/**/*.7z
+
+# Personal assistant runtime; shared graphify skill/hooks remain versioned
 .claude/
-*.db-shm
-*.db-wal
+/.codex/logs/
+/.codex/tmp/
+/.codex/cache/
+/.agents/rules/antigravity-rtk-rules.md
 
-.env
-/.private/
-agents/rules/antigravity-rtk-rules.md
-build
-
-
-# SQLite generated/runtime files
-NexaPlay/data/catalog/catalog_seed.sqlite
-NexaPlay/data/catalog/*.sqlite-shm
-NexaPlay/data/catalog/*.sqlite-wal
+# graphify-out/ is intentionally versioned: graph, report, HTML, wiki, memory,
+# snapshots and caches. Do not ignore this folder or add a blanket *.json rule.

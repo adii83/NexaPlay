@@ -1,5 +1,74 @@
 # NexaPlay Release Packaging
 
+## Draf komunikasi v1.1.0 — 5 Desember 2026
+
+Nomor v1.1.0 masih usulan untuk rilis fitur setelah 1.0.6. Jangan mengubah manifest
+publik 1.0.6 atau memublikasikan pengumuman sebelum installer baru siap.
+Pemeriksaan terbaru: R2, master, state dan manifest Builder sudah versi 13,
+riwayat patch cocok termasuk 11-v1, dan patch 13 schema 2 lolos ukuran/SHA-256.
+Seed installer sudah diperbarui dari master versi 13 (163.267 game); seluruh
+baris games/catalog_meta cocok dengan master dan SQLite quick_check lulus.
+Jika Daily Update berikutnya menghasilkan versi 14 atau lebih baru, ulangi
+penyalinan seed sesudah publish katalog selesai dan sebelum publish aplikasi.
+Feed resmi fix_games.json sudah memuat category denuvo, sehingga build normal
+memakai tab tersebut tanpa mengaktifkan override preview.
+Untuk kategori Bypass, cukup sebut penataan kategori dan tab Denuvo; jangan
+menyebut jumlah AppID pengujian/preview dalam pengumuman pengguna.
+
+### GitHub Releases
+
+**NexaPlay v1.1.0 — Pembaruan Steam Sharing, Bypass, dan Plugin**
+
+Pembaruan ini menghadirkan navigasi yang lebih terstruktur, pengaturan plugin
+yang lebih jelas, serta penyempurnaan alur penggunaan game.
+
+- **Steam Sharing:** menu tersendiri dengan kategori Denuvo, 3rd-Party, dan Reguler.
+- **Pilihan akun:** beberapa akun untuk game yang sama ditampilkan sebagai kartu
+  terpisah, dengan tampilan kredensial, Steam Guard, dan bantuan yang konsisten.
+- **Bypass Games:** penataan kategori dan penambahan tab Denuvo.
+- **Proses Bypass:** perbaikan deteksi folder game, permintaan izin Administrator
+  di awal proses, serta penanganan kegagalan dan pembatalan.
+- **NexaPlay Plugin:** kontrol terpisah untuk Steam Games dan Steam Cloud Fix,
+  dilengkapi tombol Restart Steam serta indikator proses pada Settings.
+- **Add Game:** penambahan game tetap membiarkan Steam terbuka; Restart Steam
+  dapat dijalankan setelah penambahan selesai.
+- **Panduan dan laporan:** tutorial ditata ulang, pesan Steam Guard diperjelas,
+  dan pengiriman laporan diberi umpan balik serta pembatasan pengiriman berulang.
+- **Navigasi:** perbaikan pencarian, pagination, scroll, dan tombol Kembali pada
+  Steam Sharing; pesan proses dan hasil dibuat lebih ringkas dan konsisten.
+
+Lisensi Standard dapat melihat daftar Steam Sharing. Akses detail akun tetap
+khusus Premium.
+
+Komunitas dan bantuan: [Discord NexaPlay ID](https://discord.gg/85EXaPK2Yd).
+
+### Pengumuman Discord
+
+**NexaPlay v1.1.0 — Pembaruan Fitur**
+
+Pembaruan terbaru membawa:
+
+- Menu Steam Sharing tersendiri: Denuvo, 3rd-Party, dan Reguler.
+- Pilihan akun serta tampilan Steam Guard dan panduan yang lebih rapi.
+- Penataan kategori Bypass Games dan tab Denuvo baru.
+- Pengaturan NexaPlay Plugin dan tombol Restart Steam pada Settings.
+- Perbaikan proses Bypass, Add Game, laporan akun, dan navigasi.
+
+Lisensi Standard tetap dapat melihat daftar Steam Sharing; detail akun khusus
+Premium.
+
+Unduh installer terbaru melalui [GitHub Releases](https://github.com/adii83/NexaPlay/releases).
+Setelah memperbarui aplikasi, gunakan **Settings → Load Games** untuk memeriksa
+pembaruan daftar game.
+
+### Tautan komunitas pada aplikasi
+
+`MainWindow.DiscordInviteUrl` menggunakan `https://discord.gg/85EXaPK2Yd`.
+Buka Discord, Salin Link, dan fallback dialog semuanya memakai konstanta tersebut.
+Verifikasi read-only Discord API: HTTP 200, guild NexaPlay ID, expires_at=null
+pada 5 Desember 2026. Build aplikasi Debug x64 lulus. Undangan tidak diterima
+otomatis dan tidak ada pengumuman yang dikirim oleh agent.
+
 Folder ini berisi file bantu untuk flow release dan auto update NexaPlay berbasis `setup.exe`.
 
 ## Ringkasan Alur
@@ -21,7 +90,7 @@ Karena itu, setiap rilis harus menjaga sinkronisasi 4 hal ini:
 
 - versi di `AppConstants.AppVersion`
 - versi di `release/NexaPlaySetup.iss`
-- tag GitHub Release, mis. `v1.0.1`
+- tag GitHub Release, mis. `v1.1.0`
 - field `version` di `update-stable.json`
 
 ## Rule Paling Penting
@@ -32,6 +101,38 @@ Karena itu, setiap rilis harus menjaga sinkronisasi 4 hal ini:
 - Untuk mengetes auto update sungguhan, harus ada 2 versi:
   - versi lama sudah terpasang
   - versi baru sudah ada di GitHub Release dan manifest sudah diperbarui
+
+## Berkas repository dan berkas lokal
+
+`.gitignore` mempertahankan source, XAML/aset, dokumentasi, skrip build/signing,
+`update-stable.json`, fixture pengujian, extractor UnRAR yang ditanam, serta
+**seluruh hasil/arsip graphify**. Skill/hooks graphify bersama juga tetap masuk Git.
+
+Berkas berikut hanya lokal: `.private`, private key/certificate signing, `.env`
+dan konfigurasi kredensial, lisensi/sesi/cookie, database/seed, backup, log,
+cache IDE, hasil build/publish, installer dan manifest generated. Seed installer
+disiapkan dari Catalog Builder seperti langkah penyalinan di panduan ini; ukuran
+SQLite besar dan tidak disimpan pada repository sumber. Installer final diunggah
+sebagai asset GitHub Releases.
+
+Pengecualian arsip dibatasi pada fixture pengujian. Template `.env.example` dan
+`secrets.example.json` tetap boleh dilacak, tetapi isinya harus data contoh.
+
+Pada 5 Desember 2026, PFX dan empat berkas lokal/backup yang sebelumnya tracked
+dikeluarkan dari index Git; seluruh file tetap ada di disk. Penghapusan dari
+index perlu ikut commit berikutnya. Ini tidak menghapus salinan pada commit lama.
+Jika private key/kredensial pernah dipublikasikan, perlakukan sebagai terekspos
+dan lakukan penggantian melalui pengelola layanan/sertifikat yang sesuai.
+
+73 pemeriksaan aturan ignore lulus, termasuk graphify, UnRAR, fixture, manifest
+rilis aktif dan berkas privat. Tidak ada berkas yang masih dilacak sekaligus
+diabaikan, dan tidak ditemukan kandidat unggahan di atas 90 MiB saat pemeriksaan.
+
+**Pemeriksaan isi tetap diperlukan sebelum push:** `.gitignore` tidak menyensor
+password/token di dalam source, dokumentasi atau graph. Audit lokal masih
+menemukan literal kredensial pada source yang perlu dipisahkan dari source publik.
+Rincian hanya berupa lokasi/nama temuan, tanpa nilai rahasia, disimpan di
+`.private/gitignore-audit-20261205/credential-presence.json`.
 
 ## Lokasi File Penting
 
@@ -64,16 +165,24 @@ Setiap kali mau merilis versi baru, ikuti urutan ini:
 
 Signing harus dilakukan pada posisi tersebut. Menandatangani file mengubah isi binary, sehingga SHA-256 manifest yang dihitung sebelum `sign-installer.ps1` tidak lagi valid.
 
-## Checklist Rilis Pertama
+## Checklist Rilis Berikutnya: 1.0.6 ke 1.1.0
 
-Contoh: Anda ingin rilis publik pertama sebagai `1.0.1`.
+Contoh target rilis ini adalah `1.1.0`; versi publik sebelumnya `1.0.6`.
+Samakan nomor versi app, installer, tag, dan manifest ketika benar-benar merilis.
+Langkah di bawah tidak otomatis mengubah nomor versi pada file proyek.
+
+Gunakan folder proyek aplikasi untuk seluruh perintah relatif di bawah:
+
+```powershell
+Set-Location -LiteralPath "D:\My Project\NEXAPLAY\Apps\NexaPlay\NexaPlay"
+```
 
 ### 1. Ubah versi app
 
 Ubah:
 
 ```csharp
-public const string AppVersion = "1.0.5";
+public const string AppVersion = "1.1.0";
 ```
 
 di:
@@ -85,7 +194,7 @@ di:
 Ubah:
 
 ```iss
-#define MyAppVersion "1.0.5"
+#define MyAppVersion "1.1.0"
 ```
 
 di:
@@ -94,16 +203,24 @@ di:
 
 ### 3. Perbarui bundled catalog seed
 
-Sebelum membuat installer baru, salin master catalog terbaru dari Catalog Builder:
+Selesaikan Daily Update/Publish katalog di
+`E:\Program NexaPlay\NexaPlay Catalog Builder` terlebih dahulu. Cocokkan versi
+master, state, manifest lokal, dan R2. Tutup proses Builder/penulis SQLite sebelum
+memakai Copy-Item agar seluruh perubahan WAL sudah tersimpan ke file utama.
+Salin master terbaru (bukan snapshot baseline versi 2) ke seed aplikasi:
 
 ```powershell
 Copy-Item `
-  -LiteralPath "E:\NexaPlay-Catalog-Builder\NexaPlay-Catalog-Builder-v1\NexaPlay-Catalog-Builder\output\catalog.sqlite" `
-  -Destination ".\NexaPlay\data\catalog\catalog_seed.sqlite" `
+  -LiteralPath "E:\Program NexaPlay\NexaPlay Catalog Builder\output\catalog.sqlite" `
+  -Destination "D:\My Project\NEXAPLAY\Apps\NexaPlay\NexaPlay\data\catalog\catalog_seed.sqlite" `
   -Force
 ```
 
 Verifikasi `catalog_meta.catalog_version` sesuai `output\publish\catalog_manifest.json -> latest_version`.
+Nomor katalog tidak harus sama dengan nomor aplikasi: misalnya katalog 12/13
+dibundel dalam aplikasi 1.1.0. Jika katalog berubah sesudah seed disalin, ulangi
+copy dan publish aplikasi sebelum signing/compile installer. WAL yang masih aktif
+memerlukan snapshot SQLite backup, bukan menyalin file utama saja.
 Seed hanya disalin saat membuat release. Runtime user tetap berada di
 `%LocalAppData%\NexaPlay\Data\catalog.sqlite` dan tidak boleh ditimpa installer.
 Jangan memakai snapshot R2 atau menambahkan download full SQLite.
@@ -141,8 +258,19 @@ Minimal harus ada:
 - `Assets\logo.svg`
 - `Assets\logo_text.svg`
 - `Assets\Web\youtube-player.html`
+- `Assets\Web\steam-sharing\app\v1\assets\game.html`
+- `Assets\Web\steam-sharing\app\v1\assets\account-ui.js`
 - `data\api.json`
+- `data\steam_web_appids.json`
 - `data\catalog\catalog_seed.sqlite`
+
+Seed hasil publish harus sama dengan seed proyek yang baru disalin:
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath `
+  ".\data\catalog\catalog_seed.sqlite", `
+  ".\bin\Release\net8.0-windows10.0.19041.0\win-x64\publish\data\catalog\catalog_seed.sqlite"
+```
 
 Verifikasi juga icon yang benar-benar tertanam di `NexaPlay.exe`, karena taskbar memakai embedded icon tersebut, bukan icon shortcut:
 
@@ -224,7 +352,7 @@ Pastikan status signature valid sebelum upload.
 Buat release/tag:
 
 ```text
-v1.0.5
+v1.1.0
 ```
 
 Upload asset:
@@ -236,7 +364,7 @@ NexaPlay-Setup.exe
 Contoh URL asset final:
 
 ```text
-https://github.com/adii83/NexaPlay/releases/download/v1.0.1/NexaPlay-Setup.exe
+https://github.com/adii83/NexaPlay/releases/download/v1.1.0/NexaPlay-Setup.exe
 ```
 
 ### 11. Generate manifest final
@@ -245,9 +373,9 @@ Setelah installer final yang sudah ditandatangani di-upload, baru generate manif
 
 ```powershell
 .\release\Generate-UpdateManifest.ps1 `
-  -Version 1.0.6 `
+  -Version 1.1.0 `
   -InstallerPath "output\NexaPlay-Setup.exe" `
-  -InstallerUrl "https://github.com/adii83/NexaPlay/releases/download/v1.0.6/NexaPlay-Setup.exe"
+  -InstallerUrl "https://github.com/adii83/NexaPlay/releases/download/v1.1.0/NexaPlay-Setup.exe"
 ```
 
 Script ini akan:
@@ -257,6 +385,18 @@ Script ini akan:
   `release\update-stable.generated.json`
 
 ### 12. Commit manifest ke repo
+
+`releaseNotes` harus berupa array string: satu poin per elemen. Jangan menempel
+seluruh catatan Markdown sebagai string dengan baris baru mentah; itu JSON tidak
+valid. Aplikasi sudah memberi bullet pada setiap elemen, sehingga awalan `-`
+tidak perlu ditulis. Gunakan generator dengan `-ReleaseNotes @("Poin pertama.",
+"Poin kedua.")` agar tanda kutip/newline di-escape oleh serializer.
+
+`mandatory` harus boolean `false`/`true`, bukan string. Pada implementasi saat
+ini, `true` mengubah label Settings menjadi "Update wajib tersedia"; dialog
+startup/Settings tetap memiliki "Nanti". Flag tersebut belum memblokir penggunaan
+versi lama dan tidak mengunduh/memasang otomatis. Default `false` tetap digunakan
+untuk pembaruan biasa; enforcement update wajib memerlukan implementasi tersendiri.
 
 Salin isi `update-stable.generated.json` ke:
 
@@ -272,16 +412,19 @@ https://raw.githubusercontent.com/adii83/NexaPlay/main/NexaPlay/release/update-s
 
 ### 13. Efek ke user
 
-Karena ini rilis publik pertama, app yang baru di-install pada versi `1.0.1` tidak akan melihat update selama manifest juga masih `1.0.1`.
+Pengguna 1.0.6 mendeteksi pembaruan setelah manifest publik menunjuk ke installer
+1.1.0 yang sudah tersedia. Aplikasi 1.1.0 tidak menawarkan versi yang sama sebagai
+pembaruan. Jangan menaikkan manifest aktif sebelum installer final siap.
 
 ## Checklist Rilis Update Berikutnya
 
-Contoh: user sudah punya `1.0.1`, lalu Anda ingin merilis `1.0.2`.
+Contoh setelah rilis fitur ini: user sudah punya `1.1.0`, lalu Anda ingin merilis
+perbaikan `1.1.1`. Ulangi langkah penyalinan seed jika master katalog berubah.
 
-### 1. Naikkan versi app ke `1.0.2`
+### 1. Naikkan versi app ke `1.1.1`
 
-- `AppConstants.AppVersion` -> `1.0.2`
-- `NexaPlaySetup.iss` -> `1.0.2`
+- `AppConstants.AppVersion` -> `1.1.1`
+- `NexaPlaySetup.iss` -> `1.1.1`
 
 ### 2. Publish dan verifikasi app
 
@@ -289,7 +432,7 @@ Contoh: user sudah punya `1.0.1`, lalu Anda ingin merilis `1.0.2`.
 dotnet publish .\NexaPlay.csproj -c Release -p:Platform=x64 -r win-x64 --self-contained true
 ```
 
-Verifikasi file wajib di folder publish seperti pada checklist rilis pertama.
+Verifikasi file wajib dan hash seed di folder publish seperti pada checklist di atas.
 
 ### 3. Sign hasil publish
 
@@ -312,7 +455,7 @@ Get-AuthenticodeSignature ".\release\output\NexaPlay-Setup.exe" |
   Format-List Status, StatusMessage, SignerCertificate
 ```
 
-### 6. Upload installer ke GitHub Release `v1.0.2`
+### 6. Upload installer ke GitHub Release `v1.1.1`
 
 Upload asset final yang sudah ditandatangani:
 
@@ -320,24 +463,24 @@ Upload asset final yang sudah ditandatangani:
 NexaPlay-Setup.exe
 ```
 
-### 7. Generate manifest `1.0.2`
+### 7. Generate manifest `1.1.1`
 
 Hitung manifest hanya dari installer final yang sudah ditandatangani:
 
 ```powershell
 .\release\Generate-UpdateManifest.ps1 `
-  -Version 1.0.2 `
+  -Version 1.1.1 `
   -InstallerPath "output\NexaPlay-Setup.exe" `
-  -InstallerUrl "https://github.com/adii83/NexaPlay/releases/download/v1.0.2/NexaPlay-Setup.exe"
+  -InstallerUrl "https://github.com/adii83/NexaPlay/releases/download/v1.1.1/NexaPlay-Setup.exe"
 ```
 
 ### 8. Commit manifest baru ke `main`
 
-Setelah `update-stable.json` di branch `main` berubah ke `1.0.2`, maka:
+Setelah `update-stable.json` di branch `main` berubah ke `1.1.1`, maka:
 
-- app user yang masih `1.0.1` akan mendeteksi update
+- app user yang masih `1.1.0` akan mendeteksi update
 - dialog update akan muncul
-- app akan download installer `1.0.2`
+- app akan download installer `1.1.1`
 
 ## Kapan Manifest Diupdate?
 
@@ -368,8 +511,8 @@ Kalau Anda belum siap menampilkan update ke user:
 
 Contoh:
 
-- app live = `1.0.1`
-- manifest = `1.0.1`
+- app live = `1.0.6`
+- manifest = `1.0.6`
 
 Maka dialog update tidak akan muncul.
 

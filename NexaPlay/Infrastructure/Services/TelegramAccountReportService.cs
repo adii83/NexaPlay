@@ -15,7 +15,7 @@ public sealed class TelegramAccountReportService : IAccountReportService
 
     private readonly AccountReportLimitStore _limitStore;
     private readonly IAppLogService _log;
-    private readonly HttpClient _http = new() { Timeout = AppConstants.HttpDefaultTimeout };
+    private readonly HttpClient _http = new() { Timeout = TimeSpan.FromSeconds(8) };
 
     public TelegramAccountReportService(AccountReportLimitStore limitStore, IAppLogService log)
     {
@@ -37,11 +37,6 @@ public sealed class TelegramAccountReportService : IAccountReportService
             return new(false, "Laporkan Akun", "Data akun Steam tidak ditemukan. Coba buka ulang halaman ini.");
         }
 
-        if (!await _limitStore.CanReportAsync(entry.AppId, ct))
-        {
-            return new(false, "Batas Laporan Tercapai", "Anda sudah mengirim 2 laporan untuk akun ini dalam 24 jam terakhir. Tunggu hingga besok untuk mengirim laporan baru.");
-        }
-
         var text = string.Join('\n',
             "🚨 Laporan Akun Steam",
             $"AppID : {entry.AppId} ",
@@ -53,26 +48,29 @@ public sealed class TelegramAccountReportService : IAccountReportService
 
         try
         {
+            return await _limitStore.ExecuteAsync(entry.Username, async token =>
+            {
             using var response = await _http.PostAsJsonAsync(
                 $"https://api.telegram.org/bot{BotToken}/sendMessage",
                 new { chat_id = ChatId, text },
-                ct);
+                token);
             response.EnsureSuccessStatusCode();
 
-            var result = await response.Content.ReadFromJsonAsync<TelegramResponse>(cancellationToken: ct);
+            var result = await response.Content.ReadFromJsonAsync<TelegramResponse>(cancellationToken: token);
             if (result?.Ok != true)
             {
                 throw new HttpRequestException("Telegram menolak laporan.");
             }
 
-            await _limitStore.RecordSuccessAsync(entry.AppId, ct);
             _log.Log("AccountReport", $"Telegram report sent appid={entry.AppId} category={entry.Category}");
             return new(true, "Laporan Terkirim", "Laporan akun sudah dikirim. Admin akan segera memeriksa.");
+            }, ct);
         }
         catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
         {
             _log.Log("AccountReport", $"Telegram report failed appid={entry.AppId} category={entry.Category} error={ex.GetType().Name}");
-            return new(false, "Laporan Gagal", "Gagal mengirim laporan. Mohon coba lagi beberapa saat.");
+            return new(false, "Status Laporan Belum Pasti", "Status pengiriman laporan belum dapat dipastikan. Tunggu 5 menit sebelum mencoba lagi.",
+                DeliveryUncertain: true);
         }
     }
 

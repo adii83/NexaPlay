@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "games": [
+    {
+      "appid": 234140,
+      "category": "denuvo"
+    },
+    {
+      "appid": 287700,
+      "category": "denuvo"
+    },
+    {
+      "appid": 312660,
+      "category": "denuvo"
+    },
+    {
+      "appid": 356190,
+      "category": "denuvo"
+    },
+    {
+      "appid": 493340,
+      "category": "denuvo"
+    },
+    {
+      "appid": 517630,
+      "category": "denuvo"
+    },
+    {
+      "appid": 532210,
+      "category": "denuvo"
+    },
+    {
+      "appid": 637100,
+      "category": "denuvo"
+    },
+    {
+      "appid": 648350,
+      "category": "denuvo"
+    },
+    {
+      "appid": 668580,
+      "category": "denuvo"
+    },
+    {
+      "appid": 700600,
+      "category": "denuvo"
+    },
+    {
+      "appid": 703080,
+      "category": "denuvo"
+    },
+    {
+      "appid": 714370,
+      "category": "denuvo"
+    },
+    {
+      "appid": 779340,
+      "category": "denuvo"
+    },
+    {
+      "appid": 785260,
+      "category": "denuvo"
+    },
+    {
+      "appid": 801800,
+      "category": "denuvo"
+    },
+    {
+      "appid": 953580,
+      "category": "denuvo"
+    },
+    {
+      "appid": 990080,
+      "category": "denuvo"
+    },
+    {
+      "appid": 1088850,
+      "category": "denuvo"
+    },
+    {
+      "appid": 1100600,
+      "category": "denuvo"
+    },
+    {
+      "appid": 1113000,
+      "category": "denuvo"
+    },
+    {
+      "appid": 1237320,
+      "category": "denuvo"
+    },
+    {
+      "appid": 1244460,
+      "category": "denuvo"
+    },
+    {
+      "appid": 1252330,
+      "category": "denuvo"
+    },
+    {
+      "appid": 1285190,
+      "category": "denuvo"
+    },
+    {
+      "appid": 1382330,
+      "category": "denuvo"
+    },
+    {
+      "appid": 1490890,
+      "category": "denuvo"
+    },
+    {
+      "appid": 1687950,
+      "category": "denuvo"
+    },
+    {
+      "appid": 1693980,
+      "category": "denuvo"
+    },
+    {
+      "appid": 1941540,
+      "category": "denuvo"
+    },
+    {
+      "appid": 1971870,
+      "category": "denuvo"
+    },
+    {
+      "appid": 2055290,
+      "category": "denuvo"
+    },
+    {
+      "appid": 2058190,
+      "category": "denuvo"
+    },
+    {
+      "appid": 2161700,
+      "category": "denuvo"
+    },
+    {
+      "appid": 2215200,
+      "category": "denuvo"
+    },
+    {
+      "appid": 2358720,
+      "category": "denuvo"
+    },
+    {
+      "appid": 2638890,
+      "category": "denuvo"
+    },
+    {
+      "appid": 2680010,
+      "category": "denuvo"
+    },
+    {
+      "appid": 2928600,
+      "category": "denuvo"
+    },
+    {
+      "appid": 3017860,
+      "category": "denuvo"
+    },
+    {
+      "appid": 3321460,
+      "category": "denuvo"
+    },
+    {
+      "appid": 3357650,
+      "category": "denuvo"
+    },
+    {
+      "appid": 3483510,
+      "category": "denuvo"
+    },
+    {
+      "appid": 3489700,
+      "category": "denuvo"
+    },
+    {
+      "appid": 3764200,
+      "category": "denuvo"
+    },
+    {
+      "appid": 4078430,
+      "category": "denuvo"
+    },
+    {
+      "appid": 4115450,
+      "category": "denuvo"
+    }
+  ]
+}

@@ -9,5 +9,6 @@ public enum GameCategory
     PlayStation,
     Activision,
     SteamAccount,
-    SteamSharing
+    SteamSharing,
+    Denuvo
 }

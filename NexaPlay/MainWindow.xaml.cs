@@ -25,7 +25,7 @@ public sealed partial class MainWindow : Window
     private const uint IMAGE_ICON = 1;
     private const uint LR_LOADFROMFILE = 0x00000010;
     private const uint LR_DEFAULTSIZE = 0x00000040;
-    private const string DiscordInviteUrl = "https://discord.gg/PfVAusA62";
+    private const string DiscordInviteUrl = "https://discord.gg/85EXaPK2Yd";
 
     private readonly MainViewModel _vm;
     private readonly INavigationService _nav;
@@ -42,6 +42,7 @@ public sealed partial class MainWindow : Window
     private readonly IBypassGamesDataService _bypassGamesDataService;
     private readonly BypassGamesViewModel _bypassGamesViewModel;
     private bool _hasShownStartupUpdatePrompt;
+    private bool _hasShownPluginSetupNotice;
     private IntPtr _windowIconHandle;
     private readonly Storyboard _startupLoadingLogoStoryboard;
     private readonly Storyboard _validationLoadingLogoStoryboard;
@@ -217,8 +218,24 @@ public sealed partial class MainWindow : Window
                 LogLicenseFlow($"Navigating to Home after startup license flow ({source})");
                 NavigateTo(NavHome);
                 _ = RestoreManagedManifestsAsync();
+                var plugin = ((App)Application.Current).GetRequiredService<INexaPlayPluginService>();
+                var pluginCheck = plugin.CheckStartupAsync();
                 await WarmupMetadataStartupAsync();
                 await WaitForHomeReadyAsync();
+                await pluginCheck;
+                var firstPluginSetup = !plugin.Status.SetupAttempted;
+                await plugin.SetupFirstRunAsync();
+                if (firstPluginSetup && plugin.Status.Pending && !_hasShownPluginSetupNotice)
+                {
+                    _hasShownPluginSetupNotice = true;
+                    var dialog = new ContentDialog
+                    {
+                        Title = "NexaPlay Plugin", Content = plugin.Status.Message,
+                        PrimaryButtonText = "Buka Settings", CloseButtonText = "Nanti",
+                        DefaultButton = ContentDialogButton.Close, XamlRoot = ContentFrame.XamlRoot
+                    };
+                    if (await dialog.ShowAsync() == ContentDialogResult.Primary) NavigateTo(NavSettings);
+                }
                 await PromptForStartupUpdateAsync();
             }
             catch (Exception ex)

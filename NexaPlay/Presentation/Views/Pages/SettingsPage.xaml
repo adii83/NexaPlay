@@ -51,6 +51,137 @@
                 </Grid>
             </StackPanel>
 
+            <!-- NexaPlay Plugin -->
+            <StackPanel Spacing="16">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Image Source="ms-appx:///Assets/Icons/plug-zap.svg" Width="22" Height="22"
+                           AutomationProperties.AccessibilityView="Raw"/>
+                    <TextBlock Text="NEXAPLAY PLUGIN" FontSize="18" FontWeight="SemiBold" Foreground="#FFFFFF" />
+                </StackPanel>
+                <Border Background="#111111" BorderBrush="#222222" BorderThickness="1" CornerRadius="8" Padding="24">
+                    <Border.Resources>
+                        <SolidColorBrush x:Key="ToggleSwitchFillOn" Color="#FFFFFF"/>
+                        <SolidColorBrush x:Key="ToggleSwitchFillOnPointerOver" Color="#E0E0E0"/>
+                        <SolidColorBrush x:Key="ToggleSwitchFillOnPressed" Color="#C8C8C8"/>
+                        <SolidColorBrush x:Key="ToggleSwitchFillOnDisabled" Color="#333333"/>
+                        <SolidColorBrush x:Key="ToggleSwitchKnobFillOn" Color="#080808"/>
+                        <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPointerOver" Color="#080808"/>
+                        <SolidColorBrush x:Key="ToggleSwitchKnobFillOnPressed" Color="#080808"/>
+                        <SolidColorBrush x:Key="ToggleSwitchKnobFillOnDisabled" Color="#888888"/>
+                        <SolidColorBrush x:Key="ToggleButtonBackgroundChecked" Color="#FFFFFF"/>
+                        <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPointerOver" Color="#E0E0E0"/>
+                        <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedPressed" Color="#C8C8C8"/>
+                        <SolidColorBrush x:Key="ToggleButtonBackgroundCheckedDisabled" Color="#333333"/>
+                        <SolidColorBrush x:Key="ToggleButtonForegroundChecked" Color="#080808"/>
+                        <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPointerOver" Color="#080808"/>
+                        <SolidColorBrush x:Key="ToggleButtonForegroundCheckedPressed" Color="#080808"/>
+                        <SolidColorBrush x:Key="ToggleButtonForegroundCheckedDisabled" Color="#888888"/>
+                        <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="#FFFFFF"/>
+                        <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver" Color="#E0E0E0"/>
+                        <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPressed" Color="#C8C8C8"/>
+                    </Border.Resources>
+                    <StackPanel Spacing="20">
+                        <Grid ColumnSpacing="24">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="NexaPlay Plugin" Foreground="#FFFFFF" FontWeight="SemiBold" FontSize="16"/>
+                                <TextBlock Text="Kelola dukungan game dan Steam Cloud." Foreground="#A0A0A0" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="6" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <ToggleButton x:Name="PluginMasterSwitch" Width="44" Height="44" Padding="0" CornerRadius="22"
+                                              Background="#1A1A1A" BorderBrush="#454545" Foreground="#FFFFFF"
+                                              AutomationProperties.Name="Daya NexaPlay Plugin"
+                                              ToolTipService.ToolTip="ON / OFF NexaPlay Plugin"
+                                              IsEnabled="{Binding CanChangePlugin}" Click="OnPluginMasterClicked">
+                                    <FontIcon Glyph="&#xE7E8;" FontSize="21"/>
+                                </ToggleButton>
+                                <TextBlock Text="{Binding PluginEnabledText}" Foreground="#C8C8C8" FontSize="12"
+                                           FontWeight="SemiBold" CharacterSpacing="100" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                        <Border Height="1" Background="#2A2A2A"/>
+                        <Grid ColumnSpacing="24">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Steam Games" Foreground="#FFFFFF" FontWeight="SemiBold"/>
+                                <TextBlock Text="Aktifkan game yang ditambahkan melalui NexaPlay." Foreground="#A0A0A0" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="4" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <!-- Native switch reserves 12px for its empty inline label. Keep the track flush right. -->
+                                <ToggleSwitch x:Name="PluginGamesSwitch" OnContent="" OffContent="" MinWidth="0" Width="52"
+                                              Margin="0,0,-12,0" HorizontalAlignment="Right"
+                                              AutomationProperties.Name="Steam Games"
+                                              IsEnabled="{Binding CanChangePluginFeatures}"
+                                              Toggled="OnPluginGamesToggled"/>
+                                <TextBlock Text="{Binding PluginSteamGamesText}" Width="40" TextAlignment="Center"
+                                           Foreground="#C8C8C8" FontSize="12" FontWeight="SemiBold" CharacterSpacing="100"/>
+                            </StackPanel>
+                        </Grid>
+                        <Grid ColumnSpacing="24">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Steam Cloud Fix" Foreground="#FFFFFF" FontWeight="SemiBold"/>
+                                <TextBlock Text="Membantu mengatasi error Steam Cloud dan achievement yang tidak tersimpan." Foreground="#A0A0A0" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="4" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <ToggleSwitch x:Name="PluginCloudSwitch" OnContent="" OffContent="" MinWidth="0" Width="52"
+                                              Margin="0,0,-12,0" HorizontalAlignment="Right"
+                                              AutomationProperties.Name="Steam Cloud Fix"
+                                              IsEnabled="{Binding CanChangePluginFeatures}"
+                                              Toggled="OnPluginCloudToggled"/>
+                                <TextBlock Text="{Binding PluginCloudFixText}" Width="40" TextAlignment="Center"
+                                           Foreground="#C8C8C8" FontSize="12" FontWeight="SemiBold" CharacterSpacing="100"/>
+                            </StackPanel>
+                        </Grid>
+                        <Border Height="1" Background="#2A2A2A"/>
+                        <StackPanel Spacing="12">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <Button x:Name="PluginHealthButton" Content="Cek Kesehatan" Click="OnPluginHealthClicked"
+                                        IsEnabled="{Binding CanChangePlugin}" Padding="16,10" CornerRadius="4"
+                                        Background="#FFFFFF" Foreground="#000000"/>
+                                    <ProgressRing Width="20" Height="20" Foreground="#FFFFFF" IsActive="{Binding IsPluginBusy}"
+                                              AutomationProperties.Name="Memproses plugin"/>
+                                </StackPanel>
+                                <Button x:Name="PluginRestartButton" Grid.Column="1" HorizontalAlignment="Right"
+                                        Click="OnRestartSteamClicked" IsEnabled="{Binding CanChangePlugin}"
+                                        Background="#1A1A1A" BorderBrush="#3A3A3A" Foreground="#FFFFFF" Padding="16,10" CornerRadius="4"
+                                        AutomationProperties.Name="Restart Steam dan bersihkan cache">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Grid Width="18" Height="18">
+                                            <FontIcon Glyph="&#xE72C;" FontSize="16"
+                                                      Visibility="{x:Bind local:SettingsPage.InverseBoolToVis(ViewModel.IsRestartingSteam), Mode=OneWay}"/>
+                                            <ProgressRing Width="18" Height="18" Foreground="#FFFFFF"
+                                                          IsActive="{Binding IsRestartingSteam}"
+                                                          Visibility="{x:Bind local:SettingsPage.BoolToVis(ViewModel.IsRestartingSteam), Mode=OneWay}"
+                                                          AutomationProperties.Name="Sedang merestart Steam"/>
+                                        </Grid>
+                                        <TextBlock Text="Restart Steam"/>
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                            <TextBlock Text="Periksa, perbarui, dan perbaiki plugin." Foreground="#A0A0A0" TextWrapping="Wrap"/>
+                            <Border Background="#1A1A1A" BorderBrush="#333333" BorderThickness="1" CornerRadius="6" Padding="12"
+                                    Visibility="{x:Bind local:SettingsPage.BoolToVis(ViewModel.ShowPluginRestartNotice), Mode=OneWay}">
+                                <Grid ColumnSpacing="10">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="&#xE72C;" Foreground="#FFFFFF" FontSize="16" VerticalAlignment="Top" Margin="0,2,0,0"/>
+                                    <TextBlock Grid.Column="1" Text="Silakan restart Steam untuk menerapkan perubahan plugin."
+                                               Foreground="#FFFFFF" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                                </Grid>
+                            </Border>
+                            <TextBlock Text="{Binding SteamRestartMessage}" Foreground="#FFFFFF" TextWrapping="Wrap"
+                                       Visibility="{x:Bind local:SettingsPage.BoolToVis(ViewModel.HasSteamRestartMessage), Mode=OneWay}"
+                                       AutomationProperties.LiveSetting="Polite"/>
+                            <TextBlock x:Name="PluginStatusText" Text="{Binding PluginMessage}" Foreground="#FFFFFF" TextWrapping="Wrap"
+                                       AutomationProperties.LiveSetting="Polite"/>
+                            <TextBlock Text="{Binding PluginVersionText}" Foreground="#A0A0A0" FontSize="12" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
             <!-- Actions -->
             <StackPanel Spacing="16">
                 <StackPanel Orientation="Horizontal" Spacing="12">

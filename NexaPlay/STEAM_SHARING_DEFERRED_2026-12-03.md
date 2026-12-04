@@ -1,5 +1,11 @@
 # Steam Sharing — Masalah Ditunda (3 Desember 2026)
 
+## Status terbaru: pekerjaan telah dilanjutkan
+
+Pengguna menjelaskan game belum diklaim dan telah memperbarui data. Pemeriksaan
+serta deployment yang diminta sudah dilakukan. Catatan penundaan di bawah adalah
+historis; lihat [hasil pembaruan VPS](STEAM_SHARING_VPS_REFRESH_2026-12-03.md).
+
 ## Status dan batas pekerjaan
 
 Pengguna meminta masalah pesan akses/kode Steam Sharing ditunda karena sudah

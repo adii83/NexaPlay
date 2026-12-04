@@ -1,6 +1,7 @@
 using NexaPlay.Contracts.Services;
 using NexaPlay.Core.Constants;
 using NexaPlay.Core.Enums;
+using NexaPlay.Core.Helpers;
 using NexaPlay.Core.Models;
 using System.Text.Json;
 
@@ -19,6 +20,25 @@ public sealed class BypassGamesDataService : IBypassGamesDataService
     private IReadOnlyList<FixEntry>? _newCached;
     private IReadOnlyList<FixEntry>? _steamCached;
     private readonly SemaphoreSlim _lock = new(1, 1);
+    private static readonly IReadOnlyDictionary<int, GameCategory> PreviewCategories = LoadPreviewCategories();
+
+    private static IReadOnlyDictionary<int, GameCategory> LoadPreviewCategories()
+    {
+        var categories = new Dictionary<int, GameCategory>();
+#if NEXAPLAY_DENUVO_PREVIEW
+        // Explicit build opt-in only. Never rewrite the shared feed/cache.
+        using var stream = typeof(BypassGamesDataService).Assembly.GetManifestResourceStream("NexaPlay.Testing.BypassCategories.json");
+        if (stream is not null)
+        {
+            using var json = JsonDocument.Parse(stream);
+            foreach (var item in json.RootElement.GetProperty("games").EnumerateArray())
+                if (item.TryGetProperty("appid", out var id) && id.TryGetInt32(out var appId) && appId > 0 &&
+                    item.TryGetProperty("category", out var category) && category.GetString() == "denuvo")
+                    categories[appId] = GameCategory.Denuvo;
+        }
+#endif
+        return categories;
+    }
 
     public BypassGamesDataService(IAppLogService log, ICatalogRepository catalog, ISteamSharingWebsiteSource websiteSource)
         : this(log, catalog, Path.Combine(AppConstants.AppDataPath, "runtime_catalog_sources"), websiteSource)
@@ -46,7 +66,7 @@ public sealed class BypassGamesDataService : IBypassGamesDataService
     public async Task<FixEntry?> GetFixAsync(int appId, CancellationToken ct = default)
     {
         var all = await GetAllFixesAsync(ct);
-        return all.FirstOrDefault(f => f.AppId == appId);
+        return BypassAppIdRules.Find(all, appId);
     }
 
     public async Task<IReadOnlyList<FixEntry>> GetNewFixesAsync(CancellationToken ct = default)
@@ -60,6 +80,13 @@ public sealed class BypassGamesDataService : IBypassGamesDataService
     {
         await EnsureSteamLoadedAsync(ct);
         var website = _websiteSource is null ? Array.Empty<FixEntry>() : await _websiteSource.GetGamesAsync(ct);
+        // Prefer the feed's custom artwork for matching website cards. Duplicate
+        // accounts may have distinct art; the first usable feed poster is stable.
+        var steamPosters = new Dictionary<int, string>();
+        foreach (var entry in _steamCached!)
+            if (entry.AppId > 0 && !string.IsNullOrWhiteSpace(entry.PosterUrl) &&
+                !entry.PosterUrl.Trim().Equals("NO CONTENT", StringComparison.OrdinalIgnoreCase))
+                steamPosters.TryAdd(entry.AppId, entry.PosterUrl);
         var entries = _steamCached!.Concat(website).ToList();
         var appIds = entries.Where(entry => !entry.UsesSteamSharingWebsite && entry.AppId > 0)
             .Select(entry => entry.AppId).Distinct().ToArray();
@@ -79,7 +106,9 @@ public sealed class BypassGamesDataService : IBypassGamesDataService
         ct.ThrowIfCancellationRequested();
         var resolved = entries.Select(entry =>
         {
-            if (entry.UsesSteamSharingWebsite) return entry;
+            if (entry.UsesSteamSharingWebsite)
+                return steamPosters.TryGetValue(entry.AppId, out var poster)
+                    ? entry.CopyForListing(poster, entry.IsPremium) : entry;
             flags.TryGetValue(entry.AppId, out var game);
             return CopyWithSharingFlags(entry, entry.ProtectionOverride ?? game?.HasDenuvo ?? false,
                 game?.RequiresThirdParty ?? false);
@@ -100,6 +129,7 @@ public sealed class BypassGamesDataService : IBypassGamesDataService
         RequiresThirdParty = requiresThirdParty,
         UsesSteamSharingWebsite = entry.UsesSteamSharingWebsite,
         AktivasiOffline = entry.AktivasiOffline, DapatkanKode = entry.DapatkanKode,
+        TargetAppId = entry.TargetAppId,
         ExeHint = entry.ExeHint, LaunchOption = entry.LaunchOption, UseShortcut = entry.UseShortcut, Files = entry.Files
     };
 
@@ -156,7 +186,7 @@ public sealed class BypassGamesDataService : IBypassGamesDataService
     private async Task LoadFixGamesAsync(CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();
-        _cached = TryParseFile(_cacheFile, ParseFixGamesJson);
+        _cached = TryParseFile(_cacheFile, json => ParseFixGamesJson(json, PreviewCategories));
         _log.Log("FixData", $"Loaded {_cached.Count} fixes from local snapshot");
     }
 
@@ -177,7 +207,7 @@ public sealed class BypassGamesDataService : IBypassGamesDataService
     private async Task LoadNewAsync(CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();
-        _newCached = TryParseFile(_newCacheFile, ParseFixGamesJson);
+        _newCached = TryParseFile(_newCacheFile, json => ParseFixGamesJson(json, PreviewCategories));
         _log.Log("FixData", $"Loaded {_newCached.Count} new fixes from local snapshot");
     }
 
@@ -212,7 +242,9 @@ public sealed class BypassGamesDataService : IBypassGamesDataService
 
     // ─── Parsers ────────────────────────────────────────────────────
 
-    private static IReadOnlyList<FixEntry> ParseFixGamesJson(string json)
+    internal static IReadOnlyList<FixEntry> ParseFixGamesJson(string json) => ParseFixGamesJson(json, null);
+
+    internal static IReadOnlyList<FixEntry> ParseFixGamesJson(string json, IReadOnlyDictionary<int, GameCategory>? categoryOverrides)
     {
         try
         {
@@ -231,6 +263,17 @@ public sealed class BypassGamesDataService : IBypassGamesDataService
                             appId = aid.GetInt32();
                         else if (aid.ValueKind == JsonValueKind.String)
                             int.TryParse(aid.GetString(), out appId);
+                    }
+                    if (appId <= 0) continue;
+                    int? targetAppId = null;
+                    if (g.TryGetProperty("target_appid", out var target) && target.ValueKind != JsonValueKind.Null)
+                    {
+                        var parsed = target.ValueKind == JsonValueKind.Number && target.TryGetInt32(out var number)
+                            ? number
+                            : target.ValueKind == JsonValueKind.String && int.TryParse(target.GetString(), out var textId)
+                                ? textId : 0;
+                        if (parsed <= 0) continue; // Never redirect malformed mappings to the catalogue game.
+                        targetAppId = parsed;
                     }
                     var title    = g.TryGetProperty("title",      out var t)   ? t.GetString()   ?? "" : "";
                     var pub      = g.TryGetProperty("publisher",  out var p)   ? p.GetString()   ?? "" : "";
@@ -270,16 +313,21 @@ public sealed class BypassGamesDataService : IBypassGamesDataService
                         "rockstar"      => GameCategory.Rockstar,
                         "playstation"   => GameCategory.PlayStation,
                         "activision"    => GameCategory.Activision,
+                        "denuvo"        => GameCategory.Denuvo,
                         "steam-account" => GameCategory.SteamAccount,
                         "steam-sharing" => GameCategory.SteamSharing,
                         _               => GameCategory.Other
                     };
+                    if (category is not (GameCategory.SteamAccount or GameCategory.SteamSharing) &&
+                        categoryOverrides is not null && categoryOverrides.TryGetValue(appId, out var localCategory) && localCategory == GameCategory.Denuvo)
+                        category = localCategory;
 
                     list.Add(new FixEntry
                     {
                         AppId = appId, Title = title, Publisher = pub, Category = category,
                         HasDenuvo = protection == true, ProtectionOverride = protection,
                         PosterUrl = poster, Username = username, Password = password, IsPremium = premium,
+                        TargetAppId = targetAppId,
                         AktivasiOffline = offline, ExeHint = exeHint, LaunchOption = launchOption, UseShortcut = shortcut, Files = files
                     });
                 }

@@ -14,10 +14,11 @@ public sealed class OnlineFixService : IOnlineFixService
     private readonly OnlineFixArchiveDownloader _downloader;
     private readonly SemaphoreSlim _operationGate = new(1, 1);
     private readonly string _downloadsRoot;
+    private bool _nativeLifecycle;
 
     public OnlineFixService(IAppLogService log, ISteamService steam, IOnlineFixCatalogService catalog)
         : this(log, steam, catalog, new HttpClient(new HttpClientHandler { AllowAutoRedirect = true })
-        { Timeout = TimeSpan.FromSeconds(60) }, Path.Combine(Path.GetTempPath(), "nexaplay-onlinefix")) { }
+        { Timeout = TimeSpan.FromSeconds(60) }, Path.Combine(Path.GetTempPath(), "nexaplay-onlinefix")) { _nativeLifecycle = true; }
 
     internal OnlineFixService(IAppLogService log, ISteamService steam, IOnlineFixCatalogService catalog,
         HttpClient http, string downloadsRoot)
@@ -70,6 +71,12 @@ public sealed class OnlineFixService : IOnlineFixService
                     return new OnlineFixResult(OnlineFixOutcome.NotInstalled, "Game belum terinstall atau folder game tidak ditemukan.");
                 if (remove)
                 {
+                    if (_nativeLifecycle)
+                    {
+                        await NexaPlay.Infrastructure.Platform.NativeFileOperations.ApplyOnlineAsync(new() { Mode = "online-remove", AppId = appId.ToString(), GamePath = root },
+                            _steam.GetSteamBasePath() ?? throw new IOException("Steam tidak ditemukan."), AppConstants.AppDataPath, ct);
+                        return new OnlineFixResult(OnlineFixOutcome.Removed, "Online-Fix dihapus dan file asli dipulihkan.");
+                    }
                     if (OnlineFixFileTransaction.HasTransaction(root, appId)) OnlineFixFileTransaction.Remove(root, appId, ct);
                     else if (File.Exists(LegacyLogPath(root, appId)))
                     {
@@ -135,6 +142,14 @@ public sealed class OnlineFixService : IOnlineFixService
                     }, ct, entry.ArchivePassword);
                     Report(BypassStatus.Applying, "install", 75);
                     var lastInstallPercent = -1;
+                    if (_nativeLifecycle)
+                    {
+                        var job = new NexaPlay.Infrastructure.Platform.NativeFileJob { Mode = "online-install", AppId = appId.ToString(), GamePath = root, Source = staging,
+                            Files = PluginPaths.Files(staging).ToDictionary(file => Path.GetRelativePath(staging, file).Replace('\\', '/'), PluginPaths.Hash, StringComparer.OrdinalIgnoreCase) };
+                        await NexaPlay.Infrastructure.Platform.NativeFileOperations.ApplyOnlineAsync(job,
+                            _steam.GetSteamBasePath() ?? throw new IOException("Steam tidak ditemukan."), AppConstants.AppDataPath, ct);
+                    }
+                    else
                     OnlineFixFileTransaction.Install(root, staging, appId, pct =>
                     {
                         var percent = 75 + pct * 24 / 100;

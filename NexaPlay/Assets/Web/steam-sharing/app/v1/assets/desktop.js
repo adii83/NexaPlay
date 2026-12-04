@@ -144,7 +144,7 @@
         state.loading=false;
         if(state.pending&&state.auto){
           if(state.tries++<6)state.poll=setTimeout(()=>{if(!disposed&&epoch===generation&&seq===state.seq)generate(account,true);},10000);
-          else{state.pending=false;state.auto=false;state.error='Email kode belum masuk. Minta kode saat login, lalu coba lagi.';}
+          else{state.pending=false;state.auto=false;state.error='Belum ada kode yang masuk. Minta kode saat login Steam, lalu coba lagi.';}
         }
         renderCode(account);tick();
       }
@@ -161,7 +161,7 @@
         const label=target?.querySelector('.countdown-label'),remaining=target?.querySelector('.remaining'),arc=target?.querySelector('.arc');
         if(label)label.textContent=`${left}s`;if(remaining)remaining.textContent=left;if(arc)arc.setAttribute('stroke-dashoffset',String(175.93*(1-Math.min(left/30,1))));
       } else {
-        const age=target?.querySelector('.email-age');if(age&&state.age!==null){const elapsed=Math.max(0,Math.floor(state.age+(Date.now()-state.received)/1000));age.textContent=elapsed>=300?'Kode ini sudah lama. Ambil kode terbaru jika ditolak.':`Diterima ${elapsed<60?elapsed+' detik':Math.floor(elapsed/60)+' menit'} lalu Â· klik kode untuk salin`;}
+        const age=target?.querySelector('.email-age');if(age&&state.age!==null){const elapsed=Math.max(0,Math.floor(state.age+(Date.now()-state.received)/1000));age.textContent=elapsed>=300?'Kode ini sudah lama. Ambil kode terbaru jika ditolak.':`Diterima ${elapsed<60?elapsed+' detik':Math.floor(elapsed/60)+' menit'} lalu \u00b7 klik kode untuk salin`;}
       }
     }
   }
@@ -176,8 +176,8 @@
     if(hostState?.reportInHost&&!hostState.reportOnly){send('report-request',{accountId:account.account_id});return;}
     reportTarget={accessId:selectedId,accountId:account.account_id,revision:account.revision,generation};
     document.querySelector('#desktop-report-form').reset();document.querySelector('#desktop-report-message').textContent='';
-    document.querySelector('#desktop-report-account').textContent=`${account.platform_label} Â· ${account.username}`;
-    document.querySelector('#desktop-report-send').disabled=false;document.querySelector('#desktop-report').showModal();
+    document.querySelector('#desktop-report-account').textContent=`${account.platform_label} \u00b7 ${account.username}`;
+    document.querySelector('#desktop-report-send').disabled=false;document.querySelector('#desktop-report-send').textContent='Kirim Laporan';document.querySelector('#desktop-report').showModal();
   }
   document.addEventListener('click',event=>{
     const button=event.target.closest('button');
@@ -198,10 +198,11 @@
   document.querySelector('#desktop-report-form').addEventListener('submit',async event=>{
     event.preventDefault();if(!reportTarget||reportTarget.generation!==generation)return;
     const target=reportTarget,button=document.querySelector('#desktop-report-send'),message=document.querySelector('#desktop-report-message');
-    if(button.disabled)return;button.disabled=true;message.textContent='Mengirim laporanâ€¦';reportController=new AbortController();
+    if(target.completed){document.querySelector('#desktop-report').close();return;}
+    if(button.disabled)return;button.disabled=true;button.textContent='Mengirim...';message.textContent='Mengirim laporanâ€¦';reportController=new AbortController();
     try {const data=await api(`/accesses/${target.accessId}/accounts/${target.accountId}/report`,{revision:target.revision,reason:document.querySelector('#desktop-reason').value,note:document.querySelector('#desktop-note').value},reportController.signal);
-      if(!disposed&&target.generation===generation&&reportTarget===target){message.textContent=data.message;/* Keep disabled after success/pending to avoid duplicate submissions. */}
-    }catch(error){if(!disposed&&target.generation===generation&&reportTarget===target&&error.name!=='AbortError'){message.textContent=error.message;button.disabled=false;}}
+      if(!disposed&&target.generation===generation&&reportTarget===target){message.textContent=data.message;target.completed=true;button.disabled=false;button.textContent='Selesai';positionDialog(document.querySelector('#desktop-report'));}
+    }catch(error){if(!disposed&&target.generation===generation&&reportTarget===target&&error.name!=='AbortError'){message.textContent=error.message;button.disabled=false;button.textContent='Coba Lagi';positionDialog(document.querySelector('#desktop-report'));}}
   },{signal:lifetime.signal});
 
   function positionDialog(dialog) {

@@ -90,6 +90,7 @@ public sealed partial class BypassGameDetailPage : Page
     {
         _isPageActive = false;
         ViewModel.CancelSteamGuardCode();
+        ViewModel.CancelBypass();
         _detailLoadCts?.Cancel();
         _detailLoadCts?.Dispose();
         _detailLoadCts = null;
@@ -126,12 +127,12 @@ public sealed partial class BypassGameDetailPage : Page
     {
         if (!_isPageActive || !ViewModel.UseDenuvoLayout) return;
         DenuvoHelpItems.ItemsSource = topics;
-        DenuvoHelpCard.Visibility = BoolToVis(topics.Count > 0);
+        DenuvoHelpCard.Visibility = Visibility.Visible;
     }
 
     private async void DenuvoHelp_Click(object sender, RoutedEventArgs e)
     {
-        var appId = DenuvoPlayGuide.AppId;
+        var appId = DenuvoPlayGuide.AppId > 0 ? DenuvoPlayGuide.AppId : ViewModel.WebsiteAppId;
         if (_denuvoHelpPanel is not null || !_isPageActive || !ViewModel.UseDenuvoLayout || appId <= 0) return;
         _denuvoHelpInvoker = sender as Button;
         var panel = new SteamSharingWebPanel
@@ -212,6 +213,7 @@ public sealed partial class BypassGameDetailPage : Page
     private void UpdateSteamSharingLayout()
     {
         if (SteamSharingUsageCard is null) return;
+        DenuvoHelpCard.Visibility = BoolToVis(ViewModel.UseDenuvoLayout && ViewModel.ShowWebsiteAccountPanel);
 
         var useDenuvoLayout = ViewModel.UseDenuvoLayout;
         var videoOnRight = DenuvoTutorialVideoHost.Children.Contains(SteamSharingTutorialVideoCard);

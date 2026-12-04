@@ -13,6 +13,9 @@ namespace NexaPlay.Presentation.ViewModels;
 public sealed partial class SettingsViewModel : ObservableObject
 {
     private readonly IAppUpdateService _appUpdate;
+    private readonly INexaPlayPluginService _plugin;
+    private readonly IAddGameService _addGame;
+    private bool _pluginRequest;
     private readonly ILicenseService _license;
     private readonly ISteamService _steam;
     private readonly IWindowsDefenderService _defender;
@@ -60,6 +63,25 @@ public sealed partial class SettingsViewModel : ObservableObject
     // System
     [ObservableProperty] public partial string DeviceId { get; set; }
 
+    [ObservableProperty] public partial bool PluginEnabled { get; set; }
+    [ObservableProperty] public partial bool PluginSteamGames { get; set; }
+    [ObservableProperty] public partial bool PluginCloudFix { get; set; }
+    [ObservableProperty] public partial bool IsPluginBusy { get; set; }
+    [ObservableProperty] public partial string PluginMessage { get; set; }
+    [ObservableProperty] public partial string PluginVersionText { get; set; }
+    [ObservableProperty] public partial bool IsRestartingSteam { get; set; }
+    [ObservableProperty] public partial string SteamRestartMessage { get; set; }
+    public bool CanChangePlugin => !IsPluginBusy && !IsRestartingSteam;
+    public bool CanChangePluginFeatures => PluginEnabled && CanChangePlugin;
+    public bool ShowPluginRestartNotice => _plugin.Status.RestartRequired;
+    public bool HasSteamRestartMessage => !string.IsNullOrEmpty(SteamRestartMessage);
+    public bool PluginSteamGamesOn => PluginEnabled && PluginSteamGames;
+    public bool PluginCloudFixOn => PluginEnabled && PluginCloudFix;
+    public string PluginEnabledText => PluginEnabled ? "ON" : "OFF";
+    public string PluginSteamGamesText => PluginSteamGamesOn ? "ON" : "OFF";
+    public string PluginCloudFixText => PluginCloudFixOn ? "ON" : "OFF";
+    public INexaPlayPluginService Plugin => _plugin;
+
     public SettingsViewModel(
         IAppUpdateService appUpdate,
         ILicenseService license, ISteamService steam,
@@ -71,9 +93,13 @@ public sealed partial class SettingsViewModel : ObservableObject
         ISteamStoreService storeService,
         HomeViewModel homeViewModel,
         GamesViewModel gamesViewModel,
-        BypassGamesViewModel bypassGamesViewModel)
+        BypassGamesViewModel bypassGamesViewModel,
+        INexaPlayPluginService plugin,
+        IAddGameService addGame)
     {
         _appUpdate = appUpdate;
+        _plugin = plugin;
+        _addGame = addGame;
         _license  = license;
         _steam    = steam;
         _defender = defender;
@@ -102,6 +128,10 @@ public sealed partial class SettingsViewModel : ObservableObject
         LastUpdateCheckedText = "-";
         UpdateReleaseNotes = Array.Empty<string>();
         UpdateDownloadProgressText = "0%";
+        PluginMessage = "Memeriksa plugin…";
+        SteamRestartMessage = string.Empty;
+        PluginVersionText = "Belum disiapkan";
+        ApplyPluginStatus();
     }
 
     public async Task LoadAsync()
@@ -111,6 +141,43 @@ public sealed partial class SettingsViewModel : ObservableObject
         SteamPath          = _steam.GetSteamBasePath() ?? "Not detected";
         SteamLibraryCount  = _steam.GetLibraryPaths().Count;
         await LoadCachedUpdateStatusAsync();
+        ApplyPluginStatus();
+    }
+
+    public void ApplyPluginStatus()
+    {
+        var status = _plugin.Status;
+        PluginEnabled = status.Enabled; PluginSteamGames = status.SteamGames; PluginCloudFix = status.CloudFix;
+        IsPluginBusy = status.Busy || _pluginRequest; PluginMessage = _pluginRequest && !status.Busy ? "Memproses…" : status.Message;
+        PluginVersionText = status.InstalledVersion.Length > 0 ? "Plugin " + status.InstalledVersion : "Belum disiapkan";
+        if (status.LatestVersion.Length > 0 && status.LatestVersion != status.InstalledVersion)
+            PluginVersionText += " · Tersedia " + status.LatestVersion;
+        OnPropertyChanged(nameof(CanChangePlugin)); OnPropertyChanged(nameof(CanChangePluginFeatures));
+        OnPropertyChanged(nameof(PluginSteamGamesOn)); OnPropertyChanged(nameof(PluginCloudFixOn));
+        OnPropertyChanged(nameof(PluginEnabledText));
+        OnPropertyChanged(nameof(PluginSteamGamesText)); OnPropertyChanged(nameof(PluginCloudFixText));
+        OnPropertyChanged(nameof(ShowPluginRestartNotice));
+    }
+
+    partial void OnIsRestartingSteamChanged(bool value)
+    {
+        OnPropertyChanged(nameof(CanChangePlugin)); OnPropertyChanged(nameof(CanChangePluginFeatures));
+    }
+    partial void OnSteamRestartMessageChanged(string value) => OnPropertyChanged(nameof(HasSteamRestartMessage));
+
+    public async Task UpdatePluginAsync(bool? enabled = null, bool? steamGames = null, bool? cloudFix = null)
+    {
+        SteamRestartMessage = string.Empty;
+        _pluginRequest = true; ApplyPluginStatus();
+        try { await _plugin.StageOptionsAsync(enabled ?? PluginEnabled, steamGames ?? PluginSteamGames, cloudFix ?? PluginCloudFix); }
+        finally { _pluginRequest = false; ApplyPluginStatus(); }
+    }
+
+    public async Task CheckPluginHealthAsync()
+    {
+        _pluginRequest = true; ApplyPluginStatus();
+        try { await _plugin.CheckHealthAsync(); }
+        finally { _pluginRequest = false; ApplyPluginStatus(); }
     }
 
     private async Task LoadCachedUpdateStatusAsync()
@@ -401,7 +468,20 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public async Task RestartSteamAsync()
     {
-        await _steam.RestartAsync();
+        if (!CanChangePlugin) return;
+        IsRestartingSteam = true;
+        SteamRestartMessage = string.Empty;
+        try
+        {
+            await _addGame.RestartSteamAsync();
+            SteamRestartMessage = Helpers.GameOperationFeedback.RestartSteamSuccess;
+        }
+        catch (Exception ex)
+        {
+            _log.Log("Steam", $"Settings restart failed: {ex}");
+            SteamRestartMessage = Helpers.GameOperationFeedback.FailureMessage(ex.Message);
+        }
+        finally { IsRestartingSteam = false; ApplyPluginStatus(); }
     }
 
     public async Task ScanSteamLibraryAsync()

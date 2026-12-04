@@ -60,12 +60,22 @@ dengan `include_manifests=True`:
 
 ## Pemasangan
 
-Setelah ZIP final tervalidasi, semua manifest disalin ke `Steam\depotcache`.
-Lua yang dipilih adalah `<appid>.lua`, atau Lua numerik pertama jika tidak ada.
-Lua disalin ke `Steam\config\stplug-in\<appid>.lua` tanpa pengeditan isi.
-Penulisan setiap file memakai file sementara lalu rename agar file lama tidak
-rusak akibat penyalinan yang dibatalkan. ZIP sumber, ZIP final, dan staging
-dibersihkan setelah selesai/gagal/batal, mengikuti lifecycle Add Game sebelumnya.
+Setelah seluruh payload tervalidasi, Add Game langsung memasang file tanpa menutup
+atau merestart Steam. Lua yang dipilih
+adalah `<appid>.lua`, atau Lua numerik pertama jika tidak ada. Byte yang sama disalin
+ke `Steam/config/stplug-in/<appid>.lua` dan `Steam/config/lua/<appid>.lua`.
+Manifest disalin ke `Steam/config/depotcache`. File distage sebelum commit; backup
+memungkinkan rollback bila salah satu penulisan gagal. ZIP dan staging unduhan
+dibersihkan setelah selesai/gagal/batal.
+
+Sesudah commit, Add Game selesai dengan pesan `Game ditambahkan. Silahkan Restart Steam`.
+Tombol Restart Steam secara terpisah menutup Steam, meminta Clear Download Cache
+memakai `FlushConfig=1`, membuka Steam kembali, dan menunggu konfirmasi berbatas.
+Kegagalan restart/cache tidak mengubah hasil pemasangan Lua dan manifest.
+Remove dan daftar Library mengenali kedua folder Lua tanpa duplikasi.
+
+Alur lengkap, API berurutan, pengujian, dan batas klaim:
+[ADD_GAME_STEAM_FLOW_2026-12-03.md](ADD_GAME_STEAM_FLOW_2026-12-03.md).
 
 ## Verifikasi
 

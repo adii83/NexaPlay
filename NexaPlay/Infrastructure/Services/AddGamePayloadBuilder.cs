@@ -22,7 +22,7 @@ internal static class AddGamePayloadBuilder
 
     internal static string ResolveMode(string configured, string url) => configured switch
     {
-        "auto" => url.Contains("SPIN0ZAi", StringComparison.Ordinal) ? "spin0zai" : "standard",
+        "auto" => url.Contains("SPIN0ZAi", StringComparison.OrdinalIgnoreCase) ? "spin0zai" : "standard",
         "standard" or "spin0zai" => configured,
         _ => throw new InvalidDataException("lua_processing harus auto, standard, atau spin0zai.")
     };

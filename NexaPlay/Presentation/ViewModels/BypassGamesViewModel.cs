@@ -71,9 +71,9 @@ public sealed partial class BypassGamesViewModel : ObservableObject
     private int _gridColumns = 5;
 
     // ── Category labels (untuk UI) ────────────────────────────────
-    public static readonly string[] CategoryIds = { "all", "ubisoft", "ea", "rockstar", "playstation", "other",
+    public static readonly string[] CategoryIds = { "all", "ubisoft", "ea", "rockstar", "playstation", "denuvo", "other",
         SteamSharingCategories.BypassId, SteamSharingCategories.ThirdPartyId, SteamSharingCategories.AccountId };
-    public static readonly string[] CategoryLabels = { "Semua", "Ubisoft", "EA", "Rockstar", "PlayStation", "Other", "Steam Sharing Denuvo", "Steam Sharing Reguler" };
+    public static readonly string[] CategoryLabels = { "Semua", "Ubisoft", "EA", "Rockstar", "PlayStation", "Denuvo", "Other", "Steam Sharing Denuvo", "Steam Sharing Reguler" };
 
     public BypassGamesViewModel(
         IBypassGamesDataService fixData, IOnlineFixService onlineFix,

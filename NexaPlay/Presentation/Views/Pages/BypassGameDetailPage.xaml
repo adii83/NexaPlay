@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Page
     x:Class="NexaPlay.Presentation.Views.Pages.BypassGameDetailPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -781,11 +781,6 @@
                                                         <FontIcon Glyph="&#xE192;" FontSize="14" Foreground="#E0E0E0" />
                                                         <TextBlock Text="Informasi Akun" Foreground="#E0E0E0" FontSize="13" FontWeight="SemiBold" />
                                                     </StackPanel>
-                                                    <TextBlock Text="Mohon Dibaca Sampai Tuntas" Foreground="#FFFFFF" FontWeight="SemiBold" TextWrapping="WrapWholeWords" />
-                                                    <TextBlock Foreground="#C8C8C8" FontSize="13" TextWrapping="WrapWholeWords">
-                                                        <Run Text="Catatan: " FontWeight="SemiBold" />
-                                                        <Run Text="Ikuti video tutorial atau Panduan Teks di bawah. Lihat Cara Main di samping dan Kendala Game di atas jika perlu bantuan." />
-                                                    </TextBlock>
                                                     <Border Height="1" Background="#28FFFFFF" Margin="0,6,0,0" />
                                                 </StackPanel>
                                                 <Border x:Name="SteamSharingUsernameField" CornerRadius="8">

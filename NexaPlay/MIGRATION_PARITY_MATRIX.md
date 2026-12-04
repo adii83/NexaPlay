@@ -1,5 +1,179 @@
 # Migration Parity Matrix - GameHub -> NexaPlay
 
+## Checkpoint terbaru — UAC di awal Mulai Bypass (5 Desember 2026)
+
+Izin diminta setelah validasi akses lisensi dan sebelum pencarian/pemilihan folder.
+Worker yang sama menunggu folder dari parent; pembatalan UAC/folder menghentikan
+alur sebelum unduhan. Cek Kesehatan tetap UAC bersyarat. Build Debug x64 dan
+61 native operation, 66 Bypass, 47 target AppID serta 118 plugin assertion lulus.
+Rincian: [BYPASS_EARLY_UAC_2026-12-05.md](BYPASS_EARLY_UAC_2026-12-05.md).
+
+## Checkpoint terbaru — Restart Steam manual pada plugin (4 Desember 2026)
+
+Settings menaruh Restart Steam di kanan Cek Kesehatan. Toggle menyimpan perubahan
+terlebih dahulu dan menampilkan pengingat restart inline; permintaan bertahan saat
+aplikasi dibuka ulang. Restart memakai alur detail game dengan clear cache, spinner
+di tombol, penguncian kontrol saat proses, serta hasil/error tanpa ContentDialog.
+Penerapan plugin dan startup Steam memakai satu alur; UAC tetap bersyarat. Build
+Debug x64, 118 assertion plugin, regresi Add Game (72 safety), dan 42 pemeriksaan
+native operation lulus. Rincian:
+[PLUGIN_MANUAL_RESTART_2026-12-04.md](PLUGIN_MANUAL_RESTART_2026-12-04.md).
+
+## Checkpoint terbaru — kontrol plugin hitam-putih (4 Desember 2026)
+
+NexaPlay Plugin memakai tombol power bulat. Status master, Steam Games, dan
+Steam Cloud Fix memakai ON/OFF di bawah kontrol; kontrol sejajar di sisi kanan.
+Ikon judul memakai SVG Lucide Plug Zap lokal dengan lisensi ISC. Resource warna
+panel menggantikan aksen biru dengan putih/hitam tanpa mengganti template switch.
+Guard busy/pending dan service plugin tetap digunakan. Build Debug x64 dan 104
+assertion regresi plugin lulus. Rincian:
+[PLUGIN_CONTROLS_UI_2026-12-04.md](PLUGIN_CONTROLS_UI_2026-12-04.md).
+
+## Checkpoint terbaru — akun manual dan kesamaan UI (4 Desember 2026)
+
+BAT `tambah_akun_steam_sharing.bat` meminta AppID, username, password tersembunyi,
+dan kategori Denuvo/3rd-Party/Reguler. Master privat terpisah dari steam_games.json;
+sumber kode otomatis website, dipetakan ke akses/order akun yang cocok, termasuk
+AppID sama dan launcher tertaut. Kategori dapat berbeda per kartu. VPS sharing
+sudah mendukung upsert dengan backup dan tanpa menghapus entri manual saat impor.
+
+Renderer/ikon akun JSON dan website disamakan; Kendala dipulihkan dan dua teks
+pengantar yang diminta dihapus. Desktop langsung sudah diuji dengan agent-desktop.
+252 tes Linux, 36 pemeriksaan browser, self-check Debug/Release dan build Debug x64
+lulus. Data/config serta service proyek VPS lain terjaga. Validasi akun nyata
+masih terhalang sesi provider kedaluwarsa: perbarui Cookie sebelum memakai BAT.
+Transport wizard teruji sampai CLI; tidak ada akun percobaan/OTP/laporan nyata
+dibuat. Detail field, hasil tes, backup dan batas verifikasi:
+[MANUAL_ACCOUNT_WIZARD_UI_2026-12-04.md](MANUAL_ACCOUNT_WIZARD_UI_2026-12-04.md).
+
+## Checkpoint terbaru — artwork Steam Sharing satu App ID (4 Desember 2026)
+
+Kartu website dengan AppID yang sama kini memakai poster steam_games.json yang
+valid, dipilih stabil dari daftar native. Tanpa kecocokan/poster valid, alur metadata
+halaman aktif tetap. Hanya PosterUrl yang disalin; kredensial, tier, proteksi, jenis
+halaman dan objek akses akun website tetap. Tidak menulis feed atau SQLite dan
+pencocokan tidak memicu fetch detail/gambar tambahan. Tes artwork 13 assertion,
+regresi Debug dan suite Steam Sharing Release lulus; smoke Hogwarts Legacy (3
+kartu identik) dan Mad Max (fallback tanpa native) lulus. Denuvo preview lokal tetap.
+Rincian: [STEAM_SHARING.md](</D:/My Project/NEXAPLAY/Apps/NexaPlay/NexaPlay/STEAM_SHARING.md>).
+Tidak ada commit/push GitHub.
+
+## Checkpoint terbaru — tab Denuvo Bypass lokal (4 Desember 2026)
+
+Urutan Semua/Ubisoft/EA/Rockstar/PlayStation/Denuvo/Other. Parser dan listing
+mengenali category=denuvo; Steam Sharing tetap terpisah. Preview kategori untuk
+47 game Denuvo tanpa syarat pihak ketiga hanya ditanam dengan properti MSBuild
+NexaPlayDenuvoPreview=true (Debug/Release lokal saat ini memakai opsi tersebut).
+Build normal tidak menerapkan override. Feed cache dan repo data GitHub tidak
+berubah; hash keduanya diverifikasi. Tes normal/preview masing-masing 17 assertion,
+regresi Debug dan smoke WinUI positif/negatif lulus. Tidak ada push.
+[BYPASS_DENUVO_TAB_LOCAL_2026-12-04.md](</D:/My Project/NEXAPLAY/Apps/NexaPlay/NexaPlay/BYPASS_DENUVO_TAB_LOCAL_2026-12-04.md>).
+
+## Checkpoint terbaru — otomatisasi Steam dan UAC bersyarat (4 Desember 2026)
+
+Koreksi terbaru menggantikan kebijakan UAC/startup plugin sebelumnya: penyiapan,
+sakelar, Cek Kesehatan, Add/Remove dan Restart mencoba izin biasa dahulu; akses
+benar-benar ditolak baru membuka pekerja UAC tanpa relaunch NexaPlay. Mulai Bypass
+selalu UAC, menutup/menunggu Steam sebelum ekstraksi, dan restart untuk seluruh
+kombinasi use_shortcut/exe_hint. Startup memperbaiki file/config/update otomatis
+setelah Home siap; plugin sehat dan fitur off tidak disentuh. Sharing violation
+terpisah dari permission; pembatalan UAC tidak diprompt ulang oleh startup.
+Library/Settings/Detail memakai alur Restart + cache yang sama. Add Game tetap
+Lua/manifest saja. Online-Fix memakai lease dan stop/restore Steam saat mutasi.
+Rincian implementasi dan batas validasi:
+[AUTOMATIC_STEAM_UAC_2026-12-04.md](</D:/My Project/NEXAPLAY/Apps/NexaPlay/NexaPlay/AUTOMATIC_STEAM_UAC_2026-12-04.md>).
+Lokal saja, tanpa commit/push. Tes tidak mengubah Defender/Steam asli.
+
+## Checkpoint terbaru — NexaPlay Plugin lokal (4 Desember 2026)
+
+Settings dan startup plugin diterapkan dengan UAC hanya pada penyiapan pertama /
+Cek Kesehatan. Steam Games dan Steam Cloud Fix dapat dinonaktifkan/dipulihkan,
+master menghormati pilihan anak, paket GitHub dinamis, Lua baru saat off disimpan
+nonaktif, rollback dan file pengguna dijaga. Startup tidak menerapkan file/menutup
+Steam/mengaktifkan kembali fitur off. Lihat
+[NEXAPLAY_PLUGIN.md](</D:/My Project/NEXAPLAY/Apps/NexaPlay/NexaPlay/NEXAPLAY_PLUGIN.md>)
+untuk validasi dan batas pengujian. Lokal saja, tanpa push/publikasi.
+
+## Checkpoint terbaru — gate Denuvo dan detail langsung (3 Desember 2026)
+
+Peringatan Steam Sharing-only hanya berlaku untuk game Games berlabel Denuvo;
+semua kategori sharing diperiksa. Bypass tetap prioritas. Cek dahulu/Buka Bypass
+membuka satu detail dengan identitas akun/entri tetap. Cek Bypass menawarkan
+hasil/pilihan sesuai diagram. Build dan regresi Debug/Release, 95 assertion aturan,
+uji satu CPU/heap managed 128 MiB serta smoke kedua jenis popup/navigasi lulus.
+[DENUVO_AVAILABILITY_GATE_2026-12-03.md](DENUVO_AVAILABILITY_GATE_2026-12-03.md).
+
+## Checkpoint terbaru — clear cache hanya pada Restart Steam (3 Desember 2026)
+
+Add Game menulis Lua ganda/manifest tanpa menutup atau restart Steam. Pesan sukses
+meminta pengguna Restart Steam. Tombol Restart kini memiliki clear cache dan hasil
+proses sendiri; kegagalannya tidak mengubah hasil Add Game. Kunci bersama melindungi
+Add/Remove/Bypass/Restart. Seluruh self-check Debug/Release dan smoke UI lokal lulus.
+[MANUAL_STEAM_RESTART_2026-12-03.md](MANUAL_STEAM_RESTART_2026-12-03.md).
+
+## Checkpoint terbaru — pesan proses ringkas (3 Desember 2026)
+
+Status proses Add Game/Bypass/Online-Fix/Remove/Restart disederhanakan; kegagalan
+menampilkan nama aksi dan petunjuk pendek sesuai penyebab. Error mentah tidak
+ditampilkan. Progres, pembatalan dan mekanisme pemasangan tetap dipertahankan.
+Seluruh self-check, 23 kasus pemilihan pesan dan smoke navigasi lokal lulus.
+[CONCISE_OPERATION_FEEDBACK_2026-12-03.md](CONCISE_OPERATION_FEEDBACK_2026-12-03.md).
+
+## Checkpoint terbaru — target AppID Bypass lokal (3 Desember 2026)
+
+Pemetaan `appid` → `target_appid` opsional sudah diterapkan. Add Game tetap
+memakai AppID yang dipilih; worker Bypass memakai target untuk folder dan Launch
+Options. Denuvo mengenali ID katalog maupun target; data lama tetap kompatibel.
+Build dan seluruh self-check Debug/Release berhasil. Uji satu CPU/heap managed
+128 MiB lulus untuk 47 assertion target dan 58 assertion worker. Feed GitHub akan
+diperbarui pengguna; perubahan ini hanya lokal.
+[BYPASS_TARGET_APPID_2026-12-03.md](BYPASS_TARGET_APPID_2026-12-03.md).
+
+## Checkpoint terbaru — Mulai Bypass mengikuti Tools (3 Desember 2026)
+
+Mulai Bypass kini memakai service worker, UnRAR tertanam, ekstraksi langsung,
+flag use_shortcut untuk sinkronisasi tanpa shortcut desktop, pemilihan akun aktif,
+penantian Steam dan penulisan VDF atomik dengan retry. Add/Remove/Bypass memakai
+kunci bersama lintas proses. Progres memakai DispatcherQueue; keluar halaman
+membatalkan operasi. Build Debug/Release dan seluruh self-check lulus, termasuk
+58 assertion Bypass dan uji CPU affinity 1/heap managed 128 MiB.
+Rincian alur, bukti, provenance dan batas pengujian:
+[BYPASS_WORKER_TOOLS_2026-12-03.md](BYPASS_WORKER_TOOLS_2026-12-03.md).
+
+
+## Checkpoint terbaru — pesan email dan laporan akun (3 Desember 2026)
+
+Pesan email tanpa kode disamakan. Form laporan memakai Mengirim → Selesai, dapat
+ditutup tanpa kiriman ulang. Batas per akun Steam: jeda 5 menit, maksimal 3 per hari,
+reset 00.00 WIB. Website menyimpan quota di server; akun JSON memakai penyimpanan
+native lokal yang terpisah. Web/API sudah dideploy, data akun dan lima laporan lama
+terjaga. Indeks VPS valid kini menjadi daftar resmi agar kartu yang ditarik tidak
+muncul dari feed lama. Detail implementasi, cakupan quota, tes, backup dan rollback:
+[STEAM_REPORT_EMAIL_FIX_2026-12-03.md](STEAM_REPORT_EMAIL_FIX_2026-12-03.md).
+
+## Checkpoint terbaru — VPS dan indeks NexaPlay diperbarui (3 Desember 2026)
+
+Pengguna telah memperbarui klaim/data. Seluruh 1.197 baris ekspor cocok dengan VPS;
+database tidak diimpor ulang. Web/API VPS terbaru sudah dipasang hanya pada service
+Steam Sharing. NexaPlay kini menggabungkan feed 1.078 AppID dengan indeks VPS 1.254
+AppID, mencakup 176 game yang sebelumnya tidak masuk feed lokal. Build Debug x64,
+self-check Debug/Release, 229 tes Linux dan pemeriksaan HTTPS lulus. Penundaan lama
+sudah dicabut untuk pekerjaan ini; uji desktop tetap dilakukan pengguna.
+Rincian, backup, batas verifikasi, dan rollback:
+[STEAM_SHARING_VPS_REFRESH_2026-12-03.md](STEAM_SHARING_VPS_REFRESH_2026-12-03.md).
+
+## Checkpoint terbaru — Add Game dua Lua dan cache Steam (3 Desember 2026)
+
+Add Game kini memakai dua folder Lua (`config/stplug-in`, `config/lua`), manifest
+`config/depotcache`, API bawaan seperti Tools dicoba dari atas, serta permintaan
+Clear Download Cache dan restart setelah pemasangan berhasil. Remove/Library ikut
+mengenali kedua folder. Worker, rollback file, pembatalan dan hasil dialog diuji.
+Rincian implementasi, 53 assertion keselamatan, uji API nyata ke fixture, batas heap
+128 MiB/1 CPU, smoke desktop dan batas klaim:
+[ADD_GAME_STEAM_FLOW_2026-12-03.md](ADD_GAME_STEAM_FLOW_2026-12-03.md).
+Masalah Steam Sharing sebelumnya tetap ditunda. Tidak ada deployment VPS/rilis publik.
+
+
 ## Checkpoint terbaru — masalah akses/kode ditunda (3 Desember 2026)
 
 Pengguna sudah mengetahui penyebab dan meminta masalah ini ditunda. Penyebab versi

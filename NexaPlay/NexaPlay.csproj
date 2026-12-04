@@ -19,10 +19,22 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Assets\Tools\UnRAR.exe" LogicalName="NexaPlay.Bypass.UnRAR.exe" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(NexaPlayDenuvoPreview)' == 'true'">
+    <DefineConstants>$(DefineConstants);NEXAPLAY_DENUVO_PREVIEW</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(NexaPlayDenuvoPreview)' == 'true'">
+    <EmbeddedResource Include="data\testing\bypass-categories.local.json" LogicalName="NexaPlay.Testing.BypassCategories.json" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Content Include="Assets\Web\steam-sharing\**\*" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\Icons\app.ico">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Assets\Icons\plug-zap.svg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Icons\Lucide-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\SplashScreen.scale-200.png" />
     <Content Include="Assets\LockScreenLogo.scale-200.png" />
     <Content Include="Assets\Square150x150Logo.scale-200.png" />

@@ -28,6 +28,8 @@ namespace NexaPlay.Infrastructure.Services
 
         public async Task<string> FetchLatestSteamGuardCodeAsync(string username, CancellationToken cancellationToken = default)
         {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (string.IsNullOrWhiteSpace(username)) return NexaPlay.Core.Helpers.SteamSharingNativeRules.NoEmailCodeMessage;
             using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             deadline.CancelAfter(_timeout);
             var token = deadline.Token;
@@ -110,7 +112,7 @@ namespace NexaPlay.Infrastructure.Services
                     {
                         LogInfo("Tidak ada email kode Steam Guard terbaru dalam 30 menit terakhir.");
                         await client.DisconnectAsync(true, cancellationToken).ConfigureAwait(false);
-                        return "Tidak ada kode Steam yang Masuk!! Pastikan Anda sudah memicu pengiriman kode dari Steam!";
+                        return NexaPlay.Core.Helpers.SteamSharingNativeRules.NoEmailCodeMessage;
                     }
 
                     // Ambil UID terbaru (UID yang paling besar biasanya yang paling baru)
@@ -122,24 +124,11 @@ namespace NexaPlay.Infrastructure.Services
                     // Ekstrak Teks untuk Regex.
                     string bodyText = message.TextBody ?? message.HtmlBody ?? "";
 
-                    // Regex Steam Guard: biasanya berupa 5 huruf kapital/angka beruntun
-                    Regex rgx = new Regex(@"[A-Z0-9]{5}");
-                    
-                    // Persempit pencarian agar tidak mencamplok teks random dari footer:
-                    Match match = Regex.Match(bodyText, @"\b[A-Z0-9]{5}\b");
-                    
-                    if (match.Success)
-                    {
-                        LogInfo($"Code found: {match.Value}");
-                        await client.DisconnectAsync(true, cancellationToken).ConfigureAwait(false);
-                        return match.Value;
-                    }
-                    else
-                    {
-                        LogInfo("Email ditemukan, tetapi gagal mengekstrak 5 karakter kode.");
-                        await client.DisconnectAsync(true, cancellationToken).ConfigureAwait(false);
-                        return "Error: Email berhasil dibaca, namun format kode 5-huruf tidak ditemukan.";
-                    }
+                    var code = ReadCodeForAccount(bodyText, targetEmail);
+                    LogInfo(code == NexaPlay.Core.Helpers.SteamSharingNativeRules.NoEmailCodeMessage
+                        ? "Kode untuk akun yang dipilih belum tersedia." : "Kode untuk akun yang dipilih ditemukan.");
+                    await client.DisconnectAsync(true, cancellationToken).ConfigureAwait(false);
+                    return code;
                 }
             }
             catch (OperationCanceledException) { throw; }
@@ -148,6 +137,17 @@ namespace NexaPlay.Infrastructure.Services
                 LogInfo($"Koneksi/Fetch gagal: {ex.Message}");
                 return $"Error: Gagal mengakses Gmail ({ex.Message})";
             }
+        }
+
+        internal static string ReadCodeForAccount(string body, string username)
+        {
+            if (string.IsNullOrWhiteSpace(username) || !Regex.IsMatch(body,
+                @"(?<![A-Za-z0-9_])" + Regex.Escape(username.Trim()) + @"(?![A-Za-z0-9_])",
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
+                return NexaPlay.Core.Helpers.SteamSharingNativeRules.NoEmailCodeMessage;
+            var match = Regex.Matches(body, @"\b[A-Z0-9]{5}\b").Cast<Match>()
+                .FirstOrDefault(m => !m.Value.Equals(username.Trim(), StringComparison.OrdinalIgnoreCase) && m.Value != "STEAM");
+            return match?.Value ?? NexaPlay.Core.Helpers.SteamSharingNativeRules.NoEmailCodeMessage;
         }
     }
 }

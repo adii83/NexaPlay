@@ -3,9 +3,7 @@ using NexaPlay.Core.Constants;
 using NexaPlay.Core.Enums;
 using NexaPlay.Core.Models;
 using System.Collections.Concurrent;
-using System.IO.Compression;
 using System.Text.Json;
-using System.Text.RegularExpressions;
 
 namespace NexaPlay.Infrastructure.Services;
 
@@ -17,19 +15,24 @@ public sealed class AddGameService : IAddGameService
 {
     private readonly IAppLogService _log;
     private readonly ISteamService _steam;
+    private readonly IAddGameSteamService _steamOperations;
+    private readonly INexaPlayPluginService? _plugin;
     private readonly HttpClient? _http;
     private readonly string? _apiJsonPath;
     private readonly string? _downloadsRoot;
     private readonly ConcurrentDictionary<string, CancellationTokenSource> _running = new(StringComparer.Ordinal);
 
-    public AddGameService(IAppLogService log, ISteamService steam)
+    public AddGameService(IAppLogService log, ISteamService steam, IAddGameSteamService steamOperations, INexaPlayPluginService? plugin = null)
     {
         _log = log;
         _steam = steam;
+        _steamOperations = steamOperations;
+        _plugin = plugin;
     }
 
-    internal AddGameService(IAppLogService log, ISteamService steam, HttpClient http, string apiJsonPath, string downloadsRoot)
-        : this(log, steam)
+    internal AddGameService(IAppLogService log, ISteamService steam, HttpClient http, string apiJsonPath, string downloadsRoot,
+        IAddGameSteamService steamOperations)
+        : this(log, steam, steamOperations)
     {
         _http = http;
         _apiJsonPath = apiJsonPath;
@@ -40,13 +43,13 @@ public sealed class AddGameService : IAddGameService
     {
         try
         {
-            if (string.IsNullOrWhiteSpace(appId)) return false;
+            if (!IsValidAppId(appId)) return false;
             var steamPath = _steam.GetSteamBasePath();
             if (string.IsNullOrWhiteSpace(steamPath)) return false;
 
-            var dir = Path.Combine(steamPath, "config", "stplug-in");
-            return File.Exists(Path.Combine(dir, appId + ".lua"))
-                || File.Exists(Path.Combine(dir, appId + ".lua.disabled"));
+            return LuaRoots(steamPath).Any(root => AddGameFileInstaller.LuaFolders.Any(folder =>
+                File.Exists(Path.Combine(root, "config", folder, appId + ".lua")) ||
+                File.Exists(Path.Combine(root, "config", folder, appId + ".lua.disabled"))));
         }
         catch
         {
@@ -61,22 +64,13 @@ public sealed class AddGameService : IAddGameService
             var steamPath = _steam.GetSteamBasePath();
             if (string.IsNullOrWhiteSpace(steamPath)) return Array.Empty<string>();
 
-            var dir = Path.Combine(steamPath, "config", "stplug-in");
-            if (!Directory.Exists(dir)) return Array.Empty<string>();
-
-            var list = new List<string>();
-            var files = new DirectoryInfo(dir)
-                .GetFiles("*.lua", SearchOption.TopDirectoryOnly)
+            var files = LuaRoots(steamPath).SelectMany(root => AddGameFileInstaller.LuaFolders.Select(folder => Path.Combine(root, "config", folder)))
+                .Where(Directory.Exists)
+                .SelectMany(dir => new DirectoryInfo(dir).EnumerateFiles("*.lua", SearchOption.TopDirectoryOnly))
                 .OrderByDescending(f => f.LastWriteTimeUtc)
                 .ThenByDescending(f => f.CreationTimeUtc)
-                .Select(f => f.FullName);
-
-            foreach (var file in files)
-            {
-                var appId = Path.GetFileNameWithoutExtension(file);
-                if (!string.IsNullOrWhiteSpace(appId))
-                    list.Add(appId);
-            }
+                .Select(f => Path.GetFileNameWithoutExtension(f.Name));
+            var list = files.Where(IsValidAppId).Distinct(StringComparer.Ordinal).ToList();
 
             LogInfo($"ListLibraryGames menemukan {list.Count} skrip LUA");
             return list;
@@ -99,12 +93,16 @@ public sealed class AddGameService : IAddGameService
         }
     }
 
-    public async Task AddGameAsync(string appId, IProgress<BypassProgressState> progress, CancellationToken ct = default)
+    public Task AddGameAsync(string appId, IProgress<BypassProgressState> progress, CancellationToken ct = default)
+        => Task.Run(() => AddGameCoreAsync(appId, progress, ct));
+
+    private async Task AddGameCoreAsync(string appId, IProgress<BypassProgressState> progress, CancellationToken ct)
     {
         string? downloadedZipPath = null;
         string? downloadedProviderDir = null;
+        GameOperationLease? operation = null;
 
-        if (string.IsNullOrWhiteSpace(appId) || !Regex.IsMatch(appId, "^[0-9]+$"))
+        if (!IsValidAppId(appId))
         {
             progress.Report(FailedState("start", "AppID harus berupa angka"));
             return;
@@ -126,6 +124,13 @@ public sealed class AddGameService : IAddGameService
 
         try
         {
+            localCts.Token.ThrowIfCancellationRequested();
+            operation = GameOperationLease.TryEnter(OperationDirectory);
+            if (operation is null)
+            {
+                progress.Report(FailedState("start", "Proses Add/Remove/Bypass lain sedang berjalan. Tunggu sampai selesai lalu coba lagi."));
+                return;
+            }
             LogInfo($"Mulai Add-Game appid={appId}");
             progress.Report(new BypassProgressState
             {
@@ -161,7 +166,7 @@ public sealed class AddGameService : IAddGameService
             var downloadsRoot = _downloadsRoot ?? Path.Combine(AppConstants.LocalAppDataPath, "GameHub", "downloads");
             Directory.CreateDirectory(downloadsRoot);
 
-            using var ownedHttp = _http is null ? new HttpClient { Timeout = TimeSpan.FromSeconds(45) } : null;
+            using var ownedHttp = _http is null ? new HttpClient { Timeout = Timeout.InfiniteTimeSpan } : null;
             var http = _http ?? ownedHttp!;
             var sourceIndex = 0;
             foreach (var entry in apiList.EnumerateArray())
@@ -169,21 +174,25 @@ public sealed class AddGameService : IAddGameService
                 localCts.Token.ThrowIfCancellationRequested();
                 sourceIndex++;
 
-                var enabled = entry.TryGetProperty("enabled", out var en) && en.ValueKind == JsonValueKind.True;
+                if (entry.ValueKind != JsonValueKind.Object) continue;
+                var enabled = !entry.TryGetProperty("enabled", out var en) || en.ValueKind == JsonValueKind.True;
                 if (!enabled) continue;
 
-                var name = entry.TryGetProperty("name", out var nm) ? nm.GetString() ?? "unknown" : "unknown";
-                var urlTemplate = entry.TryGetProperty("url", out var ut) ? ut.GetString() ?? string.Empty : string.Empty;
+                var name = entry.TryGetProperty("name", out var nm) && nm.ValueKind == JsonValueKind.String ? nm.GetString() ?? "unknown" : "unknown";
+                var urlTemplate = entry.TryGetProperty("url", out var ut) && ut.ValueKind == JsonValueKind.String ? ut.GetString() ?? string.Empty : string.Empty;
                 var successCode = entry.TryGetProperty("success_code", out var sc) ? sc : default;
-                var unavailableCode = entry.TryGetProperty("unavailable_code", out var uc) && uc.TryGetInt32(out var uci) ? uci : 404;
+                var unavailableCode = entry.TryGetProperty("unavailable_code", out var uc) && uc.ValueKind == JsonValueKind.Number && uc.TryGetInt32(out var uci) ? uci : 404;
                 var sourceLabel = $"sumber #{sourceIndex}";
-                var url = urlTemplate.Replace("<appid>", appId, StringComparison.Ordinal);
+                var url = urlTemplate.Replace("<appid>", appId, StringComparison.Ordinal).Replace("{appid}", appId, StringComparison.Ordinal);
                 var preparePayload = entry.TryGetProperty("lua_processing", out var processing);
                 string? attemptDir = null;
 
                 LogInfo($"Coba unduh dari {sourceLabel} ({name}) url={RedactUrl(url)}");
                 try
                 {
+                    if (!Uri.TryCreate(url, UriKind.Absolute, out var sourceUri) ||
+                        (sourceUri.Scheme != "https" && sourceUri.Scheme != "http") || !string.IsNullOrEmpty(sourceUri.UserInfo))
+                        throw new InvalidDataException("Alamat sumber API tidak valid.");
                     var mode = preparePayload
                         ? AddGamePayloadBuilder.ResolveMode(processing.GetString() ?? "auto", url)
                         : null;
@@ -192,6 +201,8 @@ public sealed class AddGameService : IAddGameService
                     using var req = new HttpRequestMessage(HttpMethod.Get, url);
                     req.Headers.UserAgent.ParseAdd(preparePayload ? "Project-Lightning" : "luatools-v61-stplugin-hoe");
                     req.Headers.TryAddWithoutValidation("Accept", "application/zip,application/octet-stream,*/*");
+                    req.Headers.TryAddWithoutValidation("Cache-Control", "no-cache");
+                    req.Headers.TryAddWithoutValidation("Pragma", "no-cache");
                     using var resp = await http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, downloadCts.Token);
                     LogInfo($"Respon {sourceLabel} status={(int)resp.StatusCode}");
 
@@ -259,6 +270,8 @@ public sealed class AddGameService : IAddGameService
                                 });
                             }
                         }
+                        if (read == 0 || (total > 0 && read != total))
+                            throw new InvalidDataException("Unduhan paket belum lengkap.");
                     }
 
                     progress.Report(new BypassProgressState
@@ -321,14 +334,20 @@ public sealed class AddGameService : IAddGameService
 
             progress.Report(new BypassProgressState
             {
-                AppId = ParseAppId(appId),
-                Status = BypassStatus.Applying,
-                Phase = "install",
-                Percent = 0,
-                Message = "Installing..."
+                AppId = ParseAppId(appId), Status = BypassStatus.Applying,
+                Phase = "install", Percent = -1, Message = "Memasang Lua dan manifest..."
             });
-
-            var installedPath = await Task.Run(() => InstallLuaFromZip(appId, downloadedZipPath, steamPath, localCts.Token), localCts.Token);
+            var luaRoot = _plugin?.GetLuaRoot(steamPath);
+            _plugin?.RegisterLuaGame(steamPath, appId);
+            string installedPath;
+            try { installedPath = await Task.Run(() => InstallLuaFromZip(appId, downloadedZipPath, steamPath, localCts.Token, luaRoot), localCts.Token); }
+            catch (Exception ex) when (OperationAccessRules.NeedsElevation(ex) && !localCts.IsCancellationRequested)
+            {
+                var job = new NexaPlay.Infrastructure.Platform.NativeFileJob { Mode = "add", AppId = appId, Source = downloadedZipPath,
+                    Sha256 = PluginPaths.Hash(downloadedZipPath), LuaRoots = [luaRoot ?? steamPath], PluginRoot = Path.Combine(AppConstants.LocalAppDataPath, "NexaPlayPlugin") };
+                operation?.Dispose(); operation = null;
+                installedPath = await NexaPlay.Infrastructure.Platform.NativeFileOperations.ElevateAsync(job, steamPath, OperationDirectory, localCts.Token);
+            }
             LogInfo($"Instalasi selesai file={RedactPath(installedPath)}");
 
             progress.Report(new BypassProgressState
@@ -337,7 +356,7 @@ public sealed class AddGameService : IAddGameService
                 Status = BypassStatus.Applied,
                 Phase = "done",
                 Percent = 100,
-                Message = $"Installed: {Path.GetFileName(installedPath)}"
+                Message = "Game ditambahkan. Silahkan Restart Steam"
             });
         }
         catch (OperationCanceledException)
@@ -361,6 +380,7 @@ public sealed class AddGameService : IAddGameService
         finally
         {
             TryCleanupDownloaded(downloadedZipPath, downloadedProviderDir);
+            operation?.Dispose();
 
             if (_running.TryRemove(appId, out var removed))
             {
@@ -373,44 +393,73 @@ public sealed class AddGameService : IAddGameService
         }
     }
 
-    public async Task<RemoveGameResult> RemoveGameAsync(string appId)
+    public Task RestartSteamAsync(CancellationToken ct = default) => Task.Run(async () =>
     {
-        if (string.IsNullOrWhiteSpace(appId))
-            return new RemoveGameResult { Success = false, Error = "AppID kosong." };
-
-        LogInfo($"Mulai Remove-Game appid={appId}");
+        ct.ThrowIfCancellationRequested();
         var steamPath = _steam.GetSteamBasePath();
-        if (string.IsNullOrWhiteSpace(steamPath))
-            return new RemoveGameResult { Success = false, Error = "Steam tidak ditemukan." };
-
-        if (IsAppManifestPresent(steamPath, appId))
+        if (string.IsNullOrWhiteSpace(steamPath)) throw new DirectoryNotFoundException("Steam tidak ditemukan.");
+        // Manual Restart owns the entire stop/refresh/start sequence, outside Add Game.
+        if (_plugin is not null && _plugin.Status.RestartRequired)
         {
-            LogInfo($"Remove-Game diblokir karena appmanifest ada appid={appId}");
-            return new RemoveGameResult
-            {
-                Success = false,
-                BlockedByInstalledGame = true,
-                Error = "Game masih terinstall di Steam. Uninstall dulu dari Steam sebelum Remove Game."
-            };
+            var applied = await _plugin.ApplyPendingAndRestartAsync(ct).ConfigureAwait(false);
+            if (applied.Pending || applied.RestartRequired) throw new IOException(applied.Message);
+            return;
         }
+        await NexaPlay.Infrastructure.Platform.SteamRestartCoordinator.RestartAsync(steamPath, _steamOperations, OperationDirectory, ct).ConfigureAwait(false);
+    }, ct);
 
-        var dir = Path.Combine(steamPath, "config", "stplug-in");
-        foreach (var fn in new[] { appId + ".lua", appId + ".lua.disabled" })
+    public Task<RemoveGameResult> RemoveGameAsync(string appId) => Task.Run(async () =>
+    {
+        if (!IsValidAppId(appId))
+            return new RemoveGameResult { Success = false, Error = "AppID tidak valid." };
+        GameOperationLease? operation = null;
+        try
         {
+            operation = GameOperationLease.TryEnter(OperationDirectory);
+            if (operation is null)
+                return new RemoveGameResult { Success = false, Error = "Proses Add/Remove/Bypass lain sedang berjalan. Tunggu sampai selesai." };
+            var steamPath = _steam.GetSteamBasePath();
+            if (string.IsNullOrWhiteSpace(steamPath))
+                return new RemoveGameResult { Success = false, Error = "Steam tidak ditemukan." };
+            if (IsAppManifestPresent(steamPath, appId))
+                return new RemoveGameResult
+                {
+                    Success = false, BlockedByInstalledGame = true,
+                    Error = "Game masih terinstall di Steam. Uninstall dulu dari Steam sebelum Remove Game."
+                };
             try
             {
-                var path = Path.Combine(dir, fn);
-                if (File.Exists(path))
-                    File.Delete(path);
+            foreach (var root in LuaRoots(steamPath))
+            foreach (var folder in AddGameFileInstaller.LuaFolders)
+            foreach (var name in new[] { appId + ".lua", appId + ".lua.disabled" })
+            {
+                var path = Path.Combine(root, "config", folder, name);
+                AddGameFileInstaller.EnsureSafePath(path);
+                if (File.Exists(path)) File.Delete(path);
             }
-            catch { }
+            }
+            catch (Exception ex) when (OperationAccessRules.NeedsElevation(ex))
+            {
+                var job = new NexaPlay.Infrastructure.Platform.NativeFileJob { Mode = "remove", AppId = appId, LuaRoots = LuaRoots(steamPath).ToArray(), PluginRoot = Path.Combine(AppConstants.LocalAppDataPath, "NexaPlayPlugin") };
+                operation?.Dispose(); operation = null;
+                await NexaPlay.Infrastructure.Platform.NativeFileOperations.ElevateAsync(job, steamPath, OperationDirectory, default);
+            }
+            return new RemoveGameResult { Success = true };
         }
+        catch (Exception ex)
+        {
+            LogInfo($"Remove-Game gagal: {ex.Message}");
+            return new RemoveGameResult { Success = false, Error = "File game belum dapat dihapus. " + ex.Message };
+        }
+        finally { operation?.Dispose(); }
+    });
 
-        await Task.CompletedTask;
-        return new RemoveGameResult { Success = true };
-    }
+    private string? OperationDirectory => _downloadsRoot is null ? null :
+        Path.Combine(Path.GetDirectoryName(_downloadsRoot)!, "operation-lock");
 
-    private static bool IsAppManifestPresent(string steamBasePath, string appId)
+    private IEnumerable<string> LuaRoots(string steamPath) => _plugin?.GetLuaRoots(steamPath) ?? [steamPath];
+
+    internal static bool IsAppManifestPresent(string steamBasePath, string appId)
     {
         try
         {
@@ -453,63 +502,28 @@ public sealed class AddGameService : IAddGameService
     {
         if (_apiJsonPath is not null)
             return _apiJsonPath;
-        var candidates = new[]
-        {
-            Path.Combine(AppConstants.AppDataPath, "api.json"),
-            Path.Combine(AppContext.BaseDirectory, "data", "api.json"),
-            Path.Combine(AppContext.BaseDirectory, "public", "data", "api.json")
-        };
-
-        foreach (var path in candidates)
-        {
-            if (File.Exists(path))
-                return path;
-        }
-
-        return null;
+        return SelectApiJsonPath(AppContext.BaseDirectory, AppConstants.AppDataPath);
     }
 
-    internal static string InstallLuaFromZip(string appId, string zipPath, string steamPath, CancellationToken ct = default)
+    internal static string? SelectApiJsonPath(string bundledRoot, string appDataRoot)
     {
-        if (!File.Exists(zipPath)) throw new FileNotFoundException(zipPath);
-        if (string.IsNullOrWhiteSpace(steamPath)) throw new InvalidOperationException("Steam path kosong");
-
-        var targetDir = Path.Combine(steamPath, "config", "stplug-in");
-        Directory.CreateDirectory(targetDir);
-
-        var depotcacheDir = Path.Combine(steamPath, "depotcache");
-        Directory.CreateDirectory(depotcacheDir);
-
-        using var zf = ZipFile.OpenRead(zipPath);
-        var chosen = AddGamePayloadBuilder.SelectLua(zf, appId);
-        foreach (var entry in zf.Entries.Where(e => e.FullName.EndsWith(".manifest", StringComparison.OrdinalIgnoreCase)))
+        // Ship the same ordered registry as Tools; a stale AppData copy must not override it.
+        return new[]
         {
-            WriteEntryAtomically(entry, Path.Combine(depotcacheDir, Path.GetFileName(entry.FullName.Replace('\\', '/'))), ct);
-        }
-
-        var destFile = Path.Combine(targetDir, appId + ".lua");
-        WriteEntryAtomically(chosen, destFile, ct);
-        return destFile;
+            Path.Combine(bundledRoot, "data", "api.json"),
+            Path.Combine(bundledRoot, "public", "data", "api.json"),
+            Path.Combine(appDataRoot, "api.json")
+        }.FirstOrDefault(File.Exists);
     }
 
-    private static void WriteEntryAtomically(ZipArchiveEntry entry, string destination, CancellationToken ct)
+    internal static string InstallLuaFromZip(string appId, string zipPath, string steamPath, CancellationToken ct = default, string? luaRoot = null)
     {
-        var staged = destination + "." + Guid.NewGuid().ToString("N") + ".tmp";
-        try
-        {
-            ct.ThrowIfCancellationRequested();
-            using (var input = entry.Open())
-            using (var output = File.Create(staged))
-                AddGamePayloadBuilder.CopyBounded(input, output, entry.Length, ct);
-            ct.ThrowIfCancellationRequested();
-            File.Move(staged, destination, overwrite: true);
-        }
-        finally
-        {
-            if (File.Exists(staged))
-                File.Delete(staged);
-        }
+        if (!IsValidAppId(appId)) throw new InvalidDataException("AppID tidak valid.");
+        return AddGameFileInstaller.Install(appId, zipPath, steamPath, ct, luaRoot);
     }
+
+    private static bool IsValidAppId(string appId) => appId is { Length: > 0 and <= 10 } &&
+        appId.All(c => c is >= '0' and <= '9') && uint.TryParse(appId, out var value) && value > 0;
 
     internal static bool IsSuccessStatus(int status, JsonElement configured)
     {
@@ -527,7 +541,7 @@ public sealed class AddGameService : IAddGameService
                 chars.Add(c);
         }
 
-        return new string(chars.ToArray()).TrimEnd();
+        return new string(chars.ToArray()).Trim('.', ' ') is { Length: > 0 } safe ? safe : "source";
     }
 
     private static int ParseAppId(string appId)

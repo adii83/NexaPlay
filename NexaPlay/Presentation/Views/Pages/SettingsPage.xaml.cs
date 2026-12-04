@@ -11,10 +11,14 @@ namespace NexaPlay.Presentation.Views.Pages;
 public sealed partial class SettingsPage : Page
 {
     private SettingsViewModel? _vm;
+    private bool _pluginReady;
+    private bool _refreshingPlugin;
+    private bool _changingPlugin;
     public SettingsViewModel? ViewModel => _vm;
 
     public static Visibility BoolToVis(bool value) =>
         value ? Visibility.Visible : Visibility.Collapsed;
+    public static Visibility InverseBoolToVis(bool value) => BoolToVis(!value);
 
     public SettingsPage() => InitializeComponent();
 
@@ -24,7 +28,56 @@ public sealed partial class SettingsPage : Page
         _vm = ((App)App.Current).GetRequiredService<SettingsViewModel>();
         DataContext = _vm;
         await _vm.LoadAsync();
+        _vm.Plugin.Changed += OnPluginChanged;
+        RefreshPlugin();
+        _pluginReady = true;
     }
+
+    protected override void OnNavigatedFrom(NavigationEventArgs e)
+    {
+        _pluginReady = false;
+        if (_vm is not null) _vm.Plugin.Changed -= OnPluginChanged;
+        base.OnNavigatedFrom(e);
+    }
+    private void OnPluginChanged() => DispatcherQueue.TryEnqueue(RefreshPlugin);
+    private void RefreshPlugin()
+    {
+        _refreshingPlugin = true;
+        try
+        {
+            _vm?.ApplyPluginStatus();
+            PluginMasterSwitch.IsChecked = _vm?.PluginEnabled == true;
+            PluginGamesSwitch.IsOn = _vm?.PluginSteamGamesOn == true;
+            PluginCloudSwitch.IsOn = _vm?.PluginCloudFixOn == true;
+        }
+        finally { _refreshingPlugin = false; }
+    }
+    private async Task ChangePluginAsync(Func<Task> action)
+    {
+        if (!_pluginReady || _refreshingPlugin || _changingPlugin || _vm is null || !_vm.CanChangePlugin) return;
+        _changingPlugin = true;
+        try { await action(); }
+        catch { /* The service retains pending changes; keep async UI events non-fatal. */ }
+        finally { _changingPlugin = false; RefreshPlugin(); }
+    }
+    private async void OnPluginMasterClicked(object sender, RoutedEventArgs e)
+    {
+        if (_vm is null) return;
+        var enabled = PluginMasterSwitch.IsChecked == true;
+        await ChangePluginAsync(() => _vm.UpdatePluginAsync(enabled: enabled));
+        RefreshPlugin();
+    }
+    private async void OnPluginGamesToggled(object sender, RoutedEventArgs e)
+    {
+        if (_vm is null || ! _vm.PluginEnabled || PluginGamesSwitch.IsOn == _vm.PluginSteamGames) return;
+        await ChangePluginAsync(() => _vm.UpdatePluginAsync(steamGames: PluginGamesSwitch.IsOn));
+    }
+    private async void OnPluginCloudToggled(object sender, RoutedEventArgs e)
+    {
+        if (_vm is null || ! _vm.PluginEnabled || PluginCloudSwitch.IsOn == _vm.PluginCloudFix) return;
+        await ChangePluginAsync(() => _vm.UpdatePluginAsync(cloudFix: PluginCloudSwitch.IsOn));
+    }
+    private async void OnPluginHealthClicked(object sender, RoutedEventArgs e) => await ChangePluginAsync(() => _vm!.CheckPluginHealthAsync());
 
     // ── License ──────────────────────────────────────────────────
 
@@ -80,6 +133,7 @@ public sealed partial class SettingsPage : Page
     {
         if (_vm is null) return;
         await _vm.RestartSteamAsync();
+        RefreshPlugin();
     }
 
     // ── Windows Defender ──────────────────────────────────────────

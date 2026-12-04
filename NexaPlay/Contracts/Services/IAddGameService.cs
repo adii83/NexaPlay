@@ -9,4 +9,5 @@ public interface IAddGameService
     Task AddGameAsync(string appId, IProgress<BypassProgressState> progress, CancellationToken ct = default);
     void CancelAdd(string appId);
     Task<RemoveGameResult> RemoveGameAsync(string appId);
+    Task RestartSteamAsync(CancellationToken ct = default);
 }

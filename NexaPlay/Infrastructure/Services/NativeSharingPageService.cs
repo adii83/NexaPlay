@@ -98,7 +98,7 @@ public sealed class NativeSharingPageService : INativeSharingPageService
                 var result=await _guard.FetchLatestSteamGuardCodeAsync(account.Username??"",ct);
                 if(result.StartsWith("Error:",StringComparison.Ordinal))return Error(503,result[6..].Trim());
                 if(!Regex.IsMatch(result,"^[A-Z0-9]{5}$"))return Json(200,new{api_version=1,appid=account.AppId,access_id=reference.AccessId,
-                    account_id=reference.AccountId,revision=1,pending=true,email=true,retry_after_seconds=10,message="Email kode belum tersedia."});
+                    account_id=reference.AccountId,revision=1,pending=true,email=true,retry_after_seconds=10,message=SteamSharingNativeRules.NoEmailCodeMessage});
                 return Json(200,new{api_version=1,appid=account.AppId,access_id=reference.AccessId,account_id=reference.AccountId,revision=1,
                     code=result,email=true,remaining=0,age_seconds=(int?)null});
             }
@@ -110,6 +110,8 @@ public sealed class NativeSharingPageService : INativeSharingPageService
                 var note=value.TryGetProperty("note",out var noteValue)&&noteValue.ValueKind==JsonValueKind.String?noteValue.GetString()??"":"";
                 if(note.Length>2000)return Error(400,"Catatan terlalu panjang.");
                 var result=await _reports.ReportDetailsAsync(account,reason.GetString()!,note,ct);
+                if (result.RetryAfterSeconds is { } retry)
+                    return Json(429,new{api_version=1,error=result.Message,error_code="report_limit",retryable=true,retry_after_seconds=retry});
                 return result.Success?Json(200,new{api_version=1,delivered=true,message=result.Message}):Error(409,result.Message);
             }
             return Error(404,"Aksi akun tidak tersedia.");

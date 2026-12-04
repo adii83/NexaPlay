@@ -17,6 +17,7 @@ using Microsoft.UI.Xaml.Media;
 using NexaPlay.Contracts.Services;
 using NexaPlay.Core.Helpers;
 using NexaPlay.Presentation.Helpers;
+using NexaPlay.Presentation.Views.Dialogs;
 using NexaPlay.Presentation.ViewModels;
 using NexaPlay.Core.Models;
 using Windows.System;
@@ -38,6 +39,8 @@ public sealed partial class GameDetailPage : Page
     private long _expectedRenderStamp;
     private long _aboutLoadWatchdogStamp;
     private bool _isPageActive;
+    private ContentDialog? _availabilityDialog;
+    private readonly ISteamSharingNoticeService _sharingNotice;
     private Microsoft.UI.Xaml.Media.Animation.Storyboard? _denuvoPulseStoryboard;
     private static readonly JsonSerializerOptions _jsonCaseInsensitive = new() { PropertyNameCaseInsensitive = true };
 
@@ -64,8 +67,11 @@ public sealed partial class GameDetailPage : Page
     {
         ViewModel = ((App)App.Current).GetRequiredService<GameDetailViewModel>();
         _log = ((App)App.Current).GetRequiredService<IAppLogService>();
+        _sharingNotice = ((App)App.Current).GetRequiredService<ISteamSharingNoticeService>();
         InitializeComponent();
         ViewModel.ShowLicenseGateDialogAsync = ShowLicenseGateDialogAsync;
+        ViewModel.ShowAvailabilityDialogAsync = ShowAvailabilityDialogAsync;
+        ViewModel.ConfirmSteamSharingNavigationAsync = ConfirmSteamSharingNavigationAsync;
     }
 
     protected override async void OnNavigatedTo(NavigationEventArgs e)
@@ -120,6 +126,8 @@ public sealed partial class GameDetailPage : Page
     {
         base.OnNavigatedFrom(e);
         _isPageActive = false;
+        ViewModel.CancelAvailabilityOnNavigation();
+        _availabilityDialog?.Hide();
         ViewModel.CancelOnlineFixOnNavigation();
         Interlocked.Increment(ref _navigationSession);
         _loadCts?.Cancel();
@@ -166,6 +174,71 @@ public sealed partial class GameDetailPage : Page
     private void UiInfoDialogClose_Click(object sender, RoutedEventArgs e)
     {
         ViewModel.CloseUiInfoDialog();
+    }
+
+    private async Task<GameAvailabilityAction> ShowAvailabilityDialogAsync(GameAvailability availability, CancellationToken ct)
+    {
+        if (!_isPageActive || XamlRoot is null || _availabilityDialog is not null ||
+            availability.Route == GameAvailabilityRoute.SteamSharing && ViewModel.Game?.HasDenuvo != true)
+            return GameAvailabilityAction.Cancel;
+        ct.ThrowIfCancellationRequested();
+        var dialog = new ContentDialog
+        {
+            XamlRoot = XamlRoot,
+            RequestedTheme = ElementTheme.Dark,
+            Title = GameAvailabilityDialogText.Title(availability.Route),
+            Content = new TextBlock
+            {
+                Text = GameAvailabilityDialogText.Message(availability.Route),
+                TextWrapping = TextWrapping.Wrap,
+                MaxWidth = 480
+            },
+            PrimaryButtonText = GameAvailabilityDialogText.OpenButton(availability.Route),
+            SecondaryButtonText = availability.Route == GameAvailabilityRoute.Bypass ? "Add Game" : "Lanjutkan Add Game",
+            CloseButtonText = "Batal",
+            DefaultButton = ContentDialogButton.Close,
+            Background = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 17, 17, 17)),
+            CornerRadius = new CornerRadius(16)
+        };
+        _availabilityDialog = dialog;
+        dialog.Resources["AccentButtonBackground"] = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 255, 255, 255));
+        dialog.Resources["AccentButtonForeground"] = new SolidColorBrush(Windows.UI.Color.FromArgb(255, 0, 0, 0));
+        using var cancellation = ct.Register(() => DispatcherQueue.TryEnqueue(() => dialog.Hide()));
+        try
+        {
+            var result = await dialog.ShowAsync();
+            ct.ThrowIfCancellationRequested();
+            return result switch
+            {
+                ContentDialogResult.Primary => GameAvailabilityAction.OpenDetail,
+                ContentDialogResult.Secondary => GameAvailabilityAction.AddGame,
+                _ => GameAvailabilityAction.Cancel
+            };
+        }
+        finally { if (ReferenceEquals(_availabilityDialog, dialog)) _availabilityDialog = null; }
+    }
+
+    private async Task<bool> ConfirmSteamSharingNavigationAsync(CancellationToken ct)
+    {
+        if (!_isPageActive || XamlRoot is null || _availabilityDialog is not null) return false;
+        if (!await _sharingNotice.NeedsAcknowledgementAsync(ct)) return true;
+        ct.ThrowIfCancellationRequested();
+        var dialog = new SteamSharingRulesDialog { XamlRoot = XamlRoot };
+        _availabilityDialog = dialog;
+        using var cancellation = ct.Register(() => DispatcherQueue.TryEnqueue(() => dialog.Hide()));
+        try
+        {
+            var result = await dialog.ShowAsync();
+            ct.ThrowIfCancellationRequested();
+            if (result != ContentDialogResult.Primary || !dialog.HasRead) return false;
+            var saved = await _sharingNotice.AcknowledgeAsync(dialog.HasRead, dialog.SuppressTwoDays, ct);
+            ct.ThrowIfCancellationRequested();
+            if (!saved && _sharingNotice.IsVisitAccepted)
+                await LicenseAccessDialogHelper.ShowAsync(XamlRoot, "Pengingat Belum Tersimpan",
+                    "Anda tetap bisa melanjutkan. Pilihan pengingat mungkin muncul kembali.", "\uE946");
+            return _sharingNotice.IsVisitAccepted;
+        }
+        finally { if (ReferenceEquals(_availabilityDialog, dialog)) _availabilityDialog = null; }
     }
 
     private Task ShowLicenseGateDialogAsync(string reason) => reason switch

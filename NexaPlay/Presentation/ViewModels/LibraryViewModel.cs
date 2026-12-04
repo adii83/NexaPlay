@@ -337,11 +337,7 @@ public sealed partial class LibraryViewModel : ObservableObject
         await ApplyFiltersAndPaginationAsync(resetPage: false);
     }
 
-    [RelayCommand]
-    private void RestartSteam()
-    {
-        _ = _steam.RestartAsync();
-    }
+    public Task RestartSteamAsync() => _addGame.RestartSteamAsync();
 
     partial void OnSearchQueryChanged(string value) => DebounceSearch();
     private async void DebounceSearch()

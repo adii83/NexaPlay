@@ -6,6 +6,14 @@ internal static class SteamGuardCodeChecks
     public static async Task RunAsync()
     {
         var log = new GuardLog();
+        const string notice = "Belum ada kode yang masuk. Minta kode saat login Steam, lalu coba lagi.";
+        Check(SteamGuardService.ReadCodeForAccount("Hi fixture_user, your code is A1B2C", "fixture_user") == "A1B2C",
+            "An email for the selected account must preserve its valid code.");
+        Check(SteamGuardService.ReadCodeForAccount("STEAM: Dear USER1, code A1B2C", "USER1") == "A1B2C",
+            "Steam branding and a five-character login must not be mistaken for the code.");
+        foreach (var body in new[] { "Hi another_user, code A1B2C", "Hi fixture_user_extra, code A1B2C", "Hi fixture_user, welcome back" })
+            Check(SteamGuardService.ReadCodeForAccount(body, "fixture_user") == notice,
+                "Missing code, another account and substring username matches must use the exact no-email message.");
         bool worker = false;
         SynchronizationContext? backendContext = null;
         var service = new SteamGuardService(log, (user, token) =>

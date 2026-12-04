@@ -10,6 +10,84 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
+if (args.Length == 2 && args[0] == "--operation-child-fixture")
+{
+    Environment.Exit(NexaPlay.Infrastructure.Platform.NativeOperationProcess.RunHelper(args[1], NativeOperationChecks.ChildAsync, requireAdministrator: false));
+    return;
+}
+if (args.Contains("--operations-only", StringComparer.Ordinal))
+{
+    await NativeOperationChecks.RunAsync(); return;
+}
+
+if (args.Length == 3 && args[0] == "--plugin-live-install")
+{
+    await PluginChecks.LiveInstallAsync(args[1], args[2]);
+    return;
+}
+if (args.Length == 2 && args[0] == "--plugin-live-package")
+{
+    await PluginChecks.LiveAsync(args[1]);
+    return;
+}
+if (args.Contains("--plugin-only", StringComparer.Ordinal))
+{
+    await PluginChecks.RunAsync();
+    return;
+}
+if (args.Length >= 3 && args[0] == "--bypass-child-fixture")
+{
+    if (args[1] == "exit1") Environment.Exit(1);
+    if (args[1] == "flood")
+    {
+        for (var i = 0; i < 512; i++) { Console.Out.Write(new string('a', 4096)); Console.Error.Write(new string('b', 4096)); }
+        return;
+    }
+    if (args[1] == "lease")
+    {
+        using var lease = GameOperationLease.TryEnter(args[3]);
+        if (lease is null) Environment.Exit(2);
+        File.WriteAllText(args[2], "ready");
+        await Task.Delay(Timeout.Infinite);
+        return;
+    }
+    File.WriteAllText(args[2], Environment.ProcessId.ToString());
+    await Task.Delay(Timeout.Infinite);
+    return;
+}
+if (args.Contains("--availability-only", StringComparer.Ordinal))
+{
+    GameAvailabilityChecks.Run();
+    return;
+}
+if (args.Contains("--denuvo-tab-only", StringComparer.Ordinal))
+{
+    await BypassDenuvoTabChecks.RunAsync(); return;
+}
+if (args.Contains("--feedback-only", StringComparer.Ordinal))
+{
+    GameOperationFeedbackChecks.Run();
+    return;
+}
+if (args.Contains("--bypass-target-only", StringComparer.Ordinal))
+{
+    await BypassTargetAppIdChecks.RunAsync();
+    return;
+}
+if (args.Contains("--bypass-only", StringComparer.Ordinal))
+{
+    await BypassTargetAppIdChecks.RunAsync();
+    await BypassExecutionChecks.RunAsync();
+    return;
+}
+
+if (args.Length == 2 && args[0] == "--steam-process-fixture")
+{
+    File.WriteAllText(args[1], "ready");
+    await Task.Delay(Timeout.Infinite);
+    return;
+}
+
 if (args.Contains("--steam-guard-only", StringComparer.Ordinal))
 {
     await SteamGuardCodeChecks.RunAsync();
@@ -18,6 +96,7 @@ if (args.Contains("--steam-guard-only", StringComparer.Ordinal))
 
 if (args.Contains("--steam-sharing-only", StringComparer.Ordinal))
 {
+    await AccountReportLimitChecks.RunAsync();
     await StandardLicenseLauncherChecks.RunAsync();
     await SteamSharingNoticeChecks.RunAsync();
     await SharedAccountPageChecks.RunAsync();
@@ -38,6 +117,12 @@ if (args.Contains("--online-fix-only", StringComparer.Ordinal))
     return;
 }
 
+if (args.Length == 2 && args[0] == "--add-game-live-download")
+{
+    await AddGameSafetyChecks.CheckLiveDownloadAsync(args[1]);
+    return;
+}
+
 if (args.Contains("--add-game-only", StringComparer.Ordinal))
 {
     await AddGameChecks.RunAsync();
@@ -53,11 +138,19 @@ if (args.Contains("--dynamic-feed-only", StringComparer.Ordinal))
 }
 
 AssertPhysicalAppDataPath();
+await BypassDenuvoTabChecks.RunAsync();
+await NativeOperationChecks.RunAsync();
+await PluginChecks.RunAsync();
+GameOperationFeedbackChecks.Run();
+GameAvailabilityChecks.Run();
+await AccountReportLimitChecks.RunAsync();
 await StandardLicenseLauncherChecks.RunAsync();
 await SteamSharingNoticeChecks.RunAsync();
 await SteamSharingProtectionChecks.RunAsync();
 await OnlineFixChecks.RunAsync();
 await AddGameChecks.RunAsync();
+await BypassExecutionChecks.RunAsync();
+await BypassTargetAppIdChecks.RunAsync();
 AssertImageUris();
 AssertDetailHeroSelection();
 await AssertLoadCoordinatorAsync();

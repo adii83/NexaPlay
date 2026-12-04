@@ -9,6 +9,7 @@ public static class SteamSharingNativeRules
     public const string Origin = "https://sharing.nexaplay.local";
     public const string Host = "sharing.nexaplay.local";
     public const string NoGuardRequiredMessage = "Tidak Diperlukan Kode Steam Guard Untuk Mengakses Akun Ini.";
+    public const string NoEmailCodeMessage = "Belum ada kode yang masuk. Minta kode saat login Steam, lalu coba lagi.";
 
     public static bool IsOrigin(string? value) => Uri.TryCreate(value,UriKind.Absolute,out var uri) &&
         uri.Scheme==Uri.UriSchemeHttps && uri.IdnHost==Host && uri.IsDefaultPort &&

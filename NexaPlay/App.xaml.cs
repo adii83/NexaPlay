@@ -27,6 +27,16 @@ public partial class App : Application
 
     public App()
     {
+        var arguments = Environment.GetCommandLineArgs();
+        if (arguments.Length == 3 && (arguments[1] == PluginMaintenanceProcess.Switch || arguments[1] == NativeOperationProcess.Switch))
+        {
+            // An elevated maintenance child has no window, license flow, or second startup.
+            int code;
+            try { code = arguments[1] == NativeOperationProcess.Switch ? NativeOperationProcess.RunHelper(arguments[2], NativeOperationWorker.DispatchAsync) : PluginMaintenanceProcess.RunHelper(arguments[2]); }
+            catch { code = 2; }
+            Environment.Exit(code);
+            return;
+        }
         InitializeComponent();
         RegisterCrashLogging();
 
@@ -53,7 +63,11 @@ public partial class App : Application
         services.AddSingleton<AccountReportLimitStore>();
         services.AddSingleton<ManagedManifestStore>();
         services.AddSingleton<ISteamService, SteamPlatformService>();
+        services.AddSingleton<IAddGameSteamService, AddGameSteamService>();
+        services.AddSingleton<IBypassSteamService, BypassSteamService>();
+        services.AddSingleton<IBypassExecutionService, BypassExecutionService>();
         services.AddSingleton<IWindowsDefenderService, WindowsDefenderService>();
+        services.AddSingleton<INexaPlayPluginService, NexaPlayPluginService>();
         services.AddSingleton<INexaPlayOverrideService, NexaPlayOverrideService>();
         services.AddSingleton<IBypassTutorialVideoService, BypassTutorialVideoService>();
         services.AddSingleton<IAppUpdateService, AppUpdateService>();

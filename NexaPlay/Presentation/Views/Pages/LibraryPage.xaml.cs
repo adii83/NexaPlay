@@ -45,6 +45,8 @@ public sealed partial class LibraryPage : Page
             _nav.Navigate<GameDetailPage>(card.AppId);
         }
     }
+    private async void OnRestartSteamClicked(object sender, RoutedEventArgs e) =>
+        await NexaPlay.Presentation.Helpers.SteamRestartDialog.ShowAsync(XamlRoot, ViewModel.RestartSteamAsync);
 
     private async void OnRemoveGameClicked(object sender, RoutedEventArgs e)
     {

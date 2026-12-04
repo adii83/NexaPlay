@@ -98,7 +98,9 @@ internal static class SteamSharingProtectionChecks
                 !SteamSharingCategories.Matches(thirdParty, SteamSharingCategories.ThirdPartyId) &&
                 !SteamSharingCategories.Matches(thirdParty, SteamSharingCategories.AccountId), "Non-Steam fixes must stay outside Steam tabs.");
             await CheckWebsiteSourceAsync(root, repository);
+            await CheckPosterPriorityAsync(root, repository);
             await CheckVpsApplicationAsync(root, repository);
+            await CheckVpsIndexCoverageAsync(root, repository);
             await CheckLocalApplicationAsync(root, repository);
             await CheckThirdPartyClassificationAsync(root, repository);
             Console.WriteLine("Steam Sharing self-check passed: local protection/overrides, JSON precedence, unknown fallback, original detail categories, duplicate accounts, refresh, and cancellation.");
@@ -262,6 +264,8 @@ internal static class SteamSharingProtectionChecks
         var service = new BypassGamesDataService(new NullLogService(), repository, root, source);
         var merged = await service.GetSteamGamesAsync();
         var variants = merged.Where(entry => entry.AppId == 10).ToList();
+        Check(variants.Single(entry => entry.UsesSteamSharingWebsite).PosterUrl == "a.jpg",
+            "Website card must use the first matching steam_games custom poster.");
         Check(variants.Count == 3 && variants.Count(entry => entry.UsesSteamSharingWebsite) == 1 &&
             variants.Where(entry => !entry.UsesSteamSharingWebsite).Select(entry => entry.Username).ToHashSet()
                 .SetEquals(["fixture-a", "fixture-b"]),
@@ -323,6 +327,53 @@ internal static class SteamSharingProtectionChecks
         Console.WriteLine("VPS application self-check passed: lazy defaults, retained selection, exact origins/URLs, default-document messages, and independent JSON/legacy sources.");
     }
 
+    private static async Task CheckVpsIndexCoverageAsync(string root, SqliteCatalogRepository repository)
+    {
+        var folder = Path.Combine(root, "vps-index-coverage");
+        Directory.CreateDirectory(folder);
+        var feed = Path.Combine(folder, "appids.json");
+        await File.WriteAllTextAsync(feed, "[10]");
+        const string access = "11111111-1111-4111-8111-111111111111";
+        const string account = "22222222-2222-4222-8222-222222222222";
+        var payload = $$"""{"api_version":1,"cards":[{"appid":60,"access_id":"{{access}}","account_id":"{{account}}"}]}""";
+        var source = new SteamSharingWebsiteSource(new NullLogService(), repository, feed, feed,
+            useVpsAppPages: true, cardLoader: _ => Task.FromResult(payload));
+        var cards = await source.GetGamesAsync();
+        Check(cards.Select(c => c.AppId).ToHashSet().SetEquals([60]) &&
+            cards.Single(c => c.AppId == 60).SharingAppAccess is { AccessId: access, AccountId: account },
+            "The current VPS index must include new games and exclude retired feed-only website cards, keeping pinned identities.");
+        Check(cards.All(c => c.Username is null && c.Password is null), "Live index hydration must keep account credentials out of listing cards.");
+        await File.WriteAllTextAsync(feed, "[]");
+        Check((await source.GetGamesAsync()).Single().AppId == 60,
+            "An empty App ID feed must not suppress games present in the VPS index.");
+        File.Delete(feed);
+        var cached = new SteamSharingWebsiteSource(new NullLogService(), repository, feed, feed,
+            useVpsAppPages: true, cardLoader: _ => Task.FromException<string>(new HttpRequestException("Fixture offline")));
+        Check((await cached.GetGamesAsync()).Single().AppId == 60,
+            "A missing feed and temporary VPS failure must retain the cached VPS account index.");
+        await File.WriteAllTextAsync(feed, "[10]");
+        var empty = new SteamSharingWebsiteSource(new NullLogService(), repository, feed, feed,
+            useVpsAppPages: true, cardLoader: _ => Task.FromResult("{\"api_version\":1,\"cards\":[]}"));
+        Check((await empty.GetGamesAsync()).Count == 0, "A successful empty VPS index must not resurrect retired feed cards.");
+        var offlineFolder = Path.Combine(folder,"uncached");Directory.CreateDirectory(offlineFolder);
+        var offlineFeed = Path.Combine(offlineFolder,"appids.json");await File.WriteAllTextAsync(offlineFeed,"[10]");
+        var offline = new SteamSharingWebsiteSource(new NullLogService(), repository, offlineFeed, offlineFeed,
+            useVpsAppPages: true, cardLoader: _ => Task.FromException<string>(new HttpRequestException("Fixture offline")));
+        Check((await offline.GetGamesAsync()).Single().AppId == 10, "The original feed remains available when no live or cached VPS index exists.");
+        var manualPayload = $$"""{"api_version":1,"cards":[{"appid":60,"access_id":"{{access}}","account_id":"{{account}}","category":"denuvo"},{"appid":60,"access_id":"{{account}}","account_id":"{{access}}","category":"third-party"},{"appid":60,"access_id":"33333333-3333-4333-8333-333333333333","account_id":"{{account}}","category":"regular"}]}""";
+        var manualSource=new SteamSharingWebsiteSource(new NullLogService(),repository,feed,feed,
+            useVpsAppPages:true,cardLoader:_=>Task.FromResult(manualPayload));
+        var manualCards=await manualSource.GetGamesAsync();
+        Check(manualCards.Count==3 && manualCards.Count(c=>c.HasDenuvo&&!c.RequiresThirdParty)==1 &&
+            manualCards.Count(c=>c.RequiresThirdParty&&!c.HasDenuvo)==1 && manualCards.Count(c=>!c.HasDenuvo&&!c.RequiresThirdParty)==1,
+            "Manual categories must remain per-card for the same AppID and override catalog defaults without affecting other accounts.");
+        Check(manualCards.Select(c=>c.CopyForListing("fixture-poster",true)).Count(c=>c.RequiresThirdParty)==1,
+            "Cover hydration must preserve the chosen manual card category.");
+        Check((await new SteamSharingWebsiteSource(new NullLogService(), repository, feed, feed).GetGamesAsync()).Single().AppId == 10,
+            "Legacy website mode must continue using only its configured App ID feed.");
+        Console.WriteLine("VPS index coverage self-check passed: new claimed games, pinned identities, empty/missing feed, offline cache and legacy isolation.");
+    }
+
     private static async Task CheckLocalApplicationAsync(string root, SqliteCatalogRepository repository)
     {
         var manifest = Path.Combine(root, "local-app.json");
@@ -376,6 +427,67 @@ internal static class SteamSharingProtectionChecks
         File.Delete(manifest);
         Check((await source.GetGamesAsync()).Count == 1, "Missing local config must preserve the legacy website source.");
         Console.WriteLine("Application v1 self-check passed: explicit local references, duplicate cards, hydration/Back/refresh, source isolation, exact URLs and protocol validation.");
+    }
+
+    private static async Task CheckPosterPriorityAsync(string root, SqliteCatalogRepository repository)
+    {
+        var directory = Path.Combine(root, "poster-priority"); Directory.CreateDirectory(directory);
+        const string json = """
+        [
+          {"appid":10,"title":"Native A","poster":"native-a.jpg","username":"fixture-a","password":"fixture","premium":true},
+          {"appid":10,"title":"Native B","poster":"native-b.jpg","username":"fixture-b","password":"fixture"},
+          {"appid":20,"title":"A No art","poster":"NO CONTENT","username":"fixture","password":"fixture"},
+          {"appid":20,"title":"B Has art","poster":"native-20.jpg","username":"fixture","password":"fixture"},
+          {"appid":30,"title":"Empty art","poster":" ","username":"fixture","password":"fixture"},
+          {"appid":30,"title":"Placeholder","poster":" no content ","username":"fixture","password":"fixture"},
+          {"appid":50,"title":"Blank art","poster":"","username":"fixture","password":"fixture"}
+        ]
+        """;
+        var path = Path.Combine(directory, "steam_games.json"); await File.WriteAllTextAsync(path, json);
+        var access = new SteamSharingAppAccess("https://sharing.nexaplayid.store", "11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222")
+        { SelectedAccessId = "33333333-3333-4333-8333-333333333333" };
+        var website = new PosterWebsite([
+            new() { AppId = 10, Title = "Website selected account", Publisher = "Website", Category = GameCategory.SteamAccount,
+                PosterUrl = "website-old.jpg", UsesSteamSharingWebsite = true, SharingAppAccess = access, HasDenuvo = true,
+                RequiresThirdParty = true, IsPremium = false, AktivasiOffline = true, DapatkanKode = true },
+            new() { AppId = 10, Title = "Website second account", Category = GameCategory.SteamAccount, UsesSteamSharingWebsite = true },
+            new() { AppId = 20, Title = "Website second match", Category = GameCategory.SteamAccount, UsesSteamSharingWebsite = true },
+            new() { AppId = 30, Title = "Website own fallback", PosterUrl = "keep-website.jpg", Category = GameCategory.SteamAccount, UsesSteamSharingWebsite = true },
+            new() { AppId = 40, Title = "No native match", Category = GameCategory.SteamAccount, UsesSteamSharingWebsite = true },
+            new() { AppId = 50, Title = "Matching blank native", Category = GameCategory.SteamAccount, UsesSteamSharingWebsite = true }
+        ]);
+        var service = new BypassGamesDataService(new NullLogService(), repository, directory, website);
+        var merged = await service.GetSteamGamesAsync();
+        Check(merged.Count == 13 && merged.Count(e => e.UsesSteamSharingWebsite) == 6, "Poster matching must retain every account variant.");
+        Check(merged.Where(e => e.UsesSteamSharingWebsite && e.AppId == 10).All(e => e.PosterUrl == "native-a.jpg"), "All matching website account cards must use the stable native poster.");
+        var card = merged.Single(e => e.Title == "Website selected account");
+        Check(card.UsesSteamSharingWebsite && card.Category == GameCategory.SteamAccount && card.HasDenuvo && card.RequiresThirdParty && !card.IsPremium,
+            "Artwork must not copy native tier/protection/category over website data.");
+        Check(card.Username is null && card.Password is null && card.AktivasiOffline && card.DapatkanKode && card.Publisher == "Website",
+            "Native credentials/flags leaked into a website card.");
+        Check(ReferenceEquals(card.SharingAppAccess, access) && card.SharingAppAccess.SelectedAccessId == access.SelectedAccessId,
+            "Cover matching lost the selected website account reference.");
+        Check(SteamSharingWebsiteRules.GetAppUri(card.AppId, card.SharingAppAccess!, "accounts").Query.Contains(access.SelectedAccessId!),
+            "Matched art changed website navigation selection.");
+        Check(merged.Single(e => e.Title == "Native A").PosterUrl == "native-a.jpg" && merged.Single(e => e.Title == "Native B").PosterUrl == "native-b.jpg",
+            "Existing native account posters must remain independent.");
+        Check(merged.Single(e => e.UsesSteamSharingWebsite && e.AppId == 20).PosterUrl == "native-20.jpg", "A placeholder must not hide a later valid native poster.");
+        Check(merged.Single(e => e.UsesSteamSharingWebsite && e.AppId == 30).PosterUrl == "keep-website.jpg", "Empty/NO CONTENT native art must preserve the current website fallback.");
+        Check(merged.Single(e => e.UsesSteamSharingWebsite && e.AppId == 40).PosterUrl is null && merged.Single(e => e.UsesSteamSharingWebsite && e.AppId == 50).PosterUrl is null,
+            "Missing/blank native art must leave the metadata hydration path intact.");
+        Check(website.Entries[0].PosterUrl == "website-old.jpg" && website.Entries[1].PosterUrl is null,
+            "Poster matching mutated the independent website source cache.");
+        var native = merged.Single(e => e.Title == "Native A"); service.UpdateCacheItem(native.CopyForListing("updated-native.jpg", native.IsPremium));
+        Check((await service.GetSteamGamesAsync()).Where(e => e.UsesSteamSharingWebsite && e.AppId == 10).All(e => e.PosterUrl == "updated-native.jpg"),
+            "Repeated reads must pick up the current native poster instead of a stale merged cover.");
+        Check(await File.ReadAllTextAsync(path) == json, "Artwork priority rewrote steam_games.json.");
+        Console.WriteLine("Steam Sharing artwork checks passed: 13 assertions; exact AppID match, duplicates, fallback, refresh, account routing and source preservation.");
+    }
+    private sealed class PosterWebsite(IReadOnlyList<FixEntry> entries) : ISteamSharingWebsiteSource
+    {
+        public IReadOnlyList<FixEntry> Entries => entries;
+        public Task<IReadOnlyList<FixEntry>> GetGamesAsync(CancellationToken ct = default) => Task.FromResult(entries);
+        public Task<int> ResolvePlayGuideAppIdAsync(int appId, CancellationToken ct = default) => throw new Exception("Poster resolution must not fetch guides.");
     }
 
     private sealed class FixtureBootstrap(string path) : ICatalogBootstrapService

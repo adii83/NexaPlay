@@ -15,6 +15,9 @@ public sealed class FixFile
 public sealed class FixEntry
 {
     public int AppId { get; init; }
+    /// <summary>Optional installed-game ID; AppId remains the catalogue/package identity.</summary>
+    public int? TargetAppId { get; init; }
+    public int EffectiveTargetAppId => TargetAppId ?? AppId;
     public string Title { get; init; } = string.Empty;
     public string Publisher { get; init; } = string.Empty;
     public GameCategory Category { get; init; }
@@ -51,6 +54,7 @@ public sealed class FixEntry
     public FixEntry CopyForListing(string? posterUrl, bool isPremium) => new()
     {
         AppId = AppId,
+        TargetAppId = TargetAppId,
         Title = Title,
         Publisher = Publisher,
         Category = Category,

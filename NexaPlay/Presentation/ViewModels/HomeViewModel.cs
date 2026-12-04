@@ -142,7 +142,8 @@ public sealed partial class HomeViewModel : ObservableObject
             metadataById.TryGetValue(appId, out var meta);
             return new FixEntry
             {
-                AppId = appId,
+                AppId = bypassEntry?.AppId ?? appId,
+                TargetAppId = bypassEntry?.TargetAppId,
                 Title = bypassEntry?.Title ?? meta?.Name ?? $"App {appId}",
                 Publisher = bypassEntry?.Publisher ?? meta?.PublisherDisplay ?? string.Empty,
                 Category = bypassEntry?.Category ?? GameCategory.Other,
@@ -213,6 +214,12 @@ public sealed partial class HomeViewModel : ObservableObject
         foreach (var entry in await _fixData.GetSteamGamesAsync(ct))
         {
             lookup[entry.AppId] = entry;
+        }
+
+        foreach (var entry in lookup.Values.ToArray())
+        {
+            if (!entry.IsSteamType && entry.TargetAppId is > 0)
+                lookup.TryAdd(entry.TargetAppId.Value, entry);
         }
 
         return lookup;
@@ -738,6 +745,7 @@ public sealed partial class HomeViewModel : ObservableObject
                 results[idx] = new FixEntry
                 {
                     AppId = fix.AppId,
+                    TargetAppId = fix.TargetAppId,
                     Title = fix.Title,
                     Publisher = fix.Publisher,
                     Category = fix.Category,

@@ -5,7 +5,44 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(NexaPlayDenuvoPreview)' == 'true'">
+    <DefineConstants>$(DefineConstants);NEXAPLAY_DENUVO_PREVIEW</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(NexaPlayDenuvoPreview)' == 'true'">
+    <EmbeddedResource Include="..\NexaPlay\data\testing\bypass-categories.local.json" LogicalName="NexaPlay.Testing.BypassCategories.json" />
+  </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\NexaPlay\Infrastructure\Platform\NativeFileOperations.cs" Link="NativeFileOperations.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Services\OperationAccessRules.cs" Link="OperationAccessRules.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Platform\NativeOperationProcess.cs" Link="NativeOperationProcess.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Platform\NativeOperationWorker.cs" Link="NativeOperationWorker.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Platform\SteamRestartCoordinator.cs" Link="SteamRestartCoordinator.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Platform\WindowsDefenderService.cs" Link="WindowsDefenderService.cs" />
+    <PackageReference Include="System.Management" Version="10.0.8" />
+    <Compile Include="..\NexaPlay\Contracts\Services\INexaPlayPluginService.cs" Link="INexaPlayPluginService.cs" />
+    <Compile Include="..\NexaPlay\Core\Models\NexaPlayPluginState.cs" Link="NexaPlayPluginState.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Services\PluginPaths.cs" Link="PluginPaths.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Services\PluginPackage.cs" Link="PluginPackage.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Services\PluginFileTransaction.cs" Link="PluginFileTransaction.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Services\PluginEngine.cs" Link="PluginEngine.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Services\NexaPlayPluginService.cs" Link="NexaPlayPluginService.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Platform\PluginMaintenanceProcess.cs" Link="PluginMaintenanceProcess.cs" />
+    <Compile Include="..\NexaPlay\Presentation\Helpers\GameOperationFeedback.cs" Link="GameOperationFeedback.cs" />
+    <EmbeddedResource Include="..\NexaPlay\Assets\Tools\UnRAR.exe" LogicalName="NexaPlay.Bypass.UnRAR.exe" />
+    <Compile Include="..\NexaPlay\Contracts\Services\IBypassExecutionService.cs" Link="IBypassExecutionService.cs" />
+    <Compile Include="..\NexaPlay\Contracts\Services\IBypassSteamService.cs" Link="IBypassSteamService.cs" />
+    <Compile Include="..\NexaPlay\Contracts\Services\IWindowsDefenderService.cs" Link="IWindowsDefenderService.cs" />
+    <Compile Include="..\NexaPlay\Core\Models\BypassRunResult.cs" Link="BypassRunResult.cs" />
+    <Compile Include="..\NexaPlay\Core\Models\DefenderExclusionResult.cs" Link="DefenderExclusionResult.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Services\GameOperationLease.cs" Link="GameOperationLease.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Services\BypassExecutionService.cs" Link="BypassExecutionService.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Services\BypassArchiveDownloader.cs" Link="BypassArchiveDownloader.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Services\EmbeddedBypassExtractor.cs" Link="EmbeddedBypassExtractor.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Platform\BypassSteamService.cs" Link="BypassSteamService.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Platform\SteamLaunchConfiguration.cs" Link="SteamLaunchConfiguration.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\NexaPlay\Infrastructure\Persistence\AccountReportLimitStore.cs" Link="AccountReportLimitStore.cs" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.20" />
     <PackageReference Include="SharpCompress" Version="0.48.1" />
     <PackageReference Include="MailKit" Version="4.16.0" />
@@ -25,6 +62,10 @@
     <Compile Include="..\NexaPlay\Infrastructure\Services\SteamGuardService.cs" Link="SteamGuardService.cs" />
     <Compile Include="..\NexaPlay\Core\Enums\GameCategory.cs" Link="GameCategory.cs" />
     <Compile Include="..\NexaPlay\Core\Models\FixEntry.cs" Link="FixEntry.cs" />
+    <Compile Include="..\NexaPlay\Core\Helpers\BypassAppIdRules.cs" Link="BypassAppIdRules.cs" />
+    <Compile Include="..\NexaPlay\Core\Helpers\GameAvailabilityRules.cs" Link="GameAvailabilityRules.cs" />
+    <Compile Include="..\NexaPlay\Core\Models\GameAvailability.cs" Link="GameAvailability.cs" />
+    <Compile Include="..\NexaPlay\Presentation\Helpers\GameAvailabilityDialogText.cs" Link="GameAvailabilityDialogText.cs" />
     <Compile Include="..\NexaPlay\Core\Models\SteamSharingAppAccess.cs" Link="SteamSharingAppAccess.cs" />
     <Compile Include="..\NexaPlay\Infrastructure\Services\SteamSharingLocalManifest.cs" Link="SteamSharingLocalManifest.cs" />
     <Compile Include="..\NexaPlay\Core\Constants\SteamSharingWebsiteSettings.cs" Link="SteamSharingWebsiteSettings.cs" />
@@ -48,6 +89,9 @@
     <Compile Include="..\NexaPlay\Infrastructure\Services\OnlineFixArchiveDownloader.cs" Link="OnlineFixArchiveDownloader.cs" />
     <Compile Include="..\NexaPlay\Infrastructure\Services\OnlineFixFileTransaction.cs" Link="OnlineFixFileTransaction.cs" />
     <Compile Include="..\NexaPlay\Infrastructure\Services\OnlineFixService.cs" Link="OnlineFixService.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Services\AddGameFileInstaller.cs" Link="AddGameFileInstaller.cs" />
+    <Compile Include="..\NexaPlay\Infrastructure\Platform\AddGameSteamService.cs" Link="AddGameSteamService.cs" />
+    <Compile Include="..\NexaPlay\Contracts\Services\IAddGameSteamService.cs" Link="IAddGameSteamService.cs" />
     <Compile Include="..\NexaPlay\Infrastructure\Services\AddGameService.cs" Link="AddGameService.cs" />
     <Compile Include="..\NexaPlay\Infrastructure\Services\AddGamePayloadBuilder.cs" Link="AddGamePayloadBuilder.cs" />
     <Compile Include="..\NexaPlay\Contracts\Services\IAddGameService.cs" Link="IAddGameService.cs" />

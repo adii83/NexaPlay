@@ -27,6 +27,7 @@ public sealed class BypassListingIndex
         {
             "ubisoft" => GameCategory.Ubisoft, "ea" => GameCategory.EA,
             "rockstar" => GameCategory.Rockstar, "playstation" => GameCategory.PlayStation,
+            "denuvo" => GameCategory.Denuvo,
             _ => GameCategory.Other
         };
         var matching = _items.Where(item =>

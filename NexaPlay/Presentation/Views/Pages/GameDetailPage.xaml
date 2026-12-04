@@ -315,6 +315,7 @@
 
                             <Button
                                 Command="{x:Bind ViewModel.CheckBypassCommand}"
+                                IsEnabled="{x:Bind ViewModel.CanCheckBypass, Mode=OneWay}"
                                 Visibility="{x:Bind local:GameDetailPage.BoolToVis(ViewModel.HasDenuvo), Mode=OneWay}"
                                 Height="30"
                                 CornerRadius="6"
@@ -1405,8 +1406,15 @@
                         FontSize="14"
                         TextWrapping="WrapWholeWords"
                         LineHeight="24" />
+                    <ProgressRing
+                        IsActive="{x:Bind ViewModel.IsRestartingSteam, Mode=OneWay}"
+                        Visibility="{x:Bind local:GameDetailPage.BoolToVis(ViewModel.IsRestartingSteam), Mode=OneWay}"
+                        Width="28"
+                        Height="28"
+                        HorizontalAlignment="Left" />
                     <Button
                         Content="Mengerti"
+                        IsEnabled="{x:Bind ViewModel.CanCloseUiInfoDialog, Mode=OneWay}"
                         HorizontalAlignment="Right"
                         MinWidth="190"
                         Height="40"

@@ -1,0 +1,1 @@
+Safe RAR5 multipart fixture copied from NexaPlay Tools. Password: `nexaplay-fixture`. Contains only `fixture.txt` (106000 bytes), no game files. Tests use the embedded UnRAR resource, without an installed extractor.

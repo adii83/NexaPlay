@@ -1,6 +1,6 @@
 ﻿[
     {
-        "sha256":  "891329f0d30ad165341015f85cbcb35c28e1ff6c2517d0fdbb73438faca4cb62",
+        "sha256":  "bfa4669991436ec613ffc1d4fe57630ea7b6b4ec34ac92f8d55035df222a1d71",
         "file":  "app/v1/assets/game.html"
     },
     {
@@ -8,11 +8,11 @@
         "file":  "app/v1/assets/desktop.css"
     },
     {
-        "sha256":  "4a433eeaf615279f79fe56484464f60ff5a31fd15cc50e470301f598d38cb79c",
+        "sha256":  "1f11fd902438a93ffee8e72630d815fc7db8a60ab8c111821ce36d4a2859b1e4",
         "file":  "app/v1/assets/desktop.js"
     },
     {
-        "sha256":  "3dc6743d70e3c67ca000eb1655534a63f4bb2ba9ec19fa4f1422de2e033ace7c",
+        "sha256":  "66dc0e6a2246ae10263c6acaeec7a35df21232011fe92d80add7c9123d49ab37",
         "file":  "app/v1/assets/account-ui.js"
     },
     {

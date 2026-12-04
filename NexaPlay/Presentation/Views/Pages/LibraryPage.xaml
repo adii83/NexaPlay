@@ -81,7 +81,7 @@
                 </Button>
 
                 <Button Grid.Column="2"
-                        Command="{x:Bind ViewModel.RestartSteamCommand}"
+                        Click="OnRestartSteamClicked"
                         Height="42"
                         Padding="12,0"
                         Background="Transparent"
