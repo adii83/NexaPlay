@@ -5,13 +5,11 @@
   "publishedAt": "2026-12-05T06:37:58+07:00",
   "mandatory": false,
   "releaseNotes": [
-    "Steam Sharing   : menu tersendiri dengan kategori Denuvo, 3rd-Party, dan Reguler.",
-    "Pilihan akun    : beberapa akun untuk game yang sama ditampilkan dalam kartu terpisah, dengan tampilan kredensial, Steam Guard, dan bantuan yang konsisten.",
-    "Bypass Games    : penataan kategori dan penambahan tab Denuvo.",
-    "Proses Bypass   : perbaikan deteksi folder game, permintaan izin Administrator di awal, serta penanganan kegagalan dan pembatalan.",
-    "NexaPlay Plugin : pengaturan Steam Games dan Steam Cloud Fix, dilengkapi tombol Restart Steam pada Settings.",
-    "Add Game        : Steam tetap terbuka saat menambahkan game; restart dapat dilakukan setelah penambahan selesai.",
-    "Pengalaman user : penyempurnaan tutorial, laporan akun, pencarian, pagination, scroll, serta pesan proses dan hasil.",
-    "Bantuan dan informasi terbaru: Join Discord NexaPlay ID"
+    "1.000+ akun Steam Sharing: Denuvo, 3rd-Party, dan Reguler.",
+    "Perbaikan Steam Cloud Error dan Achievement yang tidak muncul.",
+    "Penambahan tab Denuvo pada Bypass Games.",
+    "Pengaturan plugin dan tombol Restart Steam di Settings.",
+    "Penyempurnaan pilihan akun, Steam Guard, panduan, dan laporan.",
+    "Perbaikan Add Game, Bypass, dan berbagai bug aplikasi."
   ]
 }
