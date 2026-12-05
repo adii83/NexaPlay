@@ -5,14 +5,13 @@
   "publishedAt": "2026-12-05T06:37:58+07:00",
   "mandatory": false,
   "releaseNotes": [
-    "Steam Sharing: menu tersendiri dengan kategori Denuvo, 3rd-Party, dan Reguler.",
-    "Pilihan akun: beberapa akun untuk game yang sama ditampilkan dalam kartu terpisah, dengan tampilan kredensial, Steam Guard, dan bantuan yang konsisten.",
-    "Bypass Games: penataan kategori dan penambahan tab Denuvo.",
-    "Proses Bypass: perbaikan deteksi folder game, permintaan izin Administrator di awal, serta penanganan kegagalan dan pembatalan.",
-    "NexaPlay Plugin: pengaturan Steam Games dan Steam Cloud Fix, dilengkapi tombol Restart Steam pada Settings.",
-    "Add Game: Steam tetap terbuka saat menambahkan game; restart dapat dilakukan setelah penambahan selesai.",
-    "Pengalaman pengguna: penyempurnaan tutorial, laporan akun, pencarian, pagination, scroll, serta pesan proses dan hasil.",
-    "Lisensi Standard dapat melihat daftar Steam Sharing. Akses detail akun tetap khusus Premium.",
-    "Bantuan dan informasi terbaru: bergabung dengan Discord NexaPlay ID melalui https://discord.gg/85EXaPK2Yd."
+    "Steam Sharing   : menu tersendiri dengan kategori Denuvo, 3rd-Party, dan Reguler.",
+    "Pilihan akun    : beberapa akun untuk game yang sama ditampilkan dalam kartu terpisah, dengan tampilan kredensial, Steam Guard, dan bantuan yang konsisten.",
+    "Bypass Games    : penataan kategori dan penambahan tab Denuvo.",
+    "Proses Bypass   : perbaikan deteksi folder game, permintaan izin Administrator di awal, serta penanganan kegagalan dan pembatalan.",
+    "NexaPlay Plugin : pengaturan Steam Games dan Steam Cloud Fix, dilengkapi tombol Restart Steam pada Settings.",
+    "Add Game        : Steam tetap terbuka saat menambahkan game; restart dapat dilakukan setelah penambahan selesai.",
+    "Pengalaman user : penyempurnaan tutorial, laporan akun, pencarian, pagination, scroll, serta pesan proses dan hasil.",
+    "Bantuan dan informasi terbaru: Join Discord NexaPlay ID"
   ]
 }
