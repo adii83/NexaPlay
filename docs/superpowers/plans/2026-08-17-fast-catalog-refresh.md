@@ -107,8 +107,8 @@
 ### Task 5: Documentation and end-to-end verification
 
 **Files:**
-- Modify: `NexaPlay/MIGRATION_PARITY_MATRIX.md`
-- Modify: `NexaPlay/AI_HANDOFF_PROMPT.md`
+- Modify: `docs/ai/reference/MIGRATION_PARITY_MATRIX.md`
+- Modify: `docs/ai/AI_HANDOFF_PROMPT.md`
 
 **Interfaces:**
 - Consumes all prior tasks.

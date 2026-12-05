@@ -4,8 +4,8 @@ Dokumen ini adalah aturan operasional wajib untuk AI agent yang melanjutkan `Nex
 Tujuan: mencegah kebingungan migrasi dan menjaga progress UI tetap stabil.
 
 ## 1) Identitas Project
-- Project utama: `D:\My Project\NexaPlay\NexaPlay`
-- Referensi lama (lokal dalam workspace yang sama): `D:\My Project\NexaPlay\gamehub`
+- Project utama: `D:\My Project\NEXAPLAY\Apps\NexaPlay\NexaPlay`
+- Referensi lama (lokal dalam workspace yang sama): `D:\My Project\NEXAPLAY\Apps\NexaPlay\gamehub`
 - Platform: Windows only
 - Stack: WinUI 3 + C# + .NET 8
 
@@ -37,7 +37,7 @@ Aturan keras:
 
 ## 4) Cara Memahami GameHub Sebelum Migrasi Fitur
 Saat mengerjakan fitur baru di NexaPlay:
-1. Baca dulu implementasi lama di `D:\My Project\NexaPlay\gamehub`.
+1. Jika salinan `gamehub` masih tersedia, baca implementasi lama yang relevan. Jika sudah dihapus, gunakan referensi migrasi di `docs/ai/reference/` dari root workspace; folder lama bukan dependensi build/runtime.
 2. Ambil intent behavior dan edge case.
 3. Implementasikan ulang di arsitektur native NexaPlay.
 4. Jangan copy pola WebView/JS bridge ke NexaPlay.
@@ -56,7 +56,7 @@ Setiap batch perubahan wajib build:
 
 ```powershell
 & 'C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\amd64\MSBuild.exe' `
-  'D:\My Project\NexaPlay\NexaPlay\NexaPlay.csproj' /restore /p:Configuration=Debug /p:Platform=x64
+  'D:\My Project\NEXAPLAY\Apps\NexaPlay\NexaPlay\NexaPlay.csproj' /restore /p:Configuration=Debug /p:Platform=x64
 ```
 
 Ketentuan:
@@ -90,7 +90,7 @@ Catatan:
 3. Build gate.
 4. Smoke test.
 5. Update dokumentasi parity bila behavior berubah.
-6. Update `AI_HANDOFF_PROMPT.md` bila ada perubahan konteks, keputusan desain, status fitur, atau build result penting.
+6. Update `docs/ai/AI_HANDOFF_PROMPT.md` bila ada perubahan konteks, keputusan desain, status fitur, atau build result penting.
 
 Larangan:
 - ubah banyak page sekaligus tanpa checkpoint.
@@ -105,12 +105,16 @@ Batch dianggap selesai jika:
 5. Tidak memutus boundary arsitektur.
 
 ## 10) Urutan Baca untuk Agent Baru
+Ikuti kebijakan penempatan dokumentasi pada `../AGENTS.md`. Seluruh path
+`docs/ai/...` di bawah dihitung dari root workspace, bukan folder project ini.
+Indeks utama: [dokumentasi AI](../docs/ai/README.md).
+
 Wajib baca:
 1. `README.md`
 2. `AGENTS.md`
-3. `ONBOARDING_ZERO_TO_PARITY.md`
-4. `MIGRATION_PARITY_MATRIX.md`
-5. `AI_HANDOFF_PROMPT.md`
+3. `docs/ai/reference/ONBOARDING_ZERO_TO_PARITY.md`
+4. `docs/ai/reference/MIGRATION_PARITY_MATRIX.md`
+5. `docs/ai/AI_HANDOFF_PROMPT.md`
 
 Jika konflik antara asumsi agent dan dokumen:
 - dokumen project menang.

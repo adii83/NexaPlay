@@ -1,9 +1,51 @@
 # NexaPlay Release Packaging
 
-## Draf komunikasi v1.1.0 — 5 Desember 2026
+## Catatan komunikasi v1.1.0 — 5 Desember 2026
 
-Nomor v1.1.0 masih usulan untuk rilis fitur setelah 1.0.6. Jangan mengubah manifest
-publik 1.0.6 atau memublikasikan pengumuman sebelum installer baru siap.
+### Catatan singkat untuk aplikasi (pembaruan setelah publikasi 1.1.0)
+
+Manifest lokal aktif dan generated sudah memakai enam poin berikut. Versi, URL,
+SHA-256 installer, publishedAt dan mandatory tidak berubah:
+
+```json
+"releaseNotes": [
+  "1.000+ akun Steam Sharing: Denuvo, 3rd-Party, dan Reguler.",
+  "Penambahan tab Denuvo pada Bypass Games.",
+  "Perbaikan Steam Cloud Error dan Achievement yang tidak muncul.",
+  "Pengaturan plugin dan tombol Restart Steam di Settings.",
+  "Penyempurnaan pilihan akun, Steam Guard, panduan, dan laporan.",
+  "Perbaikan Add Game, Bypass, dan berbagai bug aplikasi."
+]
+```
+
+Ini fragment field JSON, bukan manifest lengkap. Catatan aplikasi berupa teks
+biasa tanpa heading Markdown, URL ikon SVG, awalan bullet, atau spasi untuk
+meratakan tanda titik dua. Renderer sudah menyediakan bullet. Naskah GitHub dan
+Discord yang lebih lengkap di bawah terpisah dari isi releaseNotes aplikasi.
+
+Perubahan teks dapat di-push ke manifest untuk pengguna versi terpasang; hasil
+terlihat setelah pemeriksaan update berikutnya. Untuk mengambil segera, gunakan
+Check for Updates. Tidak perlu mengganti installer atau menghitung ulang hash
+installer hanya karena teks manifest berubah.
+
+Kode pop-up berikutnya memakai AppUpdateDialogContent bersama untuk startup dan
+dialog dari Settings: header singkat, jarak antar poin 5 DIP, indent bullet tetap,
+font 14/line height 20, pembungkus baris dan area scroll vertikal maksimal
+320 DIP yang menyesuaikan tinggi jendela. Tombol dialog tetap di luar area notes.
+Baris kosong/spasi berulang dan bullet manual dibersihkan pada dialog. Kartu
+Release Notes di halaman Settings tetap memakai renderer yang sebelumnya.
+
+Perubahan tata letak memerlukan installer/build berikutnya (misalnya 1.1.1).
+Versi 1.0.6 yang sedang menampilkan pemberitahuan masih memakai layout lamanya;
+catatan ringkas di manifest membantu pengguna tersebut sekarang. Jangan mengganti
+installer 1.1.0 yang sudah terbit dengan binary berbeda tanpa versi rilis baru.
+Build Debug x64 lulus; kedua JSON lolos parser dan field selain notes identik.
+Hash installer lokal masih cocok. Uji desktop dilakukan pengguna, bukan agent.
+
+Naskah GitHub dan Discord berikut berasal dari persiapan rilis 1.1.0 setelah
+1.0.6. Pengguna kini telah merilis 1.1.0; perubahan teks manifest tidak mengubah
+binary tersebut. Untuk rilis berikutnya, ubah manifest publik hanya setelah
+installer versi baru siap diunduh.
 Pemeriksaan terbaru: R2, master, state dan manifest Builder sudah versi 13,
 riwayat patch cocok termasuk 11-v1, dan patch 13 schema 2 lolos ukuran/SHA-256.
 Seed installer sudah diperbarui dari master versi 13 (163.267 game); seluruh
@@ -103,6 +145,57 @@ Karena itu, setiap rilis harus menjaga sinkronisasi 4 hal ini:
   - versi baru sudah ada di GitHub Release dan manifest sudah diperbarui
 
 ## Berkas repository dan berkas lokal
+
+### Sementara: tiga kelompok kredensial hanya lokal
+
+Ketiga file berikut di-ignore dan dilepas dari index Git. File serta isi lokal
+tetap dipakai build seperti sebelumnya; mekanisme aplikasi tidak berubah.
+
+| File lokal | Field yang dikosongkan pada template |
+| --- | --- |
+| `Core/Constants/SteamSharingWebsiteSettings.cs` | `AccessUserName`, `AccessPassword` |
+| `Infrastructure/Services/SteamGuardService.cs` | `myEmail`, `appPassword` |
+| `Infrastructure/Services/TelegramAccountReportService.cs` | `BotToken`, `ChatId` |
+
+Pada clone baru, jalankan dari folder project `NexaPlay` sebelum build:
+
+```powershell
+Copy-Item -LiteralPath '.\Core\Constants\SteamSharingWebsiteSettings.cs.example' `
+  -Destination '.\Core\Constants\SteamSharingWebsiteSettings.cs'
+Copy-Item -LiteralPath '.\Infrastructure\Services\SteamGuardService.cs.example' `
+  -Destination '.\Infrastructure\Services\SteamGuardService.cs'
+Copy-Item -LiteralPath '.\Infrastructure\Services\TelegramAccountReportService.cs.example' `
+  -Destination '.\Infrastructure\Services\TelegramAccountReportService.cs'
+```
+
+Isi keenam field di atas pada salinan lokal. Jangan jalankan perintah penyalinan
+ulang di workspace yang sudah memiliki file lokal berisi kredensial. Ketiga
+template `.cs.example` mempertahankan implementasi dan konstanta publik, dengan
+field kredensial kosong, serta tidak dikompilasi sebagai source C#.
+Jika memperbaiki implementasi file lokal, perbarui template dengan perubahan
+yang sama dan kosongkan kredensial sebelum commit. Jangan menaruh kredensial
+pada template/dokumentasi/graph.
+
+Penghapusan file dari GitHub terbaru baru berlaku setelah commit dan push.
+Ignore/untrack tidak menghapus riwayat lama atau rahasia yang sudah tertanam pada
+installer. Pemindahan autentikasi ke server dan penggantian kredensial ditunda
+sesuai instruksi pengguna. Tidak ada commit/push atau perubahan VPS pada langkah ini.
+
+Bukti penanganan website awal: `.private/website-credential-ignore-20261205/`.
+Backup dan verifikasi perluasan ke ketiganya:
+`.private/all-credentials-ignore-20261205/` di root workspace. Aturan ignore,
+penghapusan source privat dan template disiapkan di index; perubahan pengguna
+lainnya tidak ikut di-stage.
+
+Verifikasi ketiganya: build Debug x64 lulus; hash seluruh file lokal identik
+dengan sebelum perubahan. Ketiga source privat sudah tidak dilacak dan ketiga
+template kosong sudah dilacak. Implementasi template cocok dengan file lokal
+setelah pengosongan kredensial dan perapian whitespace. Pencarian alamat email,
+App Password, token bot, Chat ID dan password website pada kandidat file Git
+(termasuk graph/cache) tidak menemukan salinan lain. Username website tidak
+dipakai sebagai pola audit karena dapat sama dengan nama publik proyek.
+Graph kode diperbarui; file privat yang di-ignore dikeluarkan dari graph aktif,
+sementara arsip graph dipertahankan.
 
 `.gitignore` mempertahankan source, XAML/aset, dokumentasi, skrip build/signing,
 `update-stable.json`, fixture pengujian, extractor UnRAR yang ditanam, serta

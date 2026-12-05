@@ -1,16 +1,16 @@
 # Graph Report - NexaPlay  (2026-12-05)
 
 ## Corpus Check
-- 290 files · ~312,701 words
+- 288 files · ~313,226 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4091 nodes · 8122 edges · 276 communities (248 shown, 28 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 518 edges (avg confidence: 0.78)
+- 4082 nodes · 8093 edges · 279 communities (241 shown, 38 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 514 edges (avg confidence: 0.78)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `dc3f176c`
+- Built from commit: `de4ae49d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -29,17 +29,17 @@
 - PendingPlugin
 - 47 AppID — kategori Denuvo preview lokal
 - .ExecuteAsync
-- HomePage
+- Page
 - Application
 - BypassGamesViewModel
 - NexaPlay.Core.Models
 - Audit Phase 2 — Cache, Games, Refresh
 - HomeViewModel
 - Task
-- DynamicFeedRefreshService
-- ISteamService
+- MetadataService
+- SteamFinalizeResult
 - OnlineFixChecks
-- BypassExecutionChecks
+- .LoadAsync
 - Page
 - BypassGamesDataService
 - SqliteCatalogRepository
@@ -53,20 +53,20 @@
 - OnlineFixCatalogService
 - ContentDialog
 - GamesViewModel
-- .Log
-- BypassProgressState
+- SteamPlatformService
+- .ShowDenuvoNoticeIfNeededAsync
 - .RunAsync
 - AddGameSafetyChecks
 - .RunCoreAsync
 - NexaPlayPluginService
 - LibraryViewModel
-- LibraryPage
+- License
 - Grid
-- Page
+- .OnNavigatedFrom
 - AddGameChecks
 - GamesPage
 - What You Must Do When Invoked
-- NexaPlay.Presentation.ViewModels
+- NexaPlay.Presentation.Helpers
 - Task
 - AddGameSteamService
 - SettingsViewModel
@@ -79,7 +79,7 @@
 - SettingsPage
 - SteamSharingWebsiteSource
 - .RunAsync
-- .Safe
+- BypassExecutionChecks
 - Page
 - NavigationService
 - .HandleAsync
@@ -89,46 +89,46 @@
 - NexaPlay.Core.Helpers
 - Audit Alur Data NexaPlay
 - LicenseInfo
-- MetadataService
-- RoutedEventArgs
+- HomePage
+- IAddGameSteamService
 - SteamSharingWebPanel
 - OnlineFixArchiveDownloader
-- .LoadAsync
+- .Log
 - AccountReportLimitStore
 - EmbeddedBypassExtractor
 - Page
-- NexaPlay Release Packaging
+- ISteamService
 - Q: saya ingin menambahkan kategori bypass dari steam sharing dan membaginya menjadi, Steam Sharing Bypass, dan juga Steam Sharing Akun, semua sekarang yang ada di steam sharing biasa, itu masuk kategori Steam Sharing Bypass kecuali 1 yang ada label Akun Steam itu masuk Steam Sharing Akun, saya ingin menghapus labelnya dan hanya membuat 2 kategori ini dulu. tolong untuk buatkan ini dan pelajari terlebih dahulu
 - ICatalogRepository
-- ScreenshotEntry
 - .ApplyAsync
+- .TryCreate
 - UserControl
-- GradientStop
+- LibraryPage
 - Task
-- IMetadataService
-- InstalledGame
+- ISteamSharingNoticeService
+- BypassProgressState
 - .ApplyFiltersAndPaginationAsync
 - STEAM_REPORT_EMAIL_FIX_2026-12-03.md
-- TelegramAccountReportService
+- LicenseStore
 - INexaPlayPluginService
 - .FindBlock
 - .ShowAvailabilityDialogAsync
 - MANUAL_ACCOUNT_WIZARD_UI_2026-12-04.md
 - PLUGIN_MANUAL_RESTART_2026-12-04.md
 - .RunAsync
-- .OnActivateClicked
+- .OnSteamSharingSubmenuClicked
 - Static Bypass comparison before worker migration
 - AI_HANDOFF_PROMPT.md
 - RoutedEventArgs
-- GameEntry
-- .InvalidateDerivedCache
+- .IsSteamCategory
+- Task
 - Manual Restart Steam separated from Add Game
 - GRAPHIFY_CHECKPOINT_2026-12-04.md
 - .ShowAsync
 - .ProcessWebMessage
 - STEAM_SHARING_VPS_REFRESH_2026-12-03.md
 - INavigationService
-- CoverArtImage
+- DeviceIdHelper
 - WindowsDefenderService
 - STEAM_SHARING_DEFERRED_2026-12-03.md
 - Atomic Last-Known-Good Publication
@@ -138,29 +138,29 @@
 - BYPASS_WORKER_TOOLS_2026-12-03.md
 - FixEntry
 - Add Game API priority configuration
-- .OnNavigatedFrom
-- Border
+- .LoadGamesAsync
+- .LoadAsync
 - .SyncSidebarSelection
 - NEXAPLAY_PLUGIN.md
-- IAddGameService
+- .OnNavigatedTo
 - SteamSharingNoticeService
 - .LoadAsync
-- Sync
+- Task
 - IWindowsDefenderService
 - CatalogLoadCoordinator
 - CatalogManifestRules
 - AppliedStateStore
-- SteamGuardService
-- .ShowDenuvoNoticeIfNeededAsync
+- PointerRoutedEventArgs
+- Button
 - Local SQLite Catalog
 - Portable NexaPlay Tools source comparison
 - ADD_GAME_STEAM_FLOW_2026-12-03.md
 - AUTOMATIC_STEAM_UAC_2026-12-04.md
-- OnlineFixEntry
-- AppLogService
-- .FindSiblingSkeletonOverlay
+- .GetPage
 - IAppLogService
-- .NeedsElevation
+- .NativeWebResourceRequested
+- CatalogBootstrapService
+- .ExecuteAsync
 - Steam
 - Steam Sharing: sumber data, kategori, dan halaman detail
 - Graphify Workflow
@@ -170,20 +170,20 @@
 - NexaPlay Gold Lightning Logo (logo.png)
 - account-ui.js
 - Q: pahami dan peljari project ini, dan cari tau bagaimana cara merubah manual dari mana untuk data dai game standart premium atau berlabel denuvo atau tidaknya
-- .LoadAsync
-- ISteamSharingNoticeService
-- .ExecuteAsync
-- IAddGameSteamService
-- IAppUpdateService
+- IOnlineFixService
+- ObservableObject
+- .EnterAsync
+- .RunPreparedAsync
+- .GamesGrid_ContainerContentChanging
 - STEAM_SHARING.md
-- .Hash
-- CoreWebView2
-- Steam
+- PluginChecks
+- IAppUpdateService
+- InstalledGame
 - BYPASS_DENUVO_TAB_LOCAL_2026-12-04.md
 - MANUAL_STEAM_RESTART_2026-12-03.md
 - AppUpdateManifest
 - .OnNavChecked
-- SteamSharingWebsiteScripts
+- .UpdateBrowserHeight
 - .ApplyHwndIcon
 - SteamSharingLocalManifest
 - BoolToVisibilityConverter
@@ -193,17 +193,17 @@
 - graphify reference: query, path, explain
 - .GetAsync
 - Q: tolong cekkan premium standart ini ditentukan dari price asal dari mana
-- .ViewModel_PropertyChanged
+- .TutorialThumbnail_Tapped
 - Checked Remember me option
 - Steam Cloud settings page
-- ICatalogRefreshState
-- ICoverImageCacheService
+- .AboutGameWebView_NavigationCompleted
+- Journal
 - ManagedManifestStore
 - DENUVO_AVAILABILITY_GATE_2026-12-03.md
 - .ShowAsync
 - sign-build.ps1
 - PasswordCheckLog
-- Program.cs
+- GuardLog
 - AGENTS.md
 - GameHub Feature Parity
 - 17. Masalah Performa
@@ -226,9 +226,9 @@
 - Component updater release design discussion
 - Q: NexaPlay utama mengambil paket GitHub; update berkala hanya 10 file root legacy, tidak mengelola Deploy-Local.ps1 folder dll atau UnRAR; bagaimana release dan seleksi file yang perlu diupdate tanpa menghapus setting?
 - Shared library in-use status
-- LibraryRemoveConfirmOverlay
-- ObservableObject
-- .AboutGameWebView_NavigationCompleted
+- RootPage
+- Brush
+- .MediaCard_Tapped
 - RootCardBorder
 - graphify reference: add a URL and watch a folder
 - graphify reference: commit hook and native CLAUDE.md integration
@@ -243,15 +243,15 @@
 - game.html
 - Go Offline menu command
 - NexaPlay logo: square SVG containing embedded 256×256 raster artwork
-- SteamSharingWebsiteSettings
-- Brush
-- .MediaCard_Tapped
+- .OnViewModelPropertyChanged
+- Visibility
+- .GetOrBuildListingCardAsync
 - LibraryList
-- .GamesGrid_ContainerContentChanging
-- Mulai Bypass: izin sebelum pencarian folder — 5 Desember 2026
+- .BoolToVis
+- Audit kesiapan rilis setelah 1.0.6 — 5 Desember 2026
 - graphify reference: GitHub clone and cross-repo merge
 - graphify reference: transcribe video and audio
-- 14. Inventaris Model / DTO
+- ISteamStoreService
 - 37. Current vs Proposed Target Gap
 - 5. Alur Data Pencarian
 - 7. Alur Data Library
@@ -267,28 +267,31 @@
 - Steam Go Offline menu guide screenshot
 - NexaPlay logo PNG
 - notifyHost
-- .SendAsync
+- .HeroCarousel_SelectionChanged
 - fixture.txt
 - Bypass/README.md
 - generate.py
-- RTK Output Filtering
+- OnlineFixEntry
 - Layered Service Architecture
 - Small Batch Build Workflow
 - Home Page Decision Archive
 - Layout-Cycle-Safe WebView Height Feedback
 - NexaPlay Wordmark
-- RootPage
-- .FindDescendant
-- Game Detail Stabilization Edit Log
+- AppLogService.cs
+- .GamesGrid_SizeChanged
+- STEAM_GUARD_IDENTITY_FIX_2026-12-05.md
+- 8. Alur Data Bypass
+- TutorialOverlayWebView
+- SearchBox
 
 ## God Nodes (most connected - your core abstractions)
-1. `NexaPlay.Core.Models` - 117 edges
+1. `NexaPlay.Core.Models` - 116 edges
 2. `GameDetailViewModel` - 99 edges
 3. `Page` - 92 edges
-4. `NexaPlay.Contracts.Services` - 89 edges
-5. `BypassGameDetailPage` - 89 edges
+4. `BypassGameDetailPage` - 89 edges
+5. `NexaPlay.Contracts.Services` - 87 edges
 6. `GameDetailPage` - 87 edges
-7. `FixEntry` - 76 edges
+7. `FixEntry` - 74 edges
 8. `MainWindow` - 66 edges
 9. `Window` - 62 edges
 10. `GamesViewModel` - 62 edges
@@ -300,10 +303,10 @@
   NexaPlay/ONLINE_FIX.md → NexaPlay/Infrastructure/Services/OnlineFixFileTransaction.cs
 - `FakeSteamOperations` --implements--> `IAddGameSteamService`  [EXTRACTED]
   NexaPlay.SelfCheck/AddGameChecks.cs → NexaPlay/Contracts/Services/IAddGameSteamService.cs
+- `FakeSteam` --implements--> `ISteamService`  [EXTRACTED]
+  NexaPlay.SelfCheck/AddGameChecks.cs → NexaPlay/Contracts/Services/ISteamService.cs
 - `PendingPlugin` --implements--> `INexaPlayPluginService`  [EXTRACTED]
   NexaPlay.SelfCheck/AddGameSafetyChecks.cs → NexaPlay/Contracts/Services/INexaPlayPluginService.cs
-- `PendingPlugin` --references--> `NexaPlayPluginStatus`  [EXTRACTED]
-  NexaPlay.SelfCheck/AddGameSafetyChecks.cs → NexaPlay/Core/Models/NexaPlayPluginState.cs
 
 ## Import Cycles
 - None detected.
@@ -314,75 +317,75 @@
 - **Fast Catalog Refresh Mechanisms** — docs_superpowers_specs_2026_08_17_fast_catalog_refresh_design_listing_cover_priority, docs_superpowers_specs_2026_08_17_fast_catalog_refresh_design_catalog_generation_invalidation, docs_superpowers_specs_2026_08_17_fast_catalog_refresh_design_tombstone_cache_cleanup [EXTRACTED 1.00]
 - **Native Migration Governance** — nexaplay_agents_feature_parity, nexaplay_agents_small_batch_workflow, nexaplay_agents_ui_design_contract, nexaplay_agents_performance_contract [EXTRACTED 1.00]
 
-## Communities (276 total, 28 thin omitted)
+## Communities (279 total, 38 thin omitted)
 
 ### Community 0 - "NexaPlayOverrideService"
-Cohesion: 0.05
-Nodes (38): CancellationToken, IReadOnlyDictionary, IReadOnlySet, Task, INexaPlayOverrideService, IReadOnlyList, NexaPlayCatalogOverride, NexaPlayDetailOverride (+30 more)
+Cohesion: 0.06
+Nodes (37): HttpMessageHandler, IReadOnlyList, NexaPlayCatalogOverride, NexaPlayDetailOverride, NexaPlayMovieOverride, NexaPlayScreenshotOverride, bool, CancellationToken (+29 more)
 
 ### Community 1 - "Page"
 Cohesion: 0.04
-Nodes (73): Slug, Title, BypassBtnGlow, CompactState, CoverArtHoverOverlay, CoverArtSkeleton, DenuvoDirectPlayExpander, DenuvoHelpCard (+65 more)
+Nodes (71): Slug, Title, BypassBtnGlow, CompactState, CoverArtHoverOverlay, CoverArtSkeleton, DenuvoDirectPlayExpander, DenuvoHelpCard (+63 more)
 
 ### Community 2 - "GameDetailPage"
-Cohesion: 0.08
-Nodes (13): MediaSource, bool, CancellationTokenSource, Dictionary, double, int, JsonSerializerOptions, List (+5 more)
+Cohesion: 0.06
+Nodes (21): INotifyPropertyChanged, MediaSource, bool, ScreenshotEntry, DenuvoBadge, bool, CancellationTokenSource, Dictionary (+13 more)
 
 ### Community 3 - "GameDetailViewModel"
-Cohesion: 0.06
-Nodes (19): bool, CancellationTokenSource, Func, HashSet, int, IReadOnlyList, GameDetailViewModel, AddGameCommand (+11 more)
+Cohesion: 0.05
+Nodes (20): bool, CancellationToken, CancellationTokenSource, Func, HashSet, int, IReadOnlyList, GameDetailViewModel (+12 more)
 
 ### Community 4 - "NexaPlay.Infrastructure.Services"
-Cohesion: 0.07
+Cohesion: 0.08
 Nodes (5): NexaPlay.Core.Constants, NexaPlay.Infrastructure.Persistence, NexaPlay.Infrastructure.Services, NexaPlay.Infrastructure.Platform, NativeSteamStart
 
 ### Community 5 - "Page"
 Cohesion: 0.07
-Nodes (29): AboutGameWebView, CompactState, DetailLayoutGrid, HeroDescriptionText, HeroRowDefinition, HeroTitleText, LeftContentPanel, MediaOverlay (+21 more)
+Nodes (31): AboutGameWebView, CompactState, DenuvoBadgeGlowOverlay, DetailLayoutGrid, HeroDescriptionText, HeroRowDefinition, HeroTitleText, LeftContentPanel (+23 more)
 
 ### Community 6 - "AppUpdateService"
-Cohesion: 0.14
-Nodes (14): DateTimeOffset, IReadOnlyList, AppUpdateCheckResult, DateTimeOffset, List, AppUpdateState, CancellationToken, HttpClient (+6 more)
+Cohesion: 0.07
+Nodes (34): Answer, Outcome, Q: Untuk release aplikasi terbaru apakah catalog.sqlite harus terbaru atau boleh lama?, Release Catalog Baseline Audit, Source Nodes, string, TimeSpan, AppConstants (+26 more)
 
 ### Community 7 - "BypassGameDetailViewModel"
-Cohesion: 0.07
-Nodes (23): CancellationToken, IReadOnlyList, Task, IBypassGamesDataService, CancellationToken, Task, ISteamGuardService, CancellationToken (+15 more)
+Cohesion: 0.08
+Nodes (19): CancellationToken, Task, ISteamGuardService, CancellationToken, CancellationTokenSource, Func, int, IReadOnlyList (+11 more)
 
 ### Community 8 - "Window"
-Cohesion: 0.06
-Nodes (51): AccountHeader, ContentFrame, ContentTopBarRow, LblBypassGames, LblGames, LblHome, LblLibrary, LblSettings (+43 more)
+Cohesion: 0.05
+Nodes (58): AccountHeader, AppTitleBar, ContentFrame, ContentTopBarRow, LblBypassGames, LblGames, LblHome, LblLibrary (+50 more)
 
 ### Community 9 - "SteamStoreService"
-Cohesion: 0.06
-Nodes (30): HasTransientError, Json, JsonArray, JsonDocument, CancellationToken, Task, ISteamStoreService, IReadOnlyList (+22 more)
+Cohesion: 0.08
+Nodes (22): HasTransientError, Json, JsonArray, JsonDocument, IReadOnlyList, DetailHeroSelector, DateTime, IReadOnlyList (+14 more)
 
 ### Community 10 - "BypassGameDetailPage"
-Cohesion: 0.08
-Nodes (11): BitmapImage, bool, CancellationTokenSource, CoreWebView2WebMessageReceivedEventArgs, ExceptionRoutedEventArgs, int, PointerRoutedEventArgs, SizeChangedEventArgs (+3 more)
+Cohesion: 0.07
+Nodes (17): BitmapImage, CoverArtImage, HeroImage, OfflineActivationCheckbox, ShimmerContainer, TutorialVideoOverlayCloseBtn, bool, CancellationTokenSource (+9 more)
 
 ### Community 11 - "PendingPlugin"
-Cohesion: 0.15
-Nodes (9): HttpMessageHandler, BlockingHandler, bool, CancellationToken, HttpRequestMessage, HttpResponseMessage, int, Handler (+1 more)
+Cohesion: 0.16
+Nodes (8): BlockingHandler, bool, CancellationToken, HttpRequestMessage, HttpResponseMessage, int, Handler, PendingPlugin
 
 ### Community 12 - "47 AppID — kategori Denuvo preview lokal"
 Cohesion: 0.04
 Nodes (48): Marvel's Guardians of the Galaxy (AppID 1088850) — Denuvo preview, Football Manager 2020 (AppID 1100600) — Denuvo preview, Persona 4 Golden (AppID 1113000) — Denuvo preview, Sonic Frontiers (AppID 1237320) — Denuvo preview, Jurassic World Evolution 2 (AppID 1244460) — Denuvo preview, DEATHLOOP (AppID 1252330) — Denuvo preview, Borderlands 4 (AppID 1285190) — Denuvo preview, Persona 5 Strikers (AppID 1382330) — Denuvo preview (+40 more)
 
 ### Community 13 - ".ExecuteAsync"
-Cohesion: 0.26
-Nodes (8): CancellationToken, Func, StreamReader, string, Task, PluginMaintenanceProcess, PluginJob, PluginJobResult
+Cohesion: 0.16
+Nodes (13): CancellationToken, Exception, Func, StreamReader, string, Task, PluginMaintenanceProcess, Dictionary (+5 more)
 
-### Community 14 - "HomePage"
-Cohesion: 0.09
-Nodes (12): bool, Border, DependencyObject, DispatcherTimer, ImageSource, int, NavigationEventArgs, PointerRoutedEventArgs (+4 more)
+### Community 14 - "Page"
+Cohesion: 0.16
+Nodes (11): CustomPipsContainer, HeroBypassButtonText, HoverTitleLayer, NewBypassHeroContainer, Page, PopularGamesHeaderGrid, RoutedEventArgs, Border (+3 more)
 
 ### Community 15 - "Application"
 Cohesion: 0.07
 Nodes (35): IServiceCollection, IServiceProvider, LaunchActivatedEventArgs, Application, CardScale, Checked, CheckedBorder, CheckStates (+27 more)
 
 ### Community 16 - "BypassGamesViewModel"
-Cohesion: 0.11
-Nodes (14): bool, CancellationToken, CancellationTokenSource, int, IReadOnlyList, RelayCommand, string, Task (+6 more)
+Cohesion: 0.10
+Nodes (15): BypassStatus, bool, CancellationToken, CancellationTokenSource, int, IReadOnlyList, RelayCommand, string (+7 more)
 
 ### Community 17 - "NexaPlay.Core.Models"
 Cohesion: 0.11
@@ -393,28 +396,28 @@ Cohesion: 0.05
 Nodes (40): 10. Home Popular Current Flow, 11. Home Recent Current Flow, 12. Games SQLite Current Flow, 13. Games Default Ordering, 14. Daily Rotation, 15. Default Price Floor, 16. Price Distribution/Mix, 17. Games Paging (+32 more)
 
 ### Community 19 - "HomeViewModel"
-Cohesion: 0.18
-Nodes (11): CancellationTokenSource, Dictionary, int, List, ObservableCollection, RelayCommand, SemaphoreSlim, Task (+3 more)
+Cohesion: 0.07
+Nodes (28): CancellationToken, IReadOnlyList, Task, IBypassGamesDataService, CancellationToken, Task, ICoverImageCacheService, CancellationToken (+20 more)
 
 ### Community 20 - "Task"
 Cohesion: 0.09
 Nodes (14): CancellationToken, Exception, Func, HttpRequestMessage, HttpResponseMessage, int, IReadOnlyList, JsonElement (+6 more)
 
-### Community 21 - "DynamicFeedRefreshService"
-Cohesion: 0.10
-Nodes (21): Change, Failed, FeedSpec, CancellationToken, Task, IDynamicFeedRefreshService, DynamicFeedChanges, DynamicFeedKind (+13 more)
+### Community 21 - "MetadataService"
+Cohesion: 0.06
+Nodes (38): Change, Failed, FeedSpec, ICollection, ISet, CancellationToken, Task, IDynamicFeedRefreshService (+30 more)
 
-### Community 22 - "ISteamService"
-Cohesion: 0.16
-Nodes (5): CancellationToken, Task, ISteamService, IReadOnlyList, FakeSteam
+### Community 22 - "SteamFinalizeResult"
+Cohesion: 0.17
+Nodes (3): SteamFinalizeResult, IReadOnlyList, FakeSteam
 
 ### Community 23 - "OnlineFixChecks"
-Cohesion: 0.21
-Nodes (6): Action, int, string, OnlineFixChecks, string, Task
+Cohesion: 0.17
+Nodes (9): Action, IReadOnlyList, Action, Func, int, string, OnlineFixChecks, string (+1 more)
 
-### Community 24 - "BypassExecutionChecks"
-Cohesion: 0.35
-Nodes (4): BypassExecutionChecks, Func, string, Task
+### Community 24 - ".LoadAsync"
+Cohesion: 0.20
+Nodes (4): IReadOnlyList, RemoveGameResult, RelayCommand, Task
 
 ### Community 25 - "Page"
 Cohesion: 0.06
@@ -433,12 +436,12 @@ Cohesion: 0.09
 Nodes (17): char, MemberMetadata, CancellationToken, string, AddGameFileInstaller, CancellationToken, IEnumerable, int (+9 more)
 
 ### Community 29 - "OnlineFixFileTransaction"
-Cohesion: 0.14
-Nodes (13): Journal, JournalFile, Action, CancellationToken, int, IReadOnlyList, List, long (+5 more)
+Cohesion: 0.18
+Nodes (8): Journal, CancellationToken, int, long, string, uint, JournalFile, OnlineFixFileTransaction
 
 ### Community 30 - "MainWindow"
-Cohesion: 0.17
-Nodes (10): bool, int, Storyboard, string, Task, TaskCompletionSource, uint, MainWindow (+2 more)
+Cohesion: 0.11
+Nodes (15): Color, bool, int, RoutedEventArgs, Storyboard, string, Task, TaskCompletionSource (+7 more)
 
 ### Community 31 - "BypassTargetAppIdChecks"
 Cohesion: 0.13
@@ -458,27 +461,27 @@ Nodes (16): CancellationToken, Task, IBypassTutorialVideoService, BypassTutorial
 
 ### Community 35 - "OnlineFixCatalogService"
 Cohesion: 0.10
-Nodes (21): CacheEnvelope, bool, CancellationToken, DateTimeOffset, Dictionary, HttpClient, HttpResponseMessage, int (+13 more)
+Nodes (20): CacheEnvelope, bool, CancellationToken, DateTimeOffset, Dictionary, HttpClient, HttpResponseMessage, int (+12 more)
 
 ### Community 36 - "ContentDialog"
 Cohesion: 0.09
 Nodes (19): ContentDialogClosedEventArgs, ContentDialogOpenedEventArgs, AcknowledgementPanel, ContentDialog, ReadCheckBox, RulesLayout, RulesScroll, SuppressCheckBox (+11 more)
 
 ### Community 37 - "GamesViewModel"
-Cohesion: 0.10
-Nodes (17): DateOnly, Action, bool, CancellationTokenSource, Dictionary, int, ObservableCollection, SemaphoreSlim (+9 more)
+Cohesion: 0.09
+Nodes (18): DateOnly, Action, bool, CancellationTokenSource, Dictionary, int, IReadOnlyList, ObservableCollection (+10 more)
 
-### Community 38 - ".Log"
-Cohesion: 0.16
+### Community 38 - "SteamPlatformService"
+Cohesion: 0.15
 Nodes (9): appId, installdir, name, CancellationToken, IReadOnlyList, List, Task, SteamPlatformService (+1 more)
 
-### Community 39 - "BypassProgressState"
-Cohesion: 0.13
-Nodes (17): IProgress, BypassProgressState, Func, IProgress, DirectProgress, NativeOperationWorker, BypassUiProgress, AddGameProgress (+9 more)
+### Community 39 - ".ShowDenuvoNoticeIfNeededAsync"
+Cohesion: 0.15
+Nodes (6): Button, Border, PropertyChangedEventArgs, TextBlock, Visibility, TextBox
 
 ### Community 40 - ".RunAsync"
-Cohesion: 0.11
-Nodes (15): Item, BypassListingIndex, BypassListingPage, Item, IReadOnlyList, JsonElement, Uri, SteamSharingWebsiteRules (+7 more)
+Cohesion: 0.14
+Nodes (11): IReadOnlyList, JsonElement, Uri, SteamSharingWebsiteRules, SteamSharingAppAccess, CancellationToken, IReadOnlyList, Task (+3 more)
 
 ### Community 41 - "AddGameSafetyChecks"
 Cohesion: 0.17
@@ -489,60 +492,60 @@ Cohesion: 0.13
 Nodes (16): CancellationToken, Task, IBypassSteamService, BypassRunOutcome, BypassRunResult, Action, CancellationToken, Task (+8 more)
 
 ### Community 43 - "NexaPlayPluginService"
-Cohesion: 0.23
+Cohesion: 0.21
 Nodes (12): DateTimeOffset, NexaPlayPluginStatus, bool, CancellationToken, Exception, Func, int, SemaphoreSlim (+4 more)
 
 ### Community 44 - "LibraryViewModel"
 Cohesion: 0.13
 Nodes (15): CancellationTokenSource, int, IReadOnlyDictionary, IReadOnlyList, List, ObservableCollection, LibraryGameCard, LibraryViewModel (+7 more)
 
-### Community 45 - "LibraryPage"
-Cohesion: 0.11
-Nodes (15): LibraryRemoveConfirmMessageText, LibraryRemoveResultMessageText, LibraryRemoveResultTitleText, Page, SearchBox, int, NavigationEventArgs, PropertyChangedEventArgs (+7 more)
+### Community 45 - "License"
+Cohesion: 0.18
+Nodes (7): DevelopmentLicenseProfile, CancellationToken, int, string, Task, License, StandardLicenseLauncherChecks
 
 ### Community 46 - "Grid"
-Cohesion: 0.13
-Nodes (11): DetailLayoutGrid, HeroSkeletonOverlay, RootLayout, SteamSharingContentGrid, SteamSharingLegacyCodeRow, TopIconSkeletonOverlay, TutorialThumbnailOverlay, TutorialVideoContainer (+3 more)
-
-### Community 47 - "Page"
 Cohesion: 0.12
-Nodes (15): CustomPipsContainer, HeroBypassButtonText, HeroCarousel, HoverTitleLayer, NewBypassHeroContainer, Page, PopularGamesGrid, PopularGamesHeaderGrid (+7 more)
+Nodes (10): DetailLayoutGrid, HeroSkeletonOverlay, RootLayout, SteamSharingContentGrid, SteamSharingLegacyCodeRow, TopIconSkeletonOverlay, TutorialVideoContainer, TutorialVideoOverlayRoot (+2 more)
+
+### Community 47 - ".OnNavigatedFrom"
+Cohesion: 0.16
+Nodes (6): KeyRoutedEventArgs, DenuvoHelpOverlay, DenuvoTextGuideCloseButton, DenuvoTextGuideOverlay, NavigationEventArgs, TappedRoutedEventArgs
 
 ### Community 48 - "AddGameChecks"
 Cohesion: 0.18
 Nodes (9): AddGameChecks, BlockingHandler, Action, CancellationToken, HttpRequestMessage, HttpResponseMessage, Task, ZipArchive (+1 more)
 
 ### Community 49 - "GamesPage"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (12): bool, Brush, DependencyObject, DispatcherTimer, IEnumerable, int, IReadOnlyList, ItemClickEventArgs (+4 more)
 
 ### Community 50 - "What You Must Do When Invoked"
 Cohesion: 0.08
 Nodes (24): For /graphify add and --watch, For /graphify query, For the commit hook and native CLAUDE.md integration, For --update and --cluster-only, /graphify, Honesty Rules, Interpreter guard for subcommands, Part A - Structural extraction for code files (+16 more)
 
-### Community 51 - "NexaPlay.Presentation.ViewModels"
-Cohesion: 0.13
-Nodes (10): NexaPlay.Contracts.Navigation, NexaPlay.Presentation.Navigation, NexaPlay, NexaPlay.Presentation.Views.Dialogs, NexaPlay.Presentation.Views.Controls, NexaPlay.Infrastructure.Logging, NexaPlay.Presentation.Helpers, NexaPlay.Presentation.ViewModels (+2 more)
+### Community 51 - "NexaPlay.Presentation.Helpers"
+Cohesion: 0.14
+Nodes (9): NexaPlay.Contracts.Navigation, NexaPlay.Presentation.Navigation, NexaPlay, NexaPlay.Presentation.Views.Dialogs, NexaPlay.Presentation.Views.Controls, NexaPlay.Presentation.Helpers, NexaPlay.Presentation.ViewModels, NexaPlay.Presentation.Views.Pages (+1 more)
 
 ### Community 52 - "Task"
-Cohesion: 0.13
-Nodes (6): DispatcherQueue, string, GameOperationFeedback, RelayCommand, Task, GameOperationFeedbackChecks
+Cohesion: 0.09
+Nodes (10): DispatcherQueue, CancellationToken, IProgress, Task, IAddGameService, string, GameOperationFeedback, RelayCommand (+2 more)
 
 ### Community 53 - "AddGameSteamService"
 Cohesion: 0.13
 Nodes (12): MarshalAs, Action, CancellationToken, DllImport, Func, Process, string, Task (+4 more)
 
 ### Community 54 - "SettingsViewModel"
-Cohesion: 0.12
-Nodes (8): Message, IReadOnlyList, bool, IReadOnlyList, Task, SettingsViewModel, Get, Success
+Cohesion: 0.16
+Nodes (5): bool, IReadOnlyList, Task, SettingsViewModel, Get
 
 ### Community 55 - "BypassSteamService"
-Cohesion: 0.23
+Cohesion: 0.24
 Nodes (6): Action, CancellationToken, Func, Task, TimeSpan, BypassSteamService
 
 ### Community 56 - "BypassGamesPage"
-Cohesion: 0.11
-Nodes (11): string, SteamSharingCategories, Brush, CancellationTokenSource, DependencyObject, DispatcherTimer, int, NavigationEventArgs (+3 more)
+Cohesion: 0.12
+Nodes (10): Brush, CancellationToken, CancellationTokenSource, DependencyObject, DispatcherTimer, int, NavigationEventArgs, SizeChangedEventArgs (+2 more)
 
 ### Community 57 - ".RefreshAsync"
 Cohesion: 0.18
@@ -561,24 +564,20 @@ Cohesion: 0.19
 Nodes (19): api(), bindImages(), cancelRequests(), cardAccounts(), clearCodes(), codeMarkup(), copy(), dispose() (+11 more)
 
 ### Community 61 - "SettingsPage"
-Cohesion: 0.12
-Nodes (8): bool, Func, NavigationEventArgs, RoutedEventArgs, Task, Visibility, SettingsPage, Page
+Cohesion: 0.16
+Nodes (6): bool, Func, NavigationEventArgs, RoutedEventArgs, Task, SettingsPage
 
 ### Community 62 - "SteamSharingWebsiteSource"
 Cohesion: 0.16
 Nodes (14): CardReference, bool, CancellationToken, ConcurrentDictionary, DateTimeOffset, Func, HttpClient, IReadOnlyList (+6 more)
 
 ### Community 63 - ".RunAsync"
-Cohesion: 0.19
+Cohesion: 0.20
 Nodes (11): CancellationToken, Task, IOnlineFixCatalogService, OnlineFixResult, bool, CancellationToken, IProgress, SemaphoreSlim (+3 more)
 
-### Community 64 - ".Safe"
-Cohesion: 0.14
-Nodes (9): bool, List, string, PluginFileTransaction, PluginRollbackFile, PluginTransactionJournal, IEnumerable, JsonSerializerOptions (+1 more)
-
 ### Community 65 - "Page"
-Cohesion: 0.12
-Nodes (14): FilterOverlay, FilterOverlayTranslate, GamesGrid, GenreItemsControl, HoverTitleLayer, Page, RootPage, PointerRoutedEventArgs (+6 more)
+Cohesion: 0.13
+Nodes (12): FilterOverlay, FilterOverlayTranslate, GenreItemsControl, HoverTitleLayer, Page, RootPage, PointerRoutedEventArgs, RoutedEventArgs (+4 more)
 
 ### Community 66 - "NavigationService"
 Cohesion: 0.29
@@ -589,8 +588,8 @@ Cohesion: 0.12
 Nodes (15): CancellationToken, Task, INativeSharingPageService, CancellationToken, IReadOnlyList, Task, ISteamSharingWebsiteSource, string (+7 more)
 
 ### Community 68 - ".RunCoreAsync"
-Cohesion: 0.19
-Nodes (13): CancellationToken, Func, IProgress, JsonElement, Process, ProcessStartInfo, string, Task (+5 more)
+Cohesion: 0.12
+Nodes (18): CancellationToken, Func, IProgress, JsonElement, Process, ProcessStartInfo, string, Task (+10 more)
 
 ### Community 69 - "CoverImageCacheService"
 Cohesion: 0.17
@@ -601,52 +600,52 @@ Cohesion: 0.11
 Nodes (20): account, accountCard, accountOnly, app, card(), create(), element(), grid (+12 more)
 
 ### Community 71 - "NexaPlay.Core.Helpers"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (3): NexaPlay.Core.Helpers, CatalogProtectionResolver, StringExtensions
 
 ### Community 72 - "Audit Alur Data NexaPlay"
 Cohesion: 0.10
-Nodes (19): 11. Inventaris Source Data, 12. Inventaris Request Jaringan, 13. Inventaris Cache, 15. Data Duplikat, 16. Diagram Arsitektur Saat Ini, 18. Arsitektur Target yang Direkomendasikan, 19. Keputusan JSON vs SQLite, 1. Ringkasan Eksekutif (+11 more)
+Nodes (19): 11. Inventaris Source Data, 12. Inventaris Request Jaringan, 13. Inventaris Cache, 14. Inventaris Model / DTO, 15. Data Duplikat, 16. Diagram Arsitektur Saat Ini, 18. Arsitektur Target yang Direkomendasikan, 19. Keputusan JSON vs SQLite (+11 more)
 
 ### Community 73 - "LicenseInfo"
-Cohesion: 0.06
-Nodes (29): CancellationToken, Task, ILicenseService, CancellationToken, Task, IStandardLicenseLauncher, LicensePlan, LicenseStatus (+21 more)
+Cohesion: 0.15
+Nodes (13): CancellationToken, Task, ILicenseService, CancellationToken, Task, IStandardLicenseLauncher, LicensePlan, LicenseStatus (+5 more)
 
-### Community 74 - "MetadataService"
+### Community 74 - "HomePage"
 Cohesion: 0.16
-Nodes (12): ICollection, ISet, MetadataWarmupProgress, CancellationToken, HashSet, IProgress, IReadOnlyDictionary, IReadOnlyList (+4 more)
+Nodes (7): bool, DependencyObject, DispatcherTimer, ImageSource, int, Visibility, HomePage
 
-### Community 75 - "RoutedEventArgs"
-Cohesion: 0.09
-Nodes (12): DenuvoTextGuideButton, DenuvoTextGuideCloseButton, OfflineActivationCheckbox, ShimmerContainer, SteamSharingCopyPassword, SteamSharingCopyUsername, SteamSharingGenerateCodeButton, SteamSharingReportButton (+4 more)
+### Community 75 - "IAddGameSteamService"
+Cohesion: 0.26
+Nodes (7): CancellationToken, Task, IAddGameSteamService, CancellationToken, Func, Task, SteamRestartCoordinator
 
 ### Community 76 - "SteamSharingWebPanel"
-Cohesion: 0.13
-Nodes (14): DependencyProperty, bool, CancellationTokenSource, DispatcherTimer, double, int, long, SizeChangedEventArgs (+6 more)
+Cohesion: 0.12
+Nodes (15): CoreWebView2NavigationStartingEventArgs, CoreWebView2NewWindowRequestedEventArgs, DependencyProperty, bool, CancellationTokenSource, DispatcherTimer, double, int (+7 more)
 
 ### Community 77 - "OnlineFixArchiveDownloader"
 Cohesion: 0.19
 Nodes (11): InvalidDataException, Action, CancellationToken, Dictionary, HttpContent, int, long, Task (+3 more)
 
-### Community 78 - ".LoadAsync"
-Cohesion: 0.18
-Nodes (4): IReadOnlyList, RemoveGameResult, RelayCommand, Task
+### Community 78 - ".Log"
+Cohesion: 0.55
+Nodes (3): CancellationToken, Task, LicenseService
 
 ### Community 79 - "AccountReportLimitStore"
 Cohesion: 0.14
 Nodes (14): bool, CancellationToken, DateTimeOffset, Dictionary, Func, int, SemaphoreSlim, string (+6 more)
 
 ### Community 80 - "EmbeddedBypassExtractor"
-Cohesion: 0.17
+Cohesion: 0.18
 Nodes (9): CancellationToken, IReadOnlyList, ProcessStartInfo, StreamReader, string, Task, TimeSpan, uint (+1 more)
 
 ### Community 81 - "Page"
 Cohesion: 0.13
 Nodes (11): CardPoster, GamesGrid, HoverTitleLayer, Page, RootPage, PointerRoutedEventArgs, RoutedEventArgs, Border (+3 more)
 
-### Community 82 - "NexaPlay Release Packaging"
-Cohesion: 0.12
-Nodes (20): Answer, Outcome, Q: Untuk release aplikasi terbaru apakah catalog.sqlite harus terbaru atau boleh lama?, Release Catalog Baseline Audit, Source Nodes, string, TimeSpan, AppConstants (+12 more)
+### Community 82 - "ISteamService"
+Cohesion: 0.25
+Nodes (4): CancellationToken, IReadOnlyList, Task, ISteamService
 
 ### Community 83 - "Q: saya ingin menambahkan kategori bypass dari steam sharing dan membaginya menjadi, Steam Sharing Bypass, dan juga Steam Sharing Akun, semua sekarang yang ada di steam sharing biasa, itu masuk kategori Steam Sharing Bypass kecuali 1 yang ada label Akun Steam itu masuk Steam Sharing Akun, saya ingin menghapus labelnya dan hanya membuat 2 kategori ini dulu. tolong untuk buatkan ini dan pelajari terlebih dahulu"
 Cohesion: 0.11
@@ -656,45 +655,41 @@ Nodes (15): Answer, Original Steam Sharing Two-Tab Split, Outcome, Q: saya ingin
 Cohesion: 0.22
 Nodes (10): CancellationToken, IReadOnlyDictionary, IReadOnlyList, Task, ICatalogRepository, CatalogListingIndexEntry, CatalogPage, CatalogPatchGame (+2 more)
 
-### Community 85 - "ScreenshotEntry"
-Cohesion: 0.18
-Nodes (6): INotifyPropertyChanged, bool, ScreenshotEntry, HashSet, IReadOnlyList, Visibility
+### Community 85 - ".ApplyAsync"
+Cohesion: 0.08
+Nodes (18): IReadOnlyList, CancellationToken, Func, HashSet, string, Task, PluginEngine, PluginLuaOwnership (+10 more)
 
-### Community 86 - ".ApplyAsync"
-Cohesion: 0.11
-Nodes (13): IReadOnlyList, CancellationToken, Dictionary, Func, HashSet, JsonObject, string, Task (+5 more)
+### Community 86 - ".TryCreate"
+Cohesion: 0.20
+Nodes (5): Uri, ImageUriResolver, Uri, ImageSource, ImageSource
 
 ### Community 87 - "UserControl"
 Cohesion: 0.14
 Nodes (15): BrowserHost, CloseHelpButton, ErrorPanel, ErrorText, LoadingPanel, LoadingRing, LoadingText, PanelSurface (+7 more)
 
-### Community 88 - "GradientStop"
-Cohesion: 0.40
-Nodes (5): BgGlowLeft, BgGlowRight, BorderGlowLeft, BorderGlowRight, GradientStop
+### Community 88 - "LibraryPage"
+Cohesion: 0.11
+Nodes (20): BgGlowLeft, BgGlowRight, BorderGlowLeft, BorderGlowRight, LibraryRemoveConfirmMessageText, LibraryRemoveConfirmOverlay, LibraryRemoveResultMessageText, LibraryRemoveResultOverlay (+12 more)
 
 ### Community 89 - "Task"
 Cohesion: 0.15
 Nodes (8): AsyncHandler, CancellationToken, HttpRequestMessage, HttpResponseMessage, IReadOnlyList, Task, FakeCatalog, FakeSteam
 
-### Community 90 - "IMetadataService"
-Cohesion: 0.32
-Nodes (5): CancellationToken, IProgress, IReadOnlyList, Task, IMetadataService
+### Community 90 - "ISteamSharingNoticeService"
+Cohesion: 0.31
+Nodes (5): CancellationToken, Task, ISteamSharingNoticeService, CancellationToken, Task
 
-### Community 91 - "InstalledGame"
-Cohesion: 0.10
-Nodes (8): DateTime, InstalledGame, SteamFinalizeResult, CancellationToken, IReadOnlyList, Task, ScopedSteam, WorkerLog
-
-### Community 92 - ".ApplyFiltersAndPaginationAsync"
-Cohesion: 0.18
-Nodes (4): CancellationToken, IReadOnlyList, RelayCommand, Task
+### Community 91 - "BypassProgressState"
+Cohesion: 0.07
+Nodes (22): IProgress, BypassProgressState, CancellationToken, Func, IProgress, IReadOnlyList, Task, DirectProgress (+14 more)
 
 ### Community 93 - "STEAM_REPORT_EMAIL_FIX_2026-12-03.md"
 Cohesion: 0.12
 Nodes (16): Deployment, migrasi dan rollback, Hasil, Kebijakan batas, Kesesuaian katalog aktif, Laporan akun, Pesan kode email, Steam Sharing — Pesan Email dan Batas Laporan (3 Desember 2026), Validasi (+8 more)
 
-### Community 94 - "TelegramAccountReportService"
-Cohesion: 0.21
-Nodes (10): CancellationToken, Task, IAccountReportService, AccountReportResult, CancellationToken, HttpClient, string, Task (+2 more)
+### Community 94 - "LicenseStore"
+Cohesion: 0.26
+Nodes (5): bool, string, Task, LicenseStore, StoredLicense
 
 ### Community 95 - "INexaPlayPluginService"
 Cohesion: 0.28
@@ -705,8 +700,8 @@ Cohesion: 0.25
 Nodes (6): close, found, keyLine, List, SteamLaunchConfiguration, open
 
 ### Community 97 - ".ShowAvailabilityDialogAsync"
-Cohesion: 0.18
-Nodes (8): GameAvailability, GameAvailabilityAction, GameAvailabilityRoute, GameAvailabilityStep, GameAvailabilityDialogText, CancellationToken, Task, GameAvailabilityChecks
+Cohesion: 0.26
+Nodes (6): GameAvailability, GameAvailabilityAction, GameAvailabilityRoute, GameAvailabilityStep, GameAvailabilityDialogText, GameAvailabilityChecks
 
 ### Community 98 - "MANUAL_ACCOUNT_WIZARD_UI_2026-12-04.md"
 Cohesion: 0.12
@@ -717,12 +712,12 @@ Cohesion: 0.12
 Nodes (14): Power control refresh follows service state even after failure or deferral, Control styling checkpoint passed Debug build and 104 plugin assertions, Kontrol NexaPlay Plugin — 4 Desember 2026, Plugin header uses locally bundled Lucide Plug Zap SVG and ISC notice, Plugin controls use a power button and ON/OFF text below right-aligned toggles, Alur pengguna, StageOptionsAsync persists pending choices until explicit restart, Settings Restart Steam is right-aligned beside health with inline spinner/results (+6 more)
 
 ### Community 100 - ".RunAsync"
-Cohesion: 0.22
-Nodes (9): CancellationToken, int, IReadOnlyList, string, Task, Guard, Reports, SharedAccountPageChecks (+1 more)
+Cohesion: 0.15
+Nodes (13): CancellationToken, Task, IAccountReportService, AccountReportResult, CancellationToken, int, IReadOnlyList, string (+5 more)
 
-### Community 101 - ".OnActivateClicked"
-Cohesion: 0.16
-Nodes (9): Color, ActivateButton, SteamSharingSubmenuDenuvo, SteamSharingSubmenuReguler, SteamSharingSubmenuThirdParty, ValidationEnterKeyButton, ValidationRetryButton, RoutedEventArgs (+1 more)
+### Community 101 - ".OnSteamSharingSubmenuClicked"
+Cohesion: 0.32
+Nodes (7): ActivateButton, SteamSharingSubmenuDenuvo, SteamSharingSubmenuReguler, SteamSharingSubmenuThirdParty, ValidationEnterKeyButton, ValidationRetryButton, Button
 
 ### Community 102 - "Static Bypass comparison before worker migration"
 Cohesion: 0.13
@@ -732,9 +727,13 @@ Nodes (15): Static Bypass comparison before worker migration, Answer, Main Bypas
 Cohesion: 0.13
 Nodes (14): Website card list uses valid VPS index rather than stale feed union, Listing, cover and detail work are lazy and bounded, General listing authority migrated from legacy JSON catalog to SQLite, Latest plugin checkpoint defers Settings toggles to manual restart, Current user-message policy hides internal mechanics, Sample revoked website accesses do not diagnose every account or all hangs, Handoff retains dated and duplicated migration history, Historical signing issue was transient and not a confirmed credential/corruption fault (+6 more)
 
-### Community 105 - "GameEntry"
-Cohesion: 0.30
-Nodes (5): IReadOnlyList, string, GameEntry, CancellationToken, IReadOnlyList
+### Community 104 - "RoutedEventArgs"
+Cohesion: 0.08
+Nodes (8): Image, HeroImage, MediaOverlayImage, ExceptionRoutedEventArgs, FrameworkElement, RoutedEventArgs, Image, TranslateTransform
+
+### Community 105 - ".IsSteamCategory"
+Cohesion: 0.29
+Nodes (3): string, SteamSharingCategories, Visibility
 
 ### Community 107 - "Manual Restart Steam separated from Add Game"
 Cohesion: 0.14
@@ -760,13 +759,9 @@ Nodes (13): Data yang diperiksa, Deployment dan backup, Hasil verifikasi, Peruba
 Cohesion: 0.33
 Nodes (3): Frame, Type, INavigationService
 
-### Community 113 - "CoverArtImage"
-Cohesion: 0.50
-Nodes (3): CoverArtImage, HeroImage, Image
-
 ### Community 114 - "WindowsDefenderService"
-Cohesion: 0.28
-Nodes (5): AntivirusVendor, AntivirusInfo, IReadOnlyList, Task, WindowsDefenderService
+Cohesion: 0.40
+Nodes (3): IReadOnlyList, Task, WindowsDefenderService
 
 ### Community 115 - "STEAM_SHARING_DEFERRED_2026-12-03.md"
 Cohesion: 0.15
@@ -793,32 +788,28 @@ Cohesion: 0.17
 Nodes (11): Alur aktif, Multipart RAR and ZIP are validated before bounded direct extraction, Batas klaim, Bypass execution owns a bounded off-UI worker and cancellable extraction, Bypass extraction can leave replaced files after cancellation or failure, Hasil pengujian, Implementasi dan perilaku, Mulai Bypass — worker, UnRAR tertanam, dan sinkronisasi Steam (+3 more)
 
 ### Community 121 - "FixEntry"
-Cohesion: 0.13
-Nodes (13): CancellationToken, Func, IProgress, Task, IBypassExecutionService, IReadOnlyList, BypassAppIdRules, IReadOnlyList (+5 more)
+Cohesion: 0.21
+Nodes (8): IReadOnlyList, BypassAppIdRules, IReadOnlyList, GameAvailabilityRules, IReadOnlyList, FixEntry, FixFile, NativeBypassJob
 
 ### Community 122 - "Add Game API priority configuration"
 Cohesion: 0.17
 Nodes (12): Add Game API priority configuration, GameHub, ManifestHub, NexaPlay R2, ProjectLightningManifests, Ryuu, Sadie, sojogames2 (+4 more)
 
-### Community 123 - ".OnNavigatedFrom"
-Cohesion: 0.21
-Nodes (5): KeyRoutedEventArgs, DenuvoHelpOverlay, DenuvoTextGuideOverlay, NavigationEventArgs, TappedRoutedEventArgs
-
-### Community 124 - "Border"
-Cohesion: 0.20
-Nodes (9): AppTitleBar, LicenseBadge, LicenseStatusBorder, PageTopBar, SidebarShell, StartupOverlay, ValidationErrorBorder, PointerRoutedEventArgs (+1 more)
+### Community 123 - ".LoadGamesAsync"
+Cohesion: 0.17
+Nodes (5): Message, ICatalogRefreshState, long, CatalogRefreshState, Success
 
 ### Community 125 - ".SyncSidebarSelection"
-Cohesion: 0.20
-Nodes (5): NavigationEventArgs, PropertyChangedEventArgs, TextBlock, Type, RadioButton
+Cohesion: 0.15
+Nodes (7): SidebarShell, NavigationEventArgs, PointerRoutedEventArgs, PropertyChangedEventArgs, TextBlock, Type, RadioButton
 
 ### Community 126 - "NEXAPLAY_PLUGIN.md"
 Cohesion: 0.17
 Nodes (11): Backup dan sakelar, Pinned deployment policy is distinct from updateable DLL components, NexaPlay Plugin — penerapan lokal, 4 Desember 2026, Earlier plugin maintenance applied toggles immediately, Penyiapan dan izin, Plugin ownership, disabled backups and rollback preserve user data, NexaPlay Plugin lives behind service interfaces in Settings, Earlier plugin verification measured fixtures, not all app/device resources (+3 more)
 
-### Community 127 - "IAddGameService"
-Cohesion: 0.18
-Nodes (4): CancellationToken, IProgress, Task, IAddGameService
+### Community 127 - ".OnNavigatedTo"
+Cohesion: 0.29
+Nodes (4): PopularGamesGrid, NavigationEventArgs, SizeChangedEventArgs, GridView
 
 ### Community 128 - "SteamSharingNoticeService"
 Cohesion: 0.08
@@ -826,18 +817,18 @@ Nodes (20): DateTimeOffset, int, TimeSpan, SteamSharingNoticeRules, SteamSharing
 
 ### Community 129 - ".LoadAsync"
 Cohesion: 0.22
-Nodes (5): DependencyPropertyChangedEventArgs, CancellationToken, CoreWebView2WebMessageReceivedEventArgs, DependencyObject, WebView2
+Nodes (4): DependencyPropertyChangedEventArgs, string, SteamSharingWebsiteScripts, DependencyObject
 
-### Community 130 - "Sync"
-Cohesion: 0.21
-Nodes (6): Action, bool, CancellationToken, int, Stopper, Sync
+### Community 130 - "Task"
+Cohesion: 0.15
+Nodes (11): Action, bool, CancellationToken, Func, HttpRequestMessage, HttpResponseMessage, int, Task (+3 more)
 
 ### Community 131 - "IWindowsDefenderService"
-Cohesion: 0.26
-Nodes (4): IReadOnlyList, Task, IWindowsDefenderService, DefenderExclusionResult
+Cohesion: 0.21
+Nodes (6): IReadOnlyList, Task, IWindowsDefenderService, AntivirusVendor, AntivirusInfo, DefenderExclusionResult
 
 ### Community 132 - "CatalogLoadCoordinator"
-Cohesion: 0.18
+Cohesion: 0.25
 Nodes (6): Action, Func, long, SemaphoreSlim, Task, CatalogLoadCoordinator
 
 ### Community 133 - "CatalogManifestRules"
@@ -848,13 +839,9 @@ Nodes (6): IReadOnlyDictionary, IReadOnlySet, CatalogManifestRules, CatalogFileS
 Cohesion: 0.22
 Nodes (6): Dictionary, IReadOnlyDictionary, SemaphoreSlim, string, Task, AppliedStateStore
 
-### Community 135 - "SteamGuardService"
-Cohesion: 0.13
-Nodes (11): Action, CancellationToken, Func, Task, TimeSpan, SteamGuardService, IReadOnlyList, List (+3 more)
-
-### Community 136 - ".ShowDenuvoNoticeIfNeededAsync"
-Cohesion: 0.15
-Nodes (6): Button, Border, PropertyChangedEventArgs, TextBlock, Visibility, TextBox
+### Community 136 - "Button"
+Cohesion: 0.22
+Nodes (6): DenuvoTextGuideButton, SteamSharingCopyPassword, SteamSharingCopyUsername, SteamSharingGenerateCodeButton, SteamSharingReportButton, Button
 
 ### Community 137 - "Local SQLite Catalog"
 Cohesion: 0.20
@@ -872,25 +859,25 @@ Nodes (9): Add Game — dua folder Lua, API berurutan, dan cache Steam, Alur akt
 Cohesion: 0.20
 Nodes (9): Batas proses dan sumber daya, 4 December earlier automation validation is fixture-limited, Bypass restarts Steam for all shortcut/hint combinations, Native operations try normal permission before conditional UAC, Historical automatic application of plugin toggles, Otomatisasi Steam dan izin — 4 Desember 2026, Perilaku, Validasi (+1 more)
 
-### Community 141 - "OnlineFixEntry"
-Cohesion: 0.33
-Nodes (4): string, OnlineFixEntry, OnlineFixOutcome, OnlineFixPackage
+### Community 141 - ".GetPage"
+Cohesion: 0.40
+Nodes (4): Item, BypassListingIndex, BypassListingPage, Item
 
-### Community 142 - "AppLogService"
-Cohesion: 0.20
-Nodes (6): ConcurrentQueue, int, IReadOnlyList, string, Task, AppLogService
+### Community 142 - "IAppLogService"
+Cohesion: 0.12
+Nodes (9): IReadOnlyList, Task, IAppLogService, ConcurrentQueue, int, IReadOnlyList, string, Task (+1 more)
 
-### Community 143 - ".FindSiblingSkeletonOverlay"
-Cohesion: 0.21
-Nodes (6): FrameworkElement, Image, HeroImage, MediaOverlayImage, ExceptionRoutedEventArgs, Image
+### Community 143 - ".NativeWebResourceRequested"
+Cohesion: 0.16
+Nodes (8): CoreWebView2BasicAuthenticationRequestedEventArgs, CoreWebView2ProcessFailedEventArgs, CoreWebView2WebResourceRequestedEventArgs, CancellationToken, CoreWebView2, CoreWebView2NavigationCompletedEventArgs, CoreWebView2WebMessageReceivedEventArgs, WebView2
 
-### Community 144 - "IAppLogService"
-Cohesion: 0.17
-Nodes (9): IReadOnlyList, Task, IAppLogService, bool, CancellationToken, SemaphoreSlim, string, Task (+1 more)
+### Community 144 - "CatalogBootstrapService"
+Cohesion: 0.36
+Nodes (6): bool, CancellationToken, SemaphoreSlim, string, Task, CatalogBootstrapService
 
-### Community 145 - ".NeedsElevation"
-Cohesion: 0.26
-Nodes (6): Exception, CancellationToken, Exception, Func, Task, OperationAccessRules
+### Community 145 - ".ExecuteAsync"
+Cohesion: 0.44
+Nodes (6): CancellationToken, Dictionary, Func, Task, NativeFileJob, NativeFileOperations
 
 ### Community 147 - "Steam Sharing: sumber data, kategori, dan halaman detail"
 Cohesion: 0.20
@@ -924,41 +911,41 @@ Nodes (8): accounts(), code(), codeResult(), credentialField(), credentials(), m
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: pahami dan peljari project ini, dan cari tau bagaimana cara merubah manual dari mana untuk data dai game standart premium atau berlabel denuvo atau tidaknya, Source Nodes
 
-### Community 155 - ".LoadAsync"
-Cohesion: 0.15
-Nodes (6): CancellationToken, IProgress, Task, IOnlineFixService, BypassStatus, CancellationToken
+### Community 155 - "IOnlineFixService"
+Cohesion: 0.46
+Nodes (4): CancellationToken, IProgress, Task, IOnlineFixService
 
-### Community 156 - "ISteamSharingNoticeService"
-Cohesion: 0.31
-Nodes (5): CancellationToken, Task, ISteamSharingNoticeService, CancellationToken, Task
+### Community 156 - "ObservableObject"
+Cohesion: 0.40
+Nodes (3): string, MainViewModel, ObservableObject
 
-### Community 157 - ".ExecuteAsync"
-Cohesion: 0.18
-Nodes (12): FileStream, IDisposable, CancellationToken, Dictionary, Func, Task, NativeFileJob, NativeFileOperations (+4 more)
+### Community 157 - ".EnterAsync"
+Cohesion: 0.25
+Nodes (6): FileStream, IDisposable, CancellationToken, SemaphoreSlim, Task, GameOperationLease
 
-### Community 158 - "IAddGameSteamService"
-Cohesion: 0.24
-Nodes (7): CancellationToken, Task, IAddGameSteamService, CancellationToken, Func, Task, SteamRestartCoordinator
+### Community 158 - ".RunPreparedAsync"
+Cohesion: 0.39
+Nodes (5): CancellationToken, Func, IProgress, Task, IBypassExecutionService
 
-### Community 159 - "IAppUpdateService"
-Cohesion: 0.42
-Nodes (4): CancellationToken, IProgress, Task, IAppUpdateService
+### Community 159 - ".GamesGrid_ContainerContentChanging"
+Cohesion: 0.40
+Nodes (3): ContainerContentChangingEventArgs, ListViewBase, ImageSource
 
 ### Community 160 - "STEAM_SHARING.md"
 Cohesion: 0.22
 Nodes (8): Steam Sharing category priority is 3rd-Party then Denuvo then Reguler, Website and JSON account cards coexist with pinned per-account references, Website card artwork may reuse valid native poster by exact AppID, Historical Release legacy route is superseded by Release v1 default, Only Reguler uses pagination and deterministic daily shuffle, Shared account UI preserves separate code/report providers, Sharing listing stays local/batched/virtualized, Steam Sharing authenticates only exact trusted origins and disposes lazy views
 
-### Community 161 - ".Hash"
+### Community 161 - "PluginChecks"
 Cohesion: 0.13
 Nodes (14): byte, bool, CancellationToken, HttpRequestMessage, HttpResponseMessage, int, IReadOnlyList, Task (+6 more)
 
-### Community 162 - "CoreWebView2"
-Cohesion: 0.14
-Nodes (8): CoreWebView2BasicAuthenticationRequestedEventArgs, CoreWebView2NavigationStartingEventArgs, CoreWebView2NewWindowRequestedEventArgs, CoreWebView2ProcessFailedEventArgs, CoreWebView2WebResourceRequestedEventArgs, CoreWebView2, CoreWebView2NavigationCompletedEventArgs, Task
+### Community 162 - "IAppUpdateService"
+Cohesion: 0.42
+Nodes (4): CancellationToken, IProgress, Task, IAppUpdateService
 
-### Community 163 - "Steam"
-Cohesion: 0.14
-Nodes (3): IReadOnlyList, LiveLog, Steam
+### Community 163 - "InstalledGame"
+Cohesion: 0.12
+Nodes (5): DateTime, InstalledGame, IReadOnlyList, LiveLog, Steam
 
 ### Community 164 - "BYPASS_DENUVO_TAB_LOCAL_2026-12-04.md"
 Cohesion: 0.25
@@ -981,7 +968,7 @@ Cohesion: 0.48
 Nodes (3): AppWindow, IntPtr, DllImport
 
 ### Community 170 - "SteamSharingLocalManifest"
-Cohesion: 0.25
+Cohesion: 0.29
 Nodes (5): Card, IReadOnlyList, string, Card, SteamSharingLocalManifest
 
 ### Community 171 - "BoolToVisibilityConverter"
@@ -1005,16 +992,12 @@ Cohesion: 0.33
 Nodes (5): For /graphify explain, For /graphify path, graphify reference: query, path, explain, Step 0 — Constrained query expansion (REQUIRED before traversal), Step 1 — Traversal
 
 ### Community 176 - ".GetAsync"
-Cohesion: 0.38
+Cohesion: 0.47
 Nodes (4): CoreWebView2Environment, Lazy, Task, WebView2EnvironmentHelper
 
 ### Community 177 - "Q: tolong cekkan premium standart ini ditentukan dari price asal dari mana"
 Cohesion: 0.33
 Nodes (5): Answer, Catalog Price-to-Tier Audit, Outcome, Q: tolong cekkan premium standart ini ditentukan dari price asal dari mana, Source Nodes
-
-### Community 178 - ".ViewModel_PropertyChanged"
-Cohesion: 0.25
-Nodes (4): DenuvoBadge, DenuvoBadgeGlowOverlay, PropertyChangedEventArgs, Border
 
 ### Community 179 - "Checked Remember me option"
 Cohesion: 0.40
@@ -1024,13 +1007,13 @@ Nodes (6): Annotated Steam sign-in guide screenshot, Persistent Steam sign-in, S
 Cohesion: 0.33
 Nodes (6): Steam Cloud settings page, Disabled Enable Steam Cloud toggle, Steam Cloud settings guide screenshot, Disabled Screenshot Management toggle, Steam Screenshot Manager, Steam Cloud synchronization
 
-### Community 181 - "ICatalogRefreshState"
-Cohesion: 0.33
-Nodes (3): ICatalogRefreshState, long, CatalogRefreshState
-
-### Community 182 - "ICoverImageCacheService"
+### Community 181 - ".AboutGameWebView_NavigationCompleted"
 Cohesion: 0.40
-Nodes (3): CancellationToken, Task, ICoverImageCacheService
+Nodes (3): CoreWebView2NavigationCompletedEventArgs, CoreWebView2WebMessageReceivedEventArgs, WebView2
+
+### Community 182 - "Journal"
+Cohesion: 0.67
+Nodes (3): JournalFile, List, Journal
 
 ### Community 183 - "ManagedManifestStore"
 Cohesion: 0.32
@@ -1052,9 +1035,9 @@ Nodes (3): Invoke-SignFile(), Test-FileSignature(), Start-Sleep()
 Cohesion: 0.33
 Nodes (3): ConcurrentQueue, IReadOnlyList, PasswordCheckLog
 
-### Community 188 - "Program.cs"
-Cohesion: 0.67
-Nodes (3): List, RequestSnapshot, RouteHandler
+### Community 188 - "GuardLog"
+Cohesion: 0.22
+Nodes (5): IReadOnlyList, List, Task, GuardLog, SteamGuardCodeChecks
 
 ### Community 189 - "AGENTS.md"
 Cohesion: 0.40
@@ -1144,17 +1127,9 @@ Nodes (4): Answer, Outcome, Q: NexaPlay utama mengambil paket GitHub; update ber
 Cohesion: 0.50
 Nodes (5): Annotated Steam Family library in-use guide screenshot, Shared library in-use status, Purchase button, Shared game availability, Steam Family library
 
-### Community 211 - "LibraryRemoveConfirmOverlay"
-Cohesion: 0.67
-Nodes (3): LibraryRemoveConfirmOverlay, LibraryRemoveResultOverlay, Grid
-
-### Community 212 - "ObservableObject"
-Cohesion: 0.40
-Nodes (3): string, MainViewModel, ObservableObject
-
-### Community 213 - ".AboutGameWebView_NavigationCompleted"
-Cohesion: 0.40
-Nodes (3): CoreWebView2NavigationCompletedEventArgs, CoreWebView2WebMessageReceivedEventArgs, WebView2
+### Community 213 - ".MediaCard_Tapped"
+Cohesion: 0.29
+Nodes (3): DispatcherQueueTimer, TappedRoutedEventArgs, Uri
 
 ### Community 214 - "RootCardBorder"
 Cohesion: 0.50
@@ -1212,29 +1187,17 @@ Nodes (4): Go Offline menu command, Annotated Steam offline mode guide screensho
 Cohesion: 0.50
 Nodes (4): Glowing gold electrical ring surrounding the metallic monogram, NexaPlay logo: square SVG containing embedded 256×256 raster artwork, Angular silver-and-gold N-like monogram with upward-pointing gold stroke, Black rounded-square tile with thin pale border and soft outer glow
 
-### Community 228 - "SteamSharingWebsiteSettings"
-Cohesion: 0.50
-Nodes (3): int, string, SteamSharingWebsiteSettings
-
-### Community 230 - ".MediaCard_Tapped"
-Cohesion: 0.29
-Nodes (3): DispatcherQueueTimer, TappedRoutedEventArgs, Uri
-
 ### Community 231 - "LibraryList"
 Cohesion: 0.50
 Nodes (3): LibraryList, ItemClickEventArgs, ListView
 
-### Community 232 - ".GamesGrid_ContainerContentChanging"
-Cohesion: 0.40
-Nodes (3): ContainerContentChangingEventArgs, ListViewBase, ImageSource
+### Community 233 - "Audit kesiapan rilis setelah 1.0.6 — 5 Desember 2026"
+Cohesion: 0.13
+Nodes (13): Alur aktif, Implementasi, Mulai Bypass: izin sebelum pencarian folder — 5 Desember 2026, Validasi, Audit kesiapan rilis setelah 1.0.6 — 5 Desember 2026, Hasil pengujian, Keputusan audit awal (sebelum patch 12/13), Pembaruan setelah pengguna menerbitkan patch 12 dan 13 (+5 more)
 
-### Community 233 - "Mulai Bypass: izin sebelum pencarian folder — 5 Desember 2026"
-Cohesion: 0.40
-Nodes (4): Alur aktif, Implementasi, Mulai Bypass: izin sebelum pencarian folder — 5 Desember 2026, Validasi
-
-### Community 236 - "14. Inventaris Model / DTO"
-Cohesion: 0.67
-Nodes (3): 14. Inventaris Model / DTO, Matriks penggunaan field, Model utama
+### Community 236 - "ISteamStoreService"
+Cohesion: 0.47
+Nodes (3): CancellationToken, Task, ISteamStoreService
 
 ### Community 237 - "37. Current vs Proposed Target Gap"
 Cohesion: 0.67
@@ -1260,14 +1223,26 @@ Nodes (3): Steam Change account guide screenshot, Steam account-selection interf
 Cohesion: 0.67
 Nodes (3): 007 First Light startup-error guide screenshot, Anti-tamper support-link error example, Game error dialog Retry and Exit actions
 
-### Community 254 - ".SendAsync"
-Cohesion: 0.50
-Nodes (3): HttpRequestMessage, HttpResponseMessage, Handler
+### Community 254 - ".HeroCarousel_SelectionChanged"
+Cohesion: 0.40
+Nodes (3): HeroCarousel, SelectionChangedEventArgs, FlipView
+
+### Community 259 - "OnlineFixEntry"
+Cohesion: 0.33
+Nodes (4): string, OnlineFixEntry, OnlineFixOutcome, OnlineFixPackage
+
+### Community 266 - ".GamesGrid_SizeChanged"
+Cohesion: 0.40
+Nodes (3): GamesGrid, SizeChangedEventArgs, GridView
+
+### Community 272 - "8. Alur Data Bypass"
+Cohesion: 0.67
+Nodes (3): 8. Alur Data Bypass, Detail Bypass, Source daftar dan rantai pemanggilan
 
 ## Knowledge Gaps
-- **685 isolated node(s):** `Fixture`, `net8.0`, `System.Management (10.0.8)`, `Microsoft.Data.Sqlite (8.0.20)`, `SharpCompress (0.48.1)` (+680 more)
+- **692 isolated node(s):** `Fixture`, `net8.0`, `System.Management (10.0.8)`, `Microsoft.Data.Sqlite (8.0.20)`, `SharpCompress (0.48.1)` (+687 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **28 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **38 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Work-memory lessons
 
@@ -1286,17 +1261,17 @@ Nodes (3): HttpRequestMessage, HttpResponseMessage, Handler
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `IAppLogService` connect `IAppLogService` to `NexaPlayOverrideService`, `SteamSharingNoticeService`, `GameDetailPage`, `GameDetailViewModel`, `AppUpdateService`, `SteamGuardService`, `BypassGameDetailViewModel`, `SteamStoreService`, `BypassGameDetailPage`, `AppLogService`, `BypassGamesViewModel`, `HomeViewModel`, `Task`, `DynamicFeedRefreshService`, `BypassGamesDataService`, `MainWindow`, `AddGameService`, `CatalogUpdateService`, `BypassTutorialVideoService`, `OnlineFixCatalogService`, `Steam`, `.Hash`, `.Log`, `.RunCoreAsync`, `NexaPlayPluginService`, `LibraryViewModel`, `SettingsViewModel`, `BypassGamesPage`, `PasswordCheckLog`, `SteamSharingWebsiteSource`, `.RunAsync`, `CoverImageCacheService`, `LicenseInfo`, `MetadataService`, `InstalledGame`, `TelegramAccountReportService`, `WindowsDefenderService`?**
-  _High betweenness centrality (0.152) - this node is a cross-community bridge._
-- **Why does `NexaPlay.Core.Models` connect `NexaPlay.Core.Models` to `NexaPlayOverrideService`, `SteamSharingNoticeService`, `IWindowsDefenderService`, `NexaPlay.Infrastructure.Services`, `CatalogManifestRules`, `AppUpdateService`, `SteamStoreService`, `OnlineFixEntry`, `DynamicFeedRefreshService`, `BypassTutorialVideoService`, `AppUpdateManifest`, `.RunAsync`, `.RunCoreAsync`, `NexaPlayPluginService`, `NexaPlay.Presentation.ViewModels`, `Program.cs`, `.HandleAsync`, `NexaPlay.Core.Helpers`, `MetadataService`, `.LoadAsync`, `ICatalogRepository`, `ScreenshotEntry`, `.ApplyAsync`, `InstalledGame`, `TelegramAccountReportService`, `.ShowAvailabilityDialogAsync`, `GameEntry`, `FixEntry`?**
-  _High betweenness centrality (0.079) - this node is a cross-community bridge._
-- **Why does `FixEntry` connect `FixEntry` to `.LoadAsync`, `GameDetailViewModel`, `BypassGameDetailViewModel`, `BypassGamesViewModel`, `HomeViewModel`, `BypassExecutionChecks`, `BypassGamesDataService`, `.LoadAsync`, `BypassTargetAppIdChecks`, `GamesViewModel`, `BypassProgressState`, `.RunAsync`, `.RunCoreAsync`, `SteamSharingWebsiteSource`, `.HandleAsync`, `SteamSharingWebPanel`, `.ApplyFiltersAndPaginationAsync`, `TelegramAccountReportService`, `.RunAsync`?**
-  _High betweenness centrality (0.068) - this node is a cross-community bridge._
+- **Why does `IAppLogService` connect `IAppLogService` to `NexaPlayOverrideService`, `SteamSharingNoticeService`, `GameDetailPage`, `GameDetailViewModel`, `AppUpdateService`, `BypassGameDetailViewModel`, `SteamStoreService`, `BypassGameDetailPage`, `CatalogBootstrapService`, `BypassGamesViewModel`, `HomeViewModel`, `Task`, `MetadataService`, `BypassGamesDataService`, `MainWindow`, `AddGameService`, `CatalogUpdateService`, `BypassTutorialVideoService`, `OnlineFixCatalogService`, `InstalledGame`, `PluginChecks`, `SteamPlatformService`, `.RunCoreAsync`, `NexaPlayPluginService`, `LibraryViewModel`, `SettingsViewModel`, `BypassGamesPage`, `PasswordCheckLog`, `GuardLog`, `SteamSharingWebsiteSource`, `.RunAsync`, `CoverImageCacheService`, `.Log`, `BypassProgressState`, `WindowsDefenderService`?**
+  _High betweenness centrality (0.141) - this node is a cross-community bridge._
+- **Why does `FixEntry` connect `FixEntry` to `BypassExecutionChecks`, `.HandleAsync`, `.RunAsync`, `GameDetailViewModel`, `GamesViewModel`, `BypassGameDetailViewModel`, `.RunAsync`, `.GetOrBuildListingCardAsync`, `.RunCoreAsync`, `SteamSharingWebPanel`, `.NativeWebResourceRequested`, `BypassGamesViewModel`, `HomeViewModel`, `SteamSharingWebsiteSource`, `BypassGamesDataService`, `BypassProgressState`, `.RunPreparedAsync`, `BypassTargetAppIdChecks`?**
+  _High betweenness centrality (0.082) - this node is a cross-community bridge._
+- **Why does `NexaPlay.Core.Models` connect `NexaPlay.Core.Models` to `NexaPlayOverrideService`, `SteamSharingNoticeService`, `GameDetailPage`, `IWindowsDefenderService`, `OnlineFixEntry`, `CatalogManifestRules`, `AppUpdateService`, `NexaPlay.Infrastructure.Services`, `SteamStoreService`, `.ExecuteAsync`, `HomeViewModel`, `MetadataService`, `SteamFinalizeResult`, `.LoadAsync`, `BypassTutorialVideoService`, `AppUpdateManifest`, `.RunAsync`, `.RunCoreAsync`, `NexaPlayPluginService`, `NexaPlay.Presentation.Helpers`, `.HandleAsync`, `NexaPlay.Core.Helpers`, `ICatalogRepository`, `.ShowAvailabilityDialogAsync`, `.RunAsync`, `FixEntry`?**
+  _High betweenness centrality (0.075) - this node is a cross-community bridge._
 - **Are the 11 inferred relationships involving `GameDetailViewModel` (e.g. with `AddGameCommand` and `ApplyFixCommand`) actually correct?**
   _`GameDetailViewModel` has 11 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Fixture`, `net8.0`, `System.Management (10.0.8)` to the rest of the system?**
-  _685 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _692 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `NexaPlayOverrideService` be split into smaller, more focused modules?**
-  _Cohesion score 0.05480277024992472 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05824561403508772 - nodes in this community are weakly interconnected._
 - **Should `Page` be split into smaller, more focused modules?**
-  _Cohesion score 0.0410958904109589 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.042644757433489826 - nodes in this community are weakly interconnected._

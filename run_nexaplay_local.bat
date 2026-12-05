@@ -1,5 +1,0 @@
-@echo off
-setlocal
-title NexaPlay - Steam Sharing Lokal
-powershell.exe -NoProfile -File "%~dp0tools\Run-SteamSharingLocal.ps1" %*
-if errorlevel 1 pause

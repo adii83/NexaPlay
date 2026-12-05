@@ -1,11 +1,11 @@
 # NexaPlay (WinUI 3 Native Desktop)
 
 ## Start Here (Wajib Baca Berurutan)
-1. [README.md](</D:/My Project/NexaPlay/NexaPlay/README.md>)
-2. [AGENTS.md](</D:/My Project/NexaPlay/NexaPlay/AGENTS.md>)
-3. [ONBOARDING_ZERO_TO_PARITY.md](</D:/My Project/NexaPlay/NexaPlay/ONBOARDING_ZERO_TO_PARITY.md>)
-4. [MIGRATION_PARITY_MATRIX.md](</D:/My Project/NexaPlay/NexaPlay/MIGRATION_PARITY_MATRIX.md>)
-5. [AI_HANDOFF_PROMPT.md](</D:/My Project/NexaPlay/NexaPlay/AI_HANDOFF_PROMPT.md>)
+1. [README.md](<README.md>)
+2. [AGENTS.md](<AGENTS.md>)
+3. [ONBOARDING_ZERO_TO_PARITY.md](<../docs/ai/reference/ONBOARDING_ZERO_TO_PARITY.md>)
+4. [MIGRATION_PARITY_MATRIX.md](<../docs/ai/reference/MIGRATION_PARITY_MATRIX.md>)
+5. [AI_HANDOFF_PROMPT.md](<../docs/ai/AI_HANDOFF_PROMPT.md>)
 
 ## Tujuan Project
 NexaPlay adalah remake native WinUI 3 dari GameHub lama.
@@ -19,12 +19,13 @@ Target framework:
 - `net8.0-windows10.0.19041.0`
 
 ## Lokasi Workspace yang Benar
-- Project utama NexaPlay: `D:\My Project\NexaPlay\NexaPlay`
-- Referensi GameHub (lokal, dalam workspace yang sama): `D:\My Project\NexaPlay\gamehub`
+- Project utama NexaPlay: `D:\My Project\NEXAPLAY\Apps\NexaPlay\NexaPlay`
+- Referensi GameHub (lokal, dalam workspace yang sama): `D:\My Project\NEXAPLAY\Apps\NexaPlay\gamehub`
 
 Catatan:
-- Semua analisis fitur lama lakukan dari salinan lokal `D:\My Project\NexaPlay\gamehub`.
-- Jangan refer ke path luar workspace ini untuk menghindari kebingungan agent lain.
+- Folder `gamehub` adalah referensi opsional dan boleh dihapus dari workspace; bukan dependensi build/runtime.
+- Indeks catatan pengembangan dan analisis AI: [docs/ai](../docs/ai/README.md).
+- Launcher harian tetap [run_nexaplay.bat](../run_nexaplay.bat) dan [run_nexaplay_standard.bat](../run_nexaplay_standard.bat). Launcher tambahan berada di [scripts/launchers](../scripts/launchers/README.md).
 
 ## Fokus UI Saat Ini
 - Halaman utama menggunakan istilah `Home` (bukan Dashboard).
@@ -45,7 +46,7 @@ Aturan inti:
 ## Build Gate (Wajib)
 ```powershell
 & 'C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\amd64\MSBuild.exe' `
-  'D:\My Project\NexaPlay\NexaPlay\NexaPlay.csproj' /restore /p:Configuration=Debug /p:Platform=x64
+  'D:\My Project\NEXAPLAY\Apps\NexaPlay\NexaPlay\NexaPlay.csproj' /restore /p:Configuration=Debug /p:Platform=x64
 ```
 
 Standar lolos:
@@ -69,5 +70,5 @@ Standar lolos:
 1. Konsistensikan istilah UI (`Bypass Games`) di dokumen dan surface UI.
 2. Poles UI halaman per halaman mulai dari `Home`.
 3. Jaga parity logic terhadap referensi GameHub.
-4. Perbarui status fitur di `MIGRATION_PARITY_MATRIX.md` setiap selesai checkpoint.
-5. Perbarui `AI_HANDOFF_PROMPT.md` setiap ada perubahan konteks/fokus penting agar agent berikutnya tidak mulai dari nol.
+4. Perbarui status fitur di `docs/ai/reference/MIGRATION_PARITY_MATRIX.md` setiap selesai checkpoint.
+5. Perbarui `docs/ai/AI_HANDOFF_PROMPT.md` setiap ada perubahan konteks/fokus penting agar agent berikutnya tidak mulai dari nol.

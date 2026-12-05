@@ -7,6 +7,7 @@ using NexaPlay.Core.Constants;
 using NexaPlay.Core.Enums;
 using NexaPlay.Core.Helpers;
 using NexaPlay.Core.Models;
+using NexaPlay.Presentation.Helpers;
 using NexaPlay.Presentation.ViewModels;
 using NexaPlay.Presentation.Views.Pages;
 using System;
@@ -520,46 +521,8 @@ public sealed partial class MainWindow : Window
                 return;
             }
 
-            var content = new StackPanel
-            {
-                Spacing = 16
-            };
-
-            content.Children.Add(new TextBlock
-            {
-                Text = $"Versi baru {result.LatestVersion} siap dipasang.",
-                Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 255, 255, 255)),
-                FontSize = 18,
-                FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
-                TextWrapping = TextWrapping.Wrap
-            });
-
-            content.Children.Add(new TextBlock
-            {
-                Text = $"Versi saat ini {result.CurrentVersion}. Jika Anda melanjutkan, NexaPlay akan mengunduh setup, menutup aplikasi, lalu membuka installer agar Anda bisa melanjutkan pemasangan manual.",
-                Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 160, 160, 160)),
-                TextWrapping = TextWrapping.Wrap
-            });
-
-            if (result.ReleaseNotes.Count > 0)
-            {
-                content.Children.Add(new TextBlock
-                {
-                    Text = "Release Notes",
-                    Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 255, 255, 255)),
-                    FontWeight = Microsoft.UI.Text.FontWeights.SemiBold
-                });
-
-                foreach (var note in result.ReleaseNotes)
-                {
-                    content.Children.Add(new TextBlock
-                    {
-                        Text = $"• {note}",
-                        Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 160, 160, 160)),
-                        TextWrapping = TextWrapping.Wrap
-                    });
-                }
-            }
+            var content = AppUpdateDialogContent.Create(result.CurrentVersion, result.LatestVersion,
+                result.ReleaseNotes, ContentFrame.XamlRoot?.Size.Height ?? 720);
 
             var dialog = CreateStyledDialog(
                 "Update Tersedia",

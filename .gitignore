@@ -9,6 +9,7 @@ backups/
 *.old
 *~
 /recovered_edits.md
+/docs/ai/history/recovered_edits.md
 /NexaPlay/scratch_steam_html.txt
 
 # IDE and machine-specific state
@@ -104,6 +105,10 @@ standard-license-key.txt
 license.dat
 *.license
 /NexaPlay/release/nexaplay.pfx
+# Credential-bearing source stays local; copy the .cs.example files on a fresh clone.
+/NexaPlay/Core/Constants/SteamSharingWebsiteSettings.cs
+/NexaPlay/Infrastructure/Services/SteamGuardService.cs
+/NexaPlay/Infrastructure/Services/TelegramAccountReportService.cs
 
 # Generated databases; release seed is prepared locally from Catalog Builder
 *.sqlite

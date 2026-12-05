@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Repository scope
 
 - `NexaPlay/` is the active Windows desktop application: a native WinUI 3 remake of GameHub targeting `.NET 8`.
-- `gamehub/` is the local legacy reference. Read it to recover behavior and edge cases, but port intent into native C#/XAML; do not restore its WebView/HTML/JS-bridge architecture.
+- `gamehub/`, when available locally, is an optional legacy source reference. If it has been removed, use `docs/ai/reference/` and the recorded migration history. It is not a build/runtime dependency.
 - Preserve GameHub feature parity. Work one page or small behavior batch at a time and build after each batch.
 - Product terminology is `Home` and user-facing `Bypass Games`; older `Fix Games` names may remain as migration debt.
 
@@ -13,12 +13,17 @@ Before changing code, read these in order:
 
 1. `NexaPlay/README.md`
 2. `NexaPlay/AGENTS.md`
-3. `NexaPlay/ONBOARDING_ZERO_TO_PARITY.md`
-4. `NexaPlay/MIGRATION_PARITY_MATRIX.md`
-5. `NexaPlay/AI_HANDOFF_PROMPT.md`
-6. `NexaPlay/AI_HANDOFF_HOME_HISTORY.md`
+3. `docs/ai/reference/ONBOARDING_ZERO_TO_PARITY.md`
+4. `docs/ai/reference/MIGRATION_PARITY_MATRIX.md`
+5. `docs/ai/AI_HANDOFF_PROMPT.md`
+6. `docs/ai/history/AI_HANDOFF_HOME_HISTORY.md`
 
-The parity matrix is the feature-status source of truth. Add a checkpoint immediately above `## 10. Update Log Ringkas` in `NexaPlay/AI_HANDOFF_PROMPT.md` after an important batch.
+The parity matrix is the feature-status source of truth. Add a checkpoint immediately above `## 10. Update Log Ringkas` in `docs/ai/AI_HANDOFF_PROMPT.md` after an important batch.
+
+Follow the documentation/launcher placement policy in root `AGENTS.md`. Use
+`docs/ai/README.md` for navigation; add detailed reports under `docs/ai/` and link
+them from the active handoff. User-facing release instructions remain in
+`NexaPlay/release/README.md`.
 
 ## Commands
 

@@ -41,7 +41,7 @@
 - Modify `NexaPlay/Presentation/ViewModels/SettingsViewModel.cs`: display materialization outcome while preserving the existing generation/reload sequence.
 - Modify `NexaPlay/Presentation/ViewModels/GamesViewModel.cs`: include the generated snapshot in source-revision invalidation.
 - Modify `NexaPlay.SelfCheck/NexaPlay.SelfCheck.csproj` and `NexaPlay.SelfCheck/Program.cs`: runnable logic and atomic-publication checks.
-- Modify `NexaPlay/MIGRATION_PARITY_MATRIX.md` and `NexaPlay/AI_HANDOFF_PROMPT.md`: record the completed additive catalog source and verification.
+- Modify `docs/ai/reference/MIGRATION_PARITY_MATRIX.md` and `docs/ai/AI_HANDOFF_PROMPT.md`: record the completed additive catalog source and verification.
 
 ---
 
@@ -534,8 +534,8 @@ Expected: self-check passes; build has 0 errors. Fix only errors introduced by T
 **Files:**
 - Modify: `NexaPlay/Presentation/ViewModels/SettingsViewModel.cs`
 - Modify: `NexaPlay/Presentation/ViewModels/GamesViewModel.cs`
-- Modify: `NexaPlay/MIGRATION_PARITY_MATRIX.md`
-- Modify: `NexaPlay/AI_HANDOFF_PROMPT.md`
+- Modify: `docs/ai/reference/MIGRATION_PARITY_MATRIX.md`
+- Modify: `docs/ai/AI_HANDOFF_PROMPT.md`
 
 **Interfaces:**
 - Consumes: `NewGamesRefreshResult` returned from Task 3.

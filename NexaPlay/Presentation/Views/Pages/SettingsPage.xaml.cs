@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
+using NexaPlay.Presentation.Helpers;
 using NexaPlay.Presentation.ViewModels;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -240,46 +241,8 @@ public sealed partial class SettingsPage : Page
             return;
         }
 
-        var content = new StackPanel
-        {
-            Spacing = 16
-        };
-
-        content.Children.Add(new TextBlock
-        {
-            Text = $"Versi baru { _vm.LatestAppVersion } tersedia.",
-            Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 255, 255, 255)),
-            FontSize = 18,
-            FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
-            TextWrapping = TextWrapping.Wrap
-        });
-
-        content.Children.Add(new TextBlock
-        {
-            Text = $"Versi saat ini {_vm.CurrentAppVersion}. NexaPlay akan mengunduh installer, menutup aplikasi, lalu membuka setup agar Anda bisa melanjutkan proses install manual.",
-            Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 160, 160, 160)),
-            TextWrapping = TextWrapping.Wrap
-        });
-
-        if (_vm.UpdateReleaseNotes.Count > 0)
-        {
-            content.Children.Add(new TextBlock
-            {
-                Text = "Release Notes",
-                Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 255, 255, 255)),
-                FontWeight = Microsoft.UI.Text.FontWeights.SemiBold
-            });
-
-            foreach (var note in _vm.UpdateReleaseNotes)
-            {
-                content.Children.Add(new TextBlock
-                {
-                    Text = $"• {note}",
-                    Foreground = new Microsoft.UI.Xaml.Media.SolidColorBrush(Windows.UI.Color.FromArgb(255, 160, 160, 160)),
-                    TextWrapping = TextWrapping.Wrap
-                });
-            }
-        }
+        var content = AppUpdateDialogContent.Create(_vm.CurrentAppVersion, _vm.LatestAppVersion,
+            _vm.UpdateReleaseNotes, XamlRoot?.Size.Height ?? 720);
 
         var dialog = CreateStyledDialog(
             "Update Tersedia",

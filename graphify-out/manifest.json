@@ -1,1910 +1,1868 @@
 {
   "NexaPlay.SelfCheck/NexaPlay.SelfCheck.csproj": {
     "mtime": 1796347725.1106822,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "6223b34b5a46653604af243205f25f8a",
     "semantic_hash": "6223b34b5a46653604af243205f25f8a"
   },
   "NexaPlay.SelfCheck/Program.cs": {
     "mtime": 1796347725.1106822,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "afaac7771edd96fa6535b8c7df79dcda",
     "semantic_hash": "afaac7771edd96fa6535b8c7df79dcda"
   },
   "NexaPlay.slnx": {
     "mtime": 1778841013.6354196,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "c1d52d88117302e10a3ba7f526967422",
     "semantic_hash": "c1d52d88117302e10a3ba7f526967422"
   },
   "NexaPlay/App.xaml": {
     "mtime": 1781021168.8293698,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "09297f4caeb17b0c467f5613f3dd3afd",
     "semantic_hash": "09297f4caeb17b0c467f5613f3dd3afd"
   },
   "NexaPlay/App.xaml.cs": {
     "mtime": 1796332737.6812577,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "b168dbd7818b1d3be142d106d2a70be7",
     "semantic_hash": "b168dbd7818b1d3be142d106d2a70be7"
   },
   "NexaPlay/Contracts/Navigation/INavigationService.cs": {
     "mtime": 1778862686.370995,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "19205570626714df7723954cbbfadb9d",
     "semantic_hash": "19205570626714df7723954cbbfadb9d"
   },
   "NexaPlay/Contracts/Services/IAccountReportService.cs": {
     "mtime": 1796153185.0396135,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "4b36bf58daeb49025cfb9a3baca4694d",
     "semantic_hash": "4b36bf58daeb49025cfb9a3baca4694d"
   },
   "NexaPlay/Contracts/Services/IAddGameService.cs": {
     "mtime": 1796310133.1877365,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "50c0a573a345c31ccee7248301d23536",
     "semantic_hash": "50c0a573a345c31ccee7248301d23536"
   },
   "NexaPlay/Contracts/Services/IAppLogService.cs": {
     "mtime": 1778862163.12033,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "bad4dd7e00d231b7e1cf41759d4600dd",
     "semantic_hash": "bad4dd7e00d231b7e1cf41759d4600dd"
   },
   "NexaPlay/Contracts/Services/IAppUpdateService.cs": {
     "mtime": 1781020023.0792859,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "3b4e2c734830ab5afd8900cb97ba857c",
     "semantic_hash": "3b4e2c734830ab5afd8900cb97ba857c"
   },
   "NexaPlay/Contracts/Services/IBypassGamesDataService.cs": {
     "mtime": 1779752014.715067,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "90504a2a402461283fba329bed45fac4",
     "semantic_hash": "90504a2a402461283fba329bed45fac4"
   },
   "NexaPlay/Contracts/Services/IBypassTutorialVideoService.cs": {
     "mtime": 1780309715.0000799,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "5474f338273cbd5842801d066d341dc2",
     "semantic_hash": "5474f338273cbd5842801d066d341dc2"
   },
   "NexaPlay/Contracts/Services/ICatalogRefreshState.cs": {
     "mtime": 1786981554.7817297,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "49ab99d235c3a4e34da2951ae0a20be5",
     "semantic_hash": "49ab99d235c3a4e34da2951ae0a20be5"
   },
   "NexaPlay/Contracts/Services/ICoverImageCacheService.cs": {
     "mtime": 1781185403.9400692,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "1cc9b4030818c2230699b1d4f434977e",
     "semantic_hash": "1cc9b4030818c2230699b1d4f434977e"
   },
   "NexaPlay/Contracts/Services/ILicenseService.cs": {
     "mtime": 1780831956.8654482,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "a6d85706c74ff06d31cfef5a63373a4b",
     "semantic_hash": "a6d85706c74ff06d31cfef5a63373a4b"
   },
   "NexaPlay/Contracts/Services/IMetadataService.cs": {
     "mtime": 1789383847.3564243,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "89e9da41100866f30f5a1d8d610ca46f",
     "semantic_hash": "89e9da41100866f30f5a1d8d610ca46f"
   },
   "NexaPlay/Contracts/Services/INexaPlayOverrideService.cs": {
     "mtime": 1789359413.0034192,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "8f90440f51e44345a74b9ef60d641678",
     "semantic_hash": "8f90440f51e44345a74b9ef60d641678"
   },
   "NexaPlay/Contracts/Services/IOnlineFixService.cs": {
     "mtime": 1793104346.4692228,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "b5b089ac2b4165273c6e8df20642236a",
     "semantic_hash": "b5b089ac2b4165273c6e8df20642236a"
   },
   "NexaPlay/Contracts/Services/ISteamService.cs": {
     "mtime": 1786888701.4405143,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "888fea7295af05b302a19331b198a812",
     "semantic_hash": "888fea7295af05b302a19331b198a812"
   },
   "NexaPlay/Contracts/Services/ISteamStoreService.cs": {
     "mtime": 1789359408.2873056,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "312662105515ad695a585d9a6b748b07",
     "semantic_hash": "312662105515ad695a585d9a6b748b07"
   },
   "NexaPlay/Contracts/Services/IWindowsDefenderService.cs": {
     "mtime": 1780303736.3835552,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "6237ebaae1168bee9eabf84205ec2c3e",
     "semantic_hash": "6237ebaae1168bee9eabf84205ec2c3e"
   },
   "NexaPlay/Core/Constants/AppConstants.cs": {
-    "mtime": 1793106231.2635596,
-    "seen": 1796419494.7621925,
-    "ast_hash": "80ac3f0fea29d48d789a40e5a2783d19",
-    "semantic_hash": "80ac3f0fea29d48d789a40e5a2783d19"
+    "mtime": 1796423926.5247695,
+    "seen": 1796478831.8767211,
+    "ast_hash": "5cee9ef4d4e4c552bdfedcd5b1c9d1bd",
+    "semantic_hash": "5cee9ef4d4e4c552bdfedcd5b1c9d1bd"
   },
   "NexaPlay/Core/Enums/AntivirusVendor.cs": {
     "mtime": 1778862092.278698,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "753d380d7901bd72604b4b31a1a17b2a",
     "semantic_hash": "753d380d7901bd72604b4b31a1a17b2a"
   },
   "NexaPlay/Core/Enums/BypassStatus.cs": {
     "mtime": 1778873085.7654035,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "1e7491b12f12c2e5b18773bbc8f28a28",
     "semantic_hash": "1e7491b12f12c2e5b18773bbc8f28a28"
   },
   "NexaPlay/Core/Enums/GameCategory.cs": {
     "mtime": 1796347610.8006132,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "8cc88592d5290e369088e311a93aee1a",
     "semantic_hash": "8cc88592d5290e369088e311a93aee1a"
   },
   "NexaPlay/Core/Enums/LicensePlan.cs": {
     "mtime": 1780831874.8422105,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "0383163be605d36425a3860c29f89fd7",
     "semantic_hash": "0383163be605d36425a3860c29f89fd7"
   },
   "NexaPlay/Core/Helpers/CatalogLoadCoordinator.cs": {
     "mtime": 1789383434.6705697,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "05a5b5882b2988507c623465d29cd33d",
     "semantic_hash": "05a5b5882b2988507c623465d29cd33d"
   },
   "NexaPlay/Core/Helpers/StringExtensions.cs": {
     "mtime": 1789358571.8328474,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "63fd0fe608b7cea5112b7263a004e567",
     "semantic_hash": "63fd0fe608b7cea5112b7263a004e567"
   },
   "NexaPlay/Core/Models/AccountReportResult.cs": {
     "mtime": 1796239247.2841053,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "fe74ca93c5a98f9809a012e188bf76d5",
     "semantic_hash": "fe74ca93c5a98f9809a012e188bf76d5"
   },
   "NexaPlay/Core/Models/AppUpdateCheckResult.cs": {
     "mtime": 1781020039.266057,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "e9e6ee769417de76b5c7f6cb993c3708",
     "semantic_hash": "e9e6ee769417de76b5c7f6cb993c3708"
   },
   "NexaPlay/Core/Models/AppUpdateManifest.cs": {
     "mtime": 1781020031.0410318,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "0aa480df39aee88b52da946bd7c2326b",
     "semantic_hash": "0aa480df39aee88b52da946bd7c2326b"
   },
   "NexaPlay/Core/Models/AppUpdateState.cs": {
     "mtime": 1781020051.3075407,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "a00f5c5ab93c4711e878e5f7c67a7cde",
     "semantic_hash": "a00f5c5ab93c4711e878e5f7c67a7cde"
   },
   "NexaPlay/Core/Models/BypassProgressState.cs": {
     "mtime": 1778873085.7654035,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "dd5ce2c4ce7dcf268df89958a1097d0c",
     "semantic_hash": "dd5ce2c4ce7dcf268df89958a1097d0c"
   },
   "NexaPlay/Core/Models/BypassTutorialVideo.cs": {
     "mtime": 1780309707.3141623,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "b0c6c139ad8332bad035732b51de130b",
     "semantic_hash": "b0c6c139ad8332bad035732b51de130b"
   },
   "NexaPlay/Core/Models/DefenderExclusionResult.cs": {
     "mtime": 1780303731.050672,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "8ab180e6e5f838332851c33f3a80ee65",
     "semantic_hash": "8ab180e6e5f838332851c33f3a80ee65"
   },
   "NexaPlay/Core/Models/FixEntry.cs": {
     "mtime": 1796306619.4471478,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "9f1f73ebfb510009c5effe09445e0106",
     "semantic_hash": "9f1f73ebfb510009c5effe09445e0106"
   },
   "NexaPlay/Core/Models/GameDetailEntry.cs": {
     "mtime": 1779502193.2026098,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "b55282bbc690bf40a17232c50456acbe",
     "semantic_hash": "b55282bbc690bf40a17232c50456acbe"
   },
   "NexaPlay/Core/Models/GameEntry.cs": {
     "mtime": 1789358538.2623131,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "3378d3e52f62be3c495f39644568528a",
     "semantic_hash": "3378d3e52f62be3c495f39644568528a"
   },
   "NexaPlay/Core/Models/LicenseInfo.cs": {
     "mtime": 1778862116.1531205,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "d72aa7610cb3a588128743ac82eb85be",
     "semantic_hash": "d72aa7610cb3a588128743ac82eb85be"
   },
   "NexaPlay/Core/Models/MetadataWarmupProgress.cs": {
     "mtime": 1779248841.6482484,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "825032c9604cb4e33bea7d6e329f731f",
     "semantic_hash": "825032c9604cb4e33bea7d6e329f731f"
   },
   "NexaPlay/Core/Models/MovieEntry.cs": {
     "mtime": 1778954691.829134,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "9f3a57b460ff23e5c00a077ec9ced3c7",
     "semantic_hash": "9f3a57b460ff23e5c00a077ec9ced3c7"
   },
   "NexaPlay/Core/Models/NavigationItem.cs": {
     "mtime": 1778841662.70249,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "fbd6cfd2908e99b7f00d4e85d2c491e5",
     "semantic_hash": "fbd6cfd2908e99b7f00d4e85d2c491e5"
   },
   "NexaPlay/Core/Models/NexaPlayOverrideModels.cs": {
     "mtime": 1794723435.5204377,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "d0827e830e5fa28bee732850f68e4c3a",
     "semantic_hash": "d0827e830e5fa28bee732850f68e4c3a"
   },
   "NexaPlay/Core/Models/RemoveGameResult.cs": {
     "mtime": 1780271032.7173114,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "2e226ddbfab5e096ed39af4b159bf642",
     "semantic_hash": "2e226ddbfab5e096ed39af4b159bf642"
   },
   "NexaPlay/Core/Models/ScreenshotEntry.cs": {
     "mtime": 1779146524.7412426,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "289850686c9b76cd7138e7dbe57a22b8",
     "semantic_hash": "289850686c9b76cd7138e7dbe57a22b8"
   },
   "NexaPlay/Core/Models/SteamFinalizeResult.cs": {
     "mtime": 1786886391.3726885,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "d970e5a91668669cd87ded4b4c9fe6a5",
     "semantic_hash": "d970e5a91668669cd87ded4b4c9fe6a5"
   },
   "NexaPlay/Infrastructure/Logging/AppLogService.cs": {
     "mtime": 1789368624.293775,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "8f45532db6d21afb102b092a25c8b308",
     "semantic_hash": "8f45532db6d21afb102b092a25c8b308"
   },
   "NexaPlay/Infrastructure/Persistence/AccountReportLimitStore.cs": {
     "mtime": 1796239421.1610653,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "5e60a14f081d421844f8c76c6dbf8730",
     "semantic_hash": "5e60a14f081d421844f8c76c6dbf8730"
   },
   "NexaPlay/Infrastructure/Persistence/AppliedStateStore.cs": {
     "mtime": 1789368624.29528,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "281df6d7e6c2c5a82dee1585f427fbc9",
     "semantic_hash": "281df6d7e6c2c5a82dee1585f427fbc9"
   },
   "NexaPlay/Infrastructure/Persistence/LicenseStore.cs": {
     "mtime": 1796227750.8336816,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "94076999fe8176d5889e935b65cb0f6e",
     "semantic_hash": "94076999fe8176d5889e935b65cb0f6e"
   },
   "NexaPlay/Infrastructure/Persistence/ManagedManifestStore.cs": {
     "mtime": 1789368624.29528,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "24fbb19e580e6f82bf4129c45f7f5772",
     "semantic_hash": "24fbb19e580e6f82bf4129c45f7f5772"
   },
   "NexaPlay/Infrastructure/Platform/DeviceIdHelper.cs": {
     "mtime": 1789368624.29528,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "4ac871e6a227ea3ce1628edd074c2e8a",
     "semantic_hash": "4ac871e6a227ea3ce1628edd074c2e8a"
   },
   "NexaPlay/Infrastructure/Platform/SteamPlatformService.cs": {
     "mtime": 1796333051.6771913,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "4614e5304f69d36a7a8326ceded5b2ca",
     "semantic_hash": "4614e5304f69d36a7a8326ceded5b2ca"
   },
   "NexaPlay/Infrastructure/Platform/WindowsDefenderService.cs": {
     "mtime": 1796334056.997208,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "58c862b0728719295ddf4bbba8f41d84",
     "semantic_hash": "58c862b0728719295ddf4bbba8f41d84"
   },
   "NexaPlay/Infrastructure/Services/AddGameService.cs": {
     "mtime": 1796393640.5240786,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "9fab0c458bf757423cefb14bf7e9bc1f",
     "semantic_hash": "9fab0c458bf757423cefb14bf7e9bc1f"
   },
   "NexaPlay/Infrastructure/Services/AppUpdateService.cs": {
     "mtime": 1789368624.29528,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "1cd3a071dca1da3651621b08675a9cd9",
     "semantic_hash": "1cd3a071dca1da3651621b08675a9cd9"
   },
   "NexaPlay/Infrastructure/Services/BypassGamesDataService.cs": {
     "mtime": 1796350246.6779585,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "f811a5e28590e45fe2dfc3b6c78670fc",
     "semantic_hash": "f811a5e28590e45fe2dfc3b6c78670fc"
   },
   "NexaPlay/Infrastructure/Services/BypassTutorialVideoService.cs": {
     "mtime": 1789368624.2999675,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "4e0113da71e39908fec1a3cf0475ff15",
     "semantic_hash": "4e0113da71e39908fec1a3cf0475ff15"
   },
   "NexaPlay/Infrastructure/Services/CatalogRefreshState.cs": {
     "mtime": 1786981554.7879736,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "d780375d2e3d6f3146e5d4d10ef505a3",
     "semantic_hash": "d780375d2e3d6f3146e5d4d10ef505a3"
   },
   "NexaPlay/Infrastructure/Services/CoverImageCacheService.cs": {
     "mtime": 1789384336.4098785,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "4b2932b0b6d2589d78be73a0c04dfaa9",
     "semantic_hash": "4b2932b0b6d2589d78be73a0c04dfaa9"
   },
   "NexaPlay/Infrastructure/Services/LicenseService.cs": {
     "mtime": 1780850035.6779451,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "3536a29b2a98ad9ae4e66d360b0631e8",
     "semantic_hash": "3536a29b2a98ad9ae4e66d360b0631e8"
   },
   "NexaPlay/Infrastructure/Services/MetadataService.cs": {
     "mtime": 1794723435.5235465,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "0afa27bcb645a5f922d6e2d1fcede83e",
     "semantic_hash": "0afa27bcb645a5f922d6e2d1fcede83e"
   },
   "NexaPlay/Infrastructure/Services/NexaPlayOverrideService.cs": {
     "mtime": 1794723435.5215433,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "9799d925edcf6273fc5eb2c4a3d3d346",
     "semantic_hash": "9799d925edcf6273fc5eb2c4a3d3d346"
   },
   "NexaPlay/Infrastructure/Services/OnlineFixService.cs": {
     "mtime": 1796333232.3900163,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "75e588436866c2e0ddf7065f6a2174c6",
     "semantic_hash": "75e588436866c2e0ddf7065f6a2174c6"
   },
-  "NexaPlay/Infrastructure/Services/SteamGuardService.cs": {
-    "mtime": 1796239830.4160416,
-    "seen": 1796419494.7621925,
-    "ast_hash": "b51c806f32035c3b8ae153ce84956ac1",
-    "semantic_hash": "b51c806f32035c3b8ae153ce84956ac1"
-  },
   "NexaPlay/Infrastructure/Services/SteamStoreService.cs": {
     "mtime": 1789384336.410874,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "22426320128ae62f75ce81afd2a2ffbf",
     "semantic_hash": "22426320128ae62f75ce81afd2a2ffbf"
   },
-  "NexaPlay/Infrastructure/Services/TelegramAccountReportService.cs": {
-    "mtime": 1796239247.2860947,
-    "seen": 1796419494.7621925,
-    "ast_hash": "68b57e5c79187ed17fe8276fd7e6d70a",
-    "semantic_hash": "68b57e5c79187ed17fe8276fd7e6d70a"
-  },
   "NexaPlay/MainWindow.xaml": {
     "mtime": 1796227821.4086394,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "cfb092f1c3a76dc14edc9a0da2c7aafe",
     "semantic_hash": "cfb092f1c3a76dc14edc9a0da2c7aafe"
   },
   "NexaPlay/MainWindow.xaml.cs": {
-    "mtime": 1796419364.228668,
-    "seen": 1796419494.7621925,
-    "ast_hash": "e79ab4a402a697d7689fff8b36779f20",
-    "semantic_hash": ""
+    "mtime": 1796430525.33228,
+    "seen": 1796478831.8767211,
+    "ast_hash": "72b977967448b201d76eeccdb358040d",
+    "semantic_hash": "72b977967448b201d76eeccdb358040d"
   },
   "NexaPlay/NexaPlay.csproj": {
     "mtime": 1796392393.383109,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "f16dce3b2e8fb0b95fab631eb122f3ea",
     "semantic_hash": "f16dce3b2e8fb0b95fab631eb122f3ea"
   },
   "NexaPlay/Presentation/Converters/BoolToVisibilityConverter.cs": {
     "mtime": 1778862867.3285096,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "ad8fdced9edc96e492d0fccfed7da9a7",
     "semantic_hash": "ad8fdced9edc96e492d0fccfed7da9a7"
   },
   "NexaPlay/Presentation/Helpers/LicenseAccessDialogHelper.cs": {
     "mtime": 1793677578.4554203,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "505b1e5398dc17f5c7b45dd3bdadd5ac",
     "semantic_hash": "505b1e5398dc17f5c7b45dd3bdadd5ac"
   },
   "NexaPlay/Presentation/Helpers/WebView2EnvironmentHelper.cs": {
     "mtime": 1789368624.293775,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "1ffd48a6c0ce5b37c42f3a91524f167b",
     "semantic_hash": "1ffd48a6c0ce5b37c42f3a91524f167b"
   },
   "NexaPlay/Presentation/Navigation/NavigationService.cs": {
     "mtime": 1796208119.4504588,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "f87751e8657bd615c0c2168f67a420dc",
     "semantic_hash": "f87751e8657bd615c0c2168f67a420dc"
   },
   "NexaPlay/Presentation/ViewModels/BypassGameDetailViewModel.cs": {
     "mtime": 1796413880.7909992,
-    "seen": 1796419494.7621925,
+    "seen": 1796478831.8767211,
     "ast_hash": "db3f5387ab5683bc6b3975270399232c",
-    "semantic_hash": ""
+    "semantic_hash": "db3f5387ab5683bc6b3975270399232c"
   },
   "NexaPlay/Presentation/ViewModels/BypassGamesViewModel.cs": {
     "mtime": 1796347610.8171506,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "2fb1230594583b2912c3bd9fbfe1ad50",
     "semantic_hash": "2fb1230594583b2912c3bd9fbfe1ad50"
   },
   "NexaPlay/Presentation/ViewModels/GameDetailViewModel.cs": {
     "mtime": 1796395013.50734,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "b1e5dfa9fca7a0fafd0b610400e133c5",
     "semantic_hash": "b1e5dfa9fca7a0fafd0b610400e133c5"
   },
   "NexaPlay/Presentation/ViewModels/GamesViewModel.cs": {
     "mtime": 1789384158.5993023,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "2ded6ea6654b0613439ba50a457e1260",
     "semantic_hash": "2ded6ea6654b0613439ba50a457e1260"
   },
   "NexaPlay/Presentation/ViewModels/HomeViewModel.cs": {
     "mtime": 1796306831.4451983,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "e69a15a9b7d6ce53a177afa8ebd69955",
     "semantic_hash": "e69a15a9b7d6ce53a177afa8ebd69955"
   },
   "NexaPlay/Presentation/ViewModels/LibraryViewModel.cs": {
     "mtime": 1796333283.110893,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "c0832af8bbdb23e52ca8d345f1d48266",
     "semantic_hash": "c0832af8bbdb23e52ca8d345f1d48266"
   },
   "NexaPlay/Presentation/ViewModels/MainViewModel.cs": {
     "mtime": 1778841990.0799708,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "0f3c74808f69699f0e07e169eaa72a91",
     "semantic_hash": "0f3c74808f69699f0e07e169eaa72a91"
   },
   "NexaPlay/Presentation/ViewModels/SettingsViewModel.cs": {
     "mtime": 1796395013.5058324,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "2be2f6aa5e49dc6bdadb2378aafd7c74",
     "semantic_hash": "2be2f6aa5e49dc6bdadb2378aafd7c74"
   },
   "NexaPlay/Presentation/Views/Pages/BypassGameDetailPage.xaml": {
     "mtime": 1796388760.3467832,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "2b6d351eda44fc69d8b2c2403281e27d",
     "semantic_hash": "2b6d351eda44fc69d8b2c2403281e27d"
   },
   "NexaPlay/Presentation/Views/Pages/BypassGameDetailPage.xaml.cs": {
     "mtime": 1796388760.453281,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "8fdd53dea6a6af25c392e903398001b5",
     "semantic_hash": "8fdd53dea6a6af25c392e903398001b5"
   },
   "NexaPlay/Presentation/Views/Pages/BypassGamesPage.xaml": {
     "mtime": 1796347610.8171506,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "1dc64ab45787a308c32b9924e1b80509",
     "semantic_hash": "1dc64ab45787a308c32b9924e1b80509"
   },
   "NexaPlay/Presentation/Views/Pages/BypassGamesPage.xaml.cs": {
     "mtime": 1796208561.1543548,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "6773d909a36486b2293b48f9ff191862",
     "semantic_hash": "6773d909a36486b2293b48f9ff191862"
   },
   "NexaPlay/Presentation/Views/Pages/GameDetailPage.xaml": {
     "mtime": 1796313394.9155366,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "226ff2fe14f4e5b86883c2b7415425e1",
     "semantic_hash": "226ff2fe14f4e5b86883c2b7415425e1"
   },
   "NexaPlay/Presentation/Views/Pages/GameDetailPage.xaml.cs": {
     "mtime": 1796313632.4152281,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "7d2ac832ad93db4f478bbed23a1a8584",
     "semantic_hash": "7d2ac832ad93db4f478bbed23a1a8584"
   },
   "NexaPlay/Presentation/Views/Pages/GamesPage.xaml": {
     "mtime": 1781191524.873114,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "36a9304c43d32b0015d7fbbc5044d4ae",
     "semantic_hash": "36a9304c43d32b0015d7fbbc5044d4ae"
   },
   "NexaPlay/Presentation/Views/Pages/GamesPage.xaml.cs": {
     "mtime": 1789383464.293859,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "de3c31ca2e996cafdb1286ab1874aad0",
     "semantic_hash": "de3c31ca2e996cafdb1286ab1874aad0"
   },
   "NexaPlay/Presentation/Views/Pages/HomePage.xaml": {
     "mtime": 1780864043.577598,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "eb037ab1eb5883b1cf3111235fe8c82f",
     "semantic_hash": "eb037ab1eb5883b1cf3111235fe8c82f"
   },
   "NexaPlay/Presentation/Views/Pages/HomePage.xaml.cs": {
     "mtime": 1796205925.6863294,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "dcd85c1da694ebeec17a37e1cf5d0ceb",
     "semantic_hash": "dcd85c1da694ebeec17a37e1cf5d0ceb"
   },
   "NexaPlay/Presentation/Views/Pages/LibraryPage.xaml": {
     "mtime": 1796333283.110893,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "8152b4431079674d0cc57e4737095fc5",
     "semantic_hash": "8152b4431079674d0cc57e4737095fc5"
   },
   "NexaPlay/Presentation/Views/Pages/LibraryPage.xaml.cs": {
     "mtime": 1796333293.3917038,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "154de09a6c58a2c0d02b8a6c4e4f040f",
     "semantic_hash": "154de09a6c58a2c0d02b8a6c4e4f040f"
   },
   "NexaPlay/Presentation/Views/Pages/SettingsPage.xaml": {
     "mtime": 1796393709.091426,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "f60246b588199d2159f48fc51a2e6acb",
     "semantic_hash": "f60246b588199d2159f48fc51a2e6acb"
   },
   "NexaPlay/Presentation/Views/Pages/SettingsPage.xaml.cs": {
-    "mtime": 1796393857.4634635,
-    "seen": 1796419494.7621925,
-    "ast_hash": "ebd2e4bfa13e8fbcce6babb8b6f425d1",
-    "semantic_hash": "ebd2e4bfa13e8fbcce6babb8b6f425d1"
+    "mtime": 1796430525.3382385,
+    "seen": 1796478831.8767211,
+    "ast_hash": "44db144468cb61e943469e9aaad2d232",
+    "semantic_hash": "44db144468cb61e943469e9aaad2d232"
   },
   "NexaPlay/Properties/launchSettings.json": {
     "mtime": 1778841011.6789804,
-    "seen": 1796407662.7801752,
-    "ast_hash": "",
-    "semantic_hash": ""
+    "seen": 1796478831.8767211,
+    "ast_hash": "29347d91792c0bde6eb599553607704e",
+    "semantic_hash": "29347d91792c0bde6eb599553607704e"
   },
   "NexaPlay/data/api.json": {
     "mtime": 1793025639.402883,
-    "seen": 1796407662.7801752,
-    "ast_hash": "",
-    "semantic_hash": ""
+    "seen": 1796478831.8767211,
+    "ast_hash": "e34c44b825891ce765c6c2bc04d3330c",
+    "semantic_hash": "e34c44b825891ce765c6c2bc04d3330c"
   },
   "NexaPlay/release/Generate-AppIcon.ps1": {
     "mtime": 1788296301.0509787,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "0a39ddf49d163d42fdee6369a7b0bdd8",
     "semantic_hash": "0a39ddf49d163d42fdee6369a7b0bdd8"
   },
   "NexaPlay/release/Generate-UpdateManifest.ps1": {
     "mtime": 1788296301.0755632,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "305eb8b2cbdd9ea0be5860ec0d878a3b",
     "semantic_hash": "305eb8b2cbdd9ea0be5860ec0d878a3b"
   },
   "NexaPlay/release/sign-build.ps1": {
     "mtime": 1793107609.3186576,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "fce9b35724a37937b41b1fdd33fb5cb7",
     "semantic_hash": "fce9b35724a37937b41b1fdd33fb5cb7"
   },
   "NexaPlay/release/sign-installer.ps1": {
     "mtime": 1788296327.6986475,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "468ff8c331f3db627b78f4a7d9356668",
     "semantic_hash": "468ff8c331f3db627b78f4a7d9356668"
   },
   "NexaPlay/release/update-stable.json": {
-    "mtime": 1793202594.9077244,
-    "seen": 1796407662.7801752,
-    "ast_hash": "",
-    "semantic_hash": ""
+    "mtime": 1796431059.8535876,
+    "seen": 1796478831.8767211,
+    "ast_hash": "8b40c70470727eff7b49993cadfa1290",
+    "semantic_hash": "8b40c70470727eff7b49993cadfa1290"
   },
   "NexaPlay/verify-manifest-recovery.ps1": {
     "mtime": 1786889703.5024328,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "4b5e81d7c4466c817580b1599ad4c997",
     "semantic_hash": "4b5e81d7c4466c817580b1599ad4c997"
   },
-  ".agents/rules/antigravity-rtk-rules.md": {
-    "mtime": 1779825391.8621151,
-    "seen": 1796419494.7621925,
-    "ast_hash": "f35bc5f83b89536ea1788c5c86377968",
-    "semantic_hash": "f35bc5f83b89536ea1788c5c86377968"
-  },
   "CLAUDE.md": {
-    "mtime": 1788287220.899401,
-    "seen": 1796419494.7621925,
-    "ast_hash": "a54be815b68e7456effa6765cf013e9f",
-    "semantic_hash": "a54be815b68e7456effa6765cf013e9f"
+    "mtime": 1796477924.0806465,
+    "seen": 1796478831.8767211,
+    "ast_hash": "b181b651823d344ac9859c713ac34167",
+    "semantic_hash": "b181b651823d344ac9859c713ac34167"
   },
   "NexaPlay/AGENTS.md": {
-    "mtime": 1779128669.7586496,
-    "seen": 1796419494.7621925,
-    "ast_hash": "6c3756ca695d9f1818638ae33984a71c",
-    "semantic_hash": "6c3756ca695d9f1818638ae33984a71c"
-  },
-  "NexaPlay/AI_HANDOFF_HOME_HISTORY.md": {
-    "mtime": 1780834944.762181,
-    "seen": 1796419494.7621925,
-    "ast_hash": "d4104e23c338c8db46db822648d1851e",
-    "semantic_hash": "d4104e23c338c8db46db822648d1851e"
-  },
-  "NexaPlay/AI_HANDOFF_PROMPT.md": {
-    "mtime": 1796419482.1260123,
-    "seen": 1796419494.7621925,
-    "ast_hash": "e034759e415116297ca18c786952f9b0",
-    "semantic_hash": ""
+    "mtime": 1796477924.0812602,
+    "seen": 1796478831.8767211,
+    "ast_hash": "d8456f6e77742f4f11bcb5e8d9dccb7b",
+    "semantic_hash": "d8456f6e77742f4f11bcb5e8d9dccb7b"
   },
   "NexaPlay/Assets/Web/youtube-player.html": {
     "mtime": 1780311562.588216,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "3b32d60ef7ac70e8b05ecf19d83d983c",
     "semantic_hash": "3b32d60ef7ac70e8b05ecf19d83d983c"
   },
-  "NexaPlay/MIGRATION_PARITY_MATRIX.md": {
-    "mtime": 1796414129.4644895,
-    "seen": 1796419494.7621925,
-    "ast_hash": "285be1e8b57cd35e86abd346569f9c4c",
-    "semantic_hash": ""
-  },
-  "NexaPlay/ONBOARDING_ZERO_TO_PARITY.md": {
-    "mtime": 1779124114.6629505,
-    "seen": 1796419494.7621925,
-    "ast_hash": "30391c4bc18310444b5e10271a3405ee",
-    "semantic_hash": "30391c4bc18310444b5e10271a3405ee"
-  },
   "NexaPlay/README.md": {
-    "mtime": 1779124105.4341965,
-    "seen": 1796419494.7621925,
-    "ast_hash": "9b35b9234060f164acc1797cd715169e",
-    "semantic_hash": "9b35b9234060f164acc1797cd715169e"
+    "mtime": 1796477924.0812602,
+    "seen": 1796478831.8767211,
+    "ast_hash": "afb49d7360e9205f7ec4e26c91cbae03",
+    "semantic_hash": "afb49d7360e9205f7ec4e26c91cbae03"
   },
   "NexaPlay/release/README.md": {
-    "mtime": 1796419482.1241426,
-    "seen": 1796419494.7621925,
-    "ast_hash": "de78994b8c089391bf9920f5d4831b72",
-    "semantic_hash": ""
+    "mtime": 1796478288.1683197,
+    "seen": 1796478831.8767211,
+    "ast_hash": "34a3dd10c34b8fc634e2d3b23f6ad87a",
+    "semantic_hash": "34a3dd10c34b8fc634e2d3b23f6ad87a"
   },
   "docs/superpowers/plans/2026-08-17-fast-catalog-refresh.md": {
-    "mtime": 1786981554.7939198,
-    "seen": 1796419494.7621925,
-    "ast_hash": "64d4bc9a0f278d5bf9c957103f63d0ca",
-    "semantic_hash": "64d4bc9a0f278d5bf9c957103f63d0ca"
+    "mtime": 1796477835.5677843,
+    "seen": 1796478831.8767211,
+    "ast_hash": "8250f7e51094e2ac2d76ea71574fae3a",
+    "semantic_hash": "8250f7e51094e2ac2d76ea71574fae3a"
   },
   "docs/superpowers/plans/2026-08-17-new-games-catalog.md": {
-    "mtime": 1786981554.7949193,
-    "seen": 1796419494.7621925,
-    "ast_hash": "e2f42cb0bc6482130c2c1290bffdd029",
-    "semantic_hash": "e2f42cb0bc6482130c2c1290bffdd029"
+    "mtime": 1796477835.5956948,
+    "seen": 1796478831.8767211,
+    "ast_hash": "8c5e5549aaebc97db89b9bbdb5196a33",
+    "semantic_hash": "8c5e5549aaebc97db89b9bbdb5196a33"
   },
   "docs/superpowers/specs/2026-08-17-fast-catalog-refresh-design.md": {
     "mtime": 1786981554.7949193,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "2dddff825688b580a82f1a1ac3d466ae",
     "semantic_hash": "2dddff825688b580a82f1a1ac3d466ae"
   },
   "docs/superpowers/specs/2026-08-17-new-games-catalog-design.md": {
     "mtime": 1786981554.7949193,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "fb99c0a82f248210ebba13edefbc1479",
     "semantic_hash": "fb99c0a82f248210ebba13edefbc1479"
   },
-  "recovered_edits.md": {
-    "mtime": 1779145880.5817437,
-    "seen": 1796419494.7621925,
-    "ast_hash": "de5d057f4115a5bd05921f61ddb7f4af",
-    "semantic_hash": "de5d057f4115a5bd05921f61ddb7f4af"
-  },
   "NexaPlay/Assets/Icons/logo.png": {
     "mtime": 1788290214.5866501,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "93bc7ba03d7bf8fd0d72ebeaf111c292",
     "semantic_hash": "93bc7ba03d7bf8fd0d72ebeaf111c292"
   },
   "NexaPlay/Assets/LockScreenLogo.scale-200.png": {
     "mtime": 1788290214.6831229,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "fe13bd1af109693ffb3b3411126d04a3",
     "semantic_hash": "fe13bd1af109693ffb3b3411126d04a3"
   },
   "NexaPlay/Assets/SplashScreen.scale-200.png": {
     "mtime": 1788290214.7638404,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "e72db5a66acd2b783e57b80a68ad9cb2",
     "semantic_hash": "e72db5a66acd2b783e57b80a68ad9cb2"
   },
   "NexaPlay/Assets/Square150x150Logo.scale-200.png": {
     "mtime": 1788290214.6804638,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "cb1c5801f2661acaa74317303ca59474",
     "semantic_hash": "cb1c5801f2661acaa74317303ca59474"
   },
   "NexaPlay/Assets/Square44x44Logo.scale-200.png": {
     "mtime": 1788290214.6567955,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "fdfa19711b412781cb5d8e750ff588e8",
     "semantic_hash": "fdfa19711b412781cb5d8e750ff588e8"
   },
   "NexaPlay/Assets/Square44x44Logo.targetsize-24_altform-unplated.png": {
     "mtime": 1788290214.6578114,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "a8409ea4826d87e0c79a3a63f26fa331",
     "semantic_hash": "a8409ea4826d87e0c79a3a63f26fa331"
   },
   "NexaPlay/Assets/StoreLogo.png": {
     "mtime": 1788290214.6814692,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "7d00601b05f1d96c44b97a6a3cbf0e57",
     "semantic_hash": "7d00601b05f1d96c44b97a6a3cbf0e57"
   },
   "NexaPlay/Assets/Wide310x150Logo.scale-200.png": {
     "mtime": 1788290214.6998415,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "f2ab67f9f47515773fd59f96e3b38510",
     "semantic_hash": "f2ab67f9f47515773fd59f96e3b38510"
   },
   "NexaPlay/Assets/logo_terbaru.png": {
     "mtime": 1782573352.6776526,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "4223f9c9a47c9d61ad262bde835f0e80",
     "semantic_hash": "4223f9c9a47c9d61ad262bde835f0e80"
   },
   "NexaPlay/Assets/logo_text.svg": {
     "mtime": 1778877507.3396246,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "9ab053ee83f5ab4762cd64f817effa5b",
     "semantic_hash": "9ab053ee83f5ab4762cd64f817effa5b"
   },
   "NexaPlay/Assets/nexaplay.svg": {
     "mtime": 1778877340.150323,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "fb535f00b818b3548b70e4b0d607e7f0",
     "semantic_hash": "fb535f00b818b3548b70e4b0d607e7f0"
   },
   "NexaPlay/Assets/logo.svg": {
     "mtime": 1788290215.0591717,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "bbdfe5fa3b4e287502676438dbc8177b",
     "semantic_hash": "bbdfe5fa3b4e287502676438dbc8177b"
   },
   "NexaPlay/Core/Helpers/CatalogManifestRules.cs": {
     "mtime": 1789076618.3675013,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "ea0810d157c1abd72f6d5b630e207545",
     "semantic_hash": "ea0810d157c1abd72f6d5b630e207545"
   },
   "NexaPlay/Core/Models/CatalogManifestModels.cs": {
     "mtime": 1789076618.3675013,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "6b65cd97359740191adaad94c1b4ce0a",
     "semantic_hash": "6b65cd97359740191adaad94c1b4ce0a"
   },
-  ".codex/skills/graphify/SKILL.md": {
-    "mtime": 1789068044.1280215,
-    "seen": 1796419494.7621925,
-    "ast_hash": "212b55d95333d84e14262f8ec83faa2b",
-    "semantic_hash": "212b55d95333d84e14262f8ec83faa2b"
-  },
-  ".codex/skills/graphify/references/add-watch.md": {
-    "mtime": 1787145229.7801876,
-    "seen": 1796419494.7621925,
-    "ast_hash": "d59d027fe449f06aa03905a01184e779",
-    "semantic_hash": "d59d027fe449f06aa03905a01184e779"
-  },
-  ".codex/skills/graphify/references/exports.md": {
-    "mtime": 1787145229.7816904,
-    "seen": 1796419494.7621925,
-    "ast_hash": "9da2a2152e60a22f07f05fed5158f287",
-    "semantic_hash": "9da2a2152e60a22f07f05fed5158f287"
-  },
-  ".codex/skills/graphify/references/extraction-spec.md": {
-    "mtime": 1787145229.782695,
-    "seen": 1796419494.7621925,
-    "ast_hash": "bf895ec4d4e40f5f66f7d31c2a9bd4a7",
-    "semantic_hash": "bf895ec4d4e40f5f66f7d31c2a9bd4a7"
-  },
-  ".codex/skills/graphify/references/github-and-merge.md": {
-    "mtime": 1787145229.7836962,
-    "seen": 1796419494.7621925,
-    "ast_hash": "cde13df085e4c492aeb7ba298a996d0d",
-    "semantic_hash": "cde13df085e4c492aeb7ba298a996d0d"
-  },
-  ".codex/skills/graphify/references/hooks.md": {
-    "mtime": 1787145229.7836962,
-    "seen": 1796419494.7621925,
-    "ast_hash": "3f545db6ce646650bb9de588f5512a27",
-    "semantic_hash": "3f545db6ce646650bb9de588f5512a27"
-  },
-  ".codex/skills/graphify/references/query.md": {
-    "mtime": 1787145229.7836962,
-    "seen": 1796419494.7621925,
-    "ast_hash": "3c46f8ad006874260614ed8657d02307",
-    "semantic_hash": "3c46f8ad006874260614ed8657d02307"
-  },
-  ".codex/skills/graphify/references/transcribe.md": {
-    "mtime": 1787145229.7846954,
-    "seen": 1796419494.7621925,
-    "ast_hash": "67b6a5fa6c0974e18f60db9f8932fbd8",
-    "semantic_hash": "67b6a5fa6c0974e18f60db9f8932fbd8"
-  },
-  ".codex/skills/graphify/references/update.md": {
-    "mtime": 1787145231.0436485,
-    "seen": 1796419494.7621925,
-    "ast_hash": "9378bd03d56baaf78bd738ab3848f142",
-    "semantic_hash": "9378bd03d56baaf78bd738ab3848f142"
-  },
   "AGENTS.md": {
-    "mtime": 1796395013.5083506,
-    "seen": 1796419494.7621925,
-    "ast_hash": "6ea8b2ac292cf1fe1c437458d574f0d0",
-    "semantic_hash": "6ea8b2ac292cf1fe1c437458d574f0d0"
+    "mtime": 1796477924.0768068,
+    "seen": 1796478831.8767211,
+    "ast_hash": "95311cac5d00fabfc49206120b9a3dd3",
+    "semantic_hash": "95311cac5d00fabfc49206120b9a3dd3"
   },
   "graphify-out/memory/query_20260910_194657_saya_ingin_anda_mengumpulkan_semua_metadata_atau_d.md": {
     "mtime": 1789069617.6963887,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "4944e754c49f6a5809e83a7c5dcbab5e",
     "semantic_hash": "4944e754c49f6a5809e83a7c5dcbab5e"
   },
   "graphify-out/memory/query_20260910_211457_pas_ngunduh_data_apakah_dia_mengunduh_juga_file_da.md": {
     "mtime": 1789074897.2051213,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "addf670d514acae4c6b2f423173b901a",
     "semantic_hash": "addf670d514acae4c6b2f423173b901a"
   },
   "graphify-out/memory/query_20260910_212218_tombol_load_games_ini_mengunduh_apa_saja_karena_sa.md": {
     "mtime": 1789075338.6856332,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "c2bfc6772473dc81141aa40714e68c1b",
     "semantic_hash": "c2bfc6772473dc81141aa40714e68c1b"
   },
   "graphify-out/memory/query_20260910_212910_file_ini_harus_terbaru_apakah_memakai_etag_seperti.md": {
     "mtime": 1789075750.7175653,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "80c03fdf1351a445a19782104e7936e4",
     "semantic_hash": "80c03fdf1351a445a19782104e7936e4"
   },
   "NexaPlay/Contracts/Services/ICatalogBootstrapService.cs": {
     "mtime": 1789358363.282869,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "2f1ddc27a23bd53fd307947ec659d2ad",
     "semantic_hash": "2f1ddc27a23bd53fd307947ec659d2ad"
   },
   "NexaPlay/Contracts/Services/ICatalogRepository.cs": {
     "mtime": 1793741031.0473602,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "ff2b81a2a5cde2d2071ad71925537f5c",
     "semantic_hash": "ff2b81a2a5cde2d2071ad71925537f5c"
   },
   "NexaPlay/Contracts/Services/ICatalogUpdateService.cs": {
     "mtime": 1789358363.282869,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "3c20d2dfe2138a9c14ed07b5f4d24639",
     "semantic_hash": "3c20d2dfe2138a9c14ed07b5f4d24639"
   },
   "NexaPlay/Core/Helpers/CatalogProtectionResolver.cs": {
     "mtime": 1789358650.9654229,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "9ffed0ecbd6932a4efc55882ef3d0064",
     "semantic_hash": "9ffed0ecbd6932a4efc55882ef3d0064"
   },
   "NexaPlay/Core/Models/CatalogModels.cs": {
     "mtime": 1794723435.5145817,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "d0395cb7a066fb42a21e53bd83440a39",
     "semantic_hash": "d0395cb7a066fb42a21e53bd83440a39"
   },
   "NexaPlay/Infrastructure/Services/CatalogBootstrapService.cs": {
     "mtime": 1794723487.2208052,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "858302379bcc7ea813f2e4dacc871e7e",
     "semantic_hash": "858302379bcc7ea813f2e4dacc871e7e"
   },
   "NexaPlay/Infrastructure/Services/CatalogUpdateService.cs": {
     "mtime": 1794723487.2229862,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "3178f6475044ec2335c9baa0ca7671c3",
     "semantic_hash": "3178f6475044ec2335c9baa0ca7671c3"
   },
   "NexaPlay/Infrastructure/Services/SqliteCatalogRepository.cs": {
     "mtime": 1794724024.557636,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "7e1103198d5ae376f24c2f04ff9d19d9",
     "semantic_hash": "7e1103198d5ae376f24c2f04ff9d19d9"
   },
-  "DATA_FLOW_AUDIT.md": {
-    "mtime": 1789479867.0333142,
-    "seen": 1796419494.7621925,
-    "ast_hash": "b7ddb4520f4fed7cffd604682663b745",
-    "semantic_hash": "b7ddb4520f4fed7cffd604682663b745"
-  },
   "NexaPlay/Core/Helpers/ImageUriResolver.cs": {
     "mtime": 1789373253.0891688,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "e5d2742d0b9c3d4f8ab82ba0e4174c7e",
     "semantic_hash": "e5d2742d0b9c3d4f8ab82ba0e4174c7e"
   },
   "NexaPlay/Contracts/Services/IDynamicFeedRefreshService.cs": {
     "mtime": 1789383727.8646317,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "156b20f8d77ae6e4c2bba4786bd97ad6",
     "semantic_hash": "156b20f8d77ae6e4c2bba4786bd97ad6"
   },
   "NexaPlay/Core/Models/DynamicFeedModels.cs": {
     "mtime": 1793740504.5931287,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "889560711f2ef3e91c21338b64897dcb",
     "semantic_hash": "889560711f2ef3e91c21338b64897dcb"
   },
   "NexaPlay/Infrastructure/Services/DynamicFeedRefreshService.cs": {
     "mtime": 1793740541.4297874,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "8366d0e3915ca70edc61bd76db3bf345",
     "semantic_hash": "8366d0e3915ca70edc61bd76db3bf345"
   },
   "NexaPlay/Core/Helpers/DetailHeroSelector.cs": {
     "mtime": 1793780330.5354598,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "07b6c9e601da8724a07a4df19f6a111f",
     "semantic_hash": "07b6c9e601da8724a07a4df19f6a111f"
   },
   "graphify-out/memory/query_20260915_123539_nexaplay_games_browse_artwork_eligibility_filter.md": {
     "mtime": 1789475739.530813,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "3131efeaf440e4c6f0923045459f6c65",
     "semantic_hash": "3131efeaf440e4c6f0923045459f6c65"
   },
   ".codex/hooks.json": {
-    "mtime": 1789068044.1373873,
-    "seen": 1796407662.7801752,
-    "ast_hash": "",
-    "semantic_hash": ""
+    "mtime": 1796477763.6331477,
+    "seen": 1796478831.8767211,
+    "ast_hash": "5ebef3dd159986e465ab65e4014107ec",
+    "semantic_hash": "5ebef3dd159986e465ab65e4014107ec"
   },
   "graphify-out/memory/query_20260915_134507_fix_new_fix_games_missing_after_clear_data_and_pre.md": {
     "mtime": 1789479907.5734603,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "adbb943d549944b693cffe616608b2c4",
     "semantic_hash": "adbb943d549944b693cffe616608b2c4"
   },
   "NexaPlay.SelfCheck/AddGameChecks.cs": {
     "mtime": 1796235024.5614014,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "ec16fc0c1e27813e8b1f3ee5d562c0b5",
     "semantic_hash": "ec16fc0c1e27813e8b1f3ee5d562c0b5"
   },
   "NexaPlay/Infrastructure/Services/AddGamePayloadBuilder.cs": {
     "mtime": 1796234494.5345674,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "a6c8835b0b49e1088cbe1483cf6f17b6",
     "semantic_hash": "a6c8835b0b49e1088cbe1483cf6f17b6"
   },
-  "NexaPlay/ADD_GAME_PAYLOAD.md": {
-    "mtime": 1796310331.5033178,
-    "seen": 1796419494.7621925,
-    "ast_hash": "f3921a09a52d1215779e64bec21f2ce7",
-    "semantic_hash": "f3921a09a52d1215779e64bec21f2ce7"
-  },
   "graphify-out/memory/query_20260916_154302_analisis_pemetaan_frontend_gamepagedetail_dan_get.md": {
     "mtime": 1789573382.8220043,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "eea0e1e58dd239502ef605677c2f1cbc",
     "semantic_hash": "eea0e1e58dd239502ef605677c2f1cbc"
   },
   "graphify-out/memory/query_20261026_141417_analisa_alur_masing_masing_api_di_api_json_mendapa.md": {
     "mtime": 1793024057.3568375,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "ccb3b778f6ca43b835063ec4ef175822",
     "semantic_hash": "ccb3b778f6ca43b835063ec4ef175822"
   },
   "graphify-out/memory/query_20261026_142454_apa_tujuan_mengomentari_setmanifestid_dan_apakah_a.md": {
     "mtime": 1793024694.307838,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "34b437f3733836b12e3f25726c7fa252",
     "semantic_hash": "34b437f3733836b12e3f25726c7fa252"
   },
   "graphify-out/memory/query_20261026_145343_apakah_perilaku_lima_api_terutama_spin0zai_identik.md": {
     "mtime": 1793026423.2495253,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "ba00714605ecb5ffbb051cca7da59f55",
     "semantic_hash": "ba00714605ecb5ffbb051cca7da59f55"
   },
   "NexaPlay.SelfCheck/OnlineFixChecks.cs": {
     "mtime": 1793199525.9431894,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "e5f8cc72acdc0e37f37bcae8014a3530",
     "semantic_hash": "e5f8cc72acdc0e37f37bcae8014a3530"
   },
   "NexaPlay/Contracts/Services/IOnlineFixCatalogService.cs": {
     "mtime": 1793104013.8888977,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "65e2e202f9a99535c5b537f9cfa173e9",
     "semantic_hash": "65e2e202f9a99535c5b537f9cfa173e9"
   },
   "NexaPlay/Core/Models/OnlineFixModels.cs": {
     "mtime": 1793199309.6179874,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "531449b48af43304b618911dba7e41ea",
     "semantic_hash": "531449b48af43304b618911dba7e41ea"
   },
   "NexaPlay/Infrastructure/Services/OnlineFixArchiveDownloader.cs": {
     "mtime": 1793104203.2616973,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "481aa17b040afdd05799ae36cd079755",
     "semantic_hash": "481aa17b040afdd05799ae36cd079755"
   },
   "NexaPlay/Infrastructure/Services/OnlineFixCatalogService.cs": {
     "mtime": 1793199309.620499,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "0c6460e746c32268fa3e05e36275beb8",
     "semantic_hash": "0c6460e746c32268fa3e05e36275beb8"
   },
   "NexaPlay/Infrastructure/Services/OnlineFixFileTransaction.cs": {
     "mtime": 1793199732.0671287,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "7ac3eda673e8a3a1429540a448de0f9b",
     "semantic_hash": "7ac3eda673e8a3a1429540a448de0f9b"
   },
-  "NexaPlay/ONLINE_FIX.md": {
-    "mtime": 1793199969.9221537,
-    "seen": 1796419494.7621925,
-    "ast_hash": "e5a95967d29e4514d67d27d659a5f00e",
-    "semantic_hash": "e5a95967d29e4514d67d27d659a5f00e"
-  },
   "graphify-out/memory/query_20261027_113440_tolong_analisa_alur_online_fix_sekarang.md": {
     "mtime": 1793100880.9333353,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "f0a98609ab59ae78b472cd0dee98e9d3",
     "semantic_hash": "f0a98609ab59ae78b472cd0dee98e9d3"
   },
   "NexaPlay.SelfCheck/SigningChecks.ps1": {
     "mtime": 1793107666.85072,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "e6b5bfb54ed8876fe1f1ee5e000cbbc5",
     "semantic_hash": "e6b5bfb54ed8876fe1f1ee5e000cbbc5"
   },
   "graphify-out/memory/query_20261027_130202_untuk_release_aplikasi_terbaru_apakah_catalog_sqli.md": {
     "mtime": 1793106122.3925004,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "9c3cd0675370897d27d7311d4e016cfc",
     "semantic_hash": "9c3cd0675370897d27d7311d4e016cfc"
   },
   "NexaPlay.SelfCheck/Fixtures/OnlineFix/generate.py": {
     "mtime": 1793199416.5239897,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "82816e1b4ce90f7d26146681c846e5b4",
     "semantic_hash": "82816e1b4ce90f7d26146681c846e5b4"
   },
   "NexaPlay.SelfCheck/OnlineFixPasswordChecks.cs": {
     "mtime": 1793199525.9441898,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "fa857f0a644e4ce01153e2476e54eacd",
     "semantic_hash": "fa857f0a644e4ce01153e2476e54eacd"
   },
   "NexaPlay.SelfCheck/Fixtures/OnlineFix/README.md": {
     "mtime": 1793199370.2072053,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "a8bef0eae7a5fb0a382ec0c0ce33ea73",
     "semantic_hash": "a8bef0eae7a5fb0a382ec0c0ce33ea73"
   },
   "graphify-out/memory/query_20261027_133009_system_management_dll_signing_fails_with_signersig.md": {
     "mtime": 1793107809.6450584,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "30a2003ef58cc542db7083bf494f6c2e",
     "semantic_hash": "30a2003ef58cc542db7083bf494f6c2e"
   },
   "NexaPlay/Core/Helpers/SteamSharingCategories.cs": {
     "mtime": 1794723553.1159365,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "33339c99377d98b63af325fe94ee07e2",
     "semantic_hash": "33339c99377d98b63af325fe94ee07e2"
   },
   "graphify-out/memory/query_20261028_150713_tambahkan_password_default_online_fix_me_dan_overr.md": {
     "mtime": 1793200033.9270675,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "fe1cd34ec1ffb1f6828d415acdcf10f2",
     "semantic_hash": "fe1cd34ec1ffb1f6828d415acdcf10f2"
   },
   "graphify-out/memory/query_20261101_150422_tolong_cekkan_premium_standart_ini_ditentukan_dari.md": {
     "mtime": 1793545462.7354147,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "98d650bc6c2af6d6205f1153d680ec4e",
     "semantic_hash": "98d650bc6c2af6d6205f1153d680ec4e"
   },
   "graphify-out/memory/query_20261103_034229_saya_ingin_menambahkan_kategori_bypass_dari_steam.md": {
     "mtime": 1793677349.0469217,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "e84c5fc31d5ec5fb3bff9e339273d5ff",
     "semantic_hash": "e84c5fc31d5ec5fb3bff9e339273d5ff"
   },
   "NexaPlay.SelfCheck/SteamSharingProtectionChecks.cs": {
     "mtime": 1796389536.8509128,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "78e738cc26b6953ab817e37fa984f7ea",
     "semantic_hash": "78e738cc26b6953ab817e37fa984f7ea"
   },
-  "NexaPlay/STEAM_SHARING.md": {
-    "mtime": 1796390450.4392543,
-    "seen": 1796419494.7621925,
-    "ast_hash": "6584dcf72a2a953b061f62ae2086d11a",
-    "semantic_hash": "6584dcf72a2a953b061f62ae2086d11a"
-  },
   "graphify-out/memory/query_20261103_040549_bagaimana_memisahkan_steam_sharing_denuvo_berdasar.md": {
     "mtime": 1793678749.2075288,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "d0cf87d291ad8a6885b3c201c620fa8f",
     "semantic_hash": "d0cf87d291ad8a6885b3c201c620fa8f"
   },
   "graphify-out/memory/query_20261103_041707_samakan_validasi_kategori_steam_sharing_dengan_sta.md": {
     "mtime": 1793679427.00783,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "a5f5845e7f30d5c263d5a63df798e94f",
     "semantic_hash": "a5f5845e7f30d5c263d5a63df798e94f"
   },
   "NexaPlay/Contracts/Services/ISteamSharingWebsiteSource.cs": {
     "mtime": 1796152817.741893,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "ed2119b8100c9a0c94da61cdd0030b6f",
     "semantic_hash": "ed2119b8100c9a0c94da61cdd0030b6f"
   },
-  "NexaPlay/Core/Constants/SteamSharingWebsiteSettings.cs": {
-    "mtime": 1794730035.8673885,
-    "seen": 1796419494.7621925,
-    "ast_hash": "21794a1b1d69928c400016efabc2aedd",
-    "semantic_hash": "21794a1b1d69928c400016efabc2aedd"
-  },
   "NexaPlay/Core/Helpers/SteamSharingWebsiteRules.cs": {
     "mtime": 1796152817.7357354,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "4770073ef52d4a31f1d63ff418d1cad5",
     "semantic_hash": "4770073ef52d4a31f1d63ff418d1cad5"
   },
   "NexaPlay/Infrastructure/Services/SteamSharingWebsiteSource.cs": {
     "mtime": 1796389031.211172,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "9ff464c93a587ad87ae5ecbcf72ac3c9",
     "semantic_hash": "9ff464c93a587ad87ae5ecbcf72ac3c9"
   },
   "NexaPlay/Presentation/Helpers/SteamSharingWebsiteScripts.cs": {
     "mtime": 1796155948.968038,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "cf20c74f808f465888bf033e998c2171",
     "semantic_hash": "cf20c74f808f465888bf033e998c2171"
   },
   "NexaPlay/Presentation/Views/Controls/SteamSharingWebPanel.xaml": {
     "mtime": 1794743720.5509949,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "401db33e28baf57c37b42f21673b00ef",
     "semantic_hash": "401db33e28baf57c37b42f21673b00ef"
   },
   "NexaPlay/Presentation/Views/Controls/SteamSharingWebPanel.xaml.cs": {
     "mtime": 1796230109.5571995,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "46e609f9862e6340b25b19f3de8a94b9",
     "semantic_hash": "46e609f9862e6340b25b19f3de8a94b9"
   },
   "NexaPlay.SelfCheck/SteamSharingEmbedChecks.mjs": {
     "mtime": 1796156140.7538042,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "2d0cb144318168b830415ede9aa1995f",
     "semantic_hash": "2d0cb144318168b830415ede9aa1995f"
   },
   "NexaPlay/Core/Helpers/BypassListingIndex.cs": {
     "mtime": 1796347610.8118024,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "5f52dbddd10a114b42f64c25362061b1",
     "semantic_hash": "5f52dbddd10a114b42f64c25362061b1"
   },
   "NexaPlay/Core/Models/SteamSharingAppAccess.cs": {
     "mtime": 1796152817.7225254,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "72615e51c70b6d52adb17e4b49e9833b",
     "semantic_hash": "72615e51c70b6d52adb17e4b49e9833b"
   },
   "NexaPlay/Infrastructure/Services/SteamSharingLocalManifest.cs": {
     "mtime": 1796069447.4793122,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "52044e70db1db4d82bff5c093d8c9898",
     "semantic_hash": "52044e70db1db4d82bff5c093d8c9898"
   },
   "tools/Run-SteamSharingLocal.ps1": {
     "mtime": 1796071575.5884745,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "ab663f2806c75a35121fad25de09034d",
     "semantic_hash": "ab663f2806c75a35121fad25de09034d"
   },
   "tools/Run-SteamSharingVps.ps1": {
     "mtime": 1796228032.0475361,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "521b479c0bd703ffdae01e83b71bb1be",
     "semantic_hash": "521b479c0bd703ffdae01e83b71bb1be"
   },
   "NexaPlay.SelfCheck/SharedAccountPageChecks.cs": {
     "mtime": 1796209819.7858264,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "868551062bc5c6834570ee38ad27085c",
     "semantic_hash": "868551062bc5c6834570ee38ad27085c"
   },
   "NexaPlay.SelfCheck/SteamGuardCodeChecks.cs": {
     "mtime": 1796239830.4180982,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "afb6347d4324ac69ee36f93aebc779ef",
     "semantic_hash": "afb6347d4324ac69ee36f93aebc779ef"
   },
   "NexaPlay/Assets/Web/steam-sharing/app/v1/assets/account-ui.js": {
     "mtime": 1796239564.1104364,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "a3b0edde9ba5bd36b9f625eb6a8d35ab",
     "semantic_hash": "a3b0edde9ba5bd36b9f625eb6a8d35ab"
   },
   "NexaPlay/Assets/Web/steam-sharing/app/v1/assets/desktop.js": {
     "mtime": 1796390779.5884795,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "042860f46ab32dfa91c519fa1b3b610b",
     "semantic_hash": "042860f46ab32dfa91c519fa1b3b610b"
   },
   "NexaPlay/Contracts/Services/INativeSharingPageService.cs": {
     "mtime": 1796153185.0386066,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "62a3653e308e8ade4496a966098e4963",
     "semantic_hash": "62a3653e308e8ade4496a966098e4963"
   },
   "NexaPlay/Contracts/Services/ISteamGuardService.cs": {
     "mtime": 1796140692.8410308,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "cde99b2292ebbc298d7a1b42f7ccc925",
     "semantic_hash": "cde99b2292ebbc298d7a1b42f7ccc925"
   },
   "NexaPlay/Core/Helpers/SteamSharingNativeRules.cs": {
     "mtime": 1796239092.1703706,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "bdd68e7138b018bc35efd6835a8c1b7f",
     "semantic_hash": "bdd68e7138b018bc35efd6835a8c1b7f"
   },
   "NexaPlay/Core/Models/NativeSharingResponse.cs": {
     "mtime": 1796153185.0280197,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "6e2cece6e2d7e8f0c23ae908594219da",
     "semantic_hash": "6e2cece6e2d7e8f0c23ae908594219da"
   },
   "NexaPlay/Infrastructure/Services/NativeSharingPageService.cs": {
     "mtime": 1796239247.2870927,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "2560b1c7565de25db801ece7e09c7d71",
     "semantic_hash": "2560b1c7565de25db801ece7e09c7d71"
   },
   "tools/Sync-SteamSharingAssets.ps1": {
     "mtime": 1796153230.4817681,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "12b10e017fefebe9b65404ff40138f1c",
     "semantic_hash": "12b10e017fefebe9b65404ff40138f1c"
   },
   "NexaPlay/Assets/Web/steam-sharing/app/v1/assets/game.html": {
     "mtime": 1796239496.9346173,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "364cfaa5a90fa8f633bd10dc39c89d11",
     "semantic_hash": "364cfaa5a90fa8f633bd10dc39c89d11"
   },
   "NexaPlay/Assets/Web/steam-sharing/app/v1/assets/nexaplay-logo.png": {
     "mtime": 1793523915.4927804,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "5964ed20b8f435fd25f69f55f73f749a",
     "semantic_hash": "5964ed20b8f435fd25f69f55f73f749a"
   },
   "NexaPlay/Assets/Web/steam-sharing/steam-sharing/assets/guide-01b35192148b.jpg": {
     "mtime": 1793533394.9508038,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "22b7da845d45c6136f6da9329c325a1c",
     "semantic_hash": "22b7da845d45c6136f6da9329c325a1c"
   },
   "NexaPlay/Assets/Web/steam-sharing/steam-sharing/assets/guide-04648b55e36d.jpeg": {
     "mtime": 1793523915.0472145,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "bafcf916d46afbc3c40d2c305fe5e2fc",
     "semantic_hash": "bafcf916d46afbc3c40d2c305fe5e2fc"
   },
   "NexaPlay/Assets/Web/steam-sharing/steam-sharing/assets/guide-0e66f527349b.png": {
     "mtime": 1793533394.6500545,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "ae79ef057a8a4a3b6d2c21ca2f5ec271",
     "semantic_hash": "ae79ef057a8a4a3b6d2c21ca2f5ec271"
   },
   "NexaPlay/Assets/Web/steam-sharing/steam-sharing/assets/guide-6889ba15dff9.png": {
     "mtime": 1793523913.979138,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "d5b597c175d7d41635b7bb5a10312514",
     "semantic_hash": "d5b597c175d7d41635b7bb5a10312514"
   },
   "NexaPlay/Assets/Web/steam-sharing/steam-sharing/assets/guide-7e8c3894022c.png": {
     "mtime": 1793533394.2857137,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "81cde0b06f91e5794737c50fdbbf38da",
     "semantic_hash": "81cde0b06f91e5794737c50fdbbf38da"
   },
   "NexaPlay/Assets/Web/steam-sharing/steam-sharing/assets/guide-83133541863d.png": {
     "mtime": 1793523912.7276702,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "df67e2316d6d06e080e3a9ad3f829481",
     "semantic_hash": "df67e2316d6d06e080e3a9ad3f829481"
   },
   "NexaPlay/Assets/Web/steam-sharing/steam-sharing/assets/guide-e120f050ec15.jpg": {
     "mtime": 1793523911.4379692,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "f99939a589514a89baad41475e51540f",
     "semantic_hash": "f99939a589514a89baad41475e51540f"
   },
   "NexaPlay/Assets/Web/steam-sharing/steam-sharing/assets/nexaplay-logo.png": {
     "mtime": 1793523915.4927804,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "5964ed20b8f435fd25f69f55f73f749a",
     "semantic_hash": "5964ed20b8f435fd25f69f55f73f749a"
   },
   "NexaPlay/Assets/Web/steam-sharing/steam-sharing/assets/nexaplay-logo.svg": {
     "mtime": 1793523916.3524005,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "3fc5642134b6dc720744cda170d942db",
     "semantic_hash": "3fc5642134b6dc720744cda170d942db"
   },
   "NexaPlay.SelfCheck/SteamSharingNoticeChecks.cs": {
     "mtime": 1796208737.5528562,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "866be226661d1df0fcfbdc569995bc7d",
     "semantic_hash": "866be226661d1df0fcfbdc569995bc7d"
   },
   "NexaPlay/Contracts/Services/ISteamSharingNoticeService.cs": {
     "mtime": 1796208119.4432547,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "08ca96f3cd4b5c7322add0c30985343f",
     "semantic_hash": "08ca96f3cd4b5c7322add0c30985343f"
   },
   "NexaPlay/Core/Helpers/SteamSharingNoticeRules.cs": {
     "mtime": 1796208119.4422565,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "b7cd3d1d402c859a158a565b8596a547",
     "semantic_hash": "b7cd3d1d402c859a158a565b8596a547"
   },
   "NexaPlay/Core/Models/SteamSharingNoticeState.cs": {
     "mtime": 1796208119.4392662,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "da73e8faf4db6f4e009fc1d4ce4df5d7",
     "semantic_hash": "da73e8faf4db6f4e009fc1d4ce4df5d7"
   },
   "NexaPlay/Infrastructure/Services/SteamSharingNoticeService.cs": {
     "mtime": 1796208737.5508506,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "86cde3cc5dc09ea220a21e3fa4af106c",
     "semantic_hash": "86cde3cc5dc09ea220a21e3fa4af106c"
   },
   "NexaPlay/Presentation/Views/Dialogs/SteamSharingRulesDialog.xaml": {
     "mtime": 1796208459.752095,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "f28c2465dee2da444444909c23e8879e",
     "semantic_hash": "f28c2465dee2da444444909c23e8879e"
   },
   "NexaPlay/Presentation/Views/Dialogs/SteamSharingRulesDialog.xaml.cs": {
     "mtime": 1796208379.6598823,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "5ed733b79f84dbf58b7a5ec84579747b",
     "semantic_hash": "5ed733b79f84dbf58b7a5ec84579747b"
   },
   "NexaPlay.SelfCheck/StandardLicenseLauncherChecks.cs": {
     "mtime": 1796227939.4878857,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "cdb1ba9e16a08d5b12b37183ed6289d8",
     "semantic_hash": "cdb1ba9e16a08d5b12b37183ed6289d8"
   },
   "NexaPlay/Contracts/Services/IStandardLicenseLauncher.cs": {
     "mtime": 1796227750.8214073,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "23ca7efdc1a49b1cd3fcb480089a990a",
     "semantic_hash": "23ca7efdc1a49b1cd3fcb480089a990a"
   },
   "NexaPlay/Infrastructure/Services/DevelopmentLicenseProfile.cs": {
     "mtime": 1796227750.8243237,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "e22d84843e6207c56c7e3b76975cb51f",
     "semantic_hash": "e22d84843e6207c56c7e3b76975cb51f"
   },
   "NexaPlay/Infrastructure/Services/StandardLicenseLauncher.cs": {
     "mtime": 1796227750.8243237,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "d0cbe08a98438293a5f0920cf0c5c33a",
     "semantic_hash": "d0cbe08a98438293a5f0920cf0c5c33a"
   },
   "tools/Run-NexaPlayStandard.ps1": {
     "mtime": 1796227750.8631153,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "e469126228ab92645f7c6b02e5497bbc",
     "semantic_hash": "e469126228ab92645f7c6b02e5497bbc"
   },
-  "NexaPlay/STEAM_SHARING_DEFERRED_2026-12-03.md": {
-    "mtime": 1796237093.8206954,
-    "seen": 1796419494.7621925,
-    "ast_hash": "729fc947d947af6d1f59e8a7e3154b05",
-    "semantic_hash": "729fc947d947af6d1f59e8a7e3154b05"
-  },
   "NexaPlay.SelfCheck/AddGameSafetyChecks.cs": {
     "mtime": 1796393955.067264,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "0b4c6e84d0fb731cd73a7699e22a9646",
     "semantic_hash": "0b4c6e84d0fb731cd73a7699e22a9646"
   },
   "NexaPlay/Contracts/Services/IAddGameSteamService.cs": {
     "mtime": 1796332100.1491714,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "a2075a7735c3a67896afef69c168cfc4",
     "semantic_hash": "a2075a7735c3a67896afef69c168cfc4"
   },
   "NexaPlay/Infrastructure/Platform/AddGameSteamService.cs": {
     "mtime": 1796334709.5258374,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "6233c3158290067dfb08435b3960885f",
     "semantic_hash": "6233c3158290067dfb08435b3960885f"
   },
   "NexaPlay/Infrastructure/Services/AddGameFileInstaller.cs": {
     "mtime": 1796323794.0938609,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "0776289f5c48d9e84e3405c2936e4e8e",
     "semantic_hash": "0776289f5c48d9e84e3405c2936e4e8e"
   },
-  "NexaPlay/ADD_GAME_STEAM_FLOW_2026-12-03.md": {
-    "mtime": 1796310331.5053265,
-    "seen": 1796419494.7621925,
-    "ast_hash": "e5ac78daa40fa7b548bd559b5bb1a12f",
-    "semantic_hash": "e5ac78daa40fa7b548bd559b5bb1a12f"
-  },
   "graphify-out/memory/query_20261202_172003_pahami_project_ini_dahulu_dan_konteks_terakhirnya.md": {
     "mtime": 1796232003.0714326,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "38940d8724f6b0f10bd4ed0f5b2ee89a",
     "semantic_hash": "38940d8724f6b0f10bd4ed0f5b2ee89a"
   },
   "graphify-out/memory/query_20261202_174134_apa_konteks_nexaplay_tools_portable_di_project_bot.md": {
     "mtime": 1796233294.7217467,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "1b27b38e8a99d393492f2efd080083ac",
     "semantic_hash": "1b27b38e8a99d393492f2efd080083ac"
   },
-  "NexaPlay/STEAM_SHARING_VPS_REFRESH_2026-12-03.md": {
-    "mtime": 1796291442.7508576,
-    "seen": 1796419494.7621925,
-    "ast_hash": "6f9b209f1770697733d82227ac4ca454",
-    "semantic_hash": "6f9b209f1770697733d82227ac4ca454"
-  },
   "graphify-out/memory/query_20261202_181356_terapkan_add_game_dua_folder_lua__clear_download_c.md": {
     "mtime": 1796235236.2400024,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "12f882e6b44e4198f3caad6a348d3acf",
     "semantic_hash": "12f882e6b44e4198f3caad6a348d3acf"
   },
   "NexaPlay.SelfCheck/AccountReportLimitChecks.cs": {
     "mtime": 1796239367.4422967,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "859df14292bd20f820244eb6600ec58a",
     "semantic_hash": "859df14292bd20f820244eb6600ec58a"
   },
-  "NexaPlay/STEAM_REPORT_EMAIL_FIX_2026-12-03.md": {
-    "mtime": 1796291491.5618849,
-    "seen": 1796419494.7621925,
-    "ast_hash": "cb4848d4a7d7aadde26bc6413be90b51",
-    "semantic_hash": "cb4848d4a7d7aadde26bc6413be90b51"
-  },
   "NexaPlay.SelfCheck/BypassExecutionChecks.cs": {
     "mtime": 1796333103.917904,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "7ebf87f677c4d3e694266366c8430092",
     "semantic_hash": "7ebf87f677c4d3e694266366c8430092"
   },
   "NexaPlay/Contracts/Services/IBypassExecutionService.cs": {
     "mtime": 1796413860.366572,
-    "seen": 1796419494.7621925,
+    "seen": 1796478831.8767211,
     "ast_hash": "3548b0e7516fe673b4f103500e818de0",
-    "semantic_hash": ""
+    "semantic_hash": "3548b0e7516fe673b4f103500e818de0"
   },
   "NexaPlay/Contracts/Services/IBypassSteamService.cs": {
     "mtime": 1796332499.0920446,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "f0eacf11e5de5b8960631b1b39d82813",
     "semantic_hash": "f0eacf11e5de5b8960631b1b39d82813"
   },
   "NexaPlay/Core/Models/BypassRunResult.cs": {
     "mtime": 1796303885.826778,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "438af2823f1ae3c6b42d5cdf69fd6ff2",
     "semantic_hash": "438af2823f1ae3c6b42d5cdf69fd6ff2"
   },
   "NexaPlay/Infrastructure/Platform/BypassSteamService.cs": {
     "mtime": 1796332499.0920446,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "65ad045f8ce90cd4e6f965d2aa1f0a14",
     "semantic_hash": "65ad045f8ce90cd4e6f965d2aa1f0a14"
   },
   "NexaPlay/Infrastructure/Platform/SteamLaunchConfiguration.cs": {
     "mtime": 1796304322.4616482,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "56f9a3b7afa35982972c8412f2b7a61f",
     "semantic_hash": "56f9a3b7afa35982972c8412f2b7a61f"
   },
   "NexaPlay/Infrastructure/Services/BypassArchiveDownloader.cs": {
     "mtime": 1796304756.0690532,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "17fef253aa9b56769e842c13daf2c3f4",
     "semantic_hash": "17fef253aa9b56769e842c13daf2c3f4"
   },
   "NexaPlay/Infrastructure/Services/BypassExecutionService.cs": {
     "mtime": 1796413860.366572,
-    "seen": 1796419494.7621925,
+    "seen": 1796478831.8767211,
     "ast_hash": "849646c0b3614ac23265c7dcab3b61e6",
-    "semantic_hash": ""
+    "semantic_hash": "849646c0b3614ac23265c7dcab3b61e6"
   },
   "NexaPlay/Infrastructure/Services/EmbeddedBypassExtractor.cs": {
     "mtime": 1796304965.170143,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "ee6282ca9181d2eb37c2e166391e3fbf",
     "semantic_hash": "ee6282ca9181d2eb37c2e166391e3fbf"
   },
   "NexaPlay/Infrastructure/Services/GameOperationLease.cs": {
     "mtime": 1796332259.9435916,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "ecd94a4d0c39bed2449c5999cbd994a4",
     "semantic_hash": "ecd94a4d0c39bed2449c5999cbd994a4"
   },
   "NexaPlay.SelfCheck/Fixtures/Bypass/README.md": {
     "mtime": 1796304322.4616482,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "0364e474ef136c960908900bd1d799f8",
     "semantic_hash": "0364e474ef136c960908900bd1d799f8"
   },
   "NexaPlay.SelfCheck/Fixtures/Bypass/fixture.txt": {
     "mtime": 1793387679.4193008,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "56c75e70c4186cb89718d420629095d4",
     "semantic_hash": "56c75e70c4186cb89718d420629095d4"
   },
   "NexaPlay/Assets/Tools/README.md": {
     "mtime": 1796305421.2956161,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "817736a1bca44ad761c66dbc71fdf6ad",
     "semantic_hash": "817736a1bca44ad761c66dbc71fdf6ad"
   },
-  "NexaPlay/BYPASS_WORKER_TOOLS_2026-12-03.md": {
-    "mtime": 1796414129.4598413,
-    "seen": 1796419494.7621925,
-    "ast_hash": "d6fb9c287170c64dabf916f96b990ad8",
-    "semantic_hash": ""
-  },
   "graphify-out/memory/query_20261203_131039_apakah_mekanisme_tombol_mulai_bypass_nexaplay_sama.md": {
     "mtime": 1796303439.1579802,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "291e9bebbf5d8fe1aa0f78059e909df5",
     "semantic_hash": "291e9bebbf5d8fe1aa0f78059e909df5"
   },
   "NexaPlay.SelfCheck/BypassTargetAppIdChecks.cs": {
     "mtime": 1796333103.9199073,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "cb1595a93868798deb12895df2ca8275",
     "semantic_hash": "cb1595a93868798deb12895df2ca8275"
   },
   "NexaPlay/Core/Helpers/BypassAppIdRules.cs": {
     "mtime": 1796313632.4142296,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "2043a0bffa8b9c9bbb87766b59902ee7",
     "semantic_hash": "2043a0bffa8b9c9bbb87766b59902ee7"
   },
-  "NexaPlay/BYPASS_TARGET_APPID_2026-12-03.md": {
-    "mtime": 1796307022.594206,
-    "seen": 1796419494.7621925,
-    "ast_hash": "ca317f7b3f01ec1bb68efe04a74b89b7",
-    "semantic_hash": "ca317f7b3f01ec1bb68efe04a74b89b7"
-  },
   "graphify-out/memory/query_20261203_134605_samakan_mulai_bypass_dengan_nexaplay_tools__worker.md": {
     "mtime": 1796305565.284383,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "10110b2328a118bee2522bde5fa8dcb4",
     "semantic_hash": "10110b2328a118bee2522bde5fa8dcb4"
   },
   "NexaPlay.SelfCheck/GameOperationFeedbackChecks.cs": {
     "mtime": 1796308414.2283616,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "e6fdcb7ed5f01ae654c17c760e117809",
     "semantic_hash": "e6fdcb7ed5f01ae654c17c760e117809"
   },
   "NexaPlay/Presentation/Helpers/GameOperationFeedback.cs": {
     "mtime": 1796395013.504833,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "d0cb532ad8a28ca238928872d4181355",
     "semantic_hash": "d0cb532ad8a28ca238928872d4181355"
   },
-  "NexaPlay/CONCISE_OPERATION_FEEDBACK_2026-12-03.md": {
-    "mtime": 1796395013.509351,
-    "seen": 1796419494.7621925,
-    "ast_hash": "3772c9497f152e90e92701bf1f410502",
-    "semantic_hash": "3772c9497f152e90e92701bf1f410502"
-  },
   "graphify-out/memory/query_20261203_141121_oke_tolong_kalau_gitu_sekarang_terapkan_mekanisme.md": {
     "mtime": 1796307081.9668374,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "dbba5f7304174623998d721473b545c7",
     "semantic_hash": "dbba5f7304174623998d721473b545c7"
   },
-  "NexaPlay/MANUAL_STEAM_RESTART_2026-12-03.md": {
-    "mtime": 1796395013.5103507,
-    "seen": 1796419494.7621925,
-    "ast_hash": "9958f0a48f34d6d89330ad68286b7a1f",
-    "semantic_hash": "9958f0a48f34d6d89330ad68286b7a1f"
-  },
   "graphify-out/memory/query_20261203_143553_ringkas_setiap_proses_menjadi_sedang_memproses__be.md": {
     "mtime": 1796308553.8197343,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "979af25be6bcf8379308c3880c9dcf41",
     "semantic_hash": "979af25be6bcf8379308c3880c9dcf41"
   },
   "NexaPlay.SelfCheck/GameAvailabilityChecks.cs": {
     "mtime": 1796313632.4132206,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "37529fc88d79ead36b63ea913c87f151",
     "semantic_hash": "37529fc88d79ead36b63ea913c87f151"
   },
   "NexaPlay/Core/Helpers/GameAvailabilityRules.cs": {
     "mtime": 1796313285.150911,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "e61fd0bab7deb6bbdecdfc970c9a6830",
     "semantic_hash": "e61fd0bab7deb6bbdecdfc970c9a6830"
   },
   "NexaPlay/Core/Models/GameAvailability.cs": {
     "mtime": 1796313285.1499124,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "9de9b8bf4770366e2ada115020aa5867",
     "semantic_hash": "9de9b8bf4770366e2ada115020aa5867"
   },
   "NexaPlay/Presentation/Helpers/GameAvailabilityDialogText.cs": {
     "mtime": 1796313285.1519108,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "198f4f18f57c05a64879fcdfeefa5ed2",
     "semantic_hash": "198f4f18f57c05a64879fcdfeefa5ed2"
   },
-  "NexaPlay/DENUVO_AVAILABILITY_GATE_2026-12-03.md": {
-    "mtime": 1796314891.0325515,
-    "seen": 1796419494.7621925,
-    "ast_hash": "184dc863e33717b99c2bbf3f0e6afbc3",
-    "semantic_hash": "184dc863e33717b99c2bbf3f0e6afbc3"
-  },
   "graphify-out/memory/query_20261203_150800_pindahkan_clear_cache_steam_dari_add_game_ke_tombo.md": {
     "mtime": 1796310480.2067397,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "5cd5234a8ec94f5ffa0e1d5f1fb97eb8",
     "semantic_hash": "5cd5234a8ec94f5ffa0e1d5f1fb97eb8"
   },
   "graphify-out/memory/query_20261203_152621_saya_ingin_memberikan_gate_atau_aturan_baru__namun.md": {
     "mtime": 1796311581.7090232,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "15dd21604635dd00f0ab94a2c8796203",
     "semantic_hash": "15dd21604635dd00f0ab94a2c8796203"
   },
   "graphify-out/memory/query_20261203_154152_bagaimana_tujuan_cek_dahulu_cek_bypass_bila_steam.md": {
     "mtime": 1796312512.4744136,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "4434ef5d301bb1fa63f590fb4918a468",
     "semantic_hash": "4434ef5d301bb1fa63f590fb4918a468"
   },
   "graphify-out/memory/query_20261203_162206_oke_sekarang_terapkan_sesuai_diagram_final_ini_di.md": {
     "mtime": 1796314926.24715,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "bb57ada9739594fe17dcd99c4cf87b4e",
     "semantic_hash": "bb57ada9739594fe17dcd99c4cf87b4e"
   },
   "graphify-out/memory/query_20261203_172524_nexaplay_utama_mengambil_paket_github__update_berk.md": {
     "mtime": 1796318724.714162,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "2e15b28ec6172a3a9cde75eafa899f8a",
     "semantic_hash": "2e15b28ec6172a3a9cde75eafa899f8a"
   },
   "NexaPlay.SelfCheck/PluginChecks.cs": {
     "mtime": 1796393910.1318588,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "2a51354b6b572f319f1e84650ebf5259",
     "semantic_hash": "2a51354b6b572f319f1e84650ebf5259"
   },
   "NexaPlay/Contracts/Services/INexaPlayPluginService.cs": {
     "mtime": 1796393640.520074,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "52b7d6f4fd84e98f0ee522f921fdfa8a",
     "semantic_hash": "52b7d6f4fd84e98f0ee522f921fdfa8a"
   },
   "NexaPlay/Core/Models/NexaPlayPluginState.cs": {
     "mtime": 1796393640.521078,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "3db070fab66d263c151b798a89f175d5",
     "semantic_hash": "3db070fab66d263c151b798a89f175d5"
   },
   "NexaPlay/Infrastructure/Platform/PluginMaintenanceProcess.cs": {
     "mtime": 1796393640.5230868,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "c8275d8efb0dedf7e79959a9c71c99e4",
     "semantic_hash": "c8275d8efb0dedf7e79959a9c71c99e4"
   },
   "NexaPlay/Infrastructure/Services/NexaPlayPluginService.cs": {
     "mtime": 1796393857.4644647,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "78def2cac36951e8f592114c94048009",
     "semantic_hash": "78def2cac36951e8f592114c94048009"
   },
   "NexaPlay/Infrastructure/Services/PluginEngine.cs": {
     "mtime": 1796393640.522082,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "853806fd370b01828f36d25c908d7ec2",
     "semantic_hash": "853806fd370b01828f36d25c908d7ec2"
   },
   "NexaPlay/Infrastructure/Services/PluginFileTransaction.cs": {
     "mtime": 1796326671.9801168,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "9f94ef19698639d638581a50c246d919",
     "semantic_hash": "9f94ef19698639d638581a50c246d919"
   },
   "NexaPlay/Infrastructure/Services/PluginPackage.cs": {
     "mtime": 1796327989.6691322,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "595f80e6b4272dfc689c1da2cf17a943",
     "semantic_hash": "595f80e6b4272dfc689c1da2cf17a943"
   },
   "NexaPlay/Infrastructure/Services/PluginPaths.cs": {
     "mtime": 1796326671.979132,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "934830a4c94af1b2995e203ed0d292ea",
     "semantic_hash": "934830a4c94af1b2995e203ed0d292ea"
   },
-  "NexaPlay/NEXAPLAY_PLUGIN.md": {
-    "mtime": 1796410304.2640686,
-    "seen": 1796419494.7621925,
-    "ast_hash": "d7ca373993fcf6305120dadff211451c",
-    "semantic_hash": ""
-  },
   "NexaPlay.SelfCheck/NativeOperationChecks.cs": {
     "mtime": 1796415753.382132,
-    "seen": 1796419494.7621925,
+    "seen": 1796478831.8767211,
     "ast_hash": "3b004187c282362dee977f8846acf214",
-    "semantic_hash": ""
+    "semantic_hash": "3b004187c282362dee977f8846acf214"
   },
   "NexaPlay/Infrastructure/Platform/NativeFileOperations.cs": {
     "mtime": 1796334057.004483,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "8de4cd570ad9b472ca8515fdf839490c",
     "semantic_hash": "8de4cd570ad9b472ca8515fdf839490c"
   },
   "NexaPlay/Infrastructure/Platform/NativeOperationProcess.cs": {
     "mtime": 1796415753.3806665,
-    "seen": 1796419494.7621925,
+    "seen": 1796478831.8767211,
     "ast_hash": "3c8e7d9369f8f83ca74a24463dca93ce",
-    "semantic_hash": ""
+    "semantic_hash": "3c8e7d9369f8f83ca74a24463dca93ce"
   },
   "NexaPlay/Infrastructure/Platform/NativeOperationWorker.cs": {
     "mtime": 1796413860.3713672,
-    "seen": 1796419494.7621925,
+    "seen": 1796478831.8767211,
     "ast_hash": "2bacff053669394ddeaa650ae3f867ca",
-    "semantic_hash": ""
+    "semantic_hash": "2bacff053669394ddeaa650ae3f867ca"
   },
   "NexaPlay/Infrastructure/Platform/SteamRestartCoordinator.cs": {
     "mtime": 1796333051.6626177,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "34eb4b37c007fb145cc79af29c1fce1e",
     "semantic_hash": "34eb4b37c007fb145cc79af29c1fce1e"
   },
   "NexaPlay/Infrastructure/Services/OperationAccessRules.cs": {
     "mtime": 1796333420.3842032,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "6e141e93a90784714d1d8b0c7cefe996",
     "semantic_hash": "6e141e93a90784714d1d8b0c7cefe996"
   },
   "NexaPlay/Presentation/Helpers/SteamRestartDialog.cs": {
     "mtime": 1796395013.5083506,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "929d69243e96433100bef82e837c2f44",
     "semantic_hash": "929d69243e96433100bef82e837c2f44"
   },
-  "NexaPlay/AUTOMATIC_STEAM_UAC_2026-12-04.md": {
-    "mtime": 1796414129.4588568,
-    "seen": 1796419494.7621925,
-    "ast_hash": "e404ec5bd4dd16e6b0482433fbfa49f8",
-    "semantic_hash": ""
-  },
   "NexaPlay.SelfCheck/BypassDenuvoTabChecks.cs": {
     "mtime": 1796347824.6037087,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "946cbafd40e2920a4e2117acb7059cb4",
     "semantic_hash": "946cbafd40e2920a4e2117acb7059cb4"
   },
-  "NexaPlay/BYPASS_DENUVO_TAB_LOCAL_2026-12-04.md": {
-    "mtime": 1796348171.9067082,
-    "seen": 1796419494.7621925,
-    "ast_hash": "81d9ff5ea42a186038125d3b392b2a2e",
-    "semantic_hash": "81d9ff5ea42a186038125d3b392b2a2e"
-  },
-  "NexaPlay/MANUAL_ACCOUNT_WIZARD_UI_2026-12-04.md": {
-    "mtime": 1796390961.6997864,
-    "seen": 1796419494.7621925,
-    "ast_hash": "67763e599090034c9b0f18a1419e0741",
-    "semantic_hash": "67763e599090034c9b0f18a1419e0741"
-  },
   "NexaPlay/Assets/Icons/Lucide-LICENSE.txt": {
     "mtime": 1796392326.7354646,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "16bf6f762132d0846db77bbb866c2413",
     "semantic_hash": "16bf6f762132d0846db77bbb866c2413"
   },
-  "NexaPlay/PLUGIN_CONTROLS_UI_2026-12-04.md": {
-    "mtime": 1796394154.9842105,
-    "seen": 1796419494.7621925,
-    "ast_hash": "fd0c9c97f3f70cd1bf248f5c0a0816c3",
-    "semantic_hash": "fd0c9c97f3f70cd1bf248f5c0a0816c3"
-  },
   "NexaPlay/Assets/Icons/plug-zap.svg": {
     "mtime": 1796392326.7354646,
-    "seen": 1796419494.7621925,
+    "seen": 1796476839.2557144,
     "ast_hash": "37c5909155841165f61c349bffb71f30",
     "semantic_hash": "37c5909155841165f61c349bffb71f30"
   },
-  "NexaPlay/PLUGIN_MANUAL_RESTART_2026-12-04.md": {
-    "mtime": 1796394614.2735577,
-    "seen": 1796419494.7621925,
-    "ast_hash": "ef95ded2fa105933da3959356f0519b9",
-    "semantic_hash": "ef95ded2fa105933da3959356f0519b9"
-  },
-  "NexaPlay/GRAPHIFY_CHECKPOINT_2026-12-04.md": {
-    "mtime": 1796397162.7685435,
-    "seen": 1796419494.7621925,
-    "ast_hash": "c8cf1258dc2e9e3cae7bb5dc9d065b52",
-    "semantic_hash": "c8cf1258dc2e9e3cae7bb5dc9d065b52"
-  },
   "NexaPlay/Assets/Web/steam-sharing/asset-manifest.json": {
-    "mtime": 1796393099.426519,
-    "seen": 1796407662.7801752,
-    "ast_hash": "",
-    "semantic_hash": ""
+    "mtime": 1796425943.2094872,
+    "seen": 1796478831.8767211,
+    "ast_hash": "8e6d893fd01e9f7f5d24e54ff4e08e00",
+    "semantic_hash": "8e6d893fd01e9f7f5d24e54ff4e08e00"
   },
   "NexaPlay/data/steam_web_appids.json": {
     "mtime": 1793738567.6563077,
-    "seen": 1796407662.7801752,
-    "ast_hash": "",
-    "semantic_hash": ""
+    "seen": 1796478831.8767211,
+    "ast_hash": "a3e5828176019f01b54e6c39a4b0a634",
+    "semantic_hash": "a3e5828176019f01b54e6c39a4b0a634"
   },
   "NexaPlay/data/testing/bypass-categories.local.json": {
     "mtime": 1796347652.284605,
-    "seen": 1796407662.9235315,
-    "ast_hash": "",
-    "semantic_hash": ""
+    "seen": 1796478831.8767211,
+    "ast_hash": "331d2700a03ba7af2f7828d1f107c455",
+    "semantic_hash": "331d2700a03ba7af2f7828d1f107c455"
   },
   "graphify-out/memory/query_20261204_182847_pahami_dan_peljari_project_ini__dan_cari_tau_bagai.md": {
     "mtime": 1796408927.9536757,
-    "seen": 1796419494.7621925,
+    "seen": 1796478831.8767211,
     "ast_hash": "e81a95ffcfd4ca3d3cdb50843a2b9343",
-    "semantic_hash": ""
+    "semantic_hash": "e81a95ffcfd4ca3d3cdb50843a2b9343"
   },
-  "NexaPlay/BYPASS_EARLY_UAC_2026-12-05.md": {
+  "NexaPlay/Presentation/Helpers/AppUpdateDialogContent.cs": {
+    "mtime": 1796430525.33228,
+    "seen": 1796478831.8767211,
+    "ast_hash": "d929fcf794831d4db64044531aa429da",
+    "semantic_hash": "d929fcf794831d4db64044531aa429da"
+  },
+  "NexaPlay/Assets/Web/steam-sharing/app/v1/assets/desktop.css": {
+    "mtime": 1796204738.014481,
+    "seen": 1796478831.8767211,
+    "ast_hash": "85ae826aa7cbae0cbfbbe81171a938bc",
+    "semantic_hash": "85ae826aa7cbae0cbfbbe81171a938bc"
+  },
+  "docs/README.md": {
+    "mtime": 1796477924.0812602,
+    "seen": 1796478831.8767211,
+    "ast_hash": "9a26360ce507debf7970822ce36f3728",
+    "semantic_hash": "9a26360ce507debf7970822ce36f3728"
+  },
+  "docs/ai/AI_HANDOFF_PROMPT.md": {
+    "mtime": 1796478288.1897416,
+    "seen": 1796478831.8767211,
+    "ast_hash": "6e35e41924d0894f4bf640651ddf1091",
+    "semantic_hash": "6e35e41924d0894f4bf640651ddf1091"
+  },
+  "docs/ai/README.md": {
+    "mtime": 1796477924.0812602,
+    "seen": 1796478831.8767211,
+    "ast_hash": "fff562c304687a93159651a0bd874826",
+    "semantic_hash": "fff562c304687a93159651a0bd874826"
+  },
+  "docs/ai/analysis/DATA_FLOW_AUDIT.md": {
+    "mtime": 1789479867.0333142,
+    "seen": 1796478831.8767211,
+    "ast_hash": "b7ddb4520f4fed7cffd604682663b745",
+    "semantic_hash": "b7ddb4520f4fed7cffd604682663b745"
+  },
+  "docs/ai/checkpoints/2026-12-05-project-layout-graphify.md": {
+    "mtime": 1796478153.3499813,
+    "seen": 1796478831.8767211,
+    "ast_hash": "b1567916dcede832360203fb61120c50",
+    "semantic_hash": "b1567916dcede832360203fb61120c50"
+  },
+  "docs/ai/checkpoints/ADD_GAME_STEAM_FLOW_2026-12-03.md": {
+    "mtime": 1796310331.5053265,
+    "seen": 1796478831.8767211,
+    "ast_hash": "e5ac78daa40fa7b548bd559b5bb1a12f",
+    "semantic_hash": "e5ac78daa40fa7b548bd559b5bb1a12f"
+  },
+  "docs/ai/checkpoints/AUTOMATIC_STEAM_UAC_2026-12-04.md": {
+    "mtime": 1796414129.4588568,
+    "seen": 1796478831.8767211,
+    "ast_hash": "e404ec5bd4dd16e6b0482433fbfa49f8",
+    "semantic_hash": "e404ec5bd4dd16e6b0482433fbfa49f8"
+  },
+  "docs/ai/checkpoints/BYPASS_DENUVO_TAB_LOCAL_2026-12-04.md": {
+    "mtime": 1796348171.9067082,
+    "seen": 1796478831.8767211,
+    "ast_hash": "81d9ff5ea42a186038125d3b392b2a2e",
+    "semantic_hash": "81d9ff5ea42a186038125d3b392b2a2e"
+  },
+  "docs/ai/checkpoints/BYPASS_EARLY_UAC_2026-12-05.md": {
     "mtime": 1796416297.6934054,
-    "seen": 1796419494.7621925,
+    "seen": 1796478831.8767211,
     "ast_hash": "e272b106ad28969fe81e6105d94c7c1b",
-    "semantic_hash": ""
+    "semantic_hash": "e272b106ad28969fe81e6105d94c7c1b"
   },
-  "NexaPlay/RELEASE_READINESS_2026-12-05.md": {
-    "mtime": 1796416297.6904051,
-    "seen": 1796419494.7621925,
-    "ast_hash": "8955999678e75c51ee7f2dae6101e469",
-    "semantic_hash": ""
+  "docs/ai/checkpoints/BYPASS_TARGET_APPID_2026-12-03.md": {
+    "mtime": 1796307022.594206,
+    "seen": 1796478831.8767211,
+    "ast_hash": "ca317f7b3f01ec1bb68efe04a74b89b7",
+    "semantic_hash": "ca317f7b3f01ec1bb68efe04a74b89b7"
+  },
+  "docs/ai/checkpoints/BYPASS_WORKER_TOOLS_2026-12-03.md": {
+    "mtime": 1796414129.4598413,
+    "seen": 1796478831.8767211,
+    "ast_hash": "d6fb9c287170c64dabf916f96b990ad8",
+    "semantic_hash": "d6fb9c287170c64dabf916f96b990ad8"
+  },
+  "docs/ai/checkpoints/CONCISE_OPERATION_FEEDBACK_2026-12-03.md": {
+    "mtime": 1796395013.509351,
+    "seen": 1796478831.8767211,
+    "ast_hash": "3772c9497f152e90e92701bf1f410502",
+    "semantic_hash": "3772c9497f152e90e92701bf1f410502"
+  },
+  "docs/ai/checkpoints/DENUVO_AVAILABILITY_GATE_2026-12-03.md": {
+    "mtime": 1796314891.0325515,
+    "seen": 1796478831.8767211,
+    "ast_hash": "184dc863e33717b99c2bbf3f0e6afbc3",
+    "semantic_hash": "184dc863e33717b99c2bbf3f0e6afbc3"
+  },
+  "docs/ai/checkpoints/GRAPHIFY_CHECKPOINT_2026-12-04.md": {
+    "mtime": 1796477835.9262805,
+    "seen": 1796478831.8767211,
+    "ast_hash": "1190a40a119d09308e7cb8ab3f1fe034",
+    "semantic_hash": "1190a40a119d09308e7cb8ab3f1fe034"
+  },
+  "docs/ai/checkpoints/MANUAL_ACCOUNT_WIZARD_UI_2026-12-04.md": {
+    "mtime": 1796478288.199708,
+    "seen": 1796478831.8767211,
+    "ast_hash": "c080072e9edcd0550ef767043ee684b7",
+    "semantic_hash": "c080072e9edcd0550ef767043ee684b7"
+  },
+  "docs/ai/checkpoints/MANUAL_STEAM_RESTART_2026-12-03.md": {
+    "mtime": 1796395013.5103507,
+    "seen": 1796478831.8767211,
+    "ast_hash": "9958f0a48f34d6d89330ad68286b7a1f",
+    "semantic_hash": "9958f0a48f34d6d89330ad68286b7a1f"
+  },
+  "docs/ai/checkpoints/PLUGIN_CONTROLS_UI_2026-12-04.md": {
+    "mtime": 1796394154.9842105,
+    "seen": 1796478831.8767211,
+    "ast_hash": "fd0c9c97f3f70cd1bf248f5c0a0816c3",
+    "semantic_hash": "fd0c9c97f3f70cd1bf248f5c0a0816c3"
+  },
+  "docs/ai/checkpoints/PLUGIN_MANUAL_RESTART_2026-12-04.md": {
+    "mtime": 1796394614.2735577,
+    "seen": 1796478831.8767211,
+    "ast_hash": "ef95ded2fa105933da3959356f0519b9",
+    "semantic_hash": "ef95ded2fa105933da3959356f0519b9"
+  },
+  "docs/ai/checkpoints/RELEASE_READINESS_2026-12-05.md": {
+    "mtime": 1796423703.1465185,
+    "seen": 1796478831.8767211,
+    "ast_hash": "3a701e88c9bad6b1644382db49775c52",
+    "semantic_hash": "3a701e88c9bad6b1644382db49775c52"
+  },
+  "docs/ai/checkpoints/STEAM_GUARD_IDENTITY_FIX_2026-12-05.md": {
+    "mtime": 1796432279.995588,
+    "seen": 1796478831.8767211,
+    "ast_hash": "1528e7ae2a59c212faaebcb6a63aa8e4",
+    "semantic_hash": "1528e7ae2a59c212faaebcb6a63aa8e4"
+  },
+  "docs/ai/checkpoints/STEAM_REPORT_EMAIL_FIX_2026-12-03.md": {
+    "mtime": 1796291491.5618849,
+    "seen": 1796478831.8767211,
+    "ast_hash": "cb4848d4a7d7aadde26bc6413be90b51",
+    "semantic_hash": "cb4848d4a7d7aadde26bc6413be90b51"
+  },
+  "docs/ai/checkpoints/STEAM_SHARING_DEFERRED_2026-12-03.md": {
+    "mtime": 1796237093.8206954,
+    "seen": 1796478831.8767211,
+    "ast_hash": "729fc947d947af6d1f59e8a7e3154b05",
+    "semantic_hash": "729fc947d947af6d1f59e8a7e3154b05"
+  },
+  "docs/ai/checkpoints/STEAM_SHARING_VPS_REFRESH_2026-12-03.md": {
+    "mtime": 1796291442.7508576,
+    "seen": 1796478831.8767211,
+    "ast_hash": "6f9b209f1770697733d82227ac4ca454",
+    "semantic_hash": "6f9b209f1770697733d82227ac4ca454"
+  },
+  "docs/ai/history/AI_HANDOFF_HOME_HISTORY.md": {
+    "mtime": 1796477835.6965058,
+    "seen": 1796478831.8767211,
+    "ast_hash": "32cbb24986a0b2bce8cfdb50bbd4ed3d",
+    "semantic_hash": "32cbb24986a0b2bce8cfdb50bbd4ed3d"
+  },
+  "docs/ai/reference/ADD_GAME_PAYLOAD.md": {
+    "mtime": 1796477835.602422,
+    "seen": 1796478831.8767211,
+    "ast_hash": "5804644f180975c62f05f5c568a99298",
+    "semantic_hash": "5804644f180975c62f05f5c568a99298"
+  },
+  "docs/ai/reference/MIGRATION_PARITY_MATRIX.md": {
+    "mtime": 1796478288.2085085,
+    "seen": 1796478831.8767211,
+    "ast_hash": "692a4e9933f939ef484c70bb02f76273",
+    "semantic_hash": "692a4e9933f939ef484c70bb02f76273"
+  },
+  "docs/ai/reference/NEXAPLAY_PLUGIN.md": {
+    "mtime": 1796477835.9784868,
+    "seen": 1796478831.8767211,
+    "ast_hash": "b879da8cf060cb9424afaa56891a62ee",
+    "semantic_hash": "b879da8cf060cb9424afaa56891a62ee"
+  },
+  "docs/ai/reference/ONBOARDING_ZERO_TO_PARITY.md": {
+    "mtime": 1796477835.9854858,
+    "seen": 1796478831.8767211,
+    "ast_hash": "fe900fdf4ad0eb6221b855f70053efc1",
+    "semantic_hash": "fe900fdf4ad0eb6221b855f70053efc1"
+  },
+  "docs/ai/reference/ONLINE_FIX.md": {
+    "mtime": 1793199969.9221537,
+    "seen": 1796478831.8767211,
+    "ast_hash": "e5a95967d29e4514d67d27d659a5f00e",
+    "semantic_hash": "e5a95967d29e4514d67d27d659a5f00e"
+  },
+  "docs/ai/reference/STEAM_SHARING.md": {
+    "mtime": 1796478552.7368188,
+    "seen": 1796478831.8767211,
+    "ast_hash": "0ca846acc44d5d503482eab6a770d927",
+    "semantic_hash": "0ca846acc44d5d503482eab6a770d927"
+  },
+  "scripts/launchers/README.md": {
+    "mtime": 1796477924.0812602,
+    "seen": 1796478831.8767211,
+    "ast_hash": "4a652f9e2e2b3119bedf067385712400",
+    "semantic_hash": "4a652f9e2e2b3119bedf067385712400"
   }
 }
