@@ -1,0 +1,93 @@
+{
+  "version": "2.6",
+  "ok": true,
+  "command": "snapshot",
+  "data": {
+    "app": "nexaplay-migration.exe",
+    "complete": true,
+    "elapsed_ms": 299,
+    "matched_selector": "button:OK",
+    "ref_count": 3,
+    "snapshot_id": "s26kibvapgyt0b",
+    "tree": {
+      "available_actions": [
+        "SetFocus"
+      ],
+      "children": [
+        {
+          "available_actions": [
+            "Click",
+            "SetFocus"
+          ],
+          "name": "OK",
+          "native_id": {
+            "kind": "automation_id",
+            "value": "2"
+          },
+          "ref_id": "@s26kibvapgyt0b:e1",
+          "role": "button",
+          "role_description": "button",
+          "states": [
+            "focused"
+          ]
+        },
+        {
+          "native_id": {
+            "kind": "automation_id",
+            "value": "20"
+          },
+          "role": "image",
+          "role_description": "image"
+        },
+        {
+          "name": "WebView2 belum tersedia. Pasang Microsoft Edge WebView2 Runtime lalu coba lagi.",
+          "native_id": {
+            "kind": "automation_id",
+            "value": "65535"
+          },
+          "role": "statictext",
+          "role_description": "text"
+        },
+        {
+          "available_actions": [
+            "SetValue",
+            "SetFocus"
+          ],
+          "children": [
+            {
+              "available_actions": [
+                "Click"
+              ],
+              "name": "Close",
+              "native_id": {
+                "kind": "automation_id",
+                "value": "Close"
+              },
+              "ref_id": "@s26kibvapgyt0b:e3",
+              "role": "button",
+              "role_description": "button"
+            }
+          ],
+          "native_id": {
+            "kind": "automation_id",
+            "value": "TitleBar"
+          },
+          "ref_id": "@s26kibvapgyt0b:e2",
+          "role": "group",
+          "role_description": "title bar",
+          "value": "NexaPlay Migration"
+        }
+      ],
+      "name": "NexaPlay Migration",
+      "role": "window",
+      "role_description": "dialogue",
+      "states": [
+        "focused"
+      ]
+    },
+    "window": {
+      "id": "w-2425764",
+      "title": "NexaPlay Migration"
+    }
+  }
+}

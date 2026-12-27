@@ -1,3 +1,327 @@
+## P02 selesai, lanjut P03 — 27 Desember 2026
+
+Roadmap v1.2.1 mencatat P00 8/8, P01 9/9 dan P02 7/7.
+Port dan fondasi 16/89, total 24/97.
+Checkpoint P02 memuat rincian, hash corpus, hasil gate dan batas host.
+
+- nexaplay-core adalah domain murni. nexaplay-runtime memakai satu Tokio
+  handle milik Tauri dengan job ID, bounded progress, cancellation kooperatif,
+  worker blocking terbatas dan penolakan hasil stale. nexaplay-profile memiliki
+  penulisan atomic, schema preferences, recovery corrupt, lock dan redaksi.
+- Rust mereplay 278 case owner P02 dan 4 supplementary identity dari corpus
+  immutable 326 case. Leaf IsSteamCategory lulus rust-anything exact 233/233.
+  Tidak ada klaim bahwa seluruh 326 case sudah dipindahkan.
+- Parity, Check, Debug/Release normal dan smoke agent-desktop Release lulus.
+  Aplikasi memakai profile migration. Tidak ada provider, Steam, credential atau
+  data produksi yang digunakan.
+- Verifikasi Windows 10 1809 x64 dan WebView2 offline tetap ditunda ke P10-08,
+  lalu bukti batas minimum harus dipakai pada P12-03. Jangan menanyakan VM lagi
+  sebelum tahap tersebut.
+
+Berikutnya pilih satu batch P03 sesuai roadmap. Siapkan copy SQLite fixture,
+query worker, hasil pencarian dan pagination dengan kontrak cancellation P02.
+
+## Riwayat P01-07 sebelum penjadwalan ulang — 27 Desember 2026
+
+[Roadmap v1.1.6](reference/rust-migration-roadmap.html) mencatat P00 8/8,
+P01 6/9 dan port/fondasi 6/88. **P01-07 blocked**. P02 belum dimulai.
+[Checkpoint dan bukti](checkpoints/2026-12-27-p01-package.md) memuat audit
+versi, perintah, hasil native, batas pengujian dan prosedur Windows minimum.
+
+- Tauri 2.13.1, frontend dan kedua lockfile diperbarui. Skill Graphify proyek
+  cocok dengan CLI 0.9.132. rust-anything tetap 5.2.0 melalui CLI.
+- Windows 11 x64 lulus install/uninstall NSIS per pengguna, helper/resource
+  dummy, 7 kasus platform termasuk 6 sintetis, dan tiga uji native paket akhir.
+  WebView2 tidak tersedia kini menghasilkan satu dialog dan exit 1. Recovery
+  dan proxy gagal siap 478/437 ms. Check, 8 tes Rust dan build normal lulus.
+  Data harian 587 file identik. Gunakan agent-desktop dengan state terisolasi
+  dan Close native. Jangan gunakan Computer Use atau launcher harian.
+- Lanjutkan P01-07 bila ada Windows 10 1809 x64 bersih untuk uji offline tanpa
+  dan dengan WebView2. Tanpa mesin itu, batch independen berikutnya **P01-08**
+  memakai akun sintetis. Jangan tandai P01-07 done dari simulasi. P01-09
+  juga terbuka. Pertahankan gate P01 sebelum P02.
+
+## Riwayat P01-06 selesai — 9 Desember 2026
+
+Instruksi aktif: selesaikan P01-06 sesuai roadmap, uji memakai **agent-desktop**,
+perbarui checkpoint/HTML/handoff. Jangan gunakan Computer Use.
+[Roadmap v1.1.5](reference/rust-migration-roadmap.html): P00 **8/8**, P01 **6/9**,
+port/fondasi **6/88**. P01-01–06 done; gate seluruh P01 belum lulus, P02 belum dimulai.
+
+- Startup failure ditangani dengan dialog native statis, kode backend dan exit 1;
+  `run_return` mencatat cleanup/exit. Log JSONL dibatasi 256 KiB +satu file lama,
+  tidak memuat path/request/config/credential. Shell tidak menunggu katalog/provider.
+- Check akhir, normal Debug/Release lulus: frontend bersih, fmt, **8 tes Rust**,
+  clippy all-features. Probe fault/zoom terpisah; normal binary bebas marker
+  probe dan ACL tetap hanya shell_status. Tiga credential C# tidak diakses.
+- **12 run native** sesuai ekspektasi, **36 snapshot valid**: resize/maximize/
+  minimize/restore, Close/reopen native, tiga startup failure +recovery, reflow
+  zoom 100–200%. Fixture inert 64 MiB +proxy eksternal gagal tetap siap 910 ms.
+  623 file data harian identik; pemeriksaan akhir tanpa proses migration tersisa.
+- **Batas:** DPI Windows fisik hanya **125%**, zoom bukan DPI. `close-app` timeout
+  meninggalkan satu run aktif dan memerlukan cleanup PID terverifikasi; hasil itu
+  tidak lulus/tidak termasuk 12 run. Dua Release baru dengan tombol Close native
+  exit 0. Gunakan Close native +cek PID, investigasi kompatibilitas close-app
+  sebelum QA rilis P13; penyebab belum dipastikan.
+
+[Checkpoint dan bukti](checkpoints/2026-12-09-p01-lifecycle.md),
+[kontrak startup/log/probe](reference/P01_SHELL_LIFECYCLE.md).
+Penutupan: validator v1.1.5 /127 referensi lulus; graph kode AST-only
+5485 node/12682 edge/303 komunitas diperbarui, fingerprint artifact tersimpan.
+Berikutnya **P01-07**: kemasan/install, Windows/arsitektur minimum,
+WebView2 tersedia/hilang/offline, resource/helper dummy dan jalur upgrade.
+P01-08–09 tetap terbuka. Gunakan tools/migration.ps1/profil migration;
+jangan menjalankan launcher harian atau melompat ke P02.
+
+## Riwayat P01-05 selesai — 9 Desember 2026
+
+Instruksi aktif: selesaikan P01-05, uji dengan **agent-desktop**, perbarui
+checkpoint/HTML/handoff. Jangan gunakan Computer Use. [Roadmap v1.1.4](reference/rust-migration-roadmap.html):
+P00 **8/8**, P01 **5/9**, port/fondasi **5/88** task. P01-01–P01-05 done;
+gate seluruh P01 belum lulus, P02 belum dimulai.
+
+- Normal app hanya mendaftarkan shell_status, dengan AppManifest dan permission
+  lokal webview main. Handler memeriksa identitas/URL native, envelope/schema,
+  tipe/field/ukuran dan mengirim DTO publik atau kode error tanpa echo.
+- Loader config runtime backend opsional tersedia, tipe tanpa Debug/Serialize;
+  tidak memakai literal/nilai tiga C# privat atau VITE_*. Belum ada layanan
+  provider/Steam yang dihubungkan. [Kontrak dan setup](reference/P01_COMMAND_BOUNDARY.md).
+- Build/check normal dan probe terpisah lulus: 7 tes Rust, frontend bersih,
+  fmt/clippy all-features. Probe native **11 lokal +4 remote** lulus, termasuk
+  dua canary file/Steam tanpa efek yang wajib ditolak ACL, bukan command-not-found.
+- Shell normal tetap siap, navigasi/Back/Close lulus; 623 file harian tetap sama.
+  Probe memakai loopback dan temp profile sintetis. Build normal membersihkan
+  sisa permission generated canary; jangan ship feature/config boundary-probe.
+
+[Checkpoint/capture dan batas verifikasi](checkpoints/2026-12-09-p01-command-boundary.md).
+Penutupan: validator v1.1.4 /125 referensi, 129 tautan Markdown, fingerprint
+artifact dan checksum data harian lulus; graph kode AST-only diperbarui
+(5420 node/12572 edge). Tidak ada proses uji tertinggal.
+Berikutnya **P01-06**: resize/DPI, close/reopen, startup-error/log dan startup
+ringan secara lengkap. P01-07–P01-09 tetap terbuka; jangan melompat P02.
+Gunakan helper tools/migration.ps1 dan profil migration, bukan launcher harian.
+
+## Riwayat P01-04 selesai — 9 Desember 2026
+
+Permintaan aktif: selesaikan P01-04, uji dengan **agent-desktop**, perbarui
+checkpoint/roadmap/handoff. Jangan gunakan Computer Use. [Roadmap v1.1.3](reference/rust-migration-roadmap.html):
+P00 **8/8**, P01 **4/9**, port/fondasi **4/88** task. P01-01–P01-04 `done`;
+gate seluruh P01 belum lulus dan P02 belum dimulai.
+
+- Token warna/typography/spacing dari App.xaml dan ukuran sidebar 200/68px dibawa
+  ke `desktop/src/tokens.css`; SVG brand identik. Enam kerangka tujuan tersedia
+  di sidebar; Games/Library/Bypass/Sharing/Settings belum terhubung ke fitur nyata.
+- History native memberi Kembali/Forward, dedup halaman aktif, percabangan dan
+  reload route. Focus h1 setelah navigasi, skip link, Tab/Enter/Shift+Tab dan
+  tampilan compact diuji native melalui agent-desktop.
+- Debug/Release serta Check (frontend 0 error/warning, fmt, 3 tes profil,
+  clippy warnings-as-errors) exit 0. Release seluruh tujuan/Back lulus; Close
+  Debug/Release mengakhiri proses. 623 file profil harian tetap identik.
+
+[Checkpoint lengkap dan capture](checkpoints/2026-12-09-p01-navigation.md),
+[kontrak desain/navigasi](reference/P01_NAVIGATION_SHELL.md).
+Penutupan: validator v1.1.3 /123 referensi lulus, 43 snapshot native diverifikasi,
+link/fingerprint tersimpan; graph kode AST-only 5368 node/12475 edge diperbarui.
+Berikutnya **P01-05**: batas command/private config dan validasi payload/origin.
+P01-06–P01-09 tetap terbuka. Gunakan profil migrasi dan helper `tools/migration.ps1`;
+jangan menjalankan launcher harian atau melompat ke P02.
+
+## Riwayat fondasi P01 selesai — 9 Desember 2026
+
+Instruksi aktif pengguna: lanjutkan checkpoint, selesaikan build native/smoke
+fondasi P01, lalu perbarui checkpoint, HTML dan handoff. Arahan berhenti setelah
+P00 di bawah adalah riwayat yang sudah digantikan. **Gunakan skill agent-desktop
+untuk otomasi desktop; jangan gunakan Computer Use**, sesuai preferensi terbaru.
+
+[Roadmap v1.1.2](reference/rust-migration-roadmap.html): **P00 8/8**, **P01 3/9**,
+port/fondasi P01–P13 **3/88** task. P01-01–P01-03 `done`; gate keseluruhan P01
+belum lulus, P02 belum dimulai. [Checkpoint dan bukti](checkpoints/2026-12-09-p01-shell-foundation.md).
+
+- Stack dipilih: Tauri 2.13, Svelte 5/TypeScript 6/Vite 8; Cargo workspace
+  `crates/nexaplay-profile` + `desktop/src-tauri`, lockfile npm/Rust.
+  [Keputusan platform/updater dan probe](reference/P01_SHELL_FOUNDATION.md).
+- Debug/Release x64 berhasil. `tools/migration.ps1 Check` exit 0: frontend
+  tanpa error/warning, fmt, 3 tes profil, clippy warnings-as-errors. Setup dari
+  cwd berbeda berhasil. Rust/cargo 1.100.1 MSVC sekarang tersedia melalui helper;
+  catatan lama “Cargo belum tersedia” adalah kondisi sebelum batch ini.
+- Smoke native akhir memakai agent-desktop: Debug/Release status **Aplikasi siap.**,
+  resize 500×680 physical px /125%, reopen dari cwd berbeda, tombol Close dan
+  exit proses dua kali. Satu close-app semantic menyisakan proses tanpa window;
+  hanya PID uji yang sudah diverifikasi dihentikan. Jangan mengklaim seluruh
+  lifecycle lulus; P01-06 tetap terbuka.
+- Root `org.nexaplay.migration` berisi sembilan direktori terpisah termasuk
+  fixture Steam/plugin dan WebView2. 623 file data harian identik sebelum/sesudah.
+  Belum ada service Steam/plugin/akun nyata. Source WinUI dan kredensial privat
+  tidak diedit. Tidak ada port domain C#, installer/cutover atau push.
+
+Penutupan: validator roadmap v1.1.2 /121 referensi lulus; graph kode diperbarui
+AST-only (5313 node/12442 edge), HTML graph memakai community view. Tautan aktif
+dan fingerprint artifact diperiksa; hasil rinci tersimpan pada checkpoint.
+
+Berikutnya **P01-04** (token desain/navigasi/Back/fokus), lalu gate P01-05–P01-09.
+Jangan melompat ke P02/Games sebelum gate P01 lengkap. Jalankan shell melalui
+`tools/migration.ps1`, baca [README](../../desktop/README.md); jangan launcher harian.
+
+## Riwayat P00 selesai — 9 Desember 2026
+
+Instruksi aktif pengguna: selesaikan P00 bertahap, perbarui HTML/handoff, lalu
+**berhenti; jangan langsung lanjut P01**. P00 kini **8/8 done**, roadmap
+[v1.1.1](reference/rust-migration-roadmap.html), port **0/88**.
+[Checkpoint penutupan P00](checkpoints/2026-12-09-p00-completion.md) menautkan
+seluruh bukti dan batas verifikasi.
+
+- P00-04: Release x64 offline fixture dengan profil data terpisah; 5 cold-data
+  median 3670,707 ms, 5 warm-data median 3593,542 ms, peak tree RAM median sekitar
+  205 MiB; CPU/first-card/DPI/fingerprint dan 8 query ×30 sampel tersimpan.
+- P00-05: acceptance 31 capability/30 interface, 8 screenshot native serta
+  Home/Games ukuran kedua. Capture langsung frame fixture belum membuktikan semua
+  Back/dialog/cancel interactions atau layanan nyata.
+- P00-06: 326 observed C# input+expected pada 12 keluarga; replay immutable dan
+  57 source/fixture fingerprints lulus. [Harness](../../tools/p00/README.md)
+  menggunakan template privat tersanitasi, fake HTTP/Steam dan temp roots.
+- P00-07: [ambang pengguna dan cutover/rollback](reference/P00_ACCEPTANCE_AND_CUTOVER.md):
+  exact behavior, startup/query p95 maksimum +10%, RAM seluruh proses +15%.
+  Perangkat spek rendah tetap gate sebelum cutover; ini bukan izin cutover.
+- P00-08: [ledger unit/dependency](reference/P00_UNIT_DEPENDENCY_LEDGER.md)
+  memetakan end state, risiko, owner dan cara uji; pilihan frontend/crate tetap
+  terbuka. Cargo/Rustup belum dipasang; belum ada scaffold/port Rust.
+
+Verifikasi akhir: roadmap 118 referensi valid, 39 pemeriksaan browser lulus,
+replay 326 kasus lulus, dan Graphify AST diperbarui (5201 node/12220 edge).
+
+Jangan menjalankan launcher harian/profil produksi. Source shipping, private
+originals dan Steam/Defender/provider nyata tidak diubah. Baca kembali roadmap,
+[panduan pemeliharaan](reference/RUST_MIGRATION_ROADMAP.md) dan
+[batas runtime](reference/WORKTREE_AND_CREDENTIALS.md) bila pengguna nanti
+mengizinkan batch P01. Bagian di bawah merupakan riwayat sesi sebelumnya;
+arahan berhenti setelah audit sudah digantikan oleh permintaan P00 ini.
+
+## Audit roadmap setelah rust-anything — 9 Desember 2026
+
+Pengguna meminta audit dan koreksi rencana, lalu berhenti. Urutan 14 tahap
+dipertahankan; [roadmap HTML v1.1.0](reference/rust-migration-roadmap.html)
+menambah P00-08 ledger unit/dependency, P01-07/P01-08/P01-09 probe awal kemasan,
+bridge Sharing/dependency berisiko, dan P02-07 parity satu leaf domain sebelum
+Games. Kriteria schema runtime, device/license, updater dan coverage diperjelas.
+Kini 96 task: 3/8 persiapan, 0/88 port; seluruh status lama tetap. Analyzer pada
+snapshot source tersanitasi berhasil tetapi WinUI salah dibaca sebagai library,
+UI/tes tidak dikenali dalam scope laporan dan satu kelompok parse error; jangan
+mengikuti ready/start_here/tangled secara otomatis. Cargo/Rustup tetap belum ada.
+[Analisis dan sumber resmi](analysis/2026-12-09-audit-roadmap-rust-anything.md),
+[bukti pemeriksaan](checkpoints/2026-12-09-audit-roadmap.md). Tidak ada scaffold,
+record/bridge/port/runtime atau install dependency baru. **Berhenti setelah audit;
+jangan otomatis melanjutkan implementasi.** Bila pengguna melanjutkan nanti,
+mulai task P00 yang terbuka; keputusan yang sudah disetujui tetap berlaku.
+Validator v1.1.0 (111 rujukan) dan 39 pemeriksaan browser lulus. Source aplikasi
+tidak berubah; bukti snapshot/analyzer bukan build atau hasil parity runtime.
+
+## Skill rust-anything global/proyek — 9 Desember 2026
+
+Atas permintaan pengguna, skill rust-anything lengkap dipasang di global Codex
+dan `.codex/skills/rust-anything` proyek, release v5.2.0 yang cocok dengan CLI
+Windows pada `C:\Users\ADMIN\.local\bin\rust-anything.exe`. Kedua salinan
+diverifikasi identik dengan upstream; SHA archive, CLI/version dan analyze pada
+fixture C# lulus. Cargo/Rustup belum ada; `doctor` belum seluruhnya hijau dan
+MCP Codex tidak didaftarkan. Gunakan CLI sebagai fallback, bukan menganggap
+toolchain/registrasi sudah lengkap. [Referensi](reference/RUST_ANYTHING.md),
+[checkpoint](checkpoints/2026-12-09-install-rust-anything.md).
+AGENTS kini menunjuk skill dan panduan C# untuk analisis/port yang relevan.
+Roadmap resmi naik ke v1.0.1 hanya untuk catatan tooling; progres port tetap 0%.
+P00-04 sampai P00-07 tetap berikutnya. Tidak ada bridge/record/scaffold/runtime
+atau source aplikasi yang diubah. Arahan whole-app tool dipakai sesuai target
+desktop Tauri, bukan mempertahankan UI atau runtime C# secara otomatis.
+
+## Roadmap HTML migrasi bertahap — 5 Desember 2026
+
+Pengguna meminta rencana migrasi lengkap dalam HTML dengan diagram, inventaris
+fitur/fungsi, urutan bertahap dan centang progres. Sumber resmi kini
+[roadmap HTML v1.0.0](reference/rust-migration-roadmap.html); pemeliharaannya wajib
+mengikuti [panduan](reference/RUST_MIGRATION_ROADMAP.md) pada setiap batch migrasi.
+Status/bukti, tanggal/versi/riwayat HTML dan handoff harus diperbarui sebelum batch
+ditutup. Centang browser adalah usulan lokal, bukan bukti implementasi selesai.
+P00 mengunci acuan; P01–P13 bergerak dari shell/profil uji, core, Games end-to-end,
+data/cache, halaman, lisensi, Sharing, Windows/helper, plugin/Add/Remove,
+Online-Fix, bypass, updater/rilis hingga parity dan cutover. Port kode tetap 0%.
+Langkah berikut: P00-04 baseline Release, P00-05 acceptance, P00-06 fixture dan
+P00-07 ambang penerimaan; frontend Svelte masih usulan. Belum ada scaffold/port.
+Analisis dan bukti: [urutan](analysis/2026-12-05-roadmap-migrasi-bertahap.md),
+[checkpoint](checkpoints/2026-12-05-roadmap-migrasi-html.md). Arahan native lama
+berlaku untuk baseline existing; target client akhir mengikuti klarifikasi Tauri.
+Validator cakupan/tautan dan 39 pemeriksaan browser lulus; responsive 375–1440 px
+serta fallback storage/cetak terverifikasi. Graphify AST diperbarui. Tidak ada
+build/runtime C# baru atau port Rust pada sesi roadmap ini.
+
+## Worktree migrasi Rust — 5 Desember 2026
+
+Pengguna meminta main tetap dipakai untuk build/pengerjaan harian dan seluruh
+migrasi bertahap terpisah. Worktree ini adalah
+`D:\My Project\NEXAPLAY\Apps\NexaPlay-Rust`, branch `codex/nexaplay-rust-migration`.
+Folder asli `D:\My Project\NEXAPLAY\Apps\NexaPlay` kembali pada `main`.
+Analisis dan perubahan Graphify sesi dipindah setelah backup serta hash salinan
+diverifikasi. Tiga source kredensial privat dan seed disalin sebagai file lokal
+yang tetap di-ignore; nilai tidak dicetak/dimasukkan dokumentasi. Baca
+[panduan worktree](reference/WORKTREE_AND_CREDENTIALS.md) sebelum melanjutkan,
+terutama pemisahan AppData/Steam dan konfigurasi privat Rust. Belum ada commit,
+push, port kode atau perubahan runtime/Steam. Catatan branch sebelumnya di bawah
+adalah riwayat sebelum folder kerja dipisahkan.
+Build Debug x64 di worktree Rust lulus, hash/ignore dan link baru terverifikasi.
+Aplikasi/Steam tidak dijalankan. Bukti serta batas attachment chat:
+[checkpoint](checkpoints/2026-12-05-worktree-kredensial.md).
+
+## Branch migrasi Rust — 5 Desember 2026
+
+Atas permintaan pengguna, branch lokal `codex/nexaplay-rust-migration` dibuat dari
+`main` pada commit `5a55eaa13688d8617599bddcd2ab6f4b32e1cc82` dan kini aktif di
+workspace utama. Semua pekerjaan migrasi bertahap berikutnya ditujukan ke branch
+ini; jangan commit atau merge migrasi ke main tanpa instruksi pengguna.
+Referensi main tetap pada commit yang sama. Catatan analisis/handoff dan output
+Graphify lokal dari pembahasan tetap utuh, belum di-commit; perubahan uncommitted
+masih milik working tree dan dapat ikut saat berpindah branch. Belum ada push atau
+scaffold Tauri/Rust pada tahap penyiapan branch ini.
+
+## Klarifikasi target bebas C# dan Tauri — 5 Desember 2026
+
+Pengguna menegaskan seluruh C# ingin dipindahkan bertahap ke Rust; menyetujui
+SQLite katalog, Python Sharing/Builder dan kontrak R2/Supabase tetap. Mengajukan
+Tauri/WebView, Tokio, Reqwest, SQLite+FTS5 dan windows-rs. Rekomendasi kini mengikuti
+target Tauri 2 + Rust core, dengan Svelte/TypeScript/Vite sebagai usulan frontend.
+UI XAML existing tidak dapat dipakai langsung di WebView; desain/aset/perilaku
+dipertahankan lewat rebuild. Hybrid WinUI/C# sebelumnya bukan target akhir lagi.
+Rincian: [target Tauri](analysis/2026-12-05-target-tauri-rust.md), termasuk FTS5
+effective-name/patch, Tokio blocking/cancel, helper elevated dan migrasi parity.
+Supabase tetap domain lisensi; database SQLite server Sharing tidak dipindahkan.
+Belum ada permintaan scaffold/port atau persetujuan frontend tertentu; tidak ada
+perubahan source, dependency, benchmark, build atau deploy pada pembahasan ini.
+
+## Usulan migrasi Rust — 5 Desember 2026
+
+Pengguna meminta rekomendasi migrasi besar untuk desktop premium/responsif pada
+perangkat spek rendah. Rekomendasi yang diajukan: WinUI 3 + C# presentation tipis +
+Rust core + SQLite; helper elevated Rust on-demand, server Python/Builder/R2/
+Supabase tetap terpisah. Slint menjadi kandidat jika targetnya juga menghapus .NET;
+Tauri belum punya bukti lebih hemat daripada UI native existing untuk proyek ini.
+Rincian, sumber resmi, kandidat blocking SQLite/UI, startup minimum 1.200 ms,
+gambar/WebView, rencana parity dan benchmark ada pada
+[analisis migrasi](analysis/2026-12-05-rekomendasi-migrasi-rust.md).
+Status hanya usulan; belum ada persetujuan stack atau implementasi Rust, benchmark
+perbandingan, perubahan source, dependency, build/deploy/rilis pada pembahasan ini.
+Langkah berikutnya bila diminta adalah profiling Release dan satu prototype core.
+
+## Pembelajaran seluruh arsitektur — 5 Desember 2026
+
+Atas permintaan pengguna, client WinUI, database/pipeline katalog, frontend,
+service Windows, lisensi, update/plugin, backend Python Steam Sharing dan feed
+metadata dipetakan. Lihat [peta menyeluruh](analysis/2026-12-05-peta-arsitektur-menyeluruh.md)
+dan [bukti verifikasi](checkpoints/2026-12-05-pembelajaran-arsitektur-verifikasi.md).
+Build Debug x64, SelfCheck penuh dan sharing tambahan lulus; Builder 55 tes dan
+backend 273 tes (272 lulus, satu Linux-only skip di Windows) lulus. Seed/master
+v13 berisi 163.267 game; quick_check OK dan seluruh baris games/catalog_meta sama.
+Perhatikan dua jenis manifest berbeda, lima dynamic feed saat ini, serta tabel
+parity historis yang tertinggal dari source/checkpoint terbaru. Tidak ada perubahan
+implementasi/deploy/rilis; GUI desktop, akun/provider nyata dan backend Supabase
+belum diverifikasi live. Selanjutnya ikuti permintaan fitur pengguna dengan peta
+ini sebagai navigasi, bukan klaim audit setiap baris atau seluruh produksi.
+
 ## Penataan workspace dan Graphify — 5 Desember 2026
 
 Graphify global dan skill Codex proyek kini 0.9.126, sebelumnya 0.9.46. Backup

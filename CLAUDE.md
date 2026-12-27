@@ -4,6 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository scope
 
+For Rust/Tauri planning, implementation, validation or handoff, follow the root AGENTS.md roadmap rule and [roadmap maintenance guide](docs/ai/reference/RUST_MIGRATION_ROADMAP.md). The [HTML roadmap](docs/ai/reference/rust-migration-roadmap.html) must be updated with status, checkpoint evidence, version and history before closing each migration batch; browser checkmarks are local proposals.
+
+Before editing, follow root `AGENTS.md` and `docs/ai/reference/WORKTREE_AND_CREDENTIALS.md` to choose the main or Rust migration worktree and preserve the ignored local credentials. The WinUI guidance below applies to the existing C# application; migration work belongs in the dedicated Rust worktree.
+
 - `NexaPlay/` is the active Windows desktop application: a native WinUI 3 remake of GameHub targeting `.NET 8`.
 - `gamehub/`, when available locally, is an optional legacy source reference. If it has been removed, use `docs/ai/reference/` and the recorded migration history. It is not a build/runtime dependency.
 - Preserve GameHub feature parity. Work one page or small behavior batch at a time and build after each batch.

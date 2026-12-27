@@ -1,0 +1,803 @@
+{
+  "schema": "nexaplay/p00-fixture-manifest@1",
+  "revision": "2026-12-09.2",
+  "scope": "Observed C# input/expected corpus for all 12 families; later Rust adapters/UI/Win32 parity gates are not executed.",
+  "corpus": "NexaPlay.SelfCheck/Fixtures/Migration/contracts-v2.jsonl",
+  "caseCount": 326,
+  "families": [
+    {
+      "id": "CF01",
+      "family": "category",
+      "coverage": "observed-corpus-and-reference",
+      "owner": "P02",
+      "oracleSources": [
+        "NexaPlay/Core/Helpers/SteamSharingCategories.cs"
+      ],
+      "selectors": "category-id,category-match",
+      "rustParity": "not-run",
+      "acceptance": "Frozen C# inputs and observed output/error/state projection replay successfully. Owning phase must replay the same fixture in Rust and expand boundary coverage; no Rust parity is claimed.",
+      "exportedOperations": [
+        "category-id",
+        "category-match"
+      ],
+      "caseIds": [
+        "category-id-0071",
+        "category-id-0072",
+        "category-id-0073",
+        "category-id-0074",
+        "category-id-0075",
+        "category-id-0076",
+        "category-id-0077",
+        "category-match-0078",
+        "category-match-0079",
+        "category-match-0080",
+        "category-match-0081",
+        "category-match-0082",
+        "category-match-0083",
+        "category-match-0084",
+        "category-match-0085",
+        "category-match-0086",
+        "category-match-0087",
+        "category-match-0088",
+        "category-match-0089",
+        "category-match-0090",
+        "category-match-0091",
+        "category-match-0092",
+        "category-match-0093",
+        "category-match-0094",
+        "category-match-0095",
+        "category-match-0096",
+        "category-match-0097",
+        "category-match-0098",
+        "category-match-0099",
+        "category-match-0100",
+        "category-match-0101",
+        "category-match-0102",
+        "category-match-0103",
+        "category-match-0104",
+        "category-match-0105",
+        "category-match-0106",
+        "category-match-0107",
+        "category-match-0108",
+        "category-match-0109",
+        "category-match-0110",
+        "category-match-0111",
+        "category-match-0112",
+        "category-match-0113"
+      ],
+      "observedCases": 43
+    },
+    {
+      "id": "CF02",
+      "family": "availability and target AppID",
+      "coverage": "observed-corpus-and-reference",
+      "owner": "P02",
+      "oracleSources": [
+        "NexaPlay/Core/Helpers/GameAvailabilityRules.cs",
+        "NexaPlay/Core/Helpers/BypassAppIdRules.cs"
+      ],
+      "selectors": "availability,next-step",
+      "rustParity": "not-run",
+      "acceptance": "Frozen C# inputs and observed output/error/state projection replay successfully. Owning phase must replay the same fixture in Rust and expand boundary coverage; no Rust parity is claimed.",
+      "exportedOperations": [
+        "availability",
+        "next-step"
+      ],
+      "caseIds": [
+        "availability-0126",
+        "availability-0127",
+        "availability-0128",
+        "availability-0129",
+        "availability-0130",
+        "availability-0131",
+        "availability-0132",
+        "availability-0133",
+        "availability-0134",
+        "availability-0135",
+        "next-step-0136",
+        "next-step-0137",
+        "next-step-0138",
+        "next-step-0139",
+        "next-step-0140",
+        "next-step-0141",
+        "next-step-0142",
+        "next-step-0143",
+        "next-step-0144",
+        "next-step-0145",
+        "next-step-0146",
+        "next-step-0147"
+      ],
+      "observedCases": 22
+    },
+    {
+      "id": "CF03",
+      "family": "protection precedence",
+      "coverage": "observed-corpus-and-reference",
+      "owner": "P02",
+      "oracleSources": [
+        "NexaPlay/Core/Helpers/CatalogProtectionResolver.cs"
+      ],
+      "selectors": "protection",
+      "rustParity": "not-run",
+      "acceptance": "Frozen C# inputs and observed output/error/state projection replay successfully. Owning phase must replay the same fixture in Rust and expand boundary coverage; no Rust parity is claimed.",
+      "exportedOperations": [
+        "protection"
+      ],
+      "caseIds": [
+        "protection-0114",
+        "protection-0115",
+        "protection-0116",
+        "protection-0117",
+        "protection-0118",
+        "protection-0119",
+        "protection-0120",
+        "protection-0121",
+        "protection-0122",
+        "protection-0123",
+        "protection-0124",
+        "protection-0125"
+      ],
+      "observedCases": 12
+    },
+    {
+      "id": "CF04",
+      "family": "name normalization and domain",
+      "coverage": "observed-corpus-and-reference",
+      "owner": "P02",
+      "oracleSources": [
+        "NexaPlay/Core/Helpers/StringExtensions.cs",
+        "NexaPlay/Core/Models/FixEntry.cs",
+        "NexaPlay/Core/Models/GameEntry.cs"
+      ],
+      "selectors": "normalize,normalize-units,fix-domain,game-domain",
+      "rustParity": "not-run",
+      "acceptance": "Frozen C# inputs and observed output/error/state projection replay successfully. Owning phase must replay the same fixture in Rust and expand boundary coverage; no Rust parity is claimed.",
+      "exportedOperations": [
+        "normalize",
+        "normalize-units",
+        "fix-domain",
+        "game-domain"
+      ],
+      "caseIds": [
+        "normalize-0001",
+        "normalize-0002",
+        "normalize-0003",
+        "normalize-0004",
+        "normalize-0005",
+        "normalize-0006",
+        "normalize-0007",
+        "normalize-0008",
+        "normalize-0009",
+        "normalize-0010",
+        "normalize-0011",
+        "normalize-0012",
+        "normalize-0013",
+        "normalize-0014",
+        "normalize-0015",
+        "normalize-0016",
+        "normalize-0017",
+        "normalize-0018",
+        "normalize-0019",
+        "normalize-0020",
+        "normalize-0021",
+        "normalize-0022",
+        "normalize-0023",
+        "normalize-0024",
+        "normalize-0025",
+        "normalize-0026",
+        "normalize-0027",
+        "normalize-0028",
+        "normalize-0029",
+        "normalize-0030",
+        "normalize-0031",
+        "normalize-0032",
+        "normalize-0033",
+        "normalize-0034",
+        "normalize-0035",
+        "normalize-0036",
+        "normalize-0037",
+        "normalize-0038",
+        "normalize-0039",
+        "normalize-0040",
+        "normalize-0041",
+        "normalize-0042",
+        "normalize-0043",
+        "normalize-0044",
+        "normalize-0045",
+        "normalize-0046",
+        "normalize-0047",
+        "normalize-0048",
+        "normalize-0049",
+        "normalize-0050",
+        "normalize-0051",
+        "normalize-0052",
+        "normalize-0053",
+        "normalize-0054",
+        "normalize-0055",
+        "normalize-0056",
+        "normalize-0057",
+        "normalize-0058",
+        "normalize-0059",
+        "normalize-0060",
+        "normalize-0061",
+        "normalize-0062",
+        "normalize-0063",
+        "normalize-0064",
+        "normalize-0065",
+        "normalize-0066",
+        "normalize-0067",
+        "normalize-0068",
+        "normalize-units-0069",
+        "normalize-units-0070",
+        "fix-domain-0148",
+        "fix-domain-0149",
+        "fix-domain-0150",
+        "fix-domain-0151",
+        "fix-domain-0152",
+        "fix-domain-0153",
+        "fix-domain-0154",
+        "fix-domain-0155",
+        "fix-domain-0156",
+        "fix-domain-0157",
+        "fix-domain-0158",
+        "fix-domain-0159",
+        "fix-domain-0160",
+        "fix-domain-0161",
+        "fix-domain-0162",
+        "fix-domain-0163",
+        "fix-domain-0164",
+        "fix-domain-0165",
+        "fix-domain-0166",
+        "fix-domain-0167",
+        "fix-domain-0168",
+        "fix-domain-0169",
+        "fix-domain-0170",
+        "fix-domain-0171",
+        "fix-domain-0172",
+        "fix-domain-0173",
+        "fix-domain-0174",
+        "fix-domain-0175",
+        "fix-domain-0176",
+        "fix-domain-0177",
+        "fix-domain-0178",
+        "fix-domain-0179",
+        "fix-domain-0180",
+        "fix-domain-0181",
+        "fix-domain-0182",
+        "fix-domain-0183",
+        "fix-domain-0184",
+        "fix-domain-0185",
+        "fix-domain-0186",
+        "fix-domain-0187",
+        "fix-domain-0188",
+        "fix-domain-0189",
+        "fix-domain-0190",
+        "fix-domain-0191",
+        "fix-domain-0192",
+        "fix-domain-0193",
+        "fix-domain-0194",
+        "fix-domain-0195",
+        "fix-domain-0196",
+        "fix-domain-0197",
+        "fix-domain-0198",
+        "fix-domain-0199",
+        "fix-domain-0200",
+        "fix-domain-0201",
+        "fix-domain-0202",
+        "fix-domain-0203",
+        "fix-domain-0204",
+        "fix-domain-0205",
+        "fix-domain-0206",
+        "fix-domain-0207",
+        "fix-domain-0208",
+        "fix-domain-0209",
+        "fix-domain-0210",
+        "fix-domain-0211",
+        "fix-domain-0212",
+        "fix-domain-0213",
+        "fix-domain-0214",
+        "fix-domain-0215",
+        "fix-domain-0216",
+        "fix-domain-0217",
+        "fix-domain-0218",
+        "fix-domain-0219",
+        "fix-domain-0220",
+        "fix-domain-0221",
+        "fix-domain-0222",
+        "fix-domain-0223",
+        "fix-domain-0224",
+        "fix-domain-0225",
+        "fix-domain-0226",
+        "fix-domain-0227",
+        "fix-domain-0228",
+        "fix-domain-0229",
+        "fix-domain-0230",
+        "fix-domain-0231",
+        "fix-domain-0232",
+        "fix-domain-0233",
+        "fix-domain-0234",
+        "fix-domain-0235",
+        "fix-domain-0236",
+        "fix-domain-0237",
+        "fix-domain-0238",
+        "fix-domain-0239",
+        "fix-domain-0240",
+        "fix-domain-0241",
+        "fix-domain-0242",
+        "fix-domain-0243",
+        "game-domain-0244",
+        "game-domain-0245",
+        "game-domain-0246",
+        "game-domain-0247",
+        "game-domain-0248",
+        "game-domain-0249",
+        "game-domain-0250",
+        "game-domain-0251",
+        "game-domain-0252",
+        "game-domain-0253",
+        "game-domain-0254",
+        "game-domain-0255",
+        "game-domain-0256",
+        "game-domain-0257",
+        "game-domain-0258",
+        "game-domain-0259",
+        "game-domain-0260",
+        "game-domain-0261",
+        "game-domain-0262",
+        "game-domain-0263",
+        "game-domain-0264",
+        "game-domain-0265",
+        "game-domain-0266",
+        "game-domain-0267",
+        "game-domain-0268",
+        "game-domain-0269",
+        "game-domain-0270",
+        "game-domain-0271",
+        "game-domain-0272",
+        "game-domain-0273",
+        "game-domain-0274",
+        "game-domain-0275",
+        "game-domain-0276",
+        "game-domain-0277",
+        "game-domain-0278"
+      ],
+      "observedCases": 201
+    },
+    {
+      "id": "CF05",
+      "family": "manifest validation",
+      "coverage": "observed-corpus-and-reference",
+      "owner": "P04",
+      "oracleSources": [
+        "NexaPlay/Core/Helpers/CatalogManifestRules.cs"
+      ],
+      "selectors": "manifest",
+      "rustParity": "not-run",
+      "acceptance": "Frozen C# inputs and observed output/error/state projection replay successfully. Owning phase must replay the same fixture in Rust and expand boundary coverage; no Rust parity is claimed.",
+      "exportedOperations": [
+        "manifest"
+      ],
+      "caseIds": [
+        "manifest-0279",
+        "manifest-0280",
+        "manifest-0281",
+        "manifest-0282",
+        "manifest-0283",
+        "manifest-0284",
+        "manifest-0285",
+        "manifest-0286",
+        "manifest-0287",
+        "manifest-0288",
+        "manifest-0289",
+        "manifest-0290",
+        "manifest-0291",
+        "manifest-0292",
+        "manifest-0293",
+        "manifest-0294"
+      ],
+      "observedCases": 16
+    },
+    {
+      "id": "CF06",
+      "family": "catalog patches and runtime overrides",
+      "coverage": "observed-corpus-and-reference",
+      "owner": "P04",
+      "oracleSources": [
+        "NexaPlay.SelfCheck/Program.cs"
+      ],
+      "selectors": "catalog-transaction; AssertCatalogAsync, AssertCatalogUpdaterAsync, AssertProtectionParity",
+      "rustParity": "not-run",
+      "acceptance": "Frozen C# inputs and observed output/error/state projection replay successfully. Owning phase must replay the same fixture in Rust and expand boundary coverage; no Rust parity is claimed.",
+      "exportedOperations": [
+        "catalog-transaction"
+      ],
+      "caseIds": [
+        "catalog-transaction-0295",
+        "catalog-transaction-0296"
+      ],
+      "observedCases": 2
+    },
+    {
+      "id": "CF07",
+      "family": "feed parsing/cache and classification",
+      "coverage": "observed-corpus-and-reference",
+      "owner": "P04/P10",
+      "oracleSources": [
+        "NexaPlay.SelfCheck/Program.cs",
+        "NexaPlay.SelfCheck/SteamSharingProtectionChecks.cs"
+      ],
+      "selectors": "AssertDynamicFeedsAsync, AssertWebsiteFeedSyncAsync, AssertInvalidFeedPreservesKnownGoodAsync, RunAsync",
+      "rustParity": "not-run",
+      "acceptance": "Frozen C# inputs and observed output/error/state projection replay successfully. Owning phase must replay the same fixture in Rust and expand boundary coverage; no Rust parity is claimed.",
+      "exportedOperations": [
+        "feed",
+        "feed-refresh"
+      ],
+      "caseIds": [
+        "feed-0312",
+        "feed-0313",
+        "feed-0314",
+        "feed-0315",
+        "feed-0316",
+        "feed-0317",
+        "feed-0318",
+        "feed-0319",
+        "feed-refresh-0320"
+      ],
+      "observedCases": 9,
+      "observedScope": "Online-Fix mapping parser and fake HTTP invalid refresh; main five-feed/Sharing coverage remains supplementary SelfCheck reference and future expansion."
+    },
+    {
+      "id": "CF08",
+      "family": "synthetic account identity",
+      "coverage": "observed-corpus-and-reference",
+      "owner": "P07",
+      "oracleSources": [
+        "NexaPlay.SelfCheck/SharedAccountPageChecks.cs"
+      ],
+      "selectors": "RunAsync; scenarios-v1.json accountIdentity",
+      "rustParity": "not-run",
+      "acceptance": "Frozen C# inputs and observed output/error/state projection replay successfully. Owning phase must replay the same fixture in Rust and expand boundary coverage; no Rust parity is claimed.",
+      "exportedOperations": [
+        "identity"
+      ],
+      "caseIds": [
+        "identity-0297",
+        "identity-0298",
+        "identity-0299",
+        "identity-0300"
+      ],
+      "observedCases": 4
+    },
+    {
+      "id": "CF09",
+      "family": "synthetic quota and local state",
+      "coverage": "observed-corpus-and-reference",
+      "owner": "P07",
+      "oracleSources": [
+        "NexaPlay.SelfCheck/AccountReportLimitChecks.cs",
+        "NexaPlay.SelfCheck/SteamSharingNoticeChecks.cs"
+      ],
+      "selectors": "RunAsync; scenarios-v1.json reportQuota",
+      "rustParity": "not-run",
+      "acceptance": "Frozen C# inputs and observed output/error/state projection replay successfully. Owning phase must replay the same fixture in Rust and expand boundary coverage; no Rust parity is claimed.",
+      "exportedOperations": [
+        "quota"
+      ],
+      "caseIds": [
+        "quota-0301"
+      ],
+      "observedCases": 1
+    },
+    {
+      "id": "CF10",
+      "family": "journal rollback and recovery",
+      "coverage": "observed-corpus-and-reference",
+      "owner": "P10",
+      "oracleSources": [
+        "NexaPlay.SelfCheck/OnlineFixChecks.cs"
+      ],
+      "selectors": "CheckTransactions, CheckRecoveryAndLocks; scenarios-v1.json journal",
+      "rustParity": "not-run",
+      "acceptance": "Frozen C# inputs and observed output/error/state projection replay successfully. Owning phase must replay the same fixture in Rust and expand boundary coverage; no Rust parity is claimed.",
+      "exportedOperations": [
+        "journal"
+      ],
+      "caseIds": [
+        "journal-0302",
+        "journal-0303"
+      ],
+      "observedCases": 2
+    },
+    {
+      "id": "CF11",
+      "family": "archive/password/path safety",
+      "coverage": "observed-corpus-and-reference",
+      "owner": "P10",
+      "oracleSources": [
+        "NexaPlay.SelfCheck/OnlineFixChecks.cs",
+        "NexaPlay.SelfCheck/OnlineFixPasswordChecks.cs"
+      ],
+      "selectors": "CheckArchivePasswordsAsync, CheckUnsafeArchives; scenarios-v1.json archive",
+      "rustParity": "not-run",
+      "acceptance": "Frozen C# inputs and observed output/error/state projection replay successfully. Owning phase must replay the same fixture in Rust and expand boundary coverage; no Rust parity is claimed.",
+      "exportedOperations": [
+        "archive"
+      ],
+      "caseIds": [
+        "archive-0304",
+        "archive-0305",
+        "archive-0306",
+        "archive-0307",
+        "archive-0308",
+        "archive-0309",
+        "archive-0310",
+        "archive-0311"
+      ],
+      "observedCases": 8
+    },
+    {
+      "id": "CF12",
+      "family": "IPC and Windows process/filesystem boundary",
+      "coverage": "observed-corpus-and-reference",
+      "owner": "P08",
+      "oracleSources": [
+        "NexaPlay.SelfCheck/NativeOperationChecks.cs",
+        "NexaPlay.SelfCheck/BypassExecutionChecks.cs",
+        "NexaPlay.SelfCheck/BypassTargetAppIdChecks.cs"
+      ],
+      "selectors": "RunAsync; scenarios-v1.json ipc",
+      "rustParity": "not-run",
+      "acceptance": "Frozen C# inputs and observed output/error/state projection replay successfully. Owning phase must replay the same fixture in Rust and expand boundary coverage; no Rust parity is claimed.",
+      "exportedOperations": [
+        "ipc"
+      ],
+      "caseIds": [
+        "ipc-0321",
+        "ipc-0322",
+        "ipc-0323",
+        "ipc-0324",
+        "ipc-0325",
+        "ipc-0326"
+      ],
+      "observedCases": 6
+    }
+  ],
+  "files": [
+    {
+      "path": "NexaPlay.SelfCheck/AccountReportLimitChecks.cs",
+      "sha256": "9ffe32e2a1e7f506ec29c40c21ba6cd55696e334d344b1754b57888b2b911fdb"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/BypassExecutionChecks.cs",
+      "sha256": "64f07d6e9a3428f01597d008a0ce8241d05030609d5c0e5cbb5472ee4aa3407c"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/BypassTargetAppIdChecks.cs",
+      "sha256": "f04fdea5be5b276f2bc65c157fe2612332a47653711bbab0e209403dc5f9214b"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/Fixtures/Migration/contracts-v1.jsonl",
+      "sha256": "2958636200df61ef6525ae54af4735d012b364f7e99a7d42504c27f9244f1d74"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/Fixtures/Migration/contracts-v2.jsonl",
+      "sha256": "c19792e43b3a16fc2435150979bdfd72eda3d3846b6f3274517bbdb44e470160"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/Fixtures/Migration/scenarios-v1.json",
+      "sha256": "ec45b081eb0fc4f0fbebb46341075a3111929b83288ee049bae0c7558b60536c"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/Fixtures/OnlineFix/README.md",
+      "sha256": "a6b907ef1f8305a41401f7e30db43bc513194e8681cae0233491a948a2c87a93"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/Fixtures/OnlineFix/custom-headers.7z",
+      "sha256": "0c17e5a169c11e458f23279533d5c20ed026b3fa49dc764628fa1c0e1b1793d7"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/Fixtures/OnlineFix/custom-headers.rar",
+      "sha256": "4022bf2a8082e071daa963f71cfd82a5cef7560dba0accf27401b810ef7e0979"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/Fixtures/OnlineFix/default-aes.zip",
+      "sha256": "b86a0aa611b6442e12c07ebdd685d934da0261c6d6120bb043131b4f785cde72"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/Fixtures/OnlineFix/default-headers.rar",
+      "sha256": "6d5f69dc5071fa7a71aeeff0b38cabc0149ce874524e05af2d804c4302aba175"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/Fixtures/OnlineFix/default.rar",
+      "sha256": "ba9b1c095f874b1f51fe0fb0a6fc172fa8841abcee698faa6dd82a87c2d43da6"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/Fixtures/OnlineFix/generate.py",
+      "sha256": "14c586ad1b195bc4b1b0bce26a35d474fa39efcd142c69561bf6c52c8a9d5fb2"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/Fixtures/OnlineFix/plain.rar",
+      "sha256": "f6fadc3b5ae3294d88f3b439521c03342956aceade36bb6090cc33bf68a469bf"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/NativeOperationChecks.cs",
+      "sha256": "3d3d39d16f3f83462851a33383b3dbdee2850472e94d14e178d4d28916b73366"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/OnlineFixChecks.cs",
+      "sha256": "6aabcac3817b4205d6ec9ad7970e72c433340a245402938a686a036ca34df950"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/OnlineFixPasswordChecks.cs",
+      "sha256": "13336a5d1fb249e69c79b80e824d03b403420829145a60c058913f5dbf428c47"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/Program.cs",
+      "sha256": "9665f016b322c9b789efb49c63ae71f5d758542441457a067d6762c9de8f8418"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/SharedAccountPageChecks.cs",
+      "sha256": "9b00f85619ded1db3ab4fa3d0624da6bb165fbc8374479eb96cc4031d450974b"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/SteamSharingNoticeChecks.cs",
+      "sha256": "a80e102541a155e74256d1b373ca8ffc720bee106d61bc2ef6553fdd18cbe932"
+    },
+    {
+      "path": "NexaPlay.SelfCheck/SteamSharingProtectionChecks.cs",
+      "sha256": "d897664fbace075ee89d3f92dcf61c7aa663a9a29d4afdda2b0ceaa0b98a48a6"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/IAppLogService.cs",
+      "sha256": "d0b90e85cc8dc67029a7b10fd66a4ae7871ef09145658fc670f12fc85fd16292"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/ICatalogBootstrapService.cs",
+      "sha256": "81e3947799329ee4c98ba3cc1444a77f8a6106cb16fe40a53a6fdd474de51840"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/ICatalogRepository.cs",
+      "sha256": "9fda603bc7f141e2d08efd2e7c6d3b2a7ca454235f260cd7dd09fa54c453d942"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/IOnlineFixCatalogService.cs",
+      "sha256": "336932e77820bbac30248fd9d2f65211c11deb0f64aba6c7f1fca54c46c68191"
+    },
+    {
+      "path": "NexaPlay/Core/Enums/AntivirusVendor.cs",
+      "sha256": "80bcd0bd5213379788b2cf4e1d2d5fb084e5a02b83adb8b621b5e030e3b99eef"
+    },
+    {
+      "path": "NexaPlay/Core/Enums/BypassStatus.cs",
+      "sha256": "e2a0d1fc65fa77d8733dba626bd21bc9fc4ad71c4543d30d14c56a542b2abef3"
+    },
+    {
+      "path": "NexaPlay/Core/Enums/GameCategory.cs",
+      "sha256": "ddf48f2bb49702130f917aa09ec4f71a2a56fc07fe769b6a0c77031bac61024f"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/BypassAppIdRules.cs",
+      "sha256": "a81da1b42cb1a238b3dcf35847c61b2be5146d71d536d9776e4dc9a2ed967837"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/CatalogManifestRules.cs",
+      "sha256": "693388be7b2c4b66ba7e267b507ca57dddec22e6a3de9bf4cb00272b3697b637"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/CatalogProtectionResolver.cs",
+      "sha256": "9e543bca90a92a4afe2393e3fe44b3f061d585c32a0698990955a37e928f3eaf"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/GameAvailabilityRules.cs",
+      "sha256": "d65cc380b1b727672a0898638cfe7854aa0b9a59a6659ec60e541349296e3a9d"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/SteamSharingCategories.cs",
+      "sha256": "fe8a381e855c45ed9a54a476808e0df02ae35d3c88881e2daf1faa824f649a28"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/SteamSharingNativeRules.cs",
+      "sha256": "9f7997f0ff8989050cc3127efa07d84e8f0f7da78ccc443bf073e5ce52904ece"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/StringExtensions.cs",
+      "sha256": "6e5319e625dfefdc4af47d1b95410aa60fd578a99b0de33b402cb8c96f8d0367"
+    },
+    {
+      "path": "NexaPlay/Core/Models/AccountReportResult.cs",
+      "sha256": "73359fcf8ac8efb60fceba676dbeafa2ba8ee9a40028abcb50066dbc93937563"
+    },
+    {
+      "path": "NexaPlay/Core/Models/BypassProgressState.cs",
+      "sha256": "805f9f9b4ef978e6e7b7e313f0c1b58b4d443dd0dce116bfcc1da3a22075d017"
+    },
+    {
+      "path": "NexaPlay/Core/Models/CatalogManifestModels.cs",
+      "sha256": "6b62a2aa031a7a4273d769fb5784b51da9bacce45eee91e722152d2425b48d3d"
+    },
+    {
+      "path": "NexaPlay/Core/Models/CatalogModels.cs",
+      "sha256": "de1590626d269e498f26c2ef601fceeb9f8584a8156ce85db8dc41d01040b497"
+    },
+    {
+      "path": "NexaPlay/Core/Models/FixEntry.cs",
+      "sha256": "7e0e382bb5fb43479c881a781427271aca5e43b1c36568c00504695e8ecd991e"
+    },
+    {
+      "path": "NexaPlay/Core/Models/GameAvailability.cs",
+      "sha256": "fa3722ff9d09380e6303bf15aa34b7f6f2dfa85fee3e2c17bc979f3552795d26"
+    },
+    {
+      "path": "NexaPlay/Core/Models/GameEntry.cs",
+      "sha256": "ec25dc4eb676dcff904944aa1ddc355c3ef0a245e43a8c5fd981f3a38dde2e3b"
+    },
+    {
+      "path": "NexaPlay/Core/Models/OnlineFixModels.cs",
+      "sha256": "ac025d8a4eefda20718924ac6fe2758ac89af95fa27f82a30363e51948e9a8f5"
+    },
+    {
+      "path": "NexaPlay/Core/Models/SteamSharingAppAccess.cs",
+      "sha256": "77bb28bddba55454d538a3389177c7cf0f28710a6cab50f21203fc1d49d538f3"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Persistence/AccountReportLimitStore.cs",
+      "sha256": "2e14b423e50f67e05be2f73701960fdcbcf6aaa243b6044a9361bf83bce468e3"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Platform/NativeOperationProcess.cs",
+      "sha256": "5ba0ee40bbaf226755bb4a7a025516a5934492f4d6333400432e638512bb10d4"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/CatalogBootstrapService.cs",
+      "sha256": "0746d910eb57fe6d12490ad835bed566797f242d6fa2af55c984258f58428fac"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/OnlineFixCatalogService.cs",
+      "sha256": "529a3b28cca313a1dc380b3ca6d5284f6f685d9280a27d735f90ec41038bf1c6"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/OnlineFixFileTransaction.cs",
+      "sha256": "14c672cf777c14d8c195e2bd16af3ccc4ecefd32c7e9ad311300565303ec342e"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/OperationAccessRules.cs",
+      "sha256": "361494e2755ca6c1ba8bfc4b401dc9c04473d482b27b274ba64917946aeaaebc"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/PluginPaths.cs",
+      "sha256": "a8edf755b15d37e991edafe17eba4cfb445654ff6e16386a1730cb8e79da163d"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/SqliteCatalogRepository.cs",
+      "sha256": "70b79933d9331729021ec13b86a008f49ee1bf462412cdda7830f0382859d2ea"
+    },
+    {
+      "path": "tools/p00/Contracts/ConsoleWorkerAdapter.cs",
+      "sha256": "1c17391b8c7a7faa6ffb333a7c59ce0e8694a1ac65e0d2804b285638d01bf014"
+    },
+    {
+      "path": "tools/p00/Contracts/ExtendedContracts.cs",
+      "sha256": "9a728becf770d60a0e431bb7a95bd9827504e63a198461dae1ad432b768811a5"
+    },
+    {
+      "path": "tools/p00/Contracts/NexaPlay.P00.Contracts.csproj",
+      "sha256": "daa7b63362e0accd264121f2132a9fe46d08f42813bfe11a39cff89115dab7b1"
+    },
+    {
+      "path": "tools/p00/Contracts/Program.cs",
+      "sha256": "340b7afa575dea1f8d0db86d371c5c9aefefe675b97021ae0d6bbaedf6ac78a7"
+    },
+    {
+      "path": "tools/p00/Contracts/SafetyAppConstants.cs",
+      "sha256": "1d558905ace1efad9802519375a491ba4694d6d1923978a54216cc9c179b06f8"
+    }
+  ],
+  "limitations": [
+    "Representative characterization fixtures, not exhaustive coverage or proof of Rust parity.",
+    "Full native UI and live service identity/auth remain integration gates.",
+    "IPC uses the original protocol and child helper, with console-detachment adapter and injected fake Steam callback; UAC and real Steam are not invoked.",
+    "Archive/journal projections preserve relative paths, file bytes, hashes, and error output; only synthetic fixture passwords are present.",
+    "Query baseline initial run overlapped another GUI build and is exploratory until repeated on idle host."
+  ]
+}

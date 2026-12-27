@@ -1,0 +1,39 @@
+{
+  "schema": "nexaplay/p00-scenario-inputs@1",
+  "classification": "Synthetic fixtures only; no production account, token, message or database snapshot.",
+  "accountIdentity": {
+    "appId": 101,
+    "accessIds": ["11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222"],
+    "accountIds": ["22222222-2222-4222-8222-222222222222", "11111111-1111-4111-8111-111111111111"],
+    "username": "fixture-user",
+    "expected": "Separate cards for one AppID preserve pinned access/account identity. Wrong identity/revision/method is rejected before a provider call.",
+    "oracle": "NexaPlay.SelfCheck/SharedAccountPageChecks.cs::RunAsync"
+  },
+  "reportQuota": {
+    "usernameVariants": [" Fixture_User ", "fixture_user"],
+    "parallelRequests": 8,
+    "initialTime": "2026-12-03T01:00:00+07:00",
+    "cooldownSeconds": 300,
+    "dailySuccessfulLimit": 3,
+    "dayBoundary": "2026-12-04T00:00:00+07:00",
+    "expected": "One parallel send, same normalized account shares cooldown, exact 300s boundary allowed, fourth daily report blocked, WIB midnight resets, failure releases reservation, uncertain delivery retains it, persisted account identity hashed.",
+    "oracle": "NexaPlay.SelfCheck/AccountReportLimitChecks.cs::RunAsync"
+  },
+  "journal": {
+    "root": "disposable temporary fake game folder",
+    "expected": "Transaction rollback/recovery and lock handling preserve prior files; interrupted operations never report success.",
+    "oracle": "NexaPlay.SelfCheck/OnlineFixChecks.cs::CheckTransactions,CheckRecoveryAndLocks"
+  },
+  "archive": {
+    "fixtures": ["plain.rar", "default.rar", "default-headers.rar", "default-aes.zip", "custom-headers.rar", "custom-headers.7z"],
+    "expected": "Correct synthetic passwords install known fixtures. Wrong/default/empty overrides retain the existing acceptance/rejection semantics; unsafe paths rejected before commit.",
+    "oracle": "NexaPlay.SelfCheck/OnlineFixPasswordChecks.cs::CheckArchivePasswordsAsync"
+  },
+  "ipc": {
+    "messages": ["success", "start", "start-cache", "permission", "locked", "wait"],
+    "permissionCodes": [5, 740, 1314],
+    "lockedCodes": [32, 33, 1224],
+    "expected": "Fake child result, cancellation, parent Steam handshake and cleanup are preserved; lock/timeouts/cancel are not reclassified as permission errors.",
+    "oracle": "NexaPlay.SelfCheck/NativeOperationChecks.cs::RunAsync"
+  }
+}

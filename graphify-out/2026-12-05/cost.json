@@ -29,6 +29,14 @@
       "output_tokens": null,
       "token_usage_available": false,
       "external_api_calls": 0
+    },
+    {
+      "date": "2026-12-05T13:53:51.890722+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "token_usage_status": "unavailable_from_host",
+      "files": 39,
+      "graphify_version": "0.9.126"
     }
   ],
   "total_input_tokens": 11486,

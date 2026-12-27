@@ -1,0 +1,1 @@
+{"nodes": [{"id": "pkg_nexaplay_profile", "label": "nexaplay-profile", "file_type": "code", "type": "package", "ecosystem": "cargo", "source_file": "crates/nexaplay-profile/Cargo.toml", "source_location": "L1"}], "edges": []}

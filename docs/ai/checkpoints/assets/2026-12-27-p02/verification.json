@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-27",
+  "host": "Windows 11 x64 build 26300",
+  "rust": "1.100.1 MSVC",
+  "node": "24.15.0",
+  "dotnetSdk": "10.0.404",
+  "tauri": "2.13.1",
+  "cargoLockSha256": "ba91bb6ef44362b29749fcac7417fd1a6fa2f88575f42fcec79e944226f3d7b0",
+  "oracle": {
+    "cases": 326,
+    "sha256": "c19792e43b3a16fc2435150979bdfd72eda3d3846b6f3274517bbdb44e470160",
+    "manifestFiles": 57
+  },
+  "rustP02": {
+    "owned": 278,
+    "operations": {
+      "normalize": 68,
+      "normalize-units": 2,
+      "category-id": 7,
+      "category-match": 36,
+      "protection": 12,
+      "availability": 10,
+      "next-step": 12,
+      "fix-domain": 96,
+      "game-domain": 35
+    },
+    "additionalIdentity": 4
+  },
+  "leaf": {
+    "cli": "5.2.0",
+    "exact": 233,
+    "heldOutFuzz": false,
+    "sha256": "029ca4c9174aaa08a559da1333eabf20f3836fe9be06736200b5feb9416c86af",
+    "rustFileSha256": "84e330c66e06138ca430befc89584f4ca1356286ac0a7fe2711bebe169ab3508",
+    "scaffoldOnly": true
+  },
+  "tests": {
+    "Parity": [
+      "cards_with_swapped_ids_cannot_be_confused",
+      "category::tests::exact_ids_are_case_insensitive_but_not_trimmed",
+      "frozen_p02_and_supplementary_identity",
+      "recorded_leaf_matches_production",
+      "signed_boundaries_unknown_values_and_duplicate_selection",
+      "store::tests::atomic_failure_preserves_last_complete_document",
+      "store::tests::busy_or_failed_backup_never_overwrites_source",
+      "store::tests::reopen_recover_and_preserve_unknown_versions",
+      "tests::bounded_queue_cancels_before_dispatch_and_inside_worker",
+      "tests::cancelled_waiter_cannot_free_a_running_workers_permit",
+      "tests::dropping_job_notifies_async_operation",
+      "tests::every_store_is_separate_and_daily_data_survives_reopen",
+      "tests::late_completion_and_buffered_progress_cannot_update_another_page",
+      "tests::refuses_junction_into_daily_data_before_creating_stores",
+      "tests::refuses_relative_root_and_existing_file_without_partial_writes",
+      "tests::sqlite_hash_scan_and_decompression_run_off_the_runtime_thread"
+    ],
+    "Check": [
+      "boundary::tests::caller_uses_native_identity_and_exact_origin",
+      "boundary::tests::strict_envelope_version_types_and_size",
+      "boundary_probe::tests::account_and_revision_select_the_route",
+      "boundary_probe::tests::dispose_and_reopen_reject_late_messages",
+      "cards_with_swapped_ids_cannot_be_confused",
+      "category::tests::exact_ids_are_case_insensitive_but_not_trimmed",
+      "frozen_p02_and_supplementary_identity",
+      "lifecycle::tests::rotation_reopen_and_failures_stay_bounded_and_redacted",
+      "private_config::tests::optional_file_and_private_runtime_values",
+      "private_config::tests::rejects_corruption_unknown_fields_versions_and_oversize_without_echo",
+      "recorded_leaf_matches_production",
+      "signed_boundaries_unknown_values_and_duplicate_selection",
+      "store::tests::atomic_failure_preserves_last_complete_document",
+      "store::tests::busy_or_failed_backup_never_overwrites_source",
+      "store::tests::reopen_recover_and_preserve_unknown_versions",
+      "tests::bounded_queue_cancels_before_dispatch_and_inside_worker",
+      "tests::cancelled_waiter_cannot_free_a_running_workers_permit",
+      "tests::dropping_job_notifies_async_operation",
+      "tests::every_store_is_separate_and_daily_data_survives_reopen",
+      "tests::late_completion_and_buffered_progress_cannot_update_another_page",
+      "tests::refuses_junction_into_daily_data_before_creating_stores",
+      "tests::refuses_relative_root_and_existing_file_without_partial_writes",
+      "tests::sqlite_hash_scan_and_decompression_run_off_the_runtime_thread"
+    ]
+  },
+  "normalPermissions": [
+    "allow-shell-status",
+    "deny-shell-status"
+  ],
+  "artifactSha256": {
+    "debug": "302ab725ac68d60422a74eeb38c10a9b10e8fa514a93ff9af0bc6a4b46c3a2cc",
+    "release": "81cf3f48ec2ea603067cd6b80e55aa086c6485a47fd0d7ee7119da2f64f06587"
+  },
+  "agentDesktop": "1.3.1",
+  "visits": [
+    {
+      "page": "Home",
+      "selector": "statictext:Aplikasi siap.",
+      "window": "w-198954",
+      "snapshot": "svmdq0g043nfe"
+    },
+    {
+      "page": "Games",
+      "selector": "document:Games | NexaPlay Migration",
+      "window": "w-198954",
+      "snapshot": "swosky2t74hw4"
+    },
+    {
+      "page": "Home",
+      "selector": "document:Home | NexaPlay Migration",
+      "window": "w-198954",
+      "snapshot": "sweslqy4vr74i"
+    }
+  ],
+  "dailyFilesUnchanged": 587,
+  "minimumWindowsTested": false
+}

@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-27",
+  "host": "Windows 11 x64 build 26300",
+  "agentDesktop": "1.3.1",
+  "sharingVisits": 2,
+  "localCasesPerVisit": 17,
+  "remoteCasesPerVisit": 6,
+  "normalPermissions": [
+    "allow-shell-status",
+    "deny-shell-status"
+  ],
+  "artifactSha256": {
+    "debug": "84bde0f2d6cd6ead49c1330c122ff51e077ec3c570bf028aad5fc4aa2424ccda",
+    "release": "0afa5d2931518d9c5be68da8cbb4e36285fb4cefc720a624abbd1830fbe2cd9f",
+    "probe": "23581dd5e12b65cf13523573c91b7885414bf29f76978222d2189f925e4a1eec"
+  },
+  "tests": {
+    "check": [
+      "boundary::tests::caller_uses_native_identity_and_exact_origin",
+      "boundary::tests::strict_envelope_version_types_and_size",
+      "boundary_probe::tests::account_and_revision_select_the_route",
+      "boundary_probe::tests::dispose_and_reopen_reject_late_messages",
+      "private_config::tests::optional_file_and_private_runtime_values",
+      "private_config::tests::rejects_corruption_unknown_fields_versions_and_oversize_without_echo",
+      "lifecycle::tests::rotation_reopen_and_failures_stay_bounded_and_redacted",
+      "tests::refuses_relative_root_and_existing_file_without_partial_writes",
+      "tests::every_store_is_separate_and_daily_data_survives_reopen",
+      "tests::refuses_junction_into_daily_data_before_creating_stores"
+    ],
+    "dependencies": [
+      "multipart_requires_both_volumes_and_intact_content",
+      "archive_formats_and_wrong_password",
+      "imap_search_fetch_multipart_fixture",
+      "sqlite_temp_catalog_transaction_and_fts5",
+      "inherited_ipc_checks_child_pid_and_bounded_request",
+      "com_wmi_read_only_on_worker",
+      "dotnet_store_bytes_and_synthetic_device",
+      "tls_loopback_trust_and_rejection"
+    ]
+  },
+  "dailyFilesUnchanged": 587,
+  "minimumWindowsTested": false,
+  "offlineCleanInstallTested": false
+}

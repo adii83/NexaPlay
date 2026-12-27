@@ -1,0 +1,66 @@
+@import './tokens.css';
+
+:root { font-family: var(--font-ui); color-scheme: dark; color: var(--text-primary); background: var(--surface); font-synthesis: none; line-height: 1.5; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: default; color: var(--text-disabled); }
+svg { inline-size: 20px; block-size: 20px; flex-shrink: 0; }
+.shell { display: grid; grid-template-columns: var(--sidebar-expanded) minmax(0, 1fr); block-size: 100vh; block-size: 100dvh; }
+.sidebar { display: flex; flex-direction: column; min-block-size: 0; border-inline-end: 1px solid var(--border); background: var(--sidebar); }
+.brand { display: flex; align-items: center; gap: var(--space-3); min-block-size: 68px; padding-inline: var(--space-5); color: var(--text-primary); text-decoration: none; font-size: 18px; font-weight: 650; }
+.brand img { flex-shrink: 0; }
+nav { flex: 1; min-block-size: 0; overflow: auto; padding: var(--space-3) var(--space-2); }
+nav ul { display: flex; flex-direction: column; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+nav a { position: relative; display: flex; align-items: center; gap: var(--space-3); min-block-size: 44px; padding: var(--space-3) var(--space-4); border: 1px solid transparent; border-radius: var(--radius-control); color: var(--text-secondary); text-decoration: none; font-size: 13.5px; font-weight: 500; }
+nav a:hover { color: var(--text-primary); background: var(--surface-hover); }
+nav a[aria-current='page'] { color: var(--text-primary); background: var(--nav-active); border-color: var(--nav-active-border); font-weight: 600; }
+nav a[aria-current='page']::before { content: ''; position: absolute; inset-inline-start: -1px; inline-size: 3px; block-size: 16px; border-radius: 2px; background: var(--accent); }
+.settings { border-block-start: 1px solid var(--border); margin-block-start: var(--space-4); padding-block-start: var(--space-4); }
+.sidebar-footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-4) var(--space-5); border-block-start: 1px solid var(--border); font-size: 12px; color: var(--text-secondary); }
+.test-mark { border: 1px solid var(--border-strong); border-radius: var(--radius-small); padding: 2px 6px; color: var(--text-secondary); }
+.workspace { display: flex; flex-direction: column; min-inline-size: 0; min-block-size: 0; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-block-size: 68px; padding-inline: var(--space-6); border-block-end: 1px solid var(--border); }
+.back-button { display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 44px; padding: var(--space-2) var(--space-3); border: 1px solid transparent; border-radius: var(--radius-control); color: var(--text-primary); background: transparent; font-size: 13px; }
+.back-button:not(:disabled):hover { border-color: var(--border); background: var(--surface-hover); }
+.profile-label { color: var(--text-secondary); font-size: 12px; }
+main { flex: 1; min-block-size: 0; overflow: auto; }
+.page-content { max-inline-size: 1200px; margin-inline: auto; padding: var(--space-8); }
+h1 { inline-size: fit-content; max-inline-size: 100%; margin: 0; font-size: clamp(1.625rem, 1rem + 1.5vw, 2rem); font-weight: 650; line-height: 1.25; letter-spacing: -0.025em; overflow-wrap: anywhere; }
+.description { color: var(--text-secondary); font-size: 14px; margin-block: var(--space-3) var(--space-8); }
+.empty-state { padding: var(--space-8); border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface-elevated); }
+.empty-icon { display: grid; place-items: center; inline-size: 44px; block-size: 44px; margin-block-end: var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--card); color: var(--text-secondary); }
+h2 { margin: 0; font-size: 18px; font-weight: 600; }
+h2, p { overflow-wrap: anywhere; }
+.empty-state p { margin-block: var(--space-3) 0; font-size: 14px; }
+.secondary { color: var(--text-secondary); }
+.shell-status { padding-block-start: var(--space-5); color: var(--text-secondary); }
+.primary-button { min-block-size: 44px; margin-block-start: var(--space-5); padding: var(--space-2) var(--space-5); border: 1px solid var(--accent); border-radius: var(--radius-control); color: var(--surface); background: var(--accent); }
+:where(a, button, h1):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.skip-link { position: fixed; z-index: 10; inset-block-start: var(--space-3); inset-inline-start: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--accent); border-radius: var(--radius-control); background: var(--surface-elevated); color: var(--text-primary); transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+@media (max-width: 760px) {
+  .shell { grid-template-columns: var(--sidebar-compact) minmax(0, 1fr); }
+  .brand { padding-inline: 22px; }
+  .brand-label, .nav-label, .version-label { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+  nav a { justify-content: center; padding-inline: var(--space-3); }
+  .sidebar-footer { justify-content: center; padding-inline: var(--space-2); }
+  .page-content { padding: var(--space-5); }
+  .topbar { padding-inline: var(--space-4); }
+  .empty-state { padding: var(--space-5); }
+  .profile-label { max-inline-size: 90px; text-align: end; }
+}
+@media (max-width: 420px) {
+  .profile-label { display: none; }
+  .back-button { min-inline-size: 44px; }
+  .back-button span { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; }
+  .page-content, .empty-state { padding: var(--space-3); }
+  .topbar { padding-inline: var(--space-2); }
+}
+@media (forced-colors: active) {
+  nav a[aria-current='page'] { border-color: Highlight; }
+  nav a[aria-current='page']::before { background: Highlight; }
+  :where(a, button, h1):focus-visible { outline-color: Highlight; }
+  button:disabled { color: GrayText; }
+}

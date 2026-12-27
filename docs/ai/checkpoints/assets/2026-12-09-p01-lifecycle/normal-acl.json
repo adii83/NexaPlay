@@ -1,0 +1,6 @@
+{
+  "permissions": [
+    "allow-shell-status",
+    "deny-shell-status"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "runs": [
+    {
+      "case": "debug-close",
+      "pid": 8696,
+      "exit": 0,
+      "uiReadyMs": 672
+    },
+    {
+      "case": "error-config",
+      "pid": 3784,
+      "exit": 1,
+      "uiReadyMs": null
+    },
+    {
+      "case": "error-log",
+      "pid": 9952,
+      "exit": 1,
+      "uiReadyMs": null
+    },
+    {
+      "case": "error-profile",
+      "pid": 20688,
+      "exit": 1,
+      "uiReadyMs": null
+    },
+    {
+      "case": "large-data-offline",
+      "pid": 13636,
+      "exit": 0,
+      "uiReadyMs": 910
+    },
+    {
+      "case": "probe-lifecycle",
+      "pid": 17156,
+      "exit": 0,
+      "uiReadyMs": 1057
+    },
+    {
+      "case": "recovery-ready",
+      "pid": 21884,
+      "exit": 0,
+      "uiReadyMs": 1104
+    },
+    {
+      "case": "release-native-close",
+      "pid": 25584,
+      "exit": 0,
+      "uiReadyMs": 593
+    },
+    {
+      "case": "release-reopen-second",
+      "pid": 20740,
+      "exit": 0,
+      "uiReadyMs": 639
+    },
+    {
+      "case": "zoom-125",
+      "pid": 20844,
+      "exit": 0,
+      "uiReadyMs": 755
+    },
+    {
+      "case": "zoom-150",
+      "pid": 12592,
+      "exit": 0,
+      "uiReadyMs": 664
+    },
+    {
+      "case": "zoom-200",
+      "pid": 25404,
+      "exit": 0,
+      "uiReadyMs": 671
+    }
+  ],
+  "passingNativeSnapshots": 36,
+  "dailyFilesUnchanged": 623,
+  "artifacts": [
+    {
+      "file": "target/debug/nexaplay-migration.exe",
+      "bytes": 14139392,
+      "sha256": "99e015c6dffa12153aae4c69e12012fd3d3f6f77ea47ded706878d375e3a4344",
+      "probeMarkersAbsent": true
+    },
+    {
+      "file": "target/release/nexaplay-migration.exe",
+      "bytes": 10028032,
+      "sha256": "4ed704484dc7a2a9e252d9f22a16c16b3cda5370bebb05978dc4f814feddfc8e",
+      "probeMarkersAbsent": true
+    }
+  ],
+  "normalPermissions": [
+    "allow-shell-status",
+    "deny-shell-status"
+  ],
+  "nativeDpi": 1.25,
+  "rendererZooms": [
+    1,
+    1.25,
+    1.5,
+    2
+  ],
+  "failedExtraCheck": {
+    "command": "agent-desktop close-app",
+    "pid": 23408,
+    "result": "TIMEOUT; process remained active; verified test PID force-cleaned; fresh native Close runs passed"
+  },
+  "startupFixture": {
+    "pid": 13636,
+    "inertDataBytes": 67108864,
+    "webviewProcesses": 6,
+    "failedExternalProxyObserved": true,
+    "scope": "WebView2 proxy only; local asset and IPC bypass; OS network unchanged"
+  }
+}

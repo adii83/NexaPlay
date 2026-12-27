@@ -1,0 +1,21 @@
+comparison: exact
+pass  fmt         formatted
+pass  clippy      no warnings
+pass  cargo test  passed
+pass  unsafe      6 unsafe uses, each with a `// SAFETY:` comment
+pass  lockfile    Cargo.lock matches Cargo.toml
+pass  ported      nothing in port.rs is `unimplemented!`, `todo!` or only a `panic!`
+pass  size        35 lines of Rust for 11 lines of C# (3.2x)
+pass  literals    no recorded values written into the port
+pass  runtime     no program started, no library loaded, no file included from outside the crate or from the recording
+pass  spawns      the port starts no other program
+pass  tests       1 test, 3 assertions; saved as the baseline once gate passes
+pass  error cases the original fails on purpose nowhere
+pass  panics      no unwrap, expect or panic where the original returns an error
+pass  build       built rust\category-rs\cs\category_rs.dll
+pass  recording   233 cases recorded, unchanged since `record` wrote it, from an original that has not changed; record generated 233 and dropped 0
+pass  coverage    every export has a recorded case
+pass  api         exports IsSteamCategory
+pass  behavior    233/233 recorded cases match
+pass  held-out    skipped: fuzz is only tested for TypeScript/JavaScript napi and Python PyO3 ports, and this one is C# (a JSON dispatcher); the recorded cases are the only inputs checked
+Gate passed.

@@ -14,6 +14,34 @@ aturan penempatan dokumen berada di [AGENTS root](../../AGENTS.md).
 
 Referensi yang sering dipakai:
 
+- [Penutupan P02, core runtime dan parity](checkpoints/2026-12-27-p02-completion.md). P02 7/7, lanjut P03.\n\n- [Penutupan P01, Sharing dan dependensi](checkpoints/2026-12-27-p01-completion.md).
+  P01 9/9. Lanjut P02 tanpa menunggu atau menanyakan VM sebelum P10.
+  P10-08 mencatat pengujian nyata Windows minimum dan WebView2 offline.
+- [P01-07 dan audit tool proyek](checkpoints/2026-12-27-p01-package.md).
+  Paket NSIS dan recovery WebView2 diuji pada Windows 11.
+
+- [P01-06: lifecycle, startup/recovery dan reflow native](checkpoints/2026-12-09-p01-lifecycle.md)
+  serta [kontrak log/probe](reference/P01_SHELL_LIFECYCLE.md).
+  Batas DPI/close-app dicatat eksplisit.
+
+- [P01-05: command/config privat dan probe local/remote](checkpoints/2026-12-09-p01-command-boundary.md)
+  serta [kontrak IPC/config](reference/P01_COMMAND_BOUNDARY.md). Bukti P01-05.
+
+- [P01-04: token desain dan navigasi shell](checkpoints/2026-12-09-p01-navigation.md)
+  dan [kontrak navigasi](reference/P01_NAVIGATION_SHELL.md). Bukti P01-04.
+
+- [Fondasi P01: build Debug/Release dan smoke native](checkpoints/2026-12-09-p01-shell-foundation.md),
+  [keputusan stack/profil/platform](reference/P01_SHELL_FOUNDATION.md) dan
+  [README shell](../../desktop/README.md). Bukti fondasi P01-01–P01-03.
+
+- [P00 selesai: baseline, fixture dan acceptance](checkpoints/2026-12-09-p00-completion.md), [matriks fitur](reference/P00_FEATURE_ACCEPTANCE.md), [ambang/cutover](reference/P00_ACCEPTANCE_AND_CUTOVER.md), dan [ledger dependency](reference/P00_UNIT_DEPENDENCY_LEDGER.md).
+
+- [Roadmap interaktif migrasi Rust/Tauri](reference/rust-migration-roadmap.html), [aturan pembaruan setiap batch](reference/RUST_MIGRATION_ROADMAP.md), dan [analisis urutan](analysis/2026-12-05-roadmap-migrasi-bertahap.md).
+- [Skill/CLI rust-anything dan integrasi NexaPlay](reference/RUST_ANYTHING.md), dengan [bukti instalasi global/proyek](checkpoints/2026-12-09-install-rust-anything.md).
+- [Audit ulang roadmap setelah rust-anything](analysis/2026-12-09-audit-roadmap-rust-anything.md) dan [checkpoint koreksi v1.1.0](checkpoints/2026-12-09-audit-roadmap.md).
+
+- [Pemisahan main/migrasi dan kredensial lokal](reference/WORKTREE_AND_CREDENTIALS.md).
+
 - [Onboarding](reference/ONBOARDING_ZERO_TO_PARITY.md).
 - [Status migrasi dan fitur](reference/MIGRATION_PARITY_MATRIX.md).
 - [Steam Sharing](reference/STEAM_SHARING.md).
@@ -31,3 +59,4 @@ dihitung dari file yang memuat tautan itu.
 Panduan untuk pengelola tetap di [README rilis](../../NexaPlay/release/README.md).
 Hasil Graphify aktif tetap di `graphify-out/`; snapshot, memory dan cache lama
 dipertahankan sebagai arsip dan bukan arahan lokasi dokumen terbaru.
+

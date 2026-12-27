@@ -1,0 +1,7 @@
+{
+  "pid": 13636,
+  "inertDataBytes": 67108864,
+  "webviewProcesses": 6,
+  "failedExternalProxyObserved": true,
+  "scope": "WebView2 proxy only; local asset and IPC bypass; OS network unchanged"
+}

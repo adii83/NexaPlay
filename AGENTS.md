@@ -1,3 +1,16 @@
+## Branch, worktree, dan kredensial
+
+- Sebelum mengedit, cocokkan `git rev-parse --show-toplevel`, `git branch --show-current` dan `git status --short` dengan tugas pengguna.
+- Pengerjaan WinUI/rilis harian: `D:\My Project\NEXAPLAY\Apps\NexaPlay`, branch `main`. Migrasi Rust/Tauri: `D:\My Project\NEXAPLAY\Apps\NexaPlay-Rust`, branch `codex/nexaplay-rust-migration`. Jalankan tool dengan working directory yang sesuai; jangan mengganti branch folder harian untuk mengerjakan migrasi.
+- Untuk migrasi, perpindahan workspace atau akses tiga implementasi kredensial lokal, baca [panduan worktree dan kredensial](docs/ai/reference/WORKTREE_AND_CREDENTIALS.md) dahulu. Tiga file `.cs` privat tetap di-ignore; nilai asli hanya pada file lokal privat, termasuk selama port Rust.
+- Sebelum menjalankan aplikasi migrasi, gunakan data/konfigurasi uji terpisah sesuai panduan. Worktree memisahkan source/build, bukan otomatis AppData, Steam atau layanan produksi.
+
+## Roadmap migrasi Rust
+
+- Untuk perencanaan, implementasi, pengujian atau handoff migrasi C#/WinUI ke Rust/Tauri, baca [roadmap HTML](docs/ai/reference/rust-migration-roadmap.html) dan ikuti [panduan pemeliharaan](docs/ai/reference/RUST_MIGRATION_ROADMAP.md). Pilih satu batch pada tahap yang prasyaratnya lulus.
+- Sebelum menutup setiap batch migrasi, perbarui task ID/status, bukti checkpoint, tanggal, versi dan riwayat pada JSON tertanam HTML, lalu handoff aktif. Tandai `done` setelah kriteria penerimaan serta gate terpenuhi; centang browser hanya catatan lokal. Jalankan `python tools/check_migration_roadmap.py`.
+- Untuk analisis atau port unit ke Rust, gunakan [skill rust-anything proyek](.codex/skills/rust-anything/SKILL.md), panduan bahasa sumbernya, dan [integrasi NexaPlay](docs/ai/reference/RUST_ANYTHING.md). Gunakan sebagai alat bantu parity sesuai tahap roadmap; gate tool tetap dilengkapi validasi UI/Windows dan target client bebas C#.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.

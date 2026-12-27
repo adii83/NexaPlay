@@ -1,0 +1,1165 @@
+{
+  "version": "2.6",
+  "ok": true,
+  "command": "snapshot",
+  "data": {
+    "app": "nexaplay-migration.exe",
+    "complete": true,
+    "elapsed_ms": 400,
+    "matched_selector": "document:Steam Sharing | NexaPlay Migration",
+    "ref_count": 23,
+    "snapshot_id": "s2xf243kgg5t2d",
+    "tree": {
+      "available_actions": [
+        "SetFocus"
+      ],
+      "bounds": {
+        "height": 972.0,
+        "width": 1393.0,
+        "x": 192.0,
+        "y": 192.0
+      },
+      "children": [
+        {
+          "available_actions": [
+            "SetFocus"
+          ],
+          "bounds": {
+            "height": 925.0,
+            "width": 1375.0,
+            "x": 201.0,
+            "y": 230.0
+          },
+          "children": [
+            {
+              "bounds": {
+                "height": 925.0,
+                "width": 1375.0,
+                "x": 201.0,
+                "y": 230.0
+              },
+              "children": [
+                {
+                  "available_actions": [
+                    "ScrollTo"
+                  ],
+                  "bounds": {
+                    "height": 925.0,
+                    "width": 1375.0,
+                    "x": 201.0,
+                    "y": 230.0
+                  },
+                  "children": [
+                    {
+                      "available_actions": [
+                        "SetFocus"
+                      ],
+                      "bounds": {
+                        "height": 925.0,
+                        "width": 1375.0,
+                        "x": 201.0,
+                        "y": 230.0
+                      },
+                      "role": "group",
+                      "role_description": "pane",
+                      "states": [
+                        "disabled"
+                      ]
+                    },
+                    {
+                      "available_actions": [
+                        "ScrollTo"
+                      ],
+                      "bounds": {
+                        "height": 925.0,
+                        "width": 1375.0,
+                        "x": 201.0,
+                        "y": 230.0
+                      },
+                      "children": [
+                        {
+                          "available_actions": [
+                            "ScrollTo"
+                          ],
+                          "bounds": {
+                            "height": 925.0,
+                            "width": 1375.0,
+                            "x": 201.0,
+                            "y": 230.0
+                          },
+                          "children": [
+                            {
+                              "available_actions": [
+                                "ScrollTo",
+                                "SetFocus"
+                              ],
+                              "bounds": {
+                                "height": 0.0,
+                                "width": 0.0,
+                                "x": 0.0,
+                                "y": 0.0
+                              },
+                              "role": "group",
+                              "role_description": "region",
+                              "subrole": "region"
+                            },
+                            {
+                              "available_actions": [
+                                "ScrollTo"
+                              ],
+                              "bounds": {
+                                "height": 925.0,
+                                "width": 1375.0,
+                                "x": 201.0,
+                                "y": 230.0
+                              },
+                              "children": [
+                                {
+                                  "available_actions": [
+                                    "ScrollTo"
+                                  ],
+                                  "bounds": {
+                                    "height": 925.0,
+                                    "width": 1375.0,
+                                    "x": 201.0,
+                                    "y": 230.0
+                                  },
+                                  "children": [
+                                    {
+                                      "available_actions": [
+                                        "Scroll",
+                                        "ScrollTo"
+                                      ],
+                                      "bounds": {
+                                        "height": 925.0,
+                                        "width": 1375.0,
+                                        "x": 201.0,
+                                        "y": 230.0
+                                      },
+                                      "children": [
+                                        {
+                                          "available_actions": [
+                                            "Scroll",
+                                            "ScrollTo",
+                                            "SetFocus"
+                                          ],
+                                          "bounds": {
+                                            "height": 925.0,
+                                            "width": 1375.0,
+                                            "x": 201.0,
+                                            "y": 230.0
+                                          },
+                                          "children": [
+                                            {
+                                              "available_actions": [
+                                                "Click",
+                                                "ScrollTo"
+                                              ],
+                                              "bounds": {
+                                                "height": 925.0,
+                                                "width": 1375.0,
+                                                "x": 201.0,
+                                                "y": 230.0
+                                              },
+                                              "children": [
+                                                {
+                                                  "available_actions": [
+                                                    "Click",
+                                                    "ScrollTo",
+                                                    "SetFocus"
+                                                  ],
+                                                  "bounds": {
+                                                    "height": 62.0,
+                                                    "width": 175.0,
+                                                    "x": 216.0,
+                                                    "y": 121.0
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "available_actions": [
+                                                        "ScrollTo"
+                                                      ],
+                                                      "bounds": {
+                                                        "height": 27.0,
+                                                        "width": 133.0,
+                                                        "x": 237.0,
+                                                        "y": 138.0
+                                                      },
+                                                      "name": "Lewati navigasi",
+                                                      "role": "statictext",
+                                                      "role_description": "text",
+                                                      "states": [
+                                                        "offscreen"
+                                                      ],
+                                                      "subrole": "description"
+                                                    }
+                                                  ],
+                                                  "name": "Lewati navigasi",
+                                                  "ref_id": "@s2xf243kgg5t2d:e4",
+                                                  "role": "link",
+                                                  "role_description": "link",
+                                                  "states": [
+                                                    "offscreen",
+                                                    "readonly"
+                                                  ],
+                                                  "subrole": "link",
+                                                  "value": "http://tauri.localhost/#page-title"
+                                                },
+                                                {
+                                                  "available_actions": [
+                                                    "ScrollTo"
+                                                  ],
+                                                  "bounds": {
+                                                    "height": 925.0,
+                                                    "width": 250.0,
+                                                    "x": 201.0,
+                                                    "y": 230.0
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "available_actions": [
+                                                        "Click",
+                                                        "ScrollTo",
+                                                        "SetFocus"
+                                                      ],
+                                                      "bounds": {
+                                                        "height": 85.0,
+                                                        "width": 249.0,
+                                                        "x": 201.0,
+                                                        "y": 230.0
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "available_actions": [
+                                                            "ScrollTo"
+                                                          ],
+                                                          "bounds": {
+                                                            "height": 31.0,
+                                                            "width": 99.0,
+                                                            "x": 271.0,
+                                                            "y": 256.0
+                                                          },
+                                                          "name": "NexaPlay",
+                                                          "role": "statictext",
+                                                          "role_description": "text",
+                                                          "subrole": "description"
+                                                        }
+                                                      ],
+                                                      "name": "NexaPlay Home",
+                                                      "ref_id": "@s2xf243kgg5t2d:e5",
+                                                      "role": "link",
+                                                      "role_description": "link",
+                                                      "states": [
+                                                        "readonly"
+                                                      ],
+                                                      "subrole": "link",
+                                                      "value": "http://tauri.localhost/#home"
+                                                    },
+                                                    {
+                                                      "available_actions": [
+                                                        "ScrollTo"
+                                                      ],
+                                                      "bounds": {
+                                                        "height": 770.0,
+                                                        "width": 249.0,
+                                                        "x": 201.0,
+                                                        "y": 315.0
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "available_actions": [
+                                                            "ScrollTo"
+                                                          ],
+                                                          "bounds": {
+                                                            "height": 410.0,
+                                                            "width": 229.0,
+                                                            "x": 211.0,
+                                                            "y": 330.0
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "available_actions": [
+                                                                "ScrollTo",
+                                                                "Click"
+                                                              ],
+                                                              "bounds": {
+                                                                "height": 58.0,
+                                                                "width": 229.0,
+                                                                "x": 211.0,
+                                                                "y": 330.0
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "available_actions": [
+                                                                    "Click",
+                                                                    "ScrollTo",
+                                                                    "SetFocus"
+                                                                  ],
+                                                                  "bounds": {
+                                                                    "height": 58.0,
+                                                                    "width": 229.0,
+                                                                    "x": 211.0,
+                                                                    "y": 330.0
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "available_actions": [
+                                                                        "ScrollTo"
+                                                                      ],
+                                                                      "bounds": {
+                                                                        "height": 22.0,
+                                                                        "width": 47.0,
+                                                                        "x": 272.0,
+                                                                        "y": 347.0
+                                                                      },
+                                                                      "name": "Home",
+                                                                      "role": "statictext",
+                                                                      "role_description": "text",
+                                                                      "subrole": "description"
+                                                                    }
+                                                                  ],
+                                                                  "description": "Home",
+                                                                  "name": "Home",
+                                                                  "ref_id": "@s2xf243kgg5t2d:e7",
+                                                                  "role": "link",
+                                                                  "role_description": "link",
+                                                                  "states": [
+                                                                    "readonly"
+                                                                  ],
+                                                                  "subrole": "link",
+                                                                  "value": "http://tauri.localhost/#home"
+                                                                }
+                                                              ],
+                                                              "name": "Home",
+                                                              "ref_id": "@s2xf243kgg5t2d:e6",
+                                                              "role": "option",
+                                                              "role_description": "list item",
+                                                              "subrole": "listitem"
+                                                            },
+                                                            {
+                                                              "available_actions": [
+                                                                "ScrollTo",
+                                                                "Click"
+                                                              ],
+                                                              "bounds": {
+                                                                "height": 58.0,
+                                                                "width": 229.0,
+                                                                "x": 211.0,
+                                                                "y": 392.0
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "available_actions": [
+                                                                    "Click",
+                                                                    "ScrollTo",
+                                                                    "SetFocus"
+                                                                  ],
+                                                                  "bounds": {
+                                                                    "height": 58.0,
+                                                                    "width": 229.0,
+                                                                    "x": 211.0,
+                                                                    "y": 392.0
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "available_actions": [
+                                                                        "ScrollTo"
+                                                                      ],
+                                                                      "bounds": {
+                                                                        "height": 23.0,
+                                                                        "width": 52.0,
+                                                                        "x": 272.0,
+                                                                        "y": 409.0
+                                                                      },
+                                                                      "name": "Games",
+                                                                      "role": "statictext",
+                                                                      "role_description": "text",
+                                                                      "subrole": "description"
+                                                                    }
+                                                                  ],
+                                                                  "description": "Games",
+                                                                  "name": "Games",
+                                                                  "ref_id": "@s2xf243kgg5t2d:e9",
+                                                                  "role": "link",
+                                                                  "role_description": "link",
+                                                                  "states": [
+                                                                    "readonly"
+                                                                  ],
+                                                                  "subrole": "link",
+                                                                  "value": "http://tauri.localhost/#games"
+                                                                }
+                                                              ],
+                                                              "name": "Games",
+                                                              "ref_id": "@s2xf243kgg5t2d:e8",
+                                                              "role": "option",
+                                                              "role_description": "list item",
+                                                              "subrole": "listitem"
+                                                            },
+                                                            {
+                                                              "available_actions": [
+                                                                "ScrollTo",
+                                                                "Click"
+                                                              ],
+                                                              "bounds": {
+                                                                "height": 58.0,
+                                                                "width": 229.0,
+                                                                "x": 211.0,
+                                                                "y": 454.0
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "available_actions": [
+                                                                    "Click",
+                                                                    "ScrollTo",
+                                                                    "SetFocus"
+                                                                  ],
+                                                                  "bounds": {
+                                                                    "height": 58.0,
+                                                                    "width": 229.0,
+                                                                    "x": 211.0,
+                                                                    "y": 454.0
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "available_actions": [
+                                                                        "ScrollTo"
+                                                                      ],
+                                                                      "bounds": {
+                                                                        "height": 23.0,
+                                                                        "width": 54.0,
+                                                                        "x": 272.0,
+                                                                        "y": 471.0
+                                                                      },
+                                                                      "name": "Library",
+                                                                      "role": "statictext",
+                                                                      "role_description": "text",
+                                                                      "subrole": "description"
+                                                                    }
+                                                                  ],
+                                                                  "description": "Library",
+                                                                  "name": "Library",
+                                                                  "ref_id": "@s2xf243kgg5t2d:e11",
+                                                                  "role": "link",
+                                                                  "role_description": "link",
+                                                                  "states": [
+                                                                    "readonly"
+                                                                  ],
+                                                                  "subrole": "link",
+                                                                  "value": "http://tauri.localhost/#library"
+                                                                }
+                                                              ],
+                                                              "name": "Library",
+                                                              "ref_id": "@s2xf243kgg5t2d:e10",
+                                                              "role": "option",
+                                                              "role_description": "list item",
+                                                              "subrole": "listitem"
+                                                            },
+                                                            {
+                                                              "available_actions": [
+                                                                "ScrollTo",
+                                                                "Click"
+                                                              ],
+                                                              "bounds": {
+                                                                "height": 59.0,
+                                                                "width": 229.0,
+                                                                "x": 211.0,
+                                                                "y": 516.0
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "available_actions": [
+                                                                    "Click",
+                                                                    "ScrollTo",
+                                                                    "SetFocus"
+                                                                  ],
+                                                                  "bounds": {
+                                                                    "height": 59.0,
+                                                                    "width": 229.0,
+                                                                    "x": 211.0,
+                                                                    "y": 516.0
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "available_actions": [
+                                                                        "ScrollTo"
+                                                                      ],
+                                                                      "bounds": {
+                                                                        "height": 23.0,
+                                                                        "width": 109.0,
+                                                                        "x": 272.0,
+                                                                        "y": 533.0
+                                                                      },
+                                                                      "name": "Bypass Games",
+                                                                      "role": "statictext",
+                                                                      "role_description": "text",
+                                                                      "subrole": "description"
+                                                                    }
+                                                                  ],
+                                                                  "description": "Bypass Games",
+                                                                  "name": "Bypass Games",
+                                                                  "ref_id": "@s2xf243kgg5t2d:e13",
+                                                                  "role": "link",
+                                                                  "role_description": "link",
+                                                                  "states": [
+                                                                    "readonly"
+                                                                  ],
+                                                                  "subrole": "link",
+                                                                  "value": "http://tauri.localhost/#bypass"
+                                                                }
+                                                              ],
+                                                              "name": "Bypass Games",
+                                                              "ref_id": "@s2xf243kgg5t2d:e12",
+                                                              "role": "option",
+                                                              "role_description": "list item",
+                                                              "subrole": "listitem"
+                                                            },
+                                                            {
+                                                              "available_actions": [
+                                                                "ScrollTo",
+                                                                "Click"
+                                                              ],
+                                                              "bounds": {
+                                                                "height": 58.0,
+                                                                "width": 229.0,
+                                                                "x": 211.0,
+                                                                "y": 579.0
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "available_actions": [
+                                                                    "Click",
+                                                                    "ScrollTo",
+                                                                    "SetFocus"
+                                                                  ],
+                                                                  "bounds": {
+                                                                    "height": 58.0,
+                                                                    "width": 229.0,
+                                                                    "x": 211.0,
+                                                                    "y": 579.0
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "available_actions": [
+                                                                        "ScrollTo"
+                                                                      ],
+                                                                      "bounds": {
+                                                                        "height": 23.0,
+                                                                        "width": 111.0,
+                                                                        "x": 272.0,
+                                                                        "y": 596.0
+                                                                      },
+                                                                      "name": "Steam Sharing",
+                                                                      "role": "statictext",
+                                                                      "role_description": "text",
+                                                                      "subrole": "description"
+                                                                    }
+                                                                  ],
+                                                                  "description": "Steam Sharing",
+                                                                  "name": "Steam Sharing",
+                                                                  "ref_id": "@s2xf243kgg5t2d:e15",
+                                                                  "role": "link",
+                                                                  "role_description": "link",
+                                                                  "states": [
+                                                                    "readonly"
+                                                                  ],
+                                                                  "subrole": "link",
+                                                                  "value": "http://tauri.localhost/#sharing"
+                                                                }
+                                                              ],
+                                                              "name": "Steam Sharing",
+                                                              "ref_id": "@s2xf243kgg5t2d:e14",
+                                                              "role": "option",
+                                                              "role_description": "list item",
+                                                              "subrole": "listitem"
+                                                            },
+                                                            {
+                                                              "available_actions": [
+                                                                "ScrollTo",
+                                                                "Click"
+                                                              ],
+                                                              "bounds": {
+                                                                "height": 79.0,
+                                                                "width": 229.0,
+                                                                "x": 211.0,
+                                                                "y": 661.0
+                                                              },
+                                                              "children": [
+                                                                {
+                                                                  "available_actions": [
+                                                                    "Click",
+                                                                    "ScrollTo",
+                                                                    "SetFocus"
+                                                                  ],
+                                                                  "bounds": {
+                                                                    "height": 58.0,
+                                                                    "width": 229.0,
+                                                                    "x": 211.0,
+                                                                    "y": 682.0
+                                                                  },
+                                                                  "children": [
+                                                                    {
+                                                                      "available_actions": [
+                                                                        "ScrollTo"
+                                                                      ],
+                                                                      "bounds": {
+                                                                        "height": 23.0,
+                                                                        "width": 63.0,
+                                                                        "x": 272.0,
+                                                                        "y": 699.0
+                                                                      },
+                                                                      "name": "Settings",
+                                                                      "role": "statictext",
+                                                                      "role_description": "text",
+                                                                      "subrole": "description"
+                                                                    }
+                                                                  ],
+                                                                  "description": "Settings",
+                                                                  "name": "Settings",
+                                                                  "ref_id": "@s2xf243kgg5t2d:e17",
+                                                                  "role": "link",
+                                                                  "role_description": "link",
+                                                                  "states": [
+                                                                    "readonly"
+                                                                  ],
+                                                                  "subrole": "link",
+                                                                  "value": "http://tauri.localhost/#settings"
+                                                                }
+                                                              ],
+                                                              "name": "Settings",
+                                                              "ref_id": "@s2xf243kgg5t2d:e16",
+                                                              "role": "option",
+                                                              "role_description": "list item",
+                                                              "subrole": "listitem"
+                                                            }
+                                                          ],
+                                                          "role": "list",
+                                                          "role_description": "list",
+                                                          "subrole": "list"
+                                                        }
+                                                      ],
+                                                      "name": "Utama",
+                                                      "role": "group",
+                                                      "role_description": "navigation",
+                                                      "subrole": "navigation"
+                                                    },
+                                                    {
+                                                      "available_actions": [
+                                                        "ScrollTo"
+                                                      ],
+                                                      "bounds": {
+                                                        "height": 20.0,
+                                                        "width": 65.0,
+                                                        "x": 226.0,
+                                                        "y": 1110.0
+                                                      },
+                                                      "name": "Migration",
+                                                      "role": "statictext",
+                                                      "role_description": "text",
+                                                      "subrole": "description"
+                                                    },
+                                                    {
+                                                      "available_actions": [
+                                                        "ScrollTo"
+                                                      ],
+                                                      "bounds": {
+                                                        "height": 30.0,
+                                                        "width": 35.0,
+                                                        "x": 390.0,
+                                                        "y": 1105.0
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "available_actions": [
+                                                            "ScrollTo"
+                                                          ],
+                                                          "bounds": {
+                                                            "height": 20.0,
+                                                            "width": 19.0,
+                                                            "x": 398.0,
+                                                            "y": 1110.0
+                                                          },
+                                                          "name": "Uji",
+                                                          "role": "statictext",
+                                                          "role_description": "text",
+                                                          "subrole": "description"
+                                                        }
+                                                      ],
+                                                      "name": "Versi uji",
+                                                      "role": "group",
+                                                      "role_description": "group",
+                                                      "subrole": "group"
+                                                    }
+                                                  ],
+                                                  "role": "group",
+                                                  "role_description": "complementary",
+                                                  "subrole": "complementary"
+                                                },
+                                                {
+                                                  "available_actions": [
+                                                    "ScrollTo"
+                                                  ],
+                                                  "bounds": {
+                                                    "height": 85.0,
+                                                    "width": 1125.0,
+                                                    "x": 451.0,
+                                                    "y": 230.0
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "available_actions": [
+                                                        "Click",
+                                                        "ScrollTo",
+                                                        "SetFocus"
+                                                      ],
+                                                      "bounds": {
+                                                        "height": 56.0,
+                                                        "width": 125.0,
+                                                        "x": 481.0,
+                                                        "y": 244.0
+                                                      },
+                                                      "name": "Kembali",
+                                                      "ref_id": "@s2xf243kgg5t2d:e18",
+                                                      "role": "button",
+                                                      "role_description": "button",
+                                                      "subrole": "button"
+                                                    },
+                                                    {
+                                                      "available_actions": [
+                                                        "ScrollTo"
+                                                      ],
+                                                      "bounds": {
+                                                        "height": 21.0,
+                                                        "width": 105.0,
+                                                        "x": 1441.0,
+                                                        "y": 261.0
+                                                      },
+                                                      "name": "Profil pengujian",
+                                                      "role": "statictext",
+                                                      "role_description": "text",
+                                                      "subrole": "description"
+                                                    }
+                                                  ],
+                                                  "role": "group",
+                                                  "role_description": "header",
+                                                  "subrole": "banner"
+                                                },
+                                                {
+                                                  "available_actions": [
+                                                    "ScrollTo"
+                                                  ],
+                                                  "bounds": {
+                                                    "height": 840.0,
+                                                    "width": 1125.0,
+                                                    "x": 451.0,
+                                                    "y": 315.0
+                                                  },
+                                                  "children": [
+                                                    {
+                                                      "available_actions": [
+                                                        "ScrollTo",
+                                                        "SetFocus"
+                                                      ],
+                                                      "bounds": {
+                                                        "height": 50.0,
+                                                        "width": 260.0,
+                                                        "x": 491.0,
+                                                        "y": 355.0
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "available_actions": [
+                                                            "ScrollTo"
+                                                          ],
+                                                          "bounds": {
+                                                            "height": 53.0,
+                                                            "width": 260.0,
+                                                            "x": 491.0,
+                                                            "y": 353.0
+                                                          },
+                                                          "name": "Steam Sharing",
+                                                          "role": "statictext",
+                                                          "role_description": "text",
+                                                          "subrole": "description"
+                                                        }
+                                                      ],
+                                                      "name": "Steam Sharing",
+                                                      "native_id": {
+                                                        "kind": "automation_id",
+                                                        "value": "page-title"
+                                                      },
+                                                      "role": "statictext",
+                                                      "role_description": "heading",
+                                                      "subrole": "heading"
+                                                    },
+                                                    {
+                                                      "available_actions": [
+                                                        "ScrollTo"
+                                                      ],
+                                                      "bounds": {
+                                                        "height": 27.0,
+                                                        "width": 1045.0,
+                                                        "x": 491.0,
+                                                        "y": 420.0
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "available_actions": [
+                                                            "ScrollTo"
+                                                          ],
+                                                          "bounds": {
+                                                            "height": 23.0,
+                                                            "width": 221.0,
+                                                            "x": 491.0,
+                                                            "y": 421.0
+                                                          },
+                                                          "name": "Akses pilihan Steam Sharing.",
+                                                          "role": "statictext",
+                                                          "role_description": "text",
+                                                          "subrole": "description"
+                                                        }
+                                                      ],
+                                                      "role": "group",
+                                                      "role_description": "group",
+                                                      "subrole": "group"
+                                                    },
+                                                    {
+                                                      "available_actions": [
+                                                        "ScrollTo"
+                                                      ],
+                                                      "bounds": {
+                                                        "height": 304.0,
+                                                        "width": 1045.0,
+                                                        "x": 491.0,
+                                                        "y": 486.0
+                                                      },
+                                                      "children": [
+                                                        {
+                                                          "available_actions": [
+                                                            "ScrollTo"
+                                                          ],
+                                                          "bounds": {
+                                                            "height": 34.0,
+                                                            "width": 963.0,
+                                                            "x": 532.0,
+                                                            "y": 607.0
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "available_actions": [
+                                                                "ScrollTo"
+                                                              ],
+                                                              "bounds": {
+                                                                "height": 31.0,
+                                                                "width": 274.0,
+                                                                "x": 532.0,
+                                                                "y": 608.0
+                                                              },
+                                                              "name": "Halaman sedang disiapkan",
+                                                              "role": "statictext",
+                                                              "role_description": "text",
+                                                              "subrole": "description"
+                                                            }
+                                                          ],
+                                                          "name": "Halaman sedang disiapkan",
+                                                          "native_id": {
+                                                            "kind": "automation_id",
+                                                            "value": "shell-title"
+                                                          },
+                                                          "role": "statictext",
+                                                          "role_description": "heading",
+                                                          "subrole": "heading"
+                                                        },
+                                                        {
+                                                          "available_actions": [
+                                                            "ScrollTo"
+                                                          ],
+                                                          "bounds": {
+                                                            "height": 27.0,
+                                                            "width": 963.0,
+                                                            "x": 532.0,
+                                                            "y": 656.0
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "available_actions": [
+                                                                "ScrollTo"
+                                                              ],
+                                                              "bounds": {
+                                                                "height": 23.0,
+                                                                "width": 274.0,
+                                                                "x": 532.0,
+                                                                "y": 657.0
+                                                              },
+                                                              "name": "Fitur akan tersedia secara bertahap.",
+                                                              "role": "statictext",
+                                                              "role_description": "text",
+                                                              "subrole": "description"
+                                                            }
+                                                          ],
+                                                          "role": "group",
+                                                          "role_description": "group",
+                                                          "subrole": "group"
+                                                        },
+                                                        {
+                                                          "available_actions": [
+                                                            "ScrollTo"
+                                                          ],
+                                                          "bounds": {
+                                                            "height": 52.0,
+                                                            "width": 963.0,
+                                                            "x": 532.0,
+                                                            "y": 697.0
+                                                          },
+                                                          "children": [
+                                                            {
+                                                              "available_actions": [
+                                                                "ScrollTo"
+                                                              ],
+                                                              "bounds": {
+                                                                "height": 24.0,
+                                                                "width": 99.0,
+                                                                "x": 532.0,
+                                                                "y": 723.0
+                                                              },
+                                                              "name": "Aplikasi siap.",
+                                                              "role": "statictext",
+                                                              "role_description": "text",
+                                                              "subrole": "description"
+                                                            }
+                                                          ],
+                                                          "role": "status",
+                                                          "role_description": "status",
+                                                          "subrole": "status"
+                                                        }
+                                                      ],
+                                                      "name": "Halaman sedang disiapkan",
+                                                      "role": "group",
+                                                      "role_description": "region",
+                                                      "subrole": "region"
+                                                    }
+                                                  ],
+                                                  "role": "group",
+                                                  "role_description": "main",
+                                                  "subrole": "main"
+                                                }
+                                              ],
+                                              "native_id": {
+                                                "kind": "automation_id",
+                                                "value": "app"
+                                              },
+                                              "ref_id": "@s2xf243kgg5t2d:e3",
+                                              "role": "group",
+                                              "role_description": "group",
+                                              "subrole": "group"
+                                            }
+                                          ],
+                                          "name": "Steam Sharing | NexaPlay Migration",
+                                          "native_id": {
+                                            "kind": "automation_id",
+                                            "value": "RootWebArea"
+                                          },
+                                          "ref_id": "@s2xf243kgg5t2d:e2",
+                                          "role": "document",
+                                          "role_description": "document",
+                                          "states": [
+                                            "focused",
+                                            "readonly"
+                                          ],
+                                          "subrole": "document",
+                                          "value": "http://tauri.localhost/#sharing"
+                                        }
+                                      ],
+                                      "name": "Chrome Legacy Window",
+                                      "native_id": {
+                                        "kind": "automation_id",
+                                        "value": "12"
+                                      },
+                                      "ref_id": "@s2xf243kgg5t2d:e1",
+                                      "role": "group",
+                                      "role_description": "pane"
+                                    },
+                                    {
+                                      "available_actions": [
+                                        "ScrollTo"
+                                      ],
+                                      "bounds": {
+                                        "height": 0.0,
+                                        "width": 0.0,
+                                        "x": 0.0,
+                                        "y": 0.0
+                                      },
+                                      "role": "group",
+                                      "role_description": "region",
+                                      "subrole": "region"
+                                    }
+                                  ],
+                                  "role": "group",
+                                  "role_description": "region",
+                                  "subrole": "region"
+                                }
+                              ],
+                              "role": "group",
+                              "role_description": "region",
+                              "subrole": "region"
+                            }
+                          ],
+                          "role": "group",
+                          "role_description": "region",
+                          "subrole": "region"
+                        }
+                      ],
+                      "name": "Steam Sharing | NexaPlay Migration - Web content",
+                      "role": "group",
+                      "role_description": "region",
+                      "subrole": "region"
+                    }
+                  ],
+                  "name": "Steam Sharing | NexaPlay Migration",
+                  "role": "group",
+                  "role_description": "pane",
+                  "states": [
+                    "focused"
+                  ]
+                }
+              ],
+              "role": "group",
+              "role_description": "pane",
+              "states": [
+                "focused"
+              ]
+            }
+          ],
+          "role": "group",
+          "role_description": "pane"
+        },
+        {
+          "available_actions": [
+            "SetValue",
+            "SetFocus"
+          ],
+          "bounds": {
+            "height": 35.0,
+            "width": 1355.0,
+            "x": 221.0,
+            "y": 195.0
+          },
+          "children": [
+            {
+              "available_actions": [
+                "SetFocus"
+              ],
+              "bounds": {
+                "height": 28.0,
+                "width": 28.0,
+                "x": 201.0,
+                "y": 201.0
+              },
+              "children": [
+                {
+                  "available_actions": [
+                    "Click",
+                    "Expand",
+                    "Collapse",
+                    "SetFocus"
+                  ],
+                  "bounds": {
+                    "height": 28.0,
+                    "width": 28.0,
+                    "x": 201.0,
+                    "y": 201.0
+                  },
+                  "name": "System",
+                  "ref_id": "@s2xf243kgg5t2d:e20",
+                  "role": "menuitem",
+                  "role_description": "menu item",
+                  "states": [
+                    "haspopup"
+                  ]
+                }
+              ],
+              "name": "System",
+              "native_id": {
+                "kind": "automation_id",
+                "value": "SystemMenuBar"
+              },
+              "role": "menu",
+              "role_description": "menu bar"
+            },
+            {
+              "available_actions": [
+                "Click"
+              ],
+              "bounds": {
+                "height": 37.0,
+                "width": 60.0,
+                "x": 1398.0,
+                "y": 193.0
+              },
+              "name": "Minimise",
+              "native_id": {
+                "kind": "automation_id",
+                "value": "Minimize-Restore"
+              },
+              "ref_id": "@s2xf243kgg5t2d:e21",
+              "role": "button",
+              "role_description": "button"
+            },
+            {
+              "available_actions": [
+                "Click"
+              ],
+              "bounds": {
+                "height": 37.0,
+                "width": 59.0,
+                "x": 1458.0,
+                "y": 193.0
+              },
+              "name": "Maximise",
+              "native_id": {
+                "kind": "automation_id",
+                "value": "Maximize-Restore"
+              },
+              "ref_id": "@s2xf243kgg5t2d:e22",
+              "role": "button",
+              "role_description": "button"
+            },
+            {
+              "available_actions": [
+                "Click"
+              ],
+              "bounds": {
+                "height": 37.0,
+                "width": 60.0,
+                "x": 1517.0,
+                "y": 193.0
+              },
+              "name": "Close",
+              "native_id": {
+                "kind": "automation_id",
+                "value": "Close"
+              },
+              "ref_id": "@s2xf243kgg5t2d:e23",
+              "role": "button",
+              "role_description": "button"
+            }
+          ],
+          "native_id": {
+            "kind": "automation_id",
+            "value": "TitleBar"
+          },
+          "ref_id": "@s2xf243kgg5t2d:e19",
+          "role": "group",
+          "role_description": "title bar",
+          "value": "NexaPlay Migration"
+        }
+      ],
+      "name": "NexaPlay Migration",
+      "role": "window",
+      "role_description": "window"
+    },
+    "window": {
+      "id": "w-5965728",
+      "title": "NexaPlay Migration"
+    }
+  }
+}

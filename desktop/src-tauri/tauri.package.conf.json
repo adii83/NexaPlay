@@ -1,0 +1,20 @@
+{
+  "productName": "NexaPlay Migration Probe",
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "NexaPlay Migration",
+    "icon": ["icons/icon.ico"],
+    "resources": {
+      "../../target/p01-package/helper.exe": "probe/helper.exe",
+      "../../tools/p01/package/resource.txt": "probe/resource.txt"
+    },
+    "windows": {
+      "webviewInstallMode": { "type": "skip" },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerHooks": "package-hooks.nsh"
+      }
+    }
+  }
+}

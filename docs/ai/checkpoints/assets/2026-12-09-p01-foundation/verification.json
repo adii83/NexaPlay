@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-09",
+  "roadmap_version": "1.1.2",
+  "local_markdown_links_checked": 105,
+  "daily_file_count_unchanged": 623,
+  "setup_exit_code": 0,
+  "build_debug_exit_code": 0,
+  "build_release_exit_code": 0,
+  "check_exit_code": 0,
+  "rust_profile_tests": 3,
+  "graphify": {
+    "mode": "code AST only",
+    "nodes": 5313,
+    "edges": 12442,
+    "communities": 291,
+    "aggregated_html": true
+  },
+  "artifacts": {
+    "artifacts.json": {
+      "bytes": 716,
+      "sha256": "172f46fff328a6cc5f0cc0ab13ef45643b64cbc838b53b4abe2000e807c9717d"
+    },
+    "debug-agent-desktop.json": {
+      "bytes": 6182,
+      "sha256": "79362b7040f0a61276c3b58a074d7660a667667f93ff28e7be2ea44aea22530d"
+    },
+    "debug-agent-desktop.png": {
+      "bytes": 48721,
+      "sha256": "5041bf68e264841469eaf2b7abb8afa237e42a30db929d68ff3ba6bdf7ab3b72"
+    },
+    "debug-shell.png": {
+      "bytes": 38546,
+      "sha256": "6b1cae479360651e93e4b9f7c31e0db209e056c6233274e72f3772456eb4a90c"
+    },
+    "debug-small.json": {
+      "bytes": 8588,
+      "sha256": "ef9e068ef7d327e067e19e19554a14acd08b266dbdea5998bf8300d50e08fdb0"
+    },
+    "debug-small.png": {
+      "bytes": 34645,
+      "sha256": "e814e57f21faaeb43fd56a2eb0eb96803b8e49bccc91204622950b5ec84707ba"
+    },
+    "debug-ui.txt": {
+      "bytes": 1466,
+      "sha256": "98b90af56d7551374d72524d32a5c5de5aebce574691ea3accb91efdd51247c1"
+    },
+    "release-agent-desktop.json": {
+      "bytes": 8616,
+      "sha256": "5852a5d5f27b209deacc10cf4599a141abaf28f2718024f18e93d2b01d85ba65"
+    },
+    "release-agent-desktop.png": {
+      "bytes": 49165,
+      "sha256": "e4569e0c116555c97931a05836a39a3f124f28fc8349119bd2230375b15fd4fc"
+    },
+    "release-close.json": {
+      "bytes": 486,
+      "sha256": "b3bebe88c22ab0e988604b41e96d21fdb59115f51d30bd8463cf86acdeb11eb6"
+    },
+    "release-final-reopen.json": {
+      "bytes": 8673,
+      "sha256": "06ae998afedb3b8121a5b5bf501c6e9466013e19ecce322f6671264865e1dc03"
+    },
+    "release-reopen.json": {
+      "bytes": 6130,
+      "sha256": "037b902589405a01760c0f76377a27e1adcc34c8fa37c0afecabe99d3aa4fb77"
+    },
+    "smoke-summary.json": {
+      "bytes": 983,
+      "sha256": "4780e0724bbcace0ae7076737abb9cdf41598c3dc62170ecaa706f05978d9ea3"
+    }
+  }
+}

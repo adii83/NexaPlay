@@ -1,0 +1,72 @@
+[
+  {
+    "page": "Games",
+    "document": "Games | NexaPlay Migration",
+    "url": "http://tauri.localhost/#games",
+    "heading_focused": true,
+    "back_disabled": false
+  },
+  {
+    "page": "Library",
+    "document": "Library | NexaPlay Migration",
+    "url": "http://tauri.localhost/#library",
+    "heading_focused": true,
+    "back_disabled": false
+  },
+  {
+    "page": "Bypass Games",
+    "document": "Bypass Games | NexaPlay Migration",
+    "url": "http://tauri.localhost/#bypass",
+    "heading_focused": true,
+    "back_disabled": false
+  },
+  {
+    "page": "Steam Sharing",
+    "document": "Steam Sharing | NexaPlay Migration",
+    "url": "http://tauri.localhost/#sharing",
+    "heading_focused": true,
+    "back_disabled": false
+  },
+  {
+    "page": "Settings",
+    "document": "Settings | NexaPlay Migration",
+    "url": "http://tauri.localhost/#settings",
+    "heading_focused": true,
+    "back_disabled": false
+  },
+  {
+    "page": "Steam Sharing",
+    "document": "Steam Sharing | NexaPlay Migration",
+    "url": "http://tauri.localhost/#sharing",
+    "heading_focused": true,
+    "back_disabled": false
+  },
+  {
+    "page": "Bypass Games",
+    "document": "Bypass Games | NexaPlay Migration",
+    "url": "http://tauri.localhost/#bypass",
+    "heading_focused": true,
+    "back_disabled": false
+  },
+  {
+    "page": "Library",
+    "document": "Library | NexaPlay Migration",
+    "url": "http://tauri.localhost/#library",
+    "heading_focused": true,
+    "back_disabled": false
+  },
+  {
+    "page": "Games",
+    "document": "Games | NexaPlay Migration",
+    "url": "http://tauri.localhost/#games",
+    "heading_focused": true,
+    "back_disabled": false
+  },
+  {
+    "page": "Home",
+    "document": "Home | NexaPlay Migration",
+    "url": "http://tauri.localhost/#home",
+    "heading_focused": true,
+    "back_disabled": true
+  }
+]
