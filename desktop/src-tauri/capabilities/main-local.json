@@ -1,7 +1,7 @@
 {
   "identifier": "main-local",
-  "description": "Only the bundled main webview may request the public shell status DTO.",
+  "description": "Only the bundled main webview may request license, profile settings, shell status and catalog data.",
   "local": true,
   "webviews": ["main"],
-  "permissions": ["allow-shell-status"]
+  "permissions": ["allow-shell-status", "allow-games-query", "allow-games-refresh", "allow-games-cover", "allow-browse", "allow-account", "allow-sharing", "allow-game-operation"]
 }

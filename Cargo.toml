@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/nexaplay-core", "crates/nexaplay-profile", "crates/nexaplay-runtime", "desktop/src-tauri"]
+members = ["crates/nexaplay-core", "crates/nexaplay-profile", "crates/nexaplay-runtime", "crates/nexaplay-helper", "desktop/src-tauri"]
 resolver = "2"
 
 [workspace.package]

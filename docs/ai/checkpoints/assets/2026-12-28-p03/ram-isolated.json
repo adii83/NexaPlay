@@ -1,0 +1,258 @@
+{
+  "binary": "513f127a1b434b0dc621cc298316218aea3894af92b6cb734f621e6f993293cd",
+  "fixture": "f33870161b387c863402c202ad3910f4f1ee90ecf6ebf0a377688d18a78c20e6",
+  "results": [
+    {
+      "case": "normal",
+      "args": "",
+      "warm": false,
+      "startupMs": 529.4309000000794,
+      "cards": 0,
+      "peak_tree_rss": 371789824,
+      "rss_at_peak": {
+        "host": 29073408,
+        "browser": 109043712,
+        "crashpad-handler": 11153408,
+        "gpu-process": 97832960,
+        "utility": 63410176,
+        "renderer": 61276160
+      },
+      "peak_tree_private": 238751744,
+      "max_processes": 7,
+      "isolation": {
+        "samples": 36,
+        "checkedProcesses": 7,
+        "otherWebviewsBefore": 7,
+        "availableBytesBefore": 6554886144,
+        "systemCpuPercent": 10.6,
+        "peakTreeUss": 86695936,
+        "membersAtRssPeak": [
+          {
+            "role": "host",
+            "rss": 29073408,
+            "uss": 4030464
+          },
+          {
+            "role": "browser",
+            "rss": 109043712,
+            "uss": 23752704
+          },
+          {
+            "role": "crashpad-handler",
+            "rss": 11153408,
+            "uss": 1773568
+          },
+          {
+            "role": "gpu-process",
+            "rss": 97832960,
+            "uss": 31281152
+          },
+          {
+            "role": "utility",
+            "rss": 42987520,
+            "uss": 7286784
+          },
+          {
+            "role": "utility",
+            "rss": 20422656,
+            "uss": 2797568
+          },
+          {
+            "role": "renderer",
+            "rss": 61276160,
+            "uss": 13230080
+          }
+        ]
+      }
+    },
+    {
+      "case": "games",
+      "args": "",
+      "warm": true,
+      "startupMs": 1227.2578000001886,
+      "cards": 40,
+      "peak_tree_rss": 401494016,
+      "rss_at_peak": {
+        "host": 33460224,
+        "browser": 110133248,
+        "crashpad-handler": 11145216,
+        "gpu-process": 106188800,
+        "utility": 63512576,
+        "renderer": 77053952
+      },
+      "peak_tree_private": 285663232,
+      "max_processes": 7,
+      "isolation": {
+        "samples": 43,
+        "checkedProcesses": 7,
+        "otherWebviewsBefore": 7,
+        "availableBytesBefore": 6527705088,
+        "systemCpuPercent": 11.8,
+        "peakTreeUss": 103149568,
+        "membersAtRssPeak": [
+          {
+            "role": "host",
+            "rss": 33460224,
+            "uss": 7061504
+          },
+          {
+            "role": "browser",
+            "rss": 110133248,
+            "uss": 24035328
+          },
+          {
+            "role": "crashpad-handler",
+            "rss": 11145216,
+            "uss": 1773568
+          },
+          {
+            "role": "gpu-process",
+            "rss": 106188800,
+            "uss": 33828864
+          },
+          {
+            "role": "utility",
+            "rss": 43053056,
+            "uss": 7303168
+          },
+          {
+            "role": "utility",
+            "rss": 20459520,
+            "uss": 2809856
+          },
+          {
+            "role": "renderer",
+            "rss": 77053952,
+            "uss": 21151744
+          }
+        ]
+      }
+    },
+    {
+      "case": "games",
+      "args": "--enable-low-end-device-mode",
+      "warm": true,
+      "startupMs": 1228.0946000000768,
+      "cards": 40,
+      "peak_tree_rss": 401199104,
+      "rss_at_peak": {
+        "host": 33423360,
+        "browser": 110309376,
+        "crashpad-handler": 11145216,
+        "gpu-process": 107544576,
+        "utility": 61751296,
+        "renderer": 77025280
+      },
+      "peak_tree_private": 255770624,
+      "max_processes": 7,
+      "isolation": {
+        "samples": 43,
+        "checkedProcesses": 7,
+        "otherWebviewsBefore": 7,
+        "availableBytesBefore": 6527524864,
+        "systemCpuPercent": 14.6,
+        "peakTreeUss": 103649280,
+        "membersAtRssPeak": [
+          {
+            "role": "host",
+            "rss": 33423360,
+            "uss": 7041024
+          },
+          {
+            "role": "browser",
+            "rss": 110309376,
+            "uss": 24039424
+          },
+          {
+            "role": "crashpad-handler",
+            "rss": 11145216,
+            "uss": 1769472
+          },
+          {
+            "role": "gpu-process",
+            "rss": 107544576,
+            "uss": 35246080
+          },
+          {
+            "role": "utility",
+            "rss": 41320448,
+            "uss": 7172096
+          },
+          {
+            "role": "utility",
+            "rss": 20430848,
+            "uss": 2801664
+          },
+          {
+            "role": "renderer",
+            "rss": 77025280,
+            "uss": 20557824
+          }
+        ]
+      }
+    },
+    {
+      "case": "games",
+      "args": "--enable-low-end-device-mode --disable-gpu",
+      "warm": true,
+      "startupMs": 1227.582500000608,
+      "cards": 40,
+      "peak_tree_rss": 370110464,
+      "rss_at_peak": {
+        "host": 33538048,
+        "browser": 112177152,
+        "crashpad-handler": 11145216,
+        "gpu-process": 65052672,
+        "utility": 61612032,
+        "renderer": 86585344
+      },
+      "peak_tree_private": 121225216,
+      "max_processes": 7,
+      "isolation": {
+        "samples": 43,
+        "checkedProcesses": 7,
+        "otherWebviewsBefore": 7,
+        "availableBytesBefore": 6470033408,
+        "systemCpuPercent": 12.0,
+        "peakTreeUss": 81522688,
+        "membersAtRssPeak": [
+          {
+            "role": "host",
+            "rss": 33538048,
+            "uss": 7139328
+          },
+          {
+            "role": "browser",
+            "rss": 112177152,
+            "uss": 24035328
+          },
+          {
+            "role": "crashpad-handler",
+            "rss": 11145216,
+            "uss": 1777664
+          },
+          {
+            "role": "gpu-process",
+            "rss": 65052672,
+            "uss": 17494016
+          },
+          {
+            "role": "utility",
+            "rss": 41148416,
+            "uss": 7032832
+          },
+          {
+            "role": "utility",
+            "rss": 20463616,
+            "uss": 2805760
+          },
+          {
+            "role": "renderer",
+            "rss": 86585344,
+            "uss": 21237760
+          }
+        ]
+      }
+    }
+  ]
+}

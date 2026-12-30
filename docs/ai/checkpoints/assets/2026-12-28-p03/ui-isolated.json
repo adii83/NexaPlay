@@ -1,0 +1,631 @@
+{
+  "binary": "513f127a1b434b0dc621cc298316218aea3894af92b6cb734f621e6f993293cd",
+  "fixture": "f33870161b387c863402c202ad3910f4f1ee90ecf6ebf0a377688d18a78c20e6",
+  "seed": "52949732ea9f446a3c427860f22b063e17c88a992466e6c14171e09941d4d990",
+  "results": [
+    {
+      "warm": false,
+      "startupMs": 2130.748699999458,
+      "cards": 40,
+      "peak_tree_rss": 402485248,
+      "rss_at_peak": {
+        "host": 33370112,
+        "browser": 110137344,
+        "crashpad-handler": 11137024,
+        "gpu-process": 108318720,
+        "utility": 61886464,
+        "renderer": 77635584
+      },
+      "peak_tree_private": 286769152,
+      "max_processes": 7,
+      "isolation": {
+        "samples": 52,
+        "checkedProcesses": 7,
+        "otherWebviewsBefore": 7,
+        "availableBytesBefore": 6535958528,
+        "systemCpuPercent": 11.7,
+        "peakTreeUss": 102756352,
+        "membersAtRssPeak": [
+          {
+            "role": "host",
+            "rss": 33370112,
+            "uss": 6959104
+          },
+          {
+            "role": "browser",
+            "rss": 110137344,
+            "uss": 23990272
+          },
+          {
+            "role": "crashpad-handler",
+            "rss": 11137024,
+            "uss": 1773568
+          },
+          {
+            "role": "gpu-process",
+            "rss": 108318720,
+            "uss": 35921920
+          },
+          {
+            "role": "utility",
+            "rss": 41443328,
+            "uss": 7331840
+          },
+          {
+            "role": "utility",
+            "rss": 20443136,
+            "uss": 2805760
+          },
+          {
+            "role": "renderer",
+            "rss": 77635584,
+            "uss": 21291008
+          }
+        ]
+      }
+    },
+    {
+      "warm": false,
+      "startupMs": 1931.842300000426,
+      "cards": 40,
+      "peak_tree_rss": 404807680,
+      "rss_at_peak": {
+        "host": 33370112,
+        "browser": 114356224,
+        "crashpad-handler": 11141120,
+        "gpu-process": 106504192,
+        "utility": 61718528,
+        "renderer": 77717504
+      },
+      "peak_tree_private": 283693056,
+      "max_processes": 7,
+      "isolation": {
+        "samples": 50,
+        "checkedProcesses": 7,
+        "otherWebviewsBefore": 7,
+        "availableBytesBefore": 6501900288,
+        "systemCpuPercent": 15.4,
+        "peakTreeUss": 99639296,
+        "membersAtRssPeak": [
+          {
+            "role": "host",
+            "rss": 33370112,
+            "uss": 6979584
+          },
+          {
+            "role": "browser",
+            "rss": 114356224,
+            "uss": 24571904
+          },
+          {
+            "role": "crashpad-handler",
+            "rss": 11141120,
+            "uss": 1773568
+          },
+          {
+            "role": "gpu-process",
+            "rss": 106504192,
+            "uss": 34131968
+          },
+          {
+            "role": "utility",
+            "rss": 41279488,
+            "uss": 7168000
+          },
+          {
+            "role": "utility",
+            "rss": 20439040,
+            "uss": 2809856
+          },
+          {
+            "role": "renderer",
+            "rss": 77717504,
+            "uss": 21381120
+          }
+        ]
+      }
+    },
+    {
+      "warm": false,
+      "startupMs": 2132.7940999999555,
+      "cards": 40,
+      "peak_tree_rss": 401227776,
+      "rss_at_peak": {
+        "host": 33435648,
+        "browser": 110280704,
+        "crashpad-handler": 11128832,
+        "gpu-process": 106971136,
+        "utility": 61706240,
+        "renderer": 77705216
+      },
+      "peak_tree_private": 281419776,
+      "max_processes": 7,
+      "isolation": {
+        "samples": 52,
+        "checkedProcesses": 7,
+        "otherWebviewsBefore": 7,
+        "availableBytesBefore": 6435831808,
+        "systemCpuPercent": 15.5,
+        "peakTreeUss": 101765120,
+        "membersAtRssPeak": [
+          {
+            "role": "host",
+            "rss": 33435648,
+            "uss": 7036928
+          },
+          {
+            "role": "browser",
+            "rss": 110280704,
+            "uss": 24076288
+          },
+          {
+            "role": "crashpad-handler",
+            "rss": 11128832,
+            "uss": 1761280
+          },
+          {
+            "role": "gpu-process",
+            "rss": 106971136,
+            "uss": 34471936
+          },
+          {
+            "role": "utility",
+            "rss": 41275392,
+            "uss": 7135232
+          },
+          {
+            "role": "utility",
+            "rss": 20430848,
+            "uss": 2793472
+          },
+          {
+            "role": "renderer",
+            "rss": 77705216,
+            "uss": 21385216
+          }
+        ]
+      }
+    },
+    {
+      "warm": false,
+      "startupMs": 2034.6303000005719,
+      "cards": 40,
+      "peak_tree_rss": 403783680,
+      "rss_at_peak": {
+        "host": 33431552,
+        "browser": 110288896,
+        "crashpad-handler": 11149312,
+        "gpu-process": 106762240,
+        "utility": 61620224,
+        "renderer": 80531456
+      },
+      "peak_tree_private": 288169984,
+      "max_processes": 7,
+      "isolation": {
+        "samples": 51,
+        "checkedProcesses": 7,
+        "otherWebviewsBefore": 7,
+        "availableBytesBefore": 6543982592,
+        "systemCpuPercent": 11.5,
+        "peakTreeUss": 102862848,
+        "membersAtRssPeak": [
+          {
+            "role": "host",
+            "rss": 33431552,
+            "uss": 7028736
+          },
+          {
+            "role": "browser",
+            "rss": 110288896,
+            "uss": 23953408
+          },
+          {
+            "role": "crashpad-handler",
+            "rss": 11149312,
+            "uss": 1773568
+          },
+          {
+            "role": "gpu-process",
+            "rss": 106762240,
+            "uss": 34349056
+          },
+          {
+            "role": "utility",
+            "rss": 41197568,
+            "uss": 7094272
+          },
+          {
+            "role": "utility",
+            "rss": 20422656,
+            "uss": 2793472
+          },
+          {
+            "role": "renderer",
+            "rss": 80531456,
+            "uss": 21368832
+          }
+        ]
+      }
+    },
+    {
+      "warm": false,
+      "startupMs": 2133.8690000002316,
+      "cards": 40,
+      "peak_tree_rss": 400642048,
+      "rss_at_peak": {
+        "host": 33382400,
+        "browser": 110383104,
+        "crashpad-handler": 11149312,
+        "gpu-process": 106053632,
+        "utility": 61829120,
+        "renderer": 77844480
+      },
+      "peak_tree_private": 286797824,
+      "max_processes": 7,
+      "isolation": {
+        "samples": 52,
+        "checkedProcesses": 7,
+        "otherWebviewsBefore": 7,
+        "availableBytesBefore": 6547845120,
+        "systemCpuPercent": 14.0,
+        "peakTreeUss": 102400000,
+        "membersAtRssPeak": [
+          {
+            "role": "host",
+            "rss": 33382400,
+            "uss": 6995968
+          },
+          {
+            "role": "browser",
+            "rss": 110383104,
+            "uss": 24064000
+          },
+          {
+            "role": "crashpad-handler",
+            "rss": 11149312,
+            "uss": 1773568
+          },
+          {
+            "role": "gpu-process",
+            "rss": 106053632,
+            "uss": 33591296
+          },
+          {
+            "role": "utility",
+            "rss": 41369600,
+            "uss": 7266304
+          },
+          {
+            "role": "utility",
+            "rss": 20459520,
+            "uss": 2818048
+          },
+          {
+            "role": "renderer",
+            "rss": 77844480,
+            "uss": 21504000
+          }
+        ]
+      }
+    },
+    {
+      "warm": true,
+      "startupMs": 1337.5614000005953,
+      "cards": 40,
+      "peak_tree_rss": 400760832,
+      "rss_at_peak": {
+        "host": 33423360,
+        "browser": 110305280,
+        "crashpad-handler": 11128832,
+        "gpu-process": 106606592,
+        "utility": 61661184,
+        "renderer": 77635584
+      },
+      "peak_tree_private": 282578944,
+      "max_processes": 7,
+      "isolation": {
+        "samples": 44,
+        "checkedProcesses": 7,
+        "otherWebviewsBefore": 7,
+        "availableBytesBefore": 6484119552,
+        "systemCpuPercent": 21.4,
+        "peakTreeUss": 101273600,
+        "membersAtRssPeak": [
+          {
+            "role": "host",
+            "rss": 33423360,
+            "uss": 7036928
+          },
+          {
+            "role": "browser",
+            "rss": 110305280,
+            "uss": 23965696
+          },
+          {
+            "role": "crashpad-handler",
+            "rss": 11128832,
+            "uss": 1769472
+          },
+          {
+            "role": "gpu-process",
+            "rss": 106606592,
+            "uss": 34222080
+          },
+          {
+            "role": "utility",
+            "rss": 41193472,
+            "uss": 7077888
+          },
+          {
+            "role": "utility",
+            "rss": 20467712,
+            "uss": 2809856
+          },
+          {
+            "role": "renderer",
+            "rss": 77635584,
+            "uss": 21262336
+          }
+        ]
+      }
+    },
+    {
+      "warm": true,
+      "startupMs": 1229.31619999963,
+      "cards": 40,
+      "peak_tree_rss": 399753216,
+      "rss_at_peak": {
+        "host": 33120256,
+        "browser": 110141440,
+        "crashpad-handler": 11145216,
+        "gpu-process": 106446848,
+        "utility": 61681664,
+        "renderer": 77217792
+      },
+      "peak_tree_private": 285999104,
+      "max_processes": 7,
+      "isolation": {
+        "samples": 43,
+        "checkedProcesses": 7,
+        "otherWebviewsBefore": 7,
+        "availableBytesBefore": 6572929024,
+        "systemCpuPercent": 15.6,
+        "peakTreeUss": 103247872,
+        "membersAtRssPeak": [
+          {
+            "role": "host",
+            "rss": 33120256,
+            "uss": 6737920
+          },
+          {
+            "role": "browser",
+            "rss": 110141440,
+            "uss": 24084480
+          },
+          {
+            "role": "crashpad-handler",
+            "rss": 11145216,
+            "uss": 1769472
+          },
+          {
+            "role": "gpu-process",
+            "rss": 106446848,
+            "uss": 34086912
+          },
+          {
+            "role": "utility",
+            "rss": 41230336,
+            "uss": 7118848
+          },
+          {
+            "role": "utility",
+            "rss": 20451328,
+            "uss": 2801664
+          },
+          {
+            "role": "renderer",
+            "rss": 77217792,
+            "uss": 20992000
+          }
+        ]
+      }
+    },
+    {
+      "warm": true,
+      "startupMs": 1229.6745000003284,
+      "cards": 40,
+      "peak_tree_rss": 400125952,
+      "rss_at_peak": {
+        "host": 33443840,
+        "browser": 110157824,
+        "crashpad-handler": 11145216,
+        "gpu-process": 106246144,
+        "utility": 61673472,
+        "renderer": 77459456
+      },
+      "peak_tree_private": 284934144,
+      "max_processes": 7,
+      "isolation": {
+        "samples": 43,
+        "checkedProcesses": 7,
+        "otherWebviewsBefore": 7,
+        "availableBytesBefore": 6510481408,
+        "systemCpuPercent": 12.0,
+        "peakTreeUss": 103247872,
+        "membersAtRssPeak": [
+          {
+            "role": "host",
+            "rss": 33443840,
+            "uss": 7069696
+          },
+          {
+            "role": "browser",
+            "rss": 110157824,
+            "uss": 23953408
+          },
+          {
+            "role": "crashpad-handler",
+            "rss": 11145216,
+            "uss": 1765376
+          },
+          {
+            "role": "gpu-process",
+            "rss": 106246144,
+            "uss": 33865728
+          },
+          {
+            "role": "utility",
+            "rss": 41250816,
+            "uss": 7135232
+          },
+          {
+            "role": "utility",
+            "rss": 20422656,
+            "uss": 2797568
+          },
+          {
+            "role": "renderer",
+            "rss": 77459456,
+            "uss": 21114880
+          }
+        ]
+      }
+    },
+    {
+      "warm": true,
+      "startupMs": 1230.7414999995672,
+      "cards": 40,
+      "peak_tree_rss": 400875520,
+      "rss_at_peak": {
+        "host": 33460224,
+        "browser": 110174208,
+        "crashpad-handler": 11141120,
+        "gpu-process": 106754048,
+        "utility": 61796352,
+        "renderer": 77549568
+      },
+      "peak_tree_private": 283824128,
+      "max_processes": 7,
+      "isolation": {
+        "samples": 43,
+        "checkedProcesses": 7,
+        "otherWebviewsBefore": 7,
+        "availableBytesBefore": 6515417088,
+        "systemCpuPercent": 14.3,
+        "peakTreeUss": 99659776,
+        "membersAtRssPeak": [
+          {
+            "role": "host",
+            "rss": 33460224,
+            "uss": 7086080
+          },
+          {
+            "role": "browser",
+            "rss": 110174208,
+            "uss": 24002560
+          },
+          {
+            "role": "crashpad-handler",
+            "rss": 11141120,
+            "uss": 1765376
+          },
+          {
+            "role": "gpu-process",
+            "rss": 106754048,
+            "uss": 34377728
+          },
+          {
+            "role": "utility",
+            "rss": 41365504,
+            "uss": 7245824
+          },
+          {
+            "role": "utility",
+            "rss": 20430848,
+            "uss": 2789376
+          },
+          {
+            "role": "renderer",
+            "rss": 77549568,
+            "uss": 21200896
+          }
+        ]
+      }
+    },
+    {
+      "warm": true,
+      "startupMs": 1229.909100000441,
+      "cards": 40,
+      "peak_tree_rss": 401121280,
+      "rss_at_peak": {
+        "host": 33411072,
+        "browser": 110288896,
+        "crashpad-handler": 11124736,
+        "gpu-process": 106917888,
+        "utility": 61796352,
+        "renderer": 77582336
+      },
+      "peak_tree_private": 286265344,
+      "max_processes": 7,
+      "isolation": {
+        "samples": 43,
+        "checkedProcesses": 7,
+        "otherWebviewsBefore": 7,
+        "availableBytesBefore": 6491525120,
+        "systemCpuPercent": 13.7,
+        "peakTreeUss": 103833600,
+        "membersAtRssPeak": [
+          {
+            "role": "host",
+            "rss": 33411072,
+            "uss": 7032832
+          },
+          {
+            "role": "browser",
+            "rss": 110288896,
+            "uss": 24092672
+          },
+          {
+            "role": "crashpad-handler",
+            "rss": 11124736,
+            "uss": 1769472
+          },
+          {
+            "role": "gpu-process",
+            "rss": 106917888,
+            "uss": 34467840
+          },
+          {
+            "role": "utility",
+            "rss": 41369600,
+            "uss": 7229440
+          },
+          {
+            "role": "utility",
+            "rss": 20426752,
+            "uss": 2797568
+          },
+          {
+            "role": "renderer",
+            "rss": 77582336,
+            "uss": 21237760
+          }
+        ]
+      }
+    }
+  ],
+  "aggregate": {
+    "cold": {
+      "median_startup_ms": 2130.748699999458,
+      "median_peak_tree_rss": 402485248,
+      "startupRatio": 0.5804736526231753,
+      "ramRatio": 1.8732461491535763
+    },
+    "warm": {
+      "median_startup_ms": 1229.909100000441,
+      "median_peak_tree_rss": 400760832,
+      "startupRatio": 0.342255384798742,
+      "ramRatio": 1.8646871605267672
+    }
+  }
+}

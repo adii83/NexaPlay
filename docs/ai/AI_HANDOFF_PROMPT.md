@@ -1,4 +1,84 @@
-## P02 selesai, lanjut P03 — 27 Desember 2026
+# Handoff migrasi Rust dan Tauri
+
+## P12 berjalan pada profil uji ? 30 Desember 2026
+
+P11 6/6 selesai. P12-01 adapter manifest, cooldown/force, metadata, P12-02
+unduhan terisolasi/hash/cancel, handoff helper, copy-first rehearsal dan
+runbook distribusi sudah dibuat. P12-03 belum selesai karena host bukan Windows
+10 1809 bersih dan WebView2 offline resmi belum diuji.
+
+P12-04 signing menunggu pemilik sertifikat. P12-05 fixture copy-first tersedia.
+P12-06/07 masih perlu RC terpasang dan keputusan publikasi.
+
+
+## P11 selesai pada profil uji — 30 Desember 2026
+
+[Roadmap v1.4.2](reference/rust-migration-roadmap.html#P11) mencatat 80/96
+tugas dan 72/88 butir port serta fondasi. [Bukti dan batas P11](checkpoints/2026-12-30-p11-bypass.md).
+P12-01 dan P12-02 selesai di fixture. P12-03 tetap menunggu Windows bersih.
+
+## Riwayat P10 — 30 Desember 2026
+
+[Roadmap v1.4.1](reference/rust-migration-roadmap.html#P10) mencatat 74/96
+tugas dan 66/88 butir port serta fondasi. [Bukti P10 dan batas uji](checkpoints/2026-12-30-p10-online-fix.md).
+Uji Windows minimum dan WebView2 offline sepenuhnya di
+P12-03 sesuai arahan pengguna. P07-03 dan P07-05 masih terbuka sebelum P13.
+
+## Riwayat P08 dan P09 selesai — 30 Desember 2026
+
+[Roadmap v1.3.1](reference/rust-migration-roadmap.html#P09) mencatat 67/97
+tugas selesai dan 59/89 butir port serta fondasi. P08 6/6 dan P09 7/7.
+[Bukti, perintah dan batas pengujian](checkpoints/2026-12-30-p08-p09-verification.md).
+
+- P08-03 lulus dengan helper terpisah satu kali untuk pemeriksaan izin,
+  autentikasi kedua proses, progres, pembatalan dan pemantauan proses parent.
+  Proses UI tetap berjalan dengan izin biasa.
+- P09-01 memverifikasi rilis resmi 1.0.2, 14 anggota ZIP dan cache terpisah.
+  Jalur simulator UI tetap memakai data uji. Tidak ada instalasi, pemuatan DLL
+  atau eksekusi skrip paket. Integrasi installer dan pengujian produksi belum dilakukan.
+- Batas permintaan pengguna sampai P08-03 dan P09-01. P10-01 berikutnya,
+  belum dimulai. P07-03 dan P07-05 masih menunggu keputusan otorisasi
+  pemilik sebelum P13. Windows minimum dan WebView2 offline tetap di P10-08
+  dan P12-03.
+
+## Riwayat P08 dan P09 pada profil uji — 30 Desember 2026
+
+[Roadmap v1.3.0](reference/rust-migration-roadmap.html#P08) mencatat 65/97
+tugas selesai dan 57/89 butir port serta fondasi. P07 5/7, P08 5/6 dan P09 6/7.
+[Checkpoint, perintah dan bukti](checkpoints/2026-12-30-p08-p09-operations.md).
+
+- Pengguna mengizinkan penundaan. P07-03 dan P07-05 tetap terhambat sampai
+  keputusan otorisasi pemilik. P07 tetap wajib sebelum P13.
+- Lease lintas proses, kebijakan Windows, operasi file dengan rollback, paket
+  simulasi, Add/Remove dan Restart manual diuji di profil sementara. Adapter
+  hanya memakai fixture. P05–P07 tetap mempunyai pengujian regresi terpisah.
+- Lanjut P08-03 untuk otentikasi dan pembatasan helper elevated. Contoh
+  operation_helper hanya menguji pipe biasa dan lease. P09-01 masih memerlukan
+  sumber dan pin resmi. P10 menunggu P08 dan P09.
+- Jangan arahkan simulator ke Steam, Defender, akun atau endpoint harian.
+  Windows minimum dan WebView2 offline tetap di P10-08 dan P12-03.
+
+## Riwayat P07 Steam Sharing dan akun — 30 Desember 2026
+
+[Roadmap v1.2.11](reference/rust-migration-roadmap.html#P07) mencatat 54/97
+tugas selesai, termasuk 46/89 butir port dan fondasi. P00–P06 selesai.
+[Bukti dan langkah reproduksi P07](checkpoints/2026-12-30-p07-sharing.md)
+menggantikan [catatan jeda](checkpoints/2026-12-29-p07-paused.md).
+
+- P07-01, P07-02, P07-04, P07-06 dan P07-07 selesai pada fixture.
+  Ketiga regresi indeks lama dan kegagalan awal panel sudah teratasi.
+  Rust, Svelte, rust-anything 220/220, WebView2 P07 dan regresi P06/P05 lulus.
+- P07-03 dan P07-05 terhambat. Panel menampilkan identitas terbatas, status
+  verifikasi dan laporan. Aplikasi tidak mengambil atau membagikan sandi dan
+  OTP akun bersama. Konfigurasi website hanya untuk autentikasi layanan.
+- Keputusan berikutnya menyangkut persyaratan akses akun. Tinjau alur otorisasi
+  resmi oleh pemilik melalui aplikasi Steam dengan pengguna. Perubahan kriteria
+  perlu dicatat di roadmap sebelum menilai ulang dua tugas tersebut. P08 menunggu.
+- Gunakan worktree Rust dan profil sementara. Jangan menjalankan probe dengan
+  data harian, kredensial asli, laporan nyata atau aktivasi produksi. Sesuai
+  arahan pengguna, Windows minimum dan WebView2 offline tetap di P10-08 dan P12-03.
+
+## Riwayat P02 selesai — 27 Desember 2026
 
 Roadmap v1.2.1 mencatat P00 8/8, P01 9/9 dan P02 7/7.
 Port dan fondasi 16/89, total 24/97.
@@ -17,9 +97,6 @@ Checkpoint P02 memuat rincian, hash corpus, hasil gate dan batas host.
 - Verifikasi Windows 10 1809 x64 dan WebView2 offline tetap ditunda ke P10-08,
   lalu bukti batas minimum harus dipakai pada P12-03. Jangan menanyakan VM lagi
   sebelum tahap tersebut.
-
-Berikutnya pilih satu batch P03 sesuai roadmap. Siapkan copy SQLite fixture,
-query worker, hasil pencarian dan pagination dengan kontrak cancellation P02.
 
 ## Riwayat P01-07 sebelum penjadwalan ulang — 27 Desember 2026
 

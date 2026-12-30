@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('Setup', 'Dev', 'BuildDebug', 'BuildRelease', 'PackageProbe', 'SharingProbe', 'DependencyProbe', 'Parity', 'Check')]
+    [ValidateSet('Setup', 'Dev', 'BuildDebug', 'BuildRelease', 'PackageProbe', 'PackageMigration', 'SharingProbe', 'DependencyProbe', 'Parity', 'Check')]
     [string]$Action = 'Check'
 )
 $ErrorActionPreference = 'Stop'
@@ -18,9 +18,18 @@ try {
             Invoke-Checked 'rustup.exe' @('show', 'active-toolchain')
             Invoke-Checked 'npm.cmd' @('ci', '--ignore-scripts')
         }
-        'Dev' { Invoke-Checked 'npm.cmd' @('run', 'tauri', '--', 'dev') }
-        'BuildDebug' { Invoke-Checked 'npm.cmd' @('run', 'tauri', '--', 'build', '--debug', '--no-bundle') }
-        'BuildRelease' { Invoke-Checked 'npm.cmd' @('run', 'tauri', '--', 'build', '--no-bundle') }
+        'Dev' {
+            Invoke-Checked 'cargo.exe' @('build','--locked','-p','nexaplay-helper')
+            Invoke-Checked 'npm.cmd' @('run', 'tauri', '--', 'dev')
+        }
+        'BuildDebug' {
+            Invoke-Checked 'cargo.exe' @('build','--locked','-p','nexaplay-helper')
+            Invoke-Checked 'npm.cmd' @('run', 'tauri', '--', 'build', '--debug', '--no-bundle')
+        }
+        'BuildRelease' {
+            Invoke-Checked 'cargo.exe' @('build','--locked','--release','-p','nexaplay-helper')
+            Invoke-Checked 'npm.cmd' @('run', 'tauri', '--', 'build', '--no-bundle')
+        }
         'SharingProbe' {
             Invoke-Checked 'npm.cmd' @('run', 'tauri', '--', 'build', '--debug', '--no-bundle',
                 '--features', 'boundary-probe', '--config', 'src-tauri/tauri.boundary.conf.json', '--', '--locked')
@@ -32,6 +41,14 @@ try {
             $argsProbe = @('--manifest-path', $manifest, '--target-dir', $output, '--locked')
             Invoke-Checked 'cargo.exe' (@('test') + $argsProbe)
             Invoke-Checked 'cargo.exe' (@('clippy') + $argsProbe + @('--all-targets', '--', '-D', 'warnings'))
+        }
+        'PackageMigration' {
+            Invoke-Checked 'cargo.exe' @('build','--locked','--release','-p','nexaplay-helper')
+            $staging = Join-Path $migrationRoot 'target/p12-package'
+            New-Item -ItemType Directory -Force -Path $staging | Out-Null
+            Copy-Item -LiteralPath (Join-Path $migrationRoot 'target/release/nexaplay-helper.exe') -Destination $staging
+            Invoke-Checked 'npm.cmd' @('run','tauri','--','build','--bundles','nsis',
+                '--config','src-tauri/tauri.migration.conf.json','--','--locked')
         }
         'PackageProbe' {
             $probe = Join-Path $migrationRoot 'target/p01-package'

@@ -1,0 +1,8 @@
+{
+  "probe": "36a23ab5eb6e6c55b27f024f7f31ce255d76600616b67821c80fcf970e3dcc20",
+  "standardIsolated": true,
+  "events": [
+    "validate-premium",
+    "validate-standard"
+  ]
+}

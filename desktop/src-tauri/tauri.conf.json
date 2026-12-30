@@ -12,10 +12,10 @@
   "app": {
     "windows": [],
     "security": {
-      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'",
-      "devCsp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost http://127.0.0.1:1420 ws://127.0.0.1:1420; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'",
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://shared.steamstatic.com https://cdn.akamai.steamstatic.com https://shared.fastly.steamstatic.com https://shared.akamai.steamstatic.com; connect-src ipc: http://ipc.localhost; object-src 'none'; frame-src https://www.youtube-nocookie.com; media-src 'self' https://video.akamai.steamstatic.com https://video.fastly.steamstatic.com https://shared.steamstatic.com https://cdn.akamai.steamstatic.com; base-uri 'self'; form-action 'none'",
+      "devCsp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://shared.steamstatic.com https://cdn.akamai.steamstatic.com https://shared.fastly.steamstatic.com https://shared.akamai.steamstatic.com; connect-src ipc: http://ipc.localhost http://127.0.0.1:1420 ws://127.0.0.1:1420; object-src 'none'; frame-src https://www.youtube-nocookie.com; media-src 'self' https://video.akamai.steamstatic.com https://video.fastly.steamstatic.com https://shared.steamstatic.com https://cdn.akamai.steamstatic.com; base-uri 'self'; form-action 'none'",
       "capabilities": ["main-local"]
     }
   },
-  "bundle": { "active": false }
+  "bundle": { "active": false, "resources": { "LICENSE-unrar-rs.txt": "licenses/unrar-rs.txt" } }
 }

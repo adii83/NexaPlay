@@ -1,84 +1,84 @@
-# Graph Report - NexaPlay-Rust  (2026-12-27)
+# Graph Report - NexaPlay-Rust  (2026-12-30)
 
 ## Corpus Check
-- 541 files · ~411,961 words
+- 704 files · ~495,081 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 89 file(s) not represented in the graph (top: .bmp 51, .rar 6, .bat 5)
+- Unclassified: 94 file(s) not represented in the graph (top: .bmp 51, .jsonl 9, .rar 6)
 
 ## Summary
-- 5754 nodes · 13208 edges · 313 communities (245 shown, 68 thin omitted)
-- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 1618 edges (avg confidence: 0.84)
+- 7391 nodes · 16825 edges · 374 communities (302 shown, 72 thin omitted)
+- Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 1836 edges (avg confidence: 0.84)
 - Token cost: 11,486 input · 1,653 output
 
 ## Graph Freshness
-- Built from commit: `5a55eaa1`
+- Built from commit: `e195eb13`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- Task
+- CancellationToken
 - GameDetailViewModel
-- Program
+- AddGameService
 - Window
 - BypassGameDetailPage
 - BypassGameDetailViewModel
-- ISteamService
+- license.rs
 - Page
-- NexaPlay.Infrastructure.Services
+- AppUpdateService
 - private_config.rs
 - package.json
 - GameDetailPage.xaml.cs
 - GamesViewModel
 - BypassGamesPage
 - FixEntry
-- AddGameService
+- nexaplay-runtime/src/catalog.rs
 - Cara pakai
 - RoutedEventArgs
-- NativeOperationChecks.RunAsync
+- feeds.rs
 - 47 AppID — kategori Denuvo preview lokal
 - BypassGamesViewModel
 - HomePage
 - SteamSharingRulesDialog
 - NexaPlay.Core.Models
 - SettingsViewModel
-- CatalogUpdateService
-- Repository agent instructions
+- NexaPlay.Infrastructure.Services
+- license/store.rs
 - IAppLogService.Log
 - MainWindow
 - GameDetailEntry
 - store.rs
-- AddGameSteamService
-- PluginPackageSource.RefreshAsync
+- browse.rs
+- PluginMaintenanceProcess.ExecuteAsync
 - SteamSharingWebPanel
 - BypassSteamService
-- SqliteCatalogRepository
+- DetailPanel.svelte
 - AI_HANDOFF_PROMPT.md
 - 2026-12-09-p00-baseline-release.md
 - NexaPlayPluginStatus
 - Audit Phase 2 — Cache, Games, Refresh
-- AI Handoff Prompt
-- AddGameSafetyChecks
-- PluginEngine.ApplyAsync
-- LibraryViewModel
 - SteamStoreService
-- Audit Alur Data NexaPlay
-- NativeSharingPageService
-- NexaPlay.Core.Helpers
+- AddGameSafetyChecks
+- PluginPaths.Safe
+- LibraryViewModel
+- MovieEntry
+- NativeOperationWorker.DispatchAsync
+- CatalogError
+- GamesPanel.svelte
 - desktop.js
 - Migration Parity Matrix - GameHub -> NexaPlay
-- catalog.rs
+- FixEntry
 - OnlineFixFileTransaction
 - List
-- DynamicFeedRefreshService
-- OnlineFixCatalogService
-- GameAvailability
+- online/catalog.rs
+- CollectionPanel.svelte
+- src-tauri/src/main.rs
 - App.svelte
 - MIGRATION_PARITY_MATRIX.md
 - RoutedEventArgs
 - BypassTutorialVideoService
-- nexaplay-runtime/src/lib.rs
+- check
 - NexaPlayDetailOverride
-- windows.rs
+- sharing.rs
 - NexaPlayCatalogOverride
 - Event
 - SteamSharingEmbedChecks.mjs
@@ -86,106 +86,106 @@
 - tauri.conf.json
 - Steam Sharing: sumber data, kategori, dan halaman detail
 - Recommendation for discovery with duplicate AppID cards
-- SteamSharingWebPanel.LoadAsync
+- webview_budget.rs
 - Audit Alur Data NexaPlay — dated baseline and implemented optimization
 - Mulai Bypass — worker, embedded UnRAR and Steam sync — 2026-12-03
 - OnlineFixChecks
 - Application
 - compilerOptions
-- boundary.rs
+- mod.rs
 - Steam Sharing reference
 - SteamSharingNoticeChecks.RunAsync
 - Dictionary
 - AddGamePayloadBuilder
-- AddGameChecks.CheckLegacyBytesAsync
-- App.ConfigureServices
-- GameDetailViewModel.CheckGameAvailabilityAsync
+- OnlineFixCatalogService
+- SteamSharingWebsiteSource
+- INavigationService
 - Steam Sharing email/report limits — deployed Dec3
 - OnlineFixService
 - App.ConfigureServices
-- Uri
-- SharedAccountPageChecks.RunAsync
-- boundary_probe.rs
-- GameEntry
+- 10. Update Log Ringkas
+- operations.svelte.ts
+- boundary.rs
+- measure.py
 - P01-06 — Lifecycle shell selesai
-- AppUpdateCheckResult
+- cache.rs
 - NexaPlay
 - Q: saya ingin menambahkan kategori bypass dari steam sharing dan membaginya menjadi, Steam Sharing Bypass, dan juga Steam Sharing Akun, semua sekarang yang ada di steam sharing biasa, itu masuk kategori Steam Sharing Bypass kecuali 1 yang ada label Akun Steam itu masuk Steam Sharing Akun, saya ingin menghapus labelnya dan hanya membuat 2 kategori ini dulu. tolong untuk buatkan ini dan pelajari terlebih dahulu
-- JsonElement
-- CoverImageCacheService
-- INavigationService
-- SteamSharingWebsiteSource
+- cache.rs
+- coordinate
+- LicenseGate.svelte
+- download.rs
 - GameHub to NexaPlay parity matrix
 - Manual accounts, website code identity and shared UI — 2026-12-04
 - UserControl
-- BypassTargetAppIdChecks.CheckSteamConfigurationAsync
-- IAppLogService.Log
+- media.rs
+- plugin.rs
 - NexaPlay release packaging
-- LicenseAccessDialogHelper.ShowAsync
+- HttpResponseMessage
 - Checkpoint Graphify — 2026-12-04
-- 3. Kondisi Terkini yang Sudah Ada
+- INavigationService.Navigate
 - Static Bypass comparison before worker migration
-- AppUpdateService
-- IReadOnlyList
-- AI Handoff Prompt - NexaPlay
-- IAppLogService
+- PluginPaths.Read
+- Context
+- AddGameChecks.CheckLegacyBytesAsync
+- check_migration_roadmap.py
 - AI Handoff Home Page History archive — May–June2026
 - NexaPlay Plugin reference
 - Manual Restart Steam separated from Add Game
 - parity.rs
-- BYPASS_EARLY_UAC_2026-12-05.md
-- IProgress
+- copy_first.rs
+- DynamicFeedChanges
 - Otomatisasi Steam dan izin — 2026-12-04
-- NativeOperationWorker.DispatchAsync
+- run
 - MainWindow.OnActivateClicked
 - AntivirusVendor
 - OnlineFixDialogMode
 - NexaPlay.SelfCheck.csproj
 - P00 — Matriks penerimaan fitur NexaPlay
 - BypassStatus
-- GameCategory
-- PluginChecks.EngineAsync
-- sharing.rs
+- src/windows.rs
+- Steam Sharing — Pesan Email dan Batas Laporan (3 Desember 2026)
+- 2026-12-29-p05-completion.md
 - Add Game API priority configuration
 - PluginInstallation
 - summary
 - CatalogPatchRow
 - CatalogManifestRules.Parse
 - Penataan workspace dan upgrade Graphify — 2026-12-05
-- NativeOperationProcess.RunCoreAsync
+- GameAvailabilityRoute
 - Portable NexaPlay Tools source comparison
 - IAppLogService.GetFullLogAsync
 - P01-05 — Command dan konfigurasi privat selesai
-- AppUpdateManifest
-- BypassProgressState
+- journal.rs
+- browse/tests.rs
 - ScreenshotEntry
-- P00 — Ledger unit, dependensi dan jalur verifikasi
+- NexaPlayOverrideService
 - Historical orientation and deferred Steam Sharing issue
 - Bypass target_appid mapping implementation
-- 10. Update Log Ringkas
+- catalog_overlay.rs
 - NexaPlay Gold Lightning Logo (logo.png)
 - account-ui.js
-- DynamicFeedChanges
+- nexaplay-runtime/src/sharing.rs
 - Whole app to a pure Rust app
-- OnlineFixOutcome
-- Grid
-- Visibility
+- sqlite3
+- boundary_probe.rs
+- P07 Steam Sharing dan akun — hasil verifikasi 30 Desember 2026
 - Release readiness after1.0.6 — updated 2026-12-05
 - P01 — Build native dan smoke fondasi shell
 - Q: Tambahkan password default online-fix.me dan override password pada mapping AppID untuk Online-Fix, beserta testing
-- BypassGameDetailViewModel.StartBypassGameAsync
+- AI Handoff Prompt - NexaPlay
 - MetadataWarmupProgress
 - P01-04 — Token desain dan navigasi dasar selesai
 - Rekomendasi migrasi Rust NexaPlay — 5 Desember 2026
-- Online-Fix — current implementation (2026-10-28)
-- LibraryGameCard
-- NativeOperationRequest
-- PluginJobResult
+- MainWindow.OnJoinDiscordClicked
+- JsonElement
+- Job
 - sign-build.ps1
 - measure_ui.py
-- Worktree main, migrasi Rust dan kredensial lokal
-- CatalogUpdateStatus
-- GameDetailPage.RenderAboutGameWebView
+- operations.rs
+- OnlineFixCatalogService
+- Status
+- p04.rs
 - Bounded R2 Materialization
 - Q: tolong analisa alur online fix sekarang
 - Q: Untuk release aplikasi terbaru apakah catalog.sqlite harus terbaru atau boleh lama?
@@ -193,16 +193,16 @@
 - Q: tolong cekkan premium standart ini ditentukan dari price asal dari mana
 - Checked Remember me option
 - Steam Cloud settings page
-- INexaPlayPluginService
-- NexaPlay.Core.Enums
-- Target Tauri dan penghapusan C# — 5 Desember 2026
+- Peta arsitektur NexaPlay — 5 Desember 2026
+- IsolationAudit
+- IReadOnlyList
 - P00Proxy.Value
 - LicenseStore
 - PluginJob
-- scripts
+- session.rs
 - Gate Denuvo dan direct detail — 2026-12-03
 - Checkpoint Graphify — 4 Desember 2026
-- MovieEntry
+- P00 — Ledger unit, dependensi dan jalur verifikasi
 - Q: saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan
 - Q: pas ngunduh data apakah dia mengunduh juga file data ini new_games.json atau file tersebut hanya diunduh saat load game saja yang berada di setting?
 - Q: tombol load games ini mengunduh apa saja karena sangat lama dan kenapa mengunduh itu cari tau direadme atau di doc project apakah ada yang memberikan info tersebut
@@ -220,12 +220,14 @@
 - Component updater release design discussion
 - Q: NexaPlay utama mengambil paket GitHub; update berkala hanya 10 file root legacy, tidak mengelola Deploy-Local.ps1 folder dll atau UnRAR; bagaimana release dan seleksi file yang perlu diupdate tanpa menghapus setting?
 - Q: pahami dan peljari project ini, dan cari tau bagaimana cara merubah manual dari mana untuk data dai game standart premium atau berlabel denuvo atau tidaknya
-- HomeViewModel
+- GameEntry
 - Shared library in-use status
-- Func
+- PluginChecks.EngineAsync
+- p05/smoke.py
 - MainWindow.OnNavChecked
-- FixtureLog
-- Steam Sharing — Masalah Ditunda (3 Desember 2026)
+- CatalogUpdateService
+- BypassGamesDataService
+- Step
 - Pemetaan frontend GameDetail - catatan 2026-09-16
 - Alur Add Game lama - snapshot sebelum perubahan
 - Binding versi depot melalui setManifestid
@@ -233,16 +235,17 @@
 - game.html
 - Go Offline menu command
 - NexaPlay logo: square SVG containing embedded 256×256 raster artwork
-- SKILL.md
+- Repository agent instructions
 - Minimalist Monochrome Branding
-- 11. Inventaris Source Data
+- nexaplay-runtime/src/lib.rs
 - Steam Change account guide screenshot
 - 007 First Light startup-error guide screenshot
-- P00Fixture
+- Event
 - NexaPlay.P00.Contracts.csproj
-- ImageUriResolver.TryCreate
-- main.ts
-- DeviceIdHelper
+- MainWindow.RunStartupLicenseFlowAsync
+- update.rs
+- DefenderExclusionResult
+- payload.rs
 - Lucide-LICENSE.txt
 - Plug Zap SVG icon
 - Monochrome Branding
@@ -250,7 +253,7 @@
 - Steam Go Offline menu guide screenshot
 - NexaPlay logo PNG
 - notifyHost
-- MainWindow.OnJoinDiscordClicked
+- account.rs
 - fixture.txt
 - Bypass/README.md
 - graphify
@@ -262,79 +265,143 @@
 - Games Browse Artwork Eligibility
 - Dynamic Feed Recovery and Detail Hero Priority
 - NexaPlay Wordmark
-- GuardLog
-- P01-05 — Batas command dan konfigurasi privat
-- PasswordCheckLog
-- PluginTransactionJournal
-- SteamSharingLocalManifest.Parse
-- Migration to Rust with rust-anything
+- InstalledGame
+- Error
+- tests/windows.rs
+- Handler
+- GameCategory
+- PluginJobResult
+- src-tauri/src/sharing.rs
 - Q: pelajari semua project ini dahulu semua terutama backend database frontend dan lain keseluruhan
 - Q: Rekomendasi kombinasi arsitektur NexaPlay dengan Rust untuk desktop premium responsif dan perangkat spek rendah
 - Q: Migrasi seluruh C# NexaPlay ke Rust dengan Tauri WebView Tokio Reqwest SQLite FTS5 windows-rs sambil mempertahankan desain
 - Q: hai pahami prject ini dahulu
 - Q: hai pahami prject ini dahulu
-- Steam Sharing — Pesan Email dan Batas Laporan (3 Desember 2026)
-- CatalogBootstrapService
+- AI Handoff Prompt
+- Assessment
 - P01 — Fondasi shell migrasi
-- AppLogService
-- NexaPlay Plugin — penerapan lokal, 4 Desember 2026
-- AppConstants
+- Write
+- official.rs
+- BypassProgressState
 - Q: Pisahkan main dan migrasi Rust dengan worktree dan pertahankan tiga service kredensial ignored serta arahan AI
 - GameDetailPage
-- Swift ports
-- A new app in Rust, spec first
+- sources.rs
+- GameCategory
 - NexaPlay Migration — shell P01
 - Instalasi rust-anything — 9 Desember 2026
-- P01-04 — Desain dan navigasi shell
-- Lifecycle shell migration — P01-06
+- execute
+- P00Fixture
 - nexaplay-migration
-- csharp.md
-- CatalogModels.cs
-- AppConstants
+- AppUpdateCheckResult
+- P03-07 — Penggunaan RAM WebView2 dan pencarian AppID
+- SharingPanel.svelte
+- installer.rs
 - Q: Roadmap bertahap migrasi semua fitur NexaPlay ke Rust Tauri dengan HTML dan progres
 - Penutupan P01 — 27 Desember 2026
-- BypassGameDetailViewModel.BuildGenreTags
-- DefenderExclusionResult
-- Pemeliharaan roadmap migrasi Rust
-- NativeOperationResponse
+- DynamicFeedRefreshService
+- AppUpdateManifest
+- AppUpdateState
+- category.rs
+- AddGameSteamService
 - probe.js
-- C ports
-- BypassRunOutcome
-- powershell.md
-- GameDetailViewModel.BuildPostAboutScreenshotUrls
-- GameDetailViewModel.BuildGenreTags
+- ISteamService.FinalizeBypassAsync
+- MainWindow.CheckCatalogUpdatesInBackgroundAsync
+- DateTimeOffset
+- Worktree main, migrasi Rust dan kredensial lokal
+- DynamicFeedKind
+- arc
+- NexaPlay.Core.Enums
+- path
+- Frame
+- FixtureLog
+- Target Tauri dan penghapusan C# — 5 Desember 2026
+- OnlineFixService.RunAsync
+- Pemeliharaan roadmap migrasi Rust
 - NavigationItem
-- GameDetailViewModel.BuildSupportDisplay
-- 2026-12-05-project-layout-graphify.md
-- ObservableObject
 - p01-dependencies
+- Migration to Rust with rust-anything
+- Analisis urutan migrasi NexaPlay — 5 Desember 2026
+- P03-07 — Gate end-to-end Games dan batas WebView2
+- library.rs
+- P08-03 dan P09-01 — 30 Desember 2026
+- P01-05 — Batas command dan konfigurasi privat
+- Action
+- sharing/tests.rs
+- FakeSteam
+- App.ConfigureServices
+- GameEntry
+- BypassRunOutcome
+- CoverImageCacheService
+- Audit roadmap setelah pemasangan rust-anything — 9 Desember 2026
+- Steam Sharing — Masalah Ditunda (3 Desember 2026)
+- src/tests.rs
+- super
+- ObservableObject
+- NativeOperationProcess.RunCoreAsync
+- Roadmap HTML migrasi — 5 Desember 2026
+- Handler
+- Handler
+- SteamSharingCategories.IsSteamCategory
+- P01-04 — Desain dan navigasi shell
+- AppConstants
+- rust-anything untuk migrasi NexaPlay
+- run
+- P07 — checkpoint sementara, pekerjaan dihentikan
+- P07, P08 dan P09 pada profil uji Windows — 30 Desember 2026
+- AppConstants
+- Akun manual, pemetaan kode website, dan kesamaan UI — 4 Desember 2026
+- Distribusi desktop Rust dan pemulihan
+- GameOperationFeedback.cs
+- Handler
+- NativeOperationResponse
+- scripts
+- Checkpoint 2026-09-14 - Final Data-Flow Optimization
+- 2026-12-05-project-layout-graphify.md
+- SteamSharingCategories.IsSteamCategory
+- WebView2EnvironmentHelper
+- main
+- bypass.rs
+- nexaplay-helper
+- P01-07 — Installer uji Windows dan pemeriksaan dependensi
+- P12 — updater, handoff dan state copy-first
+- SystemRequirementItem
+- GameDetailViewModel.CheckGameAvailabilityAsync
+- manifest
+- run
+- PluginProbe
 
 ## God Nodes (most connected - your core abstractions)
-1. `GameDetailViewModel` - 202 edges
-2. `FixEntry` - 136 edges
-3. `BypassGameDetailViewModel` - 130 edges
-4. `NexaPlay.Core.Models` - 117 edges
-5. `GamesViewModel` - 108 edges
-6. `BypassGameDetailPage` - 97 edges
-7. `GameDetailPage` - 97 edges
+1. `GameDetailViewModel` - 200 edges
+2. `FixEntry` - 134 edges
+3. `BypassGameDetailViewModel` - 128 edges
+4. `NexaPlay.Core.Models` - 111 edges
+5. `GamesViewModel` - 106 edges
+6. `GameDetailPage` - 97 edges
+7. `BypassGameDetailPage` - 97 edges
 8. `Page` - 92 edges
 9. `SettingsViewModel` - 91 edges
-10. `NexaPlay.Contracts.Services` - 88 edges
+10. `BypassGamesViewModel` - 84 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `H. Update System` --references--> `IAppUpdateService`  [INFERRED]
-  docs/ai/reference/MIGRATION_PARITY_MATRIX.md → NexaPlay/Contracts/Services/IAppUpdateService.cs
 - `2026-05-19 (polish ABOUT THE GAME section)` --references--> `GameDetailViewModel`  [INFERRED]
   docs/ai/history/AI_HANDOFF_HOME_HISTORY.md → NexaPlay/Presentation/ViewModels/GameDetailViewModel.cs
 - `2026-05-19 (Rich Content & Crash Fixes)` --references--> `GameDetailViewModel`  [INFERRED]
   docs/ai/history/AI_HANDOFF_HOME_HISTORY.md → NexaPlay/Presentation/ViewModels/GameDetailViewModel.cs
 - `2026-05-22 (3)` --references--> `GameDetailViewModel`  [INFERRED]
   docs/ai/history/AI_HANDOFF_HOME_HISTORY.md → NexaPlay/Presentation/ViewModels/GameDetailViewModel.cs
-- `G. System / Security Helpers` --references--> `IWindowsDefenderService`  [INFERRED]
-  docs/ai/reference/MIGRATION_PARITY_MATRIX.md → NexaPlay/Contracts/Services/IWindowsDefenderService.cs
+- `2026-05-23` --references--> `GamesViewModel`  [INFERRED]
+  docs/ai/AI_HANDOFF_PROMPT.md → NexaPlay/Presentation/ViewModels/GamesViewModel.cs
+- `2026-05-23` --references--> `GamesViewModel`  [INFERRED]
+  docs/ai/AI_HANDOFF_PROMPT.md → NexaPlay/Presentation/ViewModels/GamesViewModel.cs
 
 ## Import Cycles
 - 2-file cycle: `crates/nexaplay-profile/src/lib.rs -> crates/nexaplay-profile/src/store.rs -> crates/nexaplay-profile/src/lib.rs`
+- 2-file cycle: `crates/nexaplay-runtime/src/cache.rs -> crates/nexaplay-runtime/src/sources.rs -> crates/nexaplay-runtime/src/cache.rs`
+- 2-file cycle: `crates/nexaplay-runtime/src/catalog/browse.rs -> crates/nexaplay-runtime/src/catalog/browse/library.rs -> crates/nexaplay-runtime/src/catalog/browse.rs`
+- 2-file cycle: `crates/nexaplay-runtime/src/catalog_overlay.rs -> crates/nexaplay-runtime/src/feeds.rs -> crates/nexaplay-runtime/src/catalog_overlay.rs`
+- 2-file cycle: `crates/nexaplay-runtime/src/sharing.rs -> crates/nexaplay-runtime/src/sharing/delivery.rs -> crates/nexaplay-runtime/src/sharing.rs`
+- 2-file cycle: `crates/nexaplay-runtime/src/operations/mod.rs -> crates/nexaplay-runtime/src/operations/transaction.rs -> crates/nexaplay-runtime/src/operations/mod.rs`
+- 4-file cycle: `crates/nexaplay-runtime/src/cache.rs -> crates/nexaplay-runtime/src/catalog_overlay.rs -> crates/nexaplay-runtime/src/feeds.rs -> crates/nexaplay-runtime/src/sources.rs -> crates/nexaplay-runtime/src/cache.rs`
 
 ## Hyperedges (group relationships)
 - **Native service boundary and parity** — docs_ai_ai_handoff_prompt_native_winui_mvvm_service_boundaries, docs_ai_ai_handoff_prompt_gamehub_behavior_parity_and_incremental_workflow, docs_ai_ai_handoff_prompt_responsive_action_and_listing_guardrails [EXTRACTED 1.00]
@@ -349,19 +416,15 @@
 - **Active documentation and launcher placement** — agents_documentation_placement, docs_readme_component_docs, agents_launcher_placement, scripts_launchers_readme_launcher_wrappers [INFERRED 0.95]
 - **New checkpoints supersede retained historical findings** — docs_ai_analysis_data_flow_audit_legacy_findings, docs_ai_checkpoints_graphify_checkpoint_2026_12_04_dated_evidence, docs_ai_checkpoints_release_readiness_2026_12_05_historical_blocker, docs_ai_checkpoints_steam_sharing_deferred_2026_12_03_deferral [INFERRED 0.95]
 
-## Communities (313 total, 68 thin omitted)
+## Communities (374 total, 72 thin omitted)
 
-### Community 0 - "Task"
-Cohesion: 0.04
-Nodes (14): 4. Alur Data Games, 8. metadata_detail, 2026-05-22 (2), D. Games Catalog, IAddGameService, IAddGameSteamService, IBypassSteamService, INexaPlayOverrideService (+6 more)
+### Community 0 - "CancellationToken"
+Cohesion: 0.03
+Nodes (18): 2026-05-23, 4. Alur Data Games, 8. metadata_detail, KRITIS, 2026-05-22 (2), IAddGameSteamService, IBypassGamesDataService, IBypassTutorialVideoService (+10 more)
 
 ### Community 1 - "GameDetailViewModel"
 Cohesion: 0.02
-Nodes (100): GameDetailViewModel, ActionPercent, ActionStatus, AddGameButtonText, AddGameCommand, AddGameDialogActionText, AddGameDialogPercent, AddGameDialogPercentText (+92 more)
-
-### Community 2 - "Program"
-Cohesion: 0.19
-Nodes (4): CatalogProtectionResolver, Program, Case, Input
+Nodes (104): GameDetailViewModel, ActionPercent, ActionStatus, AddGameButtonText, AddGameCommand, AddGameDialogActionText, AddGameDialogPercent, AddGameDialogPercentText (+96 more)
 
 ### Community 3 - "Window"
 Cohesion: 0.06
@@ -369,59 +432,59 @@ Nodes (52): AccountHeader, AppTitleBar, ContentFrame, ContentTopBarRow, LblBypas
 
 ### Community 4 - "BypassGameDetailPage"
 Cohesion: 0.05
-Nodes (6): DenuvoHelpOverlay, DenuvoTextGuideOverlay, ShimmerContainer, TutorialThumbnailOverlay, BypassGameDetailPage, ViewModel
+Nodes (7): DenuvoHelpOverlay, DenuvoTextGuideOverlay, RootLayout, ShimmerContainer, TutorialThumbnailOverlay, BypassGameDetailPage, ViewModel
 
 ### Community 5 - "BypassGameDetailViewModel"
-Cohesion: 0.03
-Nodes (69): BypassGameDetailViewModel, BypassEntry, BypassErrorMessage, BypassProgressDetail, BypassProgressMessage, BypassProgressPercent, BypassProgressPercentText, CopySteamGuardCodeCommand (+61 more)
+Cohesion: 0.02
+Nodes (74): BypassGameDetailViewModel, BypassEntry, BypassErrorMessage, BypassProgressDetail, BypassProgressMessage, BypassProgressPercent, BypassProgressPercentText, BypassUiProgress (+66 more)
 
-### Community 6 - "ISteamService"
-Cohesion: 0.04
-Nodes (16): 2026-05-25, E. Library, ISteamService, InstalledGame, AppId, FixApplied, FixAppliedDate, InstallPath (+8 more)
+### Community 6 - "license.rs"
+Cohesion: 0.11
+Nodes (19): Config, device_id(), hardware(), License, Plan, Premium, Standard, response() (+11 more)
 
 ### Community 7 - "Page"
-Cohesion: 0.04
-Nodes (82): Slug, Title, BypassBtnGlow, CompactState, CoverArtHoverOverlay, CoverArtImage, CoverArtSkeleton, DenuvoDirectPlayExpander (+74 more)
-
-### Community 8 - "NexaPlay.Infrastructure.Services"
-Cohesion: 0.08
-Nodes (4): NexaPlay.Core.Constants, NexaPlay.Infrastructure.Services, NexaPlay.Infrastructure.Platform, SteamRestartCoordinator
+Cohesion: 0.03
+Nodes (92): Slug, Title, BypassBtnGlow, CompactState, CoverArtHoverOverlay, CoverArtImage, CoverArtSkeleton, DenuvoDirectPlayExpander (+84 more)
 
 ### Community 9 - "private_config.rs"
-Cohesion: 0.22
-Nodes (8): AccountReports, invalid(), MAX_BYTES, optional_file_and_private_runtime_values(), rejects_corruption_unknown_fields_versions_and_oversize_without_echo(), RuntimeSecrets, Sharing, SteamGuard
+Cohesion: 0.14
+Nodes (11): active(), empty_active(), games_active(), profile(), AccountReports, MAX_BYTES, optional_file_and_private_runtime_values(), rejects_corruption_unknown_fields_versions_and_oversize_without_echo() (+3 more)
 
 ### Community 10 - "package.json"
-Cohesion: 0.11
-Nodes (22): dependencies, @tauri-apps/api@2.13.0, devDependencies, svelte-check@4.8.2, @sveltejs/vite-plugin-svelte@7.4.0, @tauri-apps/cli@2.13.1, @types/node@24.19.5, typescript@6.0.3 (+14 more)
+Cohesion: 0.09
+Nodes (25): dependencies, @tauri-apps/api@2.13.0, devDependencies, svelte@5.63.0, svelte-check@4.8.2, @sveltejs/vite-plugin-svelte@7.4.0, @tauri-apps/cli@2.13.1, @types/node@24.19.5 (+17 more)
 
 ### Community 11 - "GameDetailPage.xaml.cs"
 Cohesion: 0.10
-Nodes (13): NexaPlay.Contracts.Navigation, NexaPlay.Presentation.Navigation, NexaPlay, NexaPlay.Presentation.Views.Dialogs, NexaPlay.Presentation.Views.Controls, NexaPlay.Presentation.Converters, NexaPlay.Presentation.Helpers, NexaPlay.Testing (+5 more)
+Nodes (9): NexaPlay.Presentation.Navigation, NexaPlay, NexaPlay.Presentation.Views.Dialogs, NexaPlay.Presentation.Views.Controls, NexaPlay.Presentation.Converters, NexaPlay.Infrastructure.Logging, NexaPlay.Presentation.Helpers, NexaPlay.Testing (+1 more)
 
 ### Community 12 - "GamesViewModel"
-Cohesion: 0.04
-Nodes (40): GamesViewModel, CanExecuteSearch, CanGoNext, CanGoPrevious, ClearFiltersCommand, CurrentPage, CurrentPageLabel, FilterDenuvo (+32 more)
+Cohesion: 0.03
+Nodes (55): 0. Konteks Besar (Wajib), 1. Aturan Main Keras, 2. Langkah Pertama Saat Masuk Project, 3. Kondisi Terkini yang Sudah Ada, 4. Sumber Kebenaran Fitur Lama (GameHub), 5. Strategi Migrasi Fitur (Wajib Ikuti Urutan), 6. Workflow Harian yang Aman, 7. Error Recovery Playbook (+47 more)
 
 ### Community 13 - "BypassGamesPage"
-Cohesion: 0.07
+Cohesion: 0.05
 Nodes (11): CardPoster, GamesGrid, HoverTitleLayer, Page, RootPage, BypassGamesPage, ViewModel, Border (+3 more)
 
 ### Community 14 - "FixEntry"
-Cohesion: 0.05
-Nodes (40): 2026-05-23, 9. Protection / Premium / Standard, Aturan status final aktual, Rantai pemanggilan aktif, 2026-05-21 (Home Source Switch: New Bypass dari new_fix_games.json), IBypassGamesDataService, BypassAppIdRules, BypassListingPage (+32 more)
+Cohesion: 0.04
+Nodes (47): Implementasi dan perilaku, IBypassExecutionService, IBypassSteamService, ISteamService, BypassRunResult, FixEntry, AccountLabel, AktivasiOffline (+39 more)
+
+### Community 15 - "nexaplay-runtime/src/catalog.rs"
+Cohesion: 0.10
+Nodes (40): archive_corrupt(), BASE_SQL, bind_parameters(), BrowseCandidate, build_where(), CatalogError, Busy, Cancelled (+32 more)
 
 ### Community 16 - "Cara pakai"
-Cohesion: 0.04
-Nodes (56): 2026-05-18, 2026-05-19, 2026-05-19, 2026-05-19, 2026-05-19, 2026-05-19, 2026-05-19 (Cleanup final: hapus tracing debug WebView2 About), 2026-05-19 (fix crash MEDIA + DispatcherQueue defer) (+48 more)
+Cohesion: 0.03
+Nodes (65): 2026-05-18, 2026-05-19, 2026-05-19, 2026-05-19, 2026-05-19, 2026-05-19, 2026-05-19 (Cleanup final: hapus tracing debug WebView2 About), 2026-05-19 (Fix About duplikat + heading NexaPlay style + gap bawah) (+57 more)
 
 ### Community 17 - "RoutedEventArgs"
 Cohesion: 0.07
-Nodes (24): SteamRestartDialog, BgGlowLeft, BgGlowRight, BorderGlowLeft, BorderGlowRight, LibraryList, LibraryRemoveConfirmMessageText, LibraryRemoveConfirmOverlay (+16 more)
+Nodes (21): BgGlowLeft, BgGlowRight, BorderGlowLeft, BorderGlowRight, LibraryRemoveConfirmMessageText, LibraryRemoveConfirmOverlay, LibraryRemoveResultMessageText, LibraryRemoveResultOverlay (+13 more)
 
-### Community 18 - "NativeOperationChecks.RunAsync"
-Cohesion: 0.22
-Nodes (4): OperationAccessRules, NativeOperationChecks, BypassSync, Handler
+### Community 18 - "feeds.rs"
+Cohesion: 0.12
+Nodes (23): ALL_FEEDS, CatalogRuntime, CatalogStore, Change, Keep, Replace, Endpoints, FeedKind (+15 more)
 
 ### Community 19 - "47 AppID — kategori Denuvo preview lokal"
 Cohesion: 0.04
@@ -432,104 +495,104 @@ Cohesion: 0.05
 Nodes (36): BypassGamesViewModel, ActiveCategory, AntivirusList, BypassStatusMessage, CanGoNext, CanGoPrevious, CurrentBypassStatus, CurrentPage (+28 more)
 
 ### Community 21 - "HomePage"
-Cohesion: 0.08
-Nodes (16): CustomPipsContainer, HeroBypassButtonText, HeroCarousel, HoverTitleLayer, NewBypassHeroContainer, Page, PopularGamesGrid, PopularGamesHeaderGrid (+8 more)
+Cohesion: 0.06
+Nodes (18): 2026-05-19 (Crash Logging + Home ImageSource Guard), ImageUriResolver, CustomPipsContainer, HeroBypassButtonText, HeroCarousel, HoverTitleLayer, NewBypassHeroContainer, Page (+10 more)
 
 ### Community 22 - "SteamSharingRulesDialog"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (13): AcknowledgementPanel, ContentDialog, ReadCheckBox, RulesLayout, RulesScroll, SuppressCheckBox, SteamSharingRulesDialog, HasRead (+5 more)
 
 ### Community 23 - "NexaPlay.Core.Models"
-Cohesion: 0.11
-Nodes (3): NexaPlay.Infrastructure.Logging, NexaPlay.Core.Models, NexaPlay.Contracts.Services
+Cohesion: 0.10
+Nodes (3): NexaPlay.Core.Models, NexaPlay.Contracts.Services, GameAvailabilityRules
 
 ### Community 24 - "SettingsViewModel"
-Cohesion: 0.04
-Nodes (47): IAppUpdateService, CurrentVersion, SettingsViewModel, ActivationMessage, ActivationSuccess, AntivirusList, CanChangePlugin, CanChangePluginFeatures (+39 more)
+Cohesion: 0.03
+Nodes (52): 2026-06-07 (Batch : Load Games JSONs on Settings Page), IAppUpdateService, CurrentVersion, AntivirusInfo, DisplayName, IsActive, Vendor, SettingsViewModel (+44 more)
 
-### Community 25 - "CatalogUpdateService"
-Cohesion: 0.15
-Nodes (12): 33. Load Games Current Flow, CatalogUpdateService, CatalogManifest, LatestVersion, MinimumSupportedVersion, Patches, SchemaVersion, CatalogPatchEntry (+4 more)
+### Community 25 - "NexaPlay.Infrastructure.Services"
+Cohesion: 0.08
+Nodes (5): NexaPlay.Core.Constants, NexaPlay.Infrastructure.Persistence, NexaPlay.Infrastructure.Services, NexaPlay.Infrastructure.Platform, SteamRestartCoordinator
 
-### Community 26 - "Repository agent instructions"
-Cohesion: 0.10
-Nodes (19): RestartSteamSuccess, Repository agent instructions, Claude Code repository guide, Native WinUI 3 architecture, MainWindow startup sequence, Guide claims no test project, Native migration phases, Zero to feature parity onboarding (+11 more)
+### Community 26 - "license/store.rs"
+Cohesion: 0.21
+Nodes (9): decode(), dotnet_copy_and_byte_format(), encode(), read(), Record, regular(), remove(), replace() (+1 more)
 
 ### Community 27 - "IAppLogService.Log"
 Cohesion: 0.09
-Nodes (18): B. License & Activation, 3. Kondisi Terkini yang Sudah Ada, ILicenseService, IStandardLicenseLauncher, IsEnabled, LicenseInfo, DeviceId, IsPremium (+10 more)
-
-### Community 28 - "MainWindow"
-Cohesion: 0.11
-Nodes (3): 1. Ringkasan Eksekutif, SidebarShell, MainWindow
+Nodes (17): B. License & Activation, ILicenseService, IStandardLicenseLauncher, IsEnabled, LicenseInfo, DeviceId, IsPremium, IsValid (+9 more)
 
 ### Community 29 - "GameDetailEntry"
 Cohesion: 0.06
 Nodes (33): GameDetailEntry, AboutTheGame, AppId, BackgroundImageUrl, CachedAt, Categories, DetailedDescription, Developers (+25 more)
 
 ### Community 30 - "store.rs"
-Cohesion: 0.07
-Nodes (29): APP_ID, DIRECTORIES, every_store_is_separate_and_daily_data_survives_reopen(), is_redirect(), MigrationProfile, refuses_junction_into_daily_data_before_creating_stores(), refuses_relative_root_and_existing_file_without_partial_writes(), sandbox() (+21 more)
+Cohesion: 0.09
+Nodes (26): APP_ID, DIRECTORIES, every_store_is_separate_and_daily_data_survives_reopen(), is_redirect(), refuses_junction_into_daily_data_before_creating_stores(), refuses_relative_root_and_existing_file_without_partial_writes(), sandbox(), atomic_failure_preserves_last_complete_document() (+18 more)
 
-### Community 32 - "PluginPackageSource.RefreshAsync"
+### Community 31 - "browse.rs"
+Cohesion: 0.10
+Nodes (17): normalize(), basic(), CatalogStore, Entry, Index, number(), paginate(), parse_category() (+9 more)
+
+### Community 32 - "PluginMaintenanceProcess.ExecuteAsync"
 Cohesion: 0.15
 Nodes (14): PluginAsset, Asset, Sha256, PluginPackage, Bootstrap, Directory, Groups, Managed (+6 more)
 
 ### Community 33 - "SteamSharingWebPanel"
-Cohesion: 0.07
-Nodes (15): Checkpoint 2026-12-01 — Tahap 4 kartu aplikasi v1 selesai lokal, Panel website dan akses otomatis, SteamSharingHelpTopic, SteamSharingWebPanel, AppAccess, AppId, AppPanel, FitsContent (+7 more)
+Cohesion: 0.05
+Nodes (16): Checkpoint 2026-12-01 — Tahap 4 kartu aplikasi v1 selesai lokal, Panel website dan akses otomatis, SteamSharingWebsiteScripts, SteamSharingHelpTopic, SteamSharingWebPanel, AppAccess, AppId, AppPanel (+8 more)
 
 ### Community 34 - "BypassSteamService"
 Cohesion: 0.14
 Nodes (10): FixFile, Filename, GDriveId, GDriveUrl, Part, BypassSteamService, BypassExecutionChecks, Capture (+2 more)
 
-### Community 35 - "SqliteCatalogRepository"
-Cohesion: 0.13
-Nodes (6): CatalogListingIndexEntry, CatalogPage, CatalogQuery, SqliteCatalogRepository, BrowseBlock, BrowseCandidate
+### Community 35 - "DetailPanel.svelte"
+Cohesion: 0.07
+Nodes (35): current, browse(), Card, catalog, categoryLabel(), Detail, Home, refreshSources() (+27 more)
 
 ### Community 36 - "AI_HANDOFF_PROMPT.md"
 Cohesion: 0.04
-Nodes (51): Aturan Git sebelum push — 5 Desember 2026, Audit rilis setelah 1.0.6 — 5 Desember 2026, Checkpoint 2026-09-14 - Local SQLite Catalog Migration, Checkpoint 2026-12-01 — Pemeriksaan seluruh alur lokal selesai, Checkpoint — akun JSON tanpa Steam Guard, Checkpoint — pop-up aturan Steam Sharing, Checkpoint terbaru — Add Game dua Lua dan cache Steam (3 Desember 2026), Checkpoint terbaru — akun manual dan kesamaan UI (4 Desember 2026) (+43 more)
+Nodes (53): Aturan Git sebelum push — 5 Desember 2026, Audit rilis setelah 1.0.6 — 5 Desember 2026, Checkpoint 2026-09-14 - Local SQLite Catalog Migration, Checkpoint 2026-12-01 — Pemeriksaan seluruh alur lokal selesai, Checkpoint — akun JSON tanpa Steam Guard, Checkpoint — pop-up aturan Steam Sharing, Checkpoint terbaru — Add Game dua Lua dan cache Steam (3 Desember 2026), Checkpoint terbaru — akun manual dan kesamaan UI (4 Desember 2026) (+45 more)
 
 ### Community 37 - "2026-12-09-p00-baseline-release.md"
 Cohesion: 0.06
 Nodes (32): Ambang dan batas penerimaan, P00-04/P00-05/P00-07 — Baseline Release dan penerimaan, Profil dan reproduksi, Query dan visual, Startup, RAM dan CPU, Batas dan langkah berikut, P00 — Persiapan selesai, Verifikasi (+24 more)
 
 ### Community 38 - "NexaPlayPluginStatus"
-Cohesion: 0.10
-Nodes (23): NexaPlayPluginStatus, AttemptedRevision, Busy, CloudFix, Defender, ElevationDeclined, Enabled, InstalledVersion (+15 more)
+Cohesion: 0.11
+Nodes (19): NexaPlayPluginStatus, AttemptedRevision, Busy, CloudFix, Defender, ElevationDeclined, Enabled, InstalledVersion (+11 more)
 
 ### Community 39 - "Audit Phase 2 — Cache, Games, Refresh"
 Cohesion: 0.06
 Nodes (35): 10. Home Popular Current Flow, 12. Games SQLite Current Flow, 13. Games Default Ordering, 14. Daily Rotation, 15. Default Price Floor, 16. Price Distribution/Mix, 17. Games Paging, 18. Games Prefetch (+27 more)
 
-### Community 40 - "AI Handoff Prompt"
-Cohesion: 0.05
-Nodes (47): AI Handoff Prompt, Bounded cover and detail caches, Bypass worker and Tools parity, Catalog Builder v13 installer seed, Denuvo Bypass category, Discord invite and release drafts, Dynamic feed and ETag validation, E:/MyProjectt/steam-sharing/LOCAL_ACCEPTANCE.md (+39 more)
-
 ### Community 41 - "AddGameSafetyChecks"
 Cohesion: 0.18
-Nodes (5): AddGameSafetyChecks, BlockingHandler, Fixture, Operations, ProgressCapture
+Nodes (6): AddGameSafetyChecks, Fixture, Operations, ProgressCapture, Steam, Root
 
-### Community 42 - "PluginEngine.ApplyAsync"
-Cohesion: 0.17
-Nodes (5): Active, PluginLuaOwnership, AppIds, PluginFileTransaction, PluginPaths
+### Community 42 - "PluginPaths.Safe"
+Cohesion: 0.19
+Nodes (8): PluginFileTransaction, PluginRollbackFile, Backup, Target, PluginTransactionJournal, Committed, Files, Id
 
 ### Community 43 - "LibraryViewModel"
-Cohesion: 0.06
-Nodes (30): LibraryViewModel, CanGoNext, CanGoPrevious, CurrentPage, CurrentPageLabel, FixedCount, Games, Get (+22 more)
+Cohesion: 0.04
+Nodes (42): 2026-05-27 (Batch : Redesign UI & UX Dapatkan Kode Steam Guard), LibraryGameCard, AppId, AppIdDisplay, FixApplied, Genre, HasCover, HasDenuvo (+34 more)
 
-### Community 45 - "Audit Alur Data NexaPlay"
-Cohesion: 0.08
-Nodes (25): 12. Inventaris Request Jaringan, 13. Inventaris Cache, 15. Data Duplikat, 16. Diagram Arsitektur Saat Ini, 18. Arsitektur Target yang Direkomendasikan, 19. Keputusan JSON vs SQLite, 20. Rencana Migrasi yang Diusulkan, 3. Alur Data Home (+17 more)
+### Community 44 - "MovieEntry"
+Cohesion: 0.22
+Nodes (8): MovieEntry, DashH264Url, HlsUrl, Id, IsHighlight, Name, ThumbnailUrl, Movies
 
-### Community 46 - "NativeSharingPageService"
+### Community 45 - "NativeOperationWorker.DispatchAsync"
 Cohesion: 0.09
-Nodes (20): 2026-11-04 — Sumber website Steam Sharing, Riwayat 2026-12-02 — Kartu per Steam dan UI akun bersama, Backend Steam Sharing, database dan renderer bersama, Cakupan dan dasar bukti, Catatan kondisi source dan batas pemahaman, Database katalog dan pipeline admin, Frontend dan alur halaman, Gambaran sistem (+12 more)
+Nodes (20): NativeOperationContext, NativeOperationProcess, NativeOperationRequest, AwaitPayload, Kind, Nonce, OperationDirectory, ParentId (+12 more)
 
-### Community 47 - "NexaPlay.Core.Helpers"
-Cohesion: 0.12
-Nodes (3): NexaPlay.Core.Helpers, NexaPlay.Infrastructure.Persistence, StringExtensions
+### Community 46 - "CatalogError"
+Cohesion: 0.13
+Nodes (8): CatalogManifest, CatalogPatch, CatalogPatchEntry, CatalogPatchGame, CatalogStore, patch_applies_upsert_and_delete_as_one_version_step(), read_version(), valid_relative_path()
+
+### Community 47 - "GamesPanel.svelte"
+Cohesion: 0.08
+Nodes (32): { active, open }, aliases(), apply(), busy, capacity, CatalogPage, cover(), currentPage (+24 more)
 
 ### Community 48 - "desktop.js"
 Cohesion: 0.19
@@ -539,37 +602,33 @@ Nodes (19): api(), bindImages(), cancelRequests(), cardAccounts(), clearCodes(),
 Cohesion: 0.07
 Nodes (30): A. Platform & Shell, C. Home Data, Checkpoint — akun JSON tanpa Steam Guard, Checkpoint — pop-up aturan Steam Sharing, Checkpoint terbaru — Add Game dua Lua dan cache Steam (3 Desember 2026), Checkpoint terbaru — akun manual dan kesamaan UI (4 Desember 2026), Checkpoint terbaru — artwork Steam Sharing satu App ID (4 Desember 2026), Checkpoint terbaru — BAT Standard dan menu utama Steam Sharing (+22 more)
 
-### Community 50 - "catalog.rs"
-Cohesion: 0.06
-Nodes (28): display(), find(), FixEntry, FixFile, GameCategory, Activision, Denuvo, EA (+20 more)
+### Community 50 - "FixEntry"
+Cohesion: 0.16
+Nodes (6): find(), FixEntry, FixFile, Listings, resolve(), Snapshot
 
 ### Community 51 - "OnlineFixFileTransaction"
 Cohesion: 0.17
 Nodes (10): OnlineFixFileTransaction, Journal, AppId, Files, State, Version, JournalFile, InstalledHash (+2 more)
 
-### Community 52 - "List"
-Cohesion: 0.12
-Nodes (7): Alur aktif, Batas klaim, Hasil pengujian, Implementasi dan perilaku, Mulai Bypass — worker, UnRAR tertanam, dan sinkronisasi Steam, SteamLaunchConfiguration, SteamPlatformService
+### Community 53 - "online/catalog.rs"
+Cohesion: 0.13
+Nodes (20): backoff(), body(), bounded_file(), Cache, Catalog, conditional_cache_rejects_stale_and_honors_backoff(), deserialize_url(), drive() (+12 more)
 
-### Community 53 - "DynamicFeedRefreshService"
-Cohesion: 0.14
-Nodes (11): Checkpoint 2026-09-14 - Final Data-Flow Optimization, Online-Fix checkpoint — 2026-10-27, Online-Fix password checkpoint - 2026-10-28, Signing checkpoint — 2026-10-27, Final Data-Flow Optimization - Actual Result, Games Ordering dan Query, Listing dan Detail, Refresh dan Cache (+3 more)
+### Community 54 - "CollectionPanel.svelte"
+Cohesion: 0.09
+Nodes (25): categories, Listing, todaySeed(), busy, category, data, debounce(), error (+17 more)
 
-### Community 54 - "OnlineFixCatalogService"
-Cohesion: 0.21
-Nodes (6): OnlineFixEntry, ArchivePassword, OnlineFixPackage, OnlineFixCatalogService, CacheEnvelope, FixtureHttp
-
-### Community 55 - "GameAvailability"
-Cohesion: 0.11
-Nodes (17): GameAvailability, GameAvailabilityAction, AddGame, Cancel, OpenDetail, GameAvailabilityRoute, Bypass, SteamSharing (+9 more)
+### Community 55 - "src-tauri/src/main.rs"
+Cohesion: 0.13
+Nodes (14): CommandError, Webview, browse(), catalog_for(), games_cover(), games_query(), games_refresh(), job_error() (+6 more)
 
 ### Community 56 - "App.svelte"
-Cohesion: 0.14
-Nodes (16): busy, current, depth, failed, navigate(), onHashChange(), onPopState(), page (+8 more)
+Cohesion: 0.12
+Nodes (26): back(), content, depth, detail, go(), heading, inSharing, keyboard() (+18 more)
 
 ### Community 57 - "MIGRATION_PARITY_MATRIX.md"
 Cohesion: 0.04
-Nodes (38): Add Game payload preparation and ordered sources, Denuvo availability gate and direct detail, History: Games/Home/Library UI migration, History: original Add/Remove parity, Plugin manual Restart Steam, Reguler label and native/web guide ownership, Shared WebView environment and lifecycle, Steam Sharing main navigation and entitlement (+30 more)
+Nodes (39): Add Game payload preparation and ordered sources, Bypass worker and Tools parity, History: early 3rd-party bypass and launch options, History: Games/Home/Library UI migration, History: original Add/Remove parity, Monochrome plugin controls, NexaPlay Plugin package management, Plugin manual Restart Steam (+31 more)
 
 ### Community 58 - "RoutedEventArgs"
 Cohesion: 0.05
@@ -579,49 +638,57 @@ Nodes (39): ActivationMessage, CanChangePlugin, CanChangePluginFeatures, Current
 Cohesion: 0.14
 Nodes (13): 2026-06-01 (Batch : Tutorial Video Bypass via youtube.json + ETag), BypassTutorialVideo, EmbedUrl, IsValid, ThumbnailUrl, Title, VideoId, WatchUrl (+5 more)
 
-### Community 60 - "nexaplay-runtime/src/lib.rs"
-Cohesion: 0.06
-Nodes (29): Context, Executor, Failure, Busy, Cancelled, Data, Worker, Job (+21 more)
+### Community 60 - "check"
+Cohesion: 0.11
+Nodes (20): check(), EXPANDED, extract(), groups(), join_parts(), Mode, Direct, Stage (+12 more)
 
 ### Community 61 - "NexaPlayDetailOverride"
 Cohesion: 0.06
 Nodes (37): 2026-05-22, NexaPlayDetailOverride, AboutTheGame, BackgroundImage, Categories, DetailedDescription, Developers, DrmNotice (+29 more)
 
-### Community 62 - "windows.rs"
-Cohesion: 0.10
-Nodes (7): archive_formats_and_wrong_password(), extract(), multipart_requires_both_volumes_and_intact_content(), root(), dotnet_store_bytes_and_synthetic_device(), tls_loopback_trust_and_rejection(), vector()
+### Community 62 - "sharing.rs"
+Cohesion: 0.14
+Nodes (13): Access, AccountDetails, guid(), is_origin(), Method, Native, Website, native_reference() (+5 more)
 
 ### Community 64 - "NexaPlayCatalogOverride"
 Cohesion: 0.09
 Nodes (20): DetailHeroSelector, NexaPlayCatalogOverride, BackgroundRaw, Developer, Developers, Genre, HasDenuvo, Header (+12 more)
 
 ### Community 65 - "Event"
-Cohesion: 0.07
-Nodes (30): append_record(), Event, CloseRequested, ConfigReady, Exit, ExitRequested, PageLoaded, ProbeZoom (+22 more)
+Cohesion: 0.14
+Nodes (14): append_record(), Failure, Config, Log, Profile, Runtime, Window, Lifecycle (+6 more)
 
 ### Community 66 - "SteamSharingEmbedChecks.mjs"
 Cohesion: 0.09
 Nodes (19): account, accountCard, accountOnly, app, card(), element(), grid, guide (+11 more)
 
 ### Community 67 - "GamesPage"
-Cohesion: 0.04
-Nodes (35): 10. Update Log Ringkas, 2026-05-23, 2026-05-23, 2026-05-23, 2026-05-23, 2026-05-23, 2026-05-23, 2026-05-23 (+27 more)
+Cohesion: 0.05
+Nodes (33): 10. Update Log Ringkas, 2026-05-23, 2026-05-23, 2026-05-23, 2026-05-23, 2026-05-23, 2026-05-23, 2026-05-23 (+25 more)
 
 ### Community 68 - "tauri.conf.json"
-Cohesion: 0.11
-Nodes (17): app, security, windows, build, beforeBuildCommand, beforeDevCommand, devUrl, frontendDist (+9 more)
+Cohesion: 0.10
+Nodes (19): app, security, windows, build, beforeBuildCommand, beforeDevCommand, devUrl, frontendDist (+11 more)
 
 ### Community 69 - "Steam Sharing: sumber data, kategori, dan halaman detail"
 Cohesion: 0.09
-Nodes (22): Checkpoint — akun JSON tanpa Steam Guard, Checkpoint — pop-up aturan Steam Sharing, Checkpoint terbaru — akun manual dan kesamaan UI (4 Desember 2026), Checkpoint terbaru — BAT Standard dan menu utama Steam Sharing, Checkpoint terbaru — diagnosis hang dan penolakan kode website, Checkpoint terbaru — masalah akses/kode ditunda (3 Desember 2026), Checkpoint terbaru — pesan email dan laporan akun (3 Desember 2026), Checkpoint terbaru — Steam Guard acak (5 Desember 2026) (+14 more)
+Nodes (23): Checkpoint aktif — 2 Desember 2026, Checkpoint — akun JSON tanpa Steam Guard, Checkpoint — pop-up aturan Steam Sharing, Checkpoint terbaru — akun manual dan kesamaan UI (4 Desember 2026), Checkpoint terbaru — BAT Standard dan menu utama Steam Sharing, Checkpoint terbaru — diagnosis hang dan penolakan kode website, Checkpoint terbaru — masalah akses/kode ditunda (3 Desember 2026), Checkpoint terbaru — pesan email dan laporan akun (3 Desember 2026) (+15 more)
 
 ### Community 70 - "Recommendation for discovery with duplicate AppID cards"
 Cohesion: 0.09
 Nodes (11): Denuvo availability gate read-only assessment, Recommendation for discovery with duplicate AppID cards, Answer, Outcome, Q: Bagaimana tujuan Cek dahulu/Cek Bypass bila Steam Sharing memiliki beberapa entri dengan AppID sama; berikan opsi terbaik, Source Nodes, Final Denuvo availability warning implementation, Answer (+3 more)
 
+### Community 71 - "webview_budget.rs"
+Cohesion: 0.08
+Nodes (14): apply(), Child, children(), created(), in_lineage(), is_webview(), limits(), matches_only_the_exact_webview_image() (+6 more)
+
 ### Community 73 - "Mulai Bypass — worker, embedded UnRAR and Steam sync — 2026-12-03"
 Cohesion: 0.13
 Nodes (11): Add Game — dual Lua and sequential providers — 2026-12-03, Mulai Bypass — worker, embedded UnRAR and Steam sync — 2026-12-03, BypassExecutionService execution boundary, GameOperationLease across app copies, EmbeddedBypassExtractor and UnRAR7.13 x64, Pesan proses ringkas — Dec3 updated Dec4, GameOperationFeedback concise translation, GameOperationFeedback.RestartSteamSuccess (+3 more)
+
+### Community 74 - "OnlineFixChecks"
+Cohesion: 0.21
+Nodes (3): OnlineFixChecks, AsyncHandler, FakeClock
 
 ### Community 75 - "Application"
 Cohesion: 0.09
@@ -631,69 +698,73 @@ Nodes (30): Application, CardScale, Checked, CheckedBorder, CheckStates, CommonS
 Cohesion: 0.14
 Nodes (13): compilerOptions, allowJs, checkJs, isolatedModules, lib, module, moduleResolution, noEmit (+5 more)
 
-### Community 77 - "boundary.rs"
-Cohesion: 0.26
-Nodes (9): authorize(), caller_uses_native_identity_and_exact_origin(), CommandError, Envelope, MAX_PAYLOAD_BYTES, StatusRequest, strict_envelope_version_types_and_size(), trusted_document() (+1 more)
+### Community 77 - "mod.rs"
+Cohesion: 0.15
+Nodes (19): Lease, LIVE, path(), read(), Result, run(), safe(), save() (+11 more)
 
 ### Community 78 - "Steam Sharing reference"
-Cohesion: 0.16
+Cohesion: 0.18
 Nodes (18): Native navigation parameter contracts, Per-detail Denuvo sharing warning, Stable account identity versus code availability — 2026-12-05, Historical legacy website DOM adapter, Per-card manual Steam Sharing accounts, Explicit no-Guard JSON account state, Manual account real-provider validation limit, Per-account report quota and completion UI (+10 more)
 
 ### Community 79 - "SteamSharingNoticeChecks.RunAsync"
-Cohesion: 0.14
-Nodes (9): SteamSharingNoticeRules, SteamSharingNoticeState, SteamSharingNoticeService, IsVisitAccepted, SteamSharingNoticeChecks, Clock, BeforeRead, Now (+1 more)
+Cohesion: 0.29
+Nodes (4): SteamSharingNoticeRules, SteamSharingNoticeState, SteamSharingNoticeService, IsVisitAccepted
 
 ### Community 80 - "Dictionary"
-Cohesion: 0.17
-Nodes (9): IAccountReportService, AccountReportResult, AccountReportLimitStore, ReportLimitState, Count, Date, LastSentAt, AccountReportLimitChecks (+1 more)
+Cohesion: 0.16
+Nodes (7): AccountReportLimitStore, ReportLimitState, Count, Date, LastSentAt, AppliedStateStore, AccountReportLimitChecks
 
 ### Community 81 - "AddGamePayloadBuilder"
 Cohesion: 0.13
 Nodes (8): Add Game: sumber API dan ZIP final, Pemasangan, Persiapan khusus lima sumber GitHub, Urutan sumber, Verifikasi, AddGameFileInstaller, AddGamePayloadBuilder, MemberMetadata
 
-### Community 82 - "AddGameChecks.CheckLegacyBytesAsync"
-Cohesion: 0.21
-Nodes (7): AddGameChecks, BlockingHandler, CaptureProgress, Items, FakeSteam, Root, FakeSteamOperations
+### Community 82 - "OnlineFixCatalogService"
+Cohesion: 0.20
+Nodes (6): Traps, OnlineFixEntry, ArchivePassword, OnlineFixPackage, OnlineFixCatalogService, CacheEnvelope
 
-### Community 83 - "App.ConfigureServices"
-Cohesion: 0.09
-Nodes (12): Capability dan kontrak, IBypassTutorialVideoService, ICatalogRefreshState, Generation, IDynamicFeedRefreshService, IOnlineFixService, ISteamGuardService, ISteamSharingNoticeService (+4 more)
+### Community 83 - "SteamSharingWebsiteSource"
+Cohesion: 0.05
+Nodes (22): Riwayat 2026-12-02 — Kartu per Steam dan UI akun bersama, Backend Steam Sharing, database dan renderer bersama, IAccountReportService, INativeSharingPageService, AssetsRoot, ISteamGuardService, ISteamSharingWebsiteSource, UsesAppPages (+14 more)
 
-### Community 84 - "GameDetailViewModel.CheckGameAvailabilityAsync"
-Cohesion: 0.13
-Nodes (7): Pesan proses ringkas — 3 Desember 2026, GameOperationFeedback, AddGameProgress, ConfirmSteamSharingNavigationAsync, ShowAvailabilityDialogAsync, ShowLicenseGateDialogAsync, GameOperationFeedbackChecks
+### Community 84 - "INavigationService"
+Cohesion: 0.15
+Nodes (4): Client native dan batas layer, BoolToVisibilityConverter, NavigationService, CanGoBack
 
 ### Community 85 - "Steam Sharing email/report limits — deployed Dec3"
 Cohesion: 0.13
 Nodes (7): Shared JSON and website account renderer, Idempotent NativeOperationProcess.RequestCancellation, Steam Sharing email/report limits — deployed Dec3, Per-Steam-account report quota, Steam Sharing deferral — historical Dec3, Steam Sharing VPS refresh — deployed Dec3, Steam Sharing access/category invariants
 
 ### Community 86 - "OnlineFixService"
-Cohesion: 0.15
-Nodes (10): IOnlineFixCatalogService, OnlineFixResult, Succeeded, OnlineFixService, FakeCatalog, OnlineFixChecks, CancelAtExtraction, RouteHandler (+2 more)
+Cohesion: 0.12
+Nodes (9): Capture, FakeCatalog, OnlineFixChecks, CancelAtExtraction, PasswordCheckLog, RequestSnapshot, RouteHandler, RequestDetails (+1 more)
 
 ### Community 87 - "App.ConfigureServices"
 Cohesion: 0.17
 Nodes (9): 2. Alur Startup, Entry point dan service, Gerbang license, Klasifikasi blocking, Pemanasan metadata, Rantai pemanggilan aktual, App, CrashLogPath (+1 more)
 
-### Community 89 - "SharedAccountPageChecks.RunAsync"
-Cohesion: 0.19
-Nodes (5): SteamSharingNativeRules, SteamSharingWebsiteRules, SharedAccountPageChecks, Guard, Website
-
-### Community 90 - "boundary_probe.rs"
+### Community 88 - "10. Update Log Ringkas"
 Cohesion: 0.08
-Nodes (16): account_and_revision_select_the_route(), fixture_profile(), fixture_sharing(), open_remote(), Panel, Query, REMOTE, source() (+8 more)
+Nodes (19): 10. Update Log Ringkas, 2026-05-27 (Batch : Implementasi UI Dialog Khusus Aktivasi Offline & Konsistensi Cover Art), 2026-05-27 (Batch : Perbaikan Detail UI Steam Sharing & Error Video), 2026-05-27 (Batch : UI Settings Page), 2026-06-01 (Batch : Fix Error 153 YouTube via Local Wrapper + Virtual Host), 2026-06-01 (Batch : Implementasi Alur Fix 3rd-Party di Bypass Detail), 2026-06-01 (Batch : Parity Add Game GameDetail dengan GameHub), 2026-06-01 (Batch : Parity UX Add/Remove GameDetail + Dialog Installed) (+11 more)
 
-### Community 91 - "GameEntry"
-Cohesion: 0.06
-Nodes (33): 14. Inventaris Model / DTO, Matriks penggunaan field, Model utama, GameEntry, AppId, BackgroundImageUrl, BackgroundRawImageUrl, CapsuleImageUrl (+25 more)
+### Community 89 - "operations.svelte.ts"
+Cohesion: 0.14
+Nodes (20): GameOperationFeedback, Selection, { id, selection }, checkOnline(), dialog, {game}, removing, bypassMessages (+12 more)
+
+### Community 90 - "boundary.rs"
+Cohesion: 0.16
+Nodes (17): authorize(), browse_rejects_external_paths_urls_and_invalid_ids(), caller_uses_native_identity_and_exact_origin(), cover_accepts_only_id_and_bounded_size(), Envelope, games_payload_is_bounded_and_strict(), GamesEnvelope, MAX_PAYLOAD_BYTES (+9 more)
+
+### Community 91 - "measure.py"
+Cohesion: 0.18
+Nodes (16): digest(), launch(), measure(), prepare(), process_cost(), sample(), snapshot(), window() (+8 more)
 
 ### Community 92 - "P01-06 — Lifecycle shell selesai"
 Cohesion: 0.29
 Nodes (7): Build dan pemeriksaan otomatis, Gagal awal, recovery dan startup ringan, Lifecycle native dan reflow, P01-06 — Lifecycle shell selesai, Pemeriksaan tambahan yang tidak lulus, Penutupan dan berikutnya, Perubahan dan cakupan
 
-### Community 93 - "AppUpdateCheckResult"
-Cohesion: 0.17
-Nodes (11): AppUpdateCheckResult, CurrentVersion, InstallerSha256, InstallerUrl, IsUpdateAvailable, LastCheckedAt, LatestVersion, Mandatory (+3 more)
+### Community 93 - "cache.rs"
+Cohesion: 0.15
+Nodes (13): Asset, Cover, Detail, Missing, AssetCache, CatalogRuntime, Key, Cover (+5 more)
 
 ### Community 94 - "NexaPlay"
 Cohesion: 0.17
@@ -703,21 +774,21 @@ Nodes (10): net8.0-windows10.0.19041.0, MailKit (4.16.0), Microsoft.Data.Sqlite 
 Cohesion: 0.11
 Nodes (15): Answer, Original Steam Sharing Two-Tab Split, Outcome, Q: saya ingin menambahkan kategori bypass dari steam sharing dan membaginya menjadi, Steam Sharing Bypass, dan juga Steam Sharing Akun, semua sekarang yang ada di steam sharing biasa, itu masuk kategori Steam Sharing Bypass kecuali 1 yang ada label Akun Steam itu masuk Steam Sharing Akun, saya ingin menghapus labelnya dan hanya membuat 2 kategori ini dulu. tolong untuk buatkan ini dan pelajari terlebih dahulu, Source Nodes, Answer, Historical Base Protection Grouping, Outcome (+7 more)
 
-### Community 96 - "JsonElement"
-Cohesion: 0.20
-Nodes (4): NexaPlayOverrideService, OverrideEntry, Catalog, Detail
+### Community 96 - "cache.rs"
+Cohesion: 0.13
+Nodes (10): COVER_LIMIT, DETAIL_LIMIT, DETAIL_TTL, Flight, Inner, io(), maintain(), MIB (+2 more)
 
-### Community 97 - "CoverImageCacheService"
-Cohesion: 0.17
-Nodes (6): 11. Home Recent Current Flow, 27. Library Current Flow, 28. Bypass Listing N+1, 6. Alur Data Detail Game, CoverImageCacheService, WebView2EnvironmentHelper
-
-### Community 98 - "INavigationService"
+### Community 97 - "coordinate"
 Cohesion: 0.14
-Nodes (6): Client native dan batas layer, INavigationService, CanGoBack, BoolToVisibilityConverter, NavigationService, CanGoBack
+Nodes (11): coordinate(), Fixture, Maintenance, Bypass, Manual, Startup, PermissionPolicy, restore() (+3 more)
 
-### Community 99 - "SteamSharingWebsiteSource"
-Cohesion: 0.16
-Nodes (11): BypassListingIndex, Item, SteamSharingAppAccess, SelectedAccessId, SteamSharingWebsiteSource, UsesAppPages, BypassDenuvoTabChecks, NullLogService (+3 more)
+### Community 98 - "LicenseGate.svelte"
+Cohesion: 0.08
+Nodes (27): access, account(), guidance, Plan, Session, Snapshot, busy, cancel() (+19 more)
+
+### Community 99 - "download.rs"
+Cohesion: 0.11
+Nodes (15): all(), bounded(), bypass_identity_is_bound_before_request(), bypass_part(), bypass_source(), confirmation(), deadline_and_user_cancel_are_distinct(), fetch() (+7 more)
 
 ### Community 100 - "GameHub to NexaPlay parity matrix"
 Cohesion: 0.14
@@ -731,45 +802,49 @@ Nodes (6): Pemetaan AppID Bypass — 2026-12-03, target_appid identity separatio
 Cohesion: 0.14
 Nodes (14): BrowserHost, CloseHelpButton, ErrorPanel, ErrorText, LoadingPanel, LoadingRing, LoadingText, PanelSurface (+6 more)
 
-### Community 103 - "BypassTargetAppIdChecks.CheckSteamConfigurationAsync"
-Cohesion: 0.33
-Nodes (5): BypassTargetAppIdChecks, Capture, Items, Handler, Steam
+### Community 103 - "media.rs"
+Cohesion: 0.30
+Nodes (13): allowed(), art(), cached_hero(), choose(), excludes_untrusted_media(), image(), names(), r2_hero_prefers_first_usable_asset() (+5 more)
 
-### Community 104 - "IAppLogService.Log"
-Cohesion: 0.08
-Nodes (6): IWindowsDefenderService, AntivirusInfo, DisplayName, IsActive, Vendor, WindowsDefenderService
+### Community 104 - "plugin.rs"
+Cohesion: 0.13
+Nodes (16): Asset, BOOT, CACHE, Files, INCOMING, maintain(), Manifest, MANIFEST (+8 more)
 
 ### Community 105 - "NexaPlay release packaging"
 Cohesion: 0.25
 Nodes (9): Credential isolation verification — 2026-12-05, Tracked project assets and local-only artifacts, Required published UI and catalog assets, Published v1.1.0 communication checkpoint, NexaPlay release packaging, Release notes array and shared popup layout, Catalog version 13 release seed verification, Verified resumable signing (+1 more)
 
-### Community 106 - "LicenseAccessDialogHelper.ShowAsync"
-Cohesion: 0.20
-Nodes (6): AppUpdateDialogContent, LicenseAccessDialogHelper, SteamSharingTutorialVideoIcon, FontIcon, RightColumnDefinition, ColumnDefinition
+### Community 106 - "HttpResponseMessage"
+Cohesion: 0.12
+Nodes (9): BlockingHandler, Handler, Handler, Handler, DelayedBytesHandler, Release, Started, DetailHandler (+1 more)
 
 ### Community 107 - "Checkpoint Graphify — 2026-12-04"
 Cohesion: 0.19
 Nodes (8): Denuvo Bypass category and enum compatibility, Tab Denuvo Bypass — local preview — 2026-12-04, Checkpoint Graphify — 2026-12-04, Plugin power and native child toggles, Kontrol NexaPlay Plugin — 2026-12-04, Manual plugin-panel Restart Steam — 2026-12-04, StageOptionsAsync persistent pending preferences, Official Bypass feed now has denuvo
 
-### Community 108 - "3. Kondisi Terkini yang Sudah Ada"
-Cohesion: 0.14
-Nodes (14): 0. Konteks Besar (Wajib), 1. Aturan Main Keras, 2. Langkah Pertama Saat Masuk Project, 4. Sumber Kebenaran Fitur Lama (GameHub), 5. Strategi Migrasi Fitur (Wajib Ikuti Urutan), 6. Workflow Harian yang Aman, 7. Error Recovery Playbook, 8. Definisi Selesai (Project Goal) (+6 more)
+### Community 108 - "INavigationService.Navigate"
+Cohesion: 0.12
+Nodes (7): AppUpdateDialogContent, LicenseAccessDialogHelper, SteamRestartDialog, RightColumnDefinition, LibraryList, ColumnDefinition, ListView
 
 ### Community 109 - "Static Bypass comparison before worker migration"
 Cohesion: 0.13
 Nodes (6): Static Bypass comparison before worker migration, Answer, Outcome, Q: Apakah mekanisme tombol Mulai Bypass NexaPlay sama dengan NexaPlay Tools, dan apa perbedaannya?, Source Nodes, Bypass worker migration with Tools parity
 
-### Community 110 - "AppUpdateService"
-Cohesion: 0.11
-Nodes (13): AppUpdateState, CurrentVersion, InstallerSha256, InstallerUrl, IsUpdateAvailable, LastCheckedAt, LatestVersion, Mandatory (+5 more)
+### Community 110 - "PluginPaths.Read"
+Cohesion: 0.20
+Nodes (5): PluginEngine, Active, PluginLuaOwnership, AppIds, PluginPaths
 
-### Community 111 - "IReadOnlyList"
-Cohesion: 0.06
-Nodes (17): 2026-05-23, 17. Masalah Performa, 1. Cache Classification, KRITIS, Pencarian lain, RENDAH, SEDANG, TINGGI (+9 more)
+### Community 111 - "Context"
+Cohesion: 0.20
+Nodes (8): Context, Outcome, Work, Decompress, Hash, Scan, Sqlite, Worker
 
-### Community 112 - "AI Handoff Prompt - NexaPlay"
-Cohesion: 0.14
-Nodes (14): 1. Prompt Siap Pakai Untuk AI Baru, 5. Aturan UI Wajib, 6. Aturan Performa Wajib, 7. Workflow Wajib Per Batch, 8. Catatan Build Terakhir, 8. Catatan Build Terakhir, 9. File Penting yang Perlu Dicek Untuk Fokus Aktif, AI Handoff Prompt - NexaPlay (+6 more)
+### Community 112 - "AddGameChecks.CheckLegacyBytesAsync"
+Cohesion: 0.26
+Nodes (7): AddGameChecks, BlockingHandler, CaptureProgress, Items, FakeSteam, Root, FakeSteamOperations
+
+### Community 113 - "check_migration_roadmap.py"
+Cohesion: 0.21
+Nodes (4): interface_members(), main(), require(), RoadmapParser
 
 ### Community 114 - "AI Handoff Home Page History archive — May–June2026"
 Cohesion: 0.16
@@ -784,31 +859,31 @@ Cohesion: 0.14
 Nodes (6): Initial Add Game two-folder and Steam cache implementation, Manual Restart Steam separated from Add Game, Answer, Outcome, Q: Pindahkan clear cache Steam dari Add Game ke tombol Restart Steam; Add Game hanya menulis Lua/manifest dan sukses meminta Restart Steam, Source Nodes
 
 ### Community 117 - "parity.rs"
-Cohesion: 0.10
-Nodes (15): ACCOUNT, BYPASS, exact_ids_are_case_insensitive_but_not_trimmed(), is_steam_category(), THIRD_PARTY, normalize(), normalize_units(), CONTRACTS (+7 more)
+Cohesion: 0.16
+Nodes (9): normalize_units(), CONTRACTS, evaluate(), frozen_p02_and_supplementary_identity(), LEAF, MANIFEST, read(), recorded_leaf_matches_production() (+1 more)
 
-### Community 118 - "BYPASS_EARLY_UAC_2026-12-05.md"
-Cohesion: 0.18
-Nodes (8): Batas proses dan sumber daya, Otomatisasi Steam dan izin — 4 Desember 2026, Perilaku, Validasi, Alur aktif, Implementasi, Mulai Bypass: izin sebelum pencarian folder — 5 Desember 2026, Validasi
+### Community 118 - "copy_first.rs"
+Cohesion: 0.29
+Nodes (9): copy_image(), digest(), FILES, isolated_snapshot_import_restore_and_interrupted_writer(), lock(), read_json(), write(), hex_digest() (+1 more)
 
-### Community 119 - "IProgress"
-Cohesion: 0.13
-Nodes (5): IBypassExecutionService, BypassRunResult, BypassArchiveDownloader, BypassExecutionService, EmbeddedBypassExtractor
+### Community 119 - "DynamicFeedChanges"
+Cohesion: 0.19
+Nodes (9): DynamicFeedChanges, FixGames, NewFix, None, Popular, SteamGames, SteamSharingWebsite, DynamicFeedRefreshResult (+1 more)
 
 ### Community 120 - "Otomatisasi Steam dan izin — 2026-12-04"
 Cohesion: 0.21
 Nodes (5): Otomatisasi Steam dan izin — 2026-12-04, Native worker lifetime and binding, Mulai Bypass: permission before folder search — 2026-12-05, AwaitPayload readiness and atomic payload IPC, BypassSteamService active-account atomic VDF write
 
-### Community 121 - "NativeOperationWorker.DispatchAsync"
-Cohesion: 0.08
-Nodes (18): Operasi lokal, Steam, Online-Fix dan plugin, NativeFileJob, AppId, Files, GamePath, LuaRoots, Mode, PluginRoot (+10 more)
+### Community 121 - "run"
+Cohesion: 0.10
+Nodes (20): connect(), play(), find(), settled(), wait_for(), run(), open_probe(), args() (+12 more)
 
 ### Community 122 - "MainWindow.OnActivateClicked"
-Cohesion: 0.32
+Cohesion: 0.18
 Nodes (7): ActivateButton, SteamSharingSubmenuDenuvo, SteamSharingSubmenuReguler, SteamSharingSubmenuThirdParty, ValidationEnterKeyButton, ValidationRetryButton, Button
 
 ### Community 123 - "AntivirusVendor"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (12): AntivirusVendor, Avast, AVG, Bitdefender, ESET, Kaspersky, Malwarebytes, McAfee (+4 more)
 
 ### Community 124 - "OnlineFixDialogMode"
@@ -827,17 +902,17 @@ Nodes (11): Aturan pembandingan, Batas bekukan dan perubahan berikutnya, Data, s
 Cohesion: 0.17
 Nodes (11): BypassStatus, Applied, Applying, Available, Cancelled, Downloading, Extracting, Failed (+3 more)
 
-### Community 128 - "GameCategory"
-Cohesion: 0.15
-Nodes (11): 2026-05-26 (Batch : Replikasi UX GameHub Fix Games), GameCategory, Activision, Denuvo, EA, Other, PlayStation, Rockstar (+3 more)
+### Community 128 - "src/windows.rs"
+Cohesion: 0.18
+Nodes (13): birth(), client(), elevated(), elevation(), exit_code(), exited(), launch(), parent() (+5 more)
 
-### Community 129 - "PluginChecks.EngineAsync"
-Cohesion: 0.23
-Nodes (4): PluginEngine, PluginChecks, RejectUiPost, ReleaseHandler
+### Community 129 - "Steam Sharing — Pesan Email dan Batas Laporan (3 Desember 2026)"
+Cohesion: 0.25
+Nodes (8): Deployment, migrasi dan rollback, Hasil, Kebijakan batas, Kesesuaian katalog aktif, Laporan akun, Pesan kode email, Steam Sharing — Pesan Email dan Batas Laporan (3 Desember 2026), Validasi
 
-### Community 130 - "sharing.rs"
+### Community 130 - "2026-12-29-p05-completion.md"
 Cohesion: 0.17
-Nodes (13): Access, AccountDetails, guid(), is_origin(), Method, Native, Website, native_reference() (+5 more)
+Nodes (8): failure_message(), replay_feedback_actions_and_redaction(), Batas verifikasi, Cara menguji, Hasil verifikasi, P05 — Home, Library dan halaman detail, Parity C# dan Rust, Perubahan dan bukti
 
 ### Community 131 - "Add Game API priority configuration"
 Cohesion: 0.17
@@ -856,16 +931,16 @@ Cohesion: 0.11
 Nodes (19): CatalogPatchDocument, Delete, FromVersion, SchemaVersion, ToVersion, Upsert, CatalogPatchRow, AppId (+11 more)
 
 ### Community 135 - "CatalogManifestRules.Parse"
-Cohesion: 0.30
+Cohesion: 0.31
 Nodes (4): CatalogManifestRules, CatalogFileState, CatalogManifestDocument, CatalogManifestEntry
 
 ### Community 136 - "Penataan workspace dan upgrade Graphify — 2026-12-05"
 Cohesion: 0.24
 Nodes (4): Penataan workspace dan upgrade Graphify — 2026-12-05, Graphify 0.9.126 installed, Indeks dokumentasi pengembangan AI, Active handoff and feature references
 
-### Community 137 - "NativeOperationProcess.RunCoreAsync"
-Cohesion: 0.19
-Nodes (7): Perbaikan yang dilakukan saat audit, NativeOperationContext, NativeOperationProcess, NativeSteamStart, ClearCache, Error, Success
+### Community 137 - "GameAvailabilityRoute"
+Cohesion: 0.10
+Nodes (16): GameAvailability, GameAvailabilityAction, AddGame, Cancel, OpenDetail, GameAvailabilityRoute, Bypass, SteamSharing (+8 more)
 
 ### Community 138 - "Portable NexaPlay Tools source comparison"
 Cohesion: 0.20
@@ -873,27 +948,27 @@ Nodes (5): Portable NexaPlay Tools source comparison, Answer, Outcome, Q: Apa ko
 
 ### Community 139 - "IAppLogService.GetFullLogAsync"
 Cohesion: 0.06
-Nodes (5): WorkerLog, LiveLog, TestLog, TestLog, SilentLog
+Nodes (11): I. Logging & Diagnostics, IAppLogService, AppLogService, WorkerLog, LiveLog, TestLog, TestLog, SteamGuardCodeChecks (+3 more)
 
 ### Community 140 - "P01-05 — Command dan konfigurasi privat selesai"
 Cohesion: 0.29
 Nodes (7): Batas dan langkah berikut, P01-05 — Command dan konfigurasi privat selesai, Pemeriksaan otomatis, Perubahan, Probe native — agent-desktop, Smoke shell normal dan isolasi, Verifikasi penutupan
 
-### Community 141 - "AppUpdateManifest"
-Cohesion: 0.25
-Nodes (7): AppUpdateManifest, InstallerSha256, InstallerUrl, Mandatory, PublishedAt, ReleaseNotes, Version
+### Community 141 - "journal.rs"
+Cohesion: 0.19
+Nodes (20): current(), digest(), FileRecord, install(), Journal, legacy(), MAX_LOG, Phase (+12 more)
 
-### Community 142 - "BypassProgressState"
-Cohesion: 0.12
-Nodes (12): BypassProgressState, AppId, BytesRead, CurrentPart, Error, Message, Percent, Phase (+4 more)
+### Community 142 - "browse/tests.rs"
+Cohesion: 0.31
+Nodes (9): bypass(), duplicate_selection_and_generation_are_bound_to_the_exact_row(), home_preserves_order_and_limits_recent(), library_read_only_dedup_suspended_disabled_and_missing_metadata(), package_requires_exact_selection_and_plan(), selection_separates_website_variants_from_native_on_same_app(), setup(), sharing_precedence_tier_and_no_account_material() (+1 more)
 
 ### Community 143 - "ScreenshotEntry"
-Cohesion: 0.17
+Cohesion: 0.22
 Nodes (7): 2026-05-19, ScreenshotEntry, FullUrl, Id, IsSelected, ThumbnailUrl, Screenshots
 
-### Community 144 - "P00 — Ledger unit, dependensi dan jalur verifikasi"
-Cohesion: 0.22
-Nodes (9): Bukti riset primer dan konsekuensi, Jalur verifikasi, Keputusan terbuka dan owner, Keputusan yang sudah berlaku, Kriteria ledger selesai, P00 — Ledger unit, dependensi dan jalur verifikasi, Register dependency/gap, Register source unit (+1 more)
+### Community 144 - "NexaPlayOverrideService"
+Cohesion: 0.21
+Nodes (4): NexaPlayOverrideService, OverrideEntry, Catalog, Detail
 
 ### Community 145 - "Historical orientation and deferred Steam Sharing issue"
 Cohesion: 0.22
@@ -903,9 +978,9 @@ Nodes (5): Historical orientation and deferred Steam Sharing issue, Answer, Outc
 Cohesion: 0.22
 Nodes (5): Bypass target_appid mapping implementation, Answer, Outcome, Q: oke tolong kalau gitu sekarang terapkan mekanisme ini dilokal, saya akan update ini jika sudah semuanya aman digithub nanti, Source Nodes
 
-### Community 147 - "10. Update Log Ringkas"
-Cohesion: 0.12
-Nodes (17): 10. Update Log Ringkas, 2026-05-27 (Batch : Implementasi UI Dialog Khusus Aktivasi Offline & Konsistensi Cover Art), 2026-05-27 (Batch : Perbaikan Detail UI Steam Sharing & Error Video), 2026-05-27 (Batch : UI Settings Page), 2026-06-01 (Batch : Fix Error 153 YouTube via Local Wrapper + Virtual Host), 2026-06-01 (Batch : Implementasi Alur Fix 3rd-Party di Bypass Detail), 2026-06-01 (Batch : Parity Add Game GameDetail dengan GameHub), 2026-06-01 (Batch : Parity UX Add/Remove GameDetail + Dialog Installed) (+9 more)
+### Community 147 - "catalog_overlay.rs"
+Cohesion: 0.10
+Nodes (16): detail(), detail_value(), reconcile(), Sparse, sparse_detail_preserves_r2_shape_and_unrelated_fields(), validate(), P04-01 — Bootstrap dan recovery seed katalog, Perubahan (+8 more)
 
 ### Community 148 - "NexaPlay Gold Lightning Logo (logo.png)"
 Cohesion: 0.22
@@ -915,25 +990,25 @@ Nodes (9): NexaPlay Gold Lightning Logo (logo.png), NexaPlay Gold Lightning Logo
 Cohesion: 0.47
 Nodes (8): accounts(), code(), codeResult(), credentialField(), credentials(), methodBody(), methodOption(), report()
 
-### Community 150 - "DynamicFeedChanges"
-Cohesion: 0.12
-Nodes (14): DynamicFeedChanges, FixGames, NewFix, None, Popular, SteamGames, SteamSharingWebsite, DynamicFeedKind (+6 more)
+### Community 150 - "nexaplay-runtime/src/sharing.rs"
+Cohesion: 0.09
+Nodes (24): Account, cards(), db(), bounded_json(), Delivery, NativeReporter, NativeReporter<'a>, uncertain_receipts_do_not_resend_and_release_only_after_known_rejection() (+16 more)
 
 ### Community 151 - "Whole app to a pure Rust app"
 Cohesion: 0.18
 Nodes (10): 1. Grill the user, 2. Research, in the background, 3. Record the whole app, 4. Build the front door, 5. Port every unit, 6. Lift to a pure Rust app, 7. Prove the app, then cut over, Rules (+2 more)
 
-### Community 152 - "OnlineFixOutcome"
-Cohesion: 0.29
-Nodes (7): OnlineFixOutcome, Applied, Cancelled, Failed, NotAvailable, NotInstalled, Removed
+### Community 152 - "sqlite3"
+Cohesion: 0.20
+Nodes (3): probe(), exercise(), run()
 
-### Community 153 - "Grid"
-Cohesion: 0.13
-Nodes (9): DetailLayoutGrid, HeroSkeletonOverlay, RootLayout, SteamSharingContentGrid, SteamSharingLegacyCodeRow, TopIconSkeletonOverlay, TutorialVideoContainer, TutorialVideoOverlayRoot (+1 more)
+### Community 153 - "boundary_probe.rs"
+Cohesion: 0.14
+Nodes (10): account_and_revision_select_the_route(), fixture_profile(), fixture_sharing(), open_remote(), Panel, Query, REMOTE, source() (+2 more)
 
-### Community 154 - "Visibility"
-Cohesion: 0.06
-Nodes (20): 2026-11-03 — Steam Sharing Bypass dan Akun, Audit roadmap setelah pemasangan rust-anything — 9 Desember 2026, Dependensi yang harus ditutup sebelum perluasan port, Hasil akhir dan batas, Kesimpulan, Metode dan hasil analyzer, Pemeriksaan sumber resmi Tauri, Temuan dan koreksi rencana (+12 more)
+### Community 154 - "P07 Steam Sharing dan akun — hasil verifikasi 30 Desember 2026"
+Cohesion: 0.25
+Nodes (5): Hasil per tugas, Implementasi dan keputusan, P07 Steam Sharing dan akun — hasil verifikasi 30 Desember 2026, Pengujian yang lulus, Reproduksi dan tindak lanjut
 
 ### Community 156 - "P01 — Build native dan smoke fondasi shell"
 Cohesion: 0.29
@@ -943,9 +1018,9 @@ Nodes (7): Batas dan langkah berikut, Build dan pemeriksaan otomatis, Hasil task
 Cohesion: 0.25
 Nodes (6): Answer, Online-Fix Archive Password Regression, Outcome, Q: Tambahkan password default online-fix.me dan override password pada mapping AppID untuk Online-Fix, beserta testing, Source Nodes, Online-Fix password fixtures
 
-### Community 158 - "BypassGameDetailViewModel.StartBypassGameAsync"
-Cohesion: 0.29
-Nodes (4): BypassUiProgress, ConfirmAsync, SelectFolderAsync, ShowDialogAsync
+### Community 158 - "AI Handoff Prompt - NexaPlay"
+Cohesion: 0.14
+Nodes (14): 1. Prompt Siap Pakai Untuk AI Baru, 5. Aturan UI Wajib, 6. Aturan Performa Wajib, 7. Workflow Wajib Per Batch, 8. Catatan Build Terakhir, 8. Catatan Build Terakhir, 9. File Penting yang Perlu Dicek Untuk Fokus Aktif, AI Handoff Prompt - NexaPlay (+6 more)
 
 ### Community 159 - "MetadataWarmupProgress"
 Cohesion: 0.25
@@ -956,44 +1031,40 @@ Cohesion: 0.33
 Nodes (6): Batas dan langkah berikut, Build dan pemeriksaan otomatis, Implementasi, P01-04 — Token desain dan navigasi dasar selesai, Pengujian desktop — agent-desktop, Verifikasi penutupan
 
 ### Community 161 - "Rekomendasi migrasi Rust NexaPlay — 5 Desember 2026"
-Cohesion: 0.14
-Nodes (13): Arsitektur target, Batas sesi dan langkah berikutnya, Kandidat perbaikan yang ditemukan di source, Keputusan yang direkomendasikan, Mengapa sesuai dengan proyek ini, Pembagian komponen, Perbandingan pilihan UI, Performa dan kualitas UI yang dituju (+5 more)
+Cohesion: 0.20
+Nodes (10): Arsitektur target, Batas sesi dan langkah berikutnya, Kandidat perbaikan yang ditemukan di source, Keputusan yang direkomendasikan, Mengapa sesuai dengan proyek ini, Pembagian komponen, Perbandingan pilihan UI, Performa dan kualitas UI yang dituju (+2 more)
 
-### Community 162 - "Online-Fix — current implementation (2026-10-28)"
+### Community 162 - "MainWindow.OnJoinDiscordClicked"
 Cohesion: 0.29
-Nodes (7): Freshness and request policy, Installation, Mapping contract, Online-Fix — current implementation (2026-10-28), Optional archive password, Remove, recovery, and UI lifecycle, Verification
+Nodes (6): LicenseKeyBox, NavItemsPanel, SteamSharingSubmenuPanel, ValidationErrorPanel, StackPanel, TextBox
 
-### Community 163 - "LibraryGameCard"
-Cohesion: 0.14
-Nodes (11): LibraryGameCard, AppId, AppIdDisplay, FixApplied, Genre, HasCover, HasDenuvo, IsPremium (+3 more)
+### Community 164 - "JsonElement"
+Cohesion: 0.19
+Nodes (4): CatalogProtectionResolver, Program, Case, Input
 
-### Community 164 - "NativeOperationRequest"
-Cohesion: 0.18
-Nodes (10): NativeOperationRequest, AwaitPayload, Kind, Nonce, OperationDirectory, ParentId, ParentStarted, Payload (+2 more)
-
-### Community 165 - "PluginJobResult"
-Cohesion: 0.29
-Nodes (7): PluginJobResult, Defender, Message, Nonce, PackageRefreshed, Success, Version
+### Community 165 - "Job"
+Cohesion: 0.16
+Nodes (7): Job, Job<T>, JobId, Message, Message<T>, Page, Progress
 
 ### Community 166 - "sign-build.ps1"
 Cohesion: 0.33
 Nodes (3): Invoke-SignFile(), Test-FileSignature(), Start-Sleep()
 
 ### Community 167 - "measure_ui.py"
-Cohesion: 0.08
-Nodes (9): interface_members(), main(), require(), RoadmapParser, convert(), native_capture(), prepare(), run_once() (+1 more)
+Cohesion: 0.14
+Nodes (8): convert(), native_capture(), prepare(), run_once(), wait_file(), send(), start(), run()
 
-### Community 168 - "Worktree main, migrasi Rust dan kredensial lokal"
-Cohesion: 0.33
-Nodes (6): Batas isolasi runtime, Konfigurasi privat pada port Rust, Melanjutkan pekerjaan AI, Pilih folder dan branch sebelum mengedit, Tiga implementasi privat, Worktree main, migrasi Rust dan kredensial lokal
+### Community 168 - "operations.rs"
+Cohesion: 0.11
+Nodes (17): Bypass, check_permission(), Envelope, error(), game_operation(), Online, parse(), refresh_online() (+9 more)
 
-### Community 169 - "CatalogUpdateStatus"
-Cohesion: 0.33
-Nodes (6): CatalogUpdateStatus, Applied, Failed, LocalAhead, NoChange, UnsupportedBaseline
+### Community 170 - "Status"
+Cohesion: 0.14
+Nodes (14): Status, Banned, Busy, Cancelled, DeviceMismatch, Invalid, NetworkError, NotFound (+6 more)
 
-### Community 171 - "GameDetailPage.RenderAboutGameWebView"
-Cohesion: 0.33
-Nodes (4): 2026-05-19 (Fix About duplikat + heading NexaPlay style + gap bawah), 2026-05-19 (Hotfix spinner About WebView2 nyangkut), 2026-05-19 (Refactor WebView2 About — gabung konten + fix crash), 2026-05-19 (Smart Height Cache + Fix 4 masalah WebView2)
+### Community 171 - "p04.rs"
+Cohesion: 0.10
+Nodes (20): cover_size_parallel_limit_dedup_and_old_epoch(), lazy_detail_ttl_dedup_stale_and_clear(), manifest_integrity_resume_and_preserve_overrides(), refresh_atomic_retry_generation_search_and_restart(), reject_nonpositive_versions_and_missing_columns(), Reply, Server, Test (+12 more)
 
 ### Community 173 - "Q: tolong analisa alur online fix sekarang"
 Cohesion: 0.33
@@ -1019,37 +1090,41 @@ Nodes (5): Annotated Steam sign-in guide screenshot, Steam QR sign-in option, Ch
 Cohesion: 0.33
 Nodes (6): Steam Cloud settings page, Disabled Enable Steam Cloud toggle, Steam Cloud settings guide screenshot, Disabled Screenshot Management toggle, Steam Screenshot Manager, Steam Cloud synchronization
 
-### Community 179 - "INexaPlayPluginService"
-Cohesion: 0.13
-Nodes (4): INexaPlayPluginService, Status, PendingPlugin, Status
+### Community 179 - "Peta arsitektur NexaPlay — 5 Desember 2026"
+Cohesion: 0.11
+Nodes (16): Cakupan dan dasar bukti, Catatan kondisi source dan batas pemahaman, Database katalog dan pipeline admin, Frontend dan alur halaman, Gambaran sistem, Lisensi, pembaruan dan rilis, Metadata, feed dan cache, Operasi lokal, Steam, Online-Fix dan plugin (+8 more)
 
-### Community 181 - "Target Tauri dan penghapusan C# — 5 Desember 2026"
-Cohesion: 0.22
-Nodes (9): Boundary dan lifecycle, FTS5 dan kompatibilitas pencarian, Koreksi penting: frontend existing, Migrasi bertahap yang disarankan, Performa dan tampilan, Preferensi pengguna dan status, Stack yang direkomendasikan, Sumber resmi dan batas verifikasi (+1 more)
+### Community 180 - "IsolationAudit"
+Cohesion: 0.14
+Nodes (7): IsolationAudit, IsolationTests, read(), valid_audit(), valid_cycles(), valid_profiles(), verify()
+
+### Community 181 - "IReadOnlyList"
+Cohesion: 0.06
+Nodes (17): 2026-05-23, 17. Masalah Performa, 1. Cache Classification, 5. Alur Data Pencarian, Pencarian lain, Rantai pemanggilan pencarian Games, RENDAH, SEDANG (+9 more)
 
 ### Community 182 - "P00Proxy.Value"
-Cohesion: 0.12
-Nodes (14): Constructs, Go ports, Recording, Traps, Constructs, Python ports, Recording, Traps (+6 more)
+Cohesion: 0.04
+Nodes (44): C ports, Constructs, Recording, Traps, C# ports, Constructs, Constructs, Go ports (+36 more)
 
 ### Community 183 - "LicenseStore"
 Cohesion: 0.06
-Nodes (28): 10. Pengaturan, 5. Clear Data Current Flow, Bersihkan Cache, Bersihkan Data, Muat Games, LicensePlan, None, Premium (+20 more)
+Nodes (25): 5. Clear Data Current Flow, LicensePlan, None, Premium, Standard, LicenseStatus, Banned, DeviceMismatch (+17 more)
 
 ### Community 184 - "PluginJob"
 Cohesion: 0.13
 Nodes (12): PluginMaintenanceProcess, PluginJob, CheckDefender, ClearCacheOnRestart, Config, Desired, Nonce, OperationDirectory (+4 more)
 
-### Community 185 - "scripts"
-Cohesion: 0.33
-Nodes (6): scripts, build, check, dev, preview, tauri
+### Community 185 - "session.rs"
+Cohesion: 0.19
+Nodes (15): child(), expect(), LIMIT, name(), parent(), random(), receive(), run() (+7 more)
 
 ### Community 187 - "Checkpoint Graphify — 4 Desember 2026"
 Cohesion: 0.40
 Nodes (4): Checkpoint Graphify — 4 Desember 2026, Koreksi penting untuk kategori Denuvo Bypass, Status yang dipakai untuk melanjutkan proyek, Steam Sharing dan batas bukti
 
-### Community 188 - "MovieEntry"
-Cohesion: 0.22
-Nodes (8): MovieEntry, DashH264Url, HlsUrl, Id, IsHighlight, Name, ThumbnailUrl, Movies
+### Community 188 - "P00 — Ledger unit, dependensi dan jalur verifikasi"
+Cohesion: 0.25
+Nodes (8): Bukti riset primer dan konsekuensi, Jalur verifikasi, Keputusan yang sudah berlaku, Kriteria ledger selesai, P00 — Ledger unit, dependensi dan jalur verifikasi, Register dependency/gap, Register source unit, Rekonsiliasi discovery tool
 
 ### Community 189 - "Q: saya ingin anda mengumpulkan semua metadata atau data dari apps nexapkay ini asalnya dari mana dan kelompokkan dengan baik secara jelas dan keseluruhan"
 Cohesion: 0.40
@@ -1111,25 +1186,37 @@ Nodes (4): Answer, Outcome, Q: NexaPlay utama mengambil paket GitHub; update ber
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: pahami dan peljari project ini, dan cari tau bagaimana cara merubah manual dari mana untuk data dai game standart premium atau berlabel denuvo atau tidaknya, Source Nodes
 
-### Community 206 - "HomeViewModel"
-Cohesion: 0.06
-Nodes (23): 2026-06-07 (Batch : Load Games JSONs on Settings Page), 2026-10-26 (Add Game: enam API baru dan persiapan payload Lightning), 2026-11-03 — Klasifikasi berdasarkan proteksi dan warning di detail, 2026-11-03 — Koreksi validasi agar sama dengan Games, 2026-11-03 — Nama Denuvo dan popup aktivasi, 2026-11-04 — Sumber overlay proteksi SQLite, 9. File Penting yang Perlu Dicek Untuk Fokus Aktif, Pramuat cover dan halaman (+15 more)
+### Community 206 - "GameEntry"
+Cohesion: 0.02
+Nodes (91): 2026-10-26 (Add Game: enam API baru dan persiapan payload Lightning), 2026-11-03 — Klasifikasi berdasarkan proteksi dan warning di detail, 2026-11-03 — Koreksi validasi agar sama dengan Games, 2026-11-03 — Nama Denuvo dan popup aktivasi, 2026-11-04 — Sumber overlay proteksi SQLite, 2026-11-04 — Sumber website Steam Sharing, 9. File Penting yang Perlu Dicek Untuk Fokus Aktif, 10. Pengaturan (+83 more)
 
 ### Community 207 - "Shared library in-use status"
 Cohesion: 0.50
 Nodes (4): Annotated Steam Family library in-use guide screenshot, Shared library in-use status, Purchase button, Steam Family library
 
-### Community 208 - "Func"
-Cohesion: 0.11
-Nodes (8): Handler, AsyncHandler, DelayedBytesHandler, Release, Started, DetailHandler, RequestSnapshot, PluginMaintenanceProcess
+### Community 208 - "PluginChecks.EngineAsync"
+Cohesion: 0.29
+Nodes (3): PluginChecks, RejectUiPost, ReleaseHandler
+
+### Community 209 - "p05/smoke.py"
+Cohesion: 0.10
+Nodes (5): port_number(), digest(), release(), run(), setup()
 
 ### Community 210 - "MainWindow.OnNavChecked"
 Cohesion: 0.43
 Nodes (7): NavBypass, NavGames, NavHome, NavLibrary, NavSettings, NavSteamSharing, RadioButton
 
-### Community 213 - "Steam Sharing — Masalah Ditunda (3 Desember 2026)"
-Cohesion: 0.33
-Nodes (6): Perubahan yang sudah ada dan verifikasi terakhir, Pesan dan temuan terakhir, Saat diminta melanjutkan, Status dan batas pekerjaan, Status terbaru: pekerjaan telah dilanjutkan, Steam Sharing — Masalah Ditunda (3 Desember 2026)
+### Community 211 - "CatalogUpdateService"
+Cohesion: 0.09
+Nodes (21): 33. Load Games Current Flow, Audit kesiapan rilis setelah 1.0.6 — 5 Desember 2026, Hasil pengujian, Keputusan audit awal (sebelum patch 12/13), Pembaruan setelah pengguna menerbitkan patch 12 dan 13, Perbaikan yang dilakukan saat audit, Steam Sharing dan Bypass, Temuan katalog produksi (+13 more)
+
+### Community 212 - "BypassGamesDataService"
+Cohesion: 0.04
+Nodes (29): ICatalogBootstrapService, BundledSeedPath, RuntimeDatabasePath, ICatalogRepository, BypassListingIndex, Item, SteamSharingWebsiteRules, CatalogListingIndexEntry (+21 more)
+
+### Community 213 - "Step"
+Cohesion: 0.18
+Nodes (10): Route, Bypass, SteamSharing, Unavailable, Step, ContinueAdd, OpenSteamSharing, ShowBypass (+2 more)
 
 ### Community 214 - "Pemetaan frontend GameDetail - catatan 2026-09-16"
 Cohesion: 0.67
@@ -1151,17 +1238,17 @@ Nodes (4): Go Offline menu command, Annotated Steam offline mode guide screensho
 Cohesion: 0.50
 Nodes (4): Glowing gold electrical ring surrounding the metallic monogram, NexaPlay logo: square SVG containing embedded 256×256 raster artwork, Angular silver-and-gold N-like monogram with upward-pointing gold stroke, Black rounded-square tile with thin pale border and soft outer glow
 
-### Community 221 - "SKILL.md"
-Cohesion: 0.11
-Nodes (14): Constructs, Java ports, Recording, Traps, Android, Constructs, Kotlin ports, Constructs (+6 more)
+### Community 221 - "Repository agent instructions"
+Cohesion: 0.09
+Nodes (19): RestartSteamSuccess, Repository agent instructions, Claude Code repository guide, Native WinUI 3 architecture, MainWindow startup sequence, Guide claims no test project, Native migration phases, Zero to feature parity onboarding (+11 more)
 
 ### Community 222 - "Minimalist Monochrome Branding"
 Cohesion: 1.00
 Nodes (3): Minimalist Monochrome Branding, NexaPlay Logo, Stylized N Monogram
 
-### Community 223 - "11. Inventaris Source Data"
-Cohesion: 0.24
-Nodes (3): 11. Inventaris Source Data, AppliedStateStore, ManagedManifestStore
+### Community 223 - "nexaplay-runtime/src/lib.rs"
+Cohesion: 0.17
+Nodes (8): Executor, Failure, Busy, Cancelled, Data, Worker, NEXT, PROGRESS_CAPACITY
 
 ### Community 224 - "Steam Change account guide screenshot"
 Cohesion: 0.67
@@ -1171,37 +1258,53 @@ Nodes (3): Steam Change account guide screenshot, Steam account-selection interf
 Cohesion: 0.67
 Nodes (3): 007 First Light startup-error guide screenshot, Anti-tamper support-link error example, Game error dialog Retry and Exit actions
 
-### Community 226 - "P00Fixture"
-Cohesion: 0.40
-Nodes (4): P00Fixture, Ids, Poster, Root
+### Community 226 - "Event"
+Cohesion: 0.11
+Nodes (18): Event, CloseRequested, ConfigReady, Exit, ExitRequested, MemoryTarget, PageLoaded, ProbeZoom (+10 more)
 
 ### Community 227 - "NexaPlay.P00.Contracts.csproj"
 Cohesion: 0.40
 Nodes (4): net8.0, Microsoft.Data.Sqlite (8.0.20), SharpCompress (0.48.1), Microsoft.NET.Sdk
 
-### Community 230 - "main.ts"
-Cohesion: 0.40
-Nodes (3): svelte@5.63.0, target, svelte
+### Community 229 - "update.rs"
+Cohesion: 0.15
+Nodes (23): MigrationProfile, latest(), preferences(), reads_only_newer_valid_update_and_persists_preference(), snapshot(), cache(), cached(), check() (+15 more)
 
-### Community 241 - "MainWindow.OnJoinDiscordClicked"
+### Community 230 - "DefenderExclusionResult"
+Cohesion: 0.33
+Nodes (5): DefenderExclusionResult, DefenderMissing, Error, NeedsAdmin, Success
+
+### Community 233 - "payload.rs"
+Cohesion: 0.33
+Nodes (12): chain(), fetch(), Files, MIB, Payload, prepare(), process(), registry() (+4 more)
+
+### Community 241 - "account.rs"
+Cohesion: 0.12
+Nodes (16): account(), Action, Activate, Cancel, CheckUpdate, ClearCache, ClearData, Compact (+8 more)
+
+### Community 261 - "InstalledGame"
+Cohesion: 0.10
+Nodes (8): 2026-05-25, InstalledGame, AppId, FixApplied, FixAppliedDate, InstallPath, Name, ScopedSteam
+
+### Community 262 - "Error"
+Cohesion: 0.12
+Nodes (16): Error, Access, Busy, Cancelled, Declined, Installed, Invalid, Io (+8 more)
+
+### Community 263 - "tests/windows.rs"
+Cohesion: 0.11
+Nodes (3): dotnet_store_bytes_and_synthetic_device(), tls_loopback_trust_and_rejection(), vector()
+
+### Community 265 - "GameCategory"
+Cohesion: 0.20
+Nodes (10): GameCategory, Activision, Denuvo, EA, Other, PlayStation, Rockstar, SteamAccount (+2 more)
+
+### Community 266 - "PluginJobResult"
 Cohesion: 0.29
-Nodes (6): LicenseKeyBox, NavItemsPanel, SteamSharingSubmenuPanel, ValidationErrorPanel, StackPanel, TextBox
+Nodes (7): PluginJobResult, Defender, Message, Nonce, PackageRefreshed, Success, Version
 
-### Community 262 - "GuardLog"
-Cohesion: 0.31
-Nodes (3): SteamGuardCodeChecks, GuardLog, Messages
-
-### Community 263 - "P01-05 — Batas command dan konfigurasi privat"
-Cohesion: 0.40
-Nodes (5): Konfigurasi privat runtime, Kontrak command, Menjalankan probe terpisah, P01-05 — Batas command dan konfigurasi privat, Sumber primer
-
-### Community 265 - "PluginTransactionJournal"
-Cohesion: 0.29
-Nodes (7): PluginRollbackFile, Backup, Target, PluginTransactionJournal, Committed, Files, Id
-
-### Community 267 - "Migration to Rust with rust-anything"
-Cohesion: 0.22
-Nodes (9): 0. Profile: find what is worth moving, 1. Plan, then stop, 2. Port one unit, 2b. Batch a hot loop, 3. Prove it, 4. Ship it safely, 5. Done means gate passes, Migration to Rust with rust-anything (+1 more)
+### Community 267 - "src-tauri/src/sharing.rs"
+Cohesion: 0.13
+Nodes (12): Action, Notice, Remember, Report, Snapshot, Status, caller_cannot_supply_origin_or_override_provider(), Envelope (+4 more)
 
 ### Community 268 - "Q: pelajari semua project ini dahulu semua terutama backend database frontend dan lain keseluruhan"
 Cohesion: 0.40
@@ -1223,25 +1326,29 @@ Nodes (4): Answer, Outcome, Q: hai pahami prject ini dahulu, Source Nodes
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: hai pahami prject ini dahulu, Source Nodes
 
-### Community 273 - "Steam Sharing — Pesan Email dan Batas Laporan (3 Desember 2026)"
-Cohesion: 0.25
-Nodes (8): Deployment, migrasi dan rollback, Hasil, Kebijakan batas, Kesesuaian katalog aktif, Laporan akun, Pesan kode email, Steam Sharing — Pesan Email dan Batas Laporan (3 Desember 2026), Validasi
+### Community 273 - "AI Handoff Prompt"
+Cohesion: 0.05
+Nodes (54): AI Handoff Prompt, Bounded cover and detail caches, Catalog Builder v13 installer seed, Denuvo availability gate and direct detail, Denuvo Bypass category, Discord invite and release drafts, Dynamic feed and ETag validation, E:/MyProjectt/steam-sharing/LOCAL_ACCEPTANCE.md (+46 more)
 
-### Community 274 - "CatalogBootstrapService"
-Cohesion: 0.10
-Nodes (18): Audit kesiapan rilis setelah 1.0.6 — 5 Desember 2026, Hasil pengujian, Keputusan audit awal (sebelum patch 12/13), Pembaruan setelah pengguna menerbitkan patch 12 dan 13, Steam Sharing dan Bypass, Temuan katalog produksi, Uji migrasi nyata pada salinan, Urutan sebelum publikasi (+10 more)
+### Community 274 - "Assessment"
+Cohesion: 0.09
+Nodes (37): lua(), assess(), Assessment, Skipped, Unverified, Verified, field(), installed_folder() (+29 more)
 
 ### Community 275 - "P01 — Fondasi shell migrasi"
 Cohesion: 0.33
 Nodes (6): Hasil probe, P01 — Fondasi shell migrasi, Platform dan distribusi, Profil runtime, Stack dan workspace, Sumber primer
 
-### Community 277 - "NexaPlay Plugin — penerapan lokal, 4 Desember 2026"
-Cohesion: 0.33
-Nodes (6): Backup dan sakelar, Menu versi pembuat paket (5 Desember 2026), NexaPlay Plugin — penerapan lokal, 4 Desember 2026, Penyiapan dan izin, Sumber paket dan file dinamis, Validasi
+### Community 276 - "Write"
+Cohesion: 0.15
+Nodes (10): digest(), main(), query(), frame(), Request, Cancel, Finish, Hello (+2 more)
 
-### Community 278 - "AppConstants"
-Cohesion: 0.40
-Nodes (4): AppConstants, AppDataPath, CatalogDatabasePath, LocalAppDataPath
+### Community 277 - "official.rs"
+Cohesion: 0.12
+Nodes (17): main(), allowed_redirect(), API, cached(), candidate(), DIR, download(), PIN (+9 more)
+
+### Community 278 - "BypassProgressState"
+Cohesion: 0.12
+Nodes (12): BypassProgressState, AppId, BytesRead, CurrentPart, Error, Message, Percent, Phase (+4 more)
 
 ### Community 279 - "Q: Pisahkan main dan migrasi Rust dengan worktree dan pertahankan tiga service kredensial ignored serta arahan AI"
 Cohesion: 0.50
@@ -1249,15 +1356,15 @@ Nodes (3): Answer, Outcome, Q: Pisahkan main dan migrasi Rust dengan worktree da
 
 ### Community 280 - "GameDetailPage"
 Cohesion: 0.03
-Nodes (37): 2026-05-26 (Batch: BypassGameDetailPage), AboutGameWebView, CompactState, DenuvoBadge, DenuvoBadgeGlowOverlay, DetailLayoutGrid, HeroDescriptionText, HeroImage (+29 more)
+Nodes (33): 2026-05-26 (Batch: BypassGameDetailPage), AboutGameWebView, CompactState, DenuvoBadge, DenuvoBadgeGlowOverlay, DetailLayoutGrid, HeroDescriptionText, HeroImage (+25 more)
 
-### Community 281 - "Swift ports"
-Cohesion: 0.50
-Nodes (3): Constructs, Swift ports, Traps
+### Community 281 - "sources.rs"
+Cohesion: 0.19
+Nodes (6): CatalogRuntime, download(), download_request(), Response, Result, Sources
 
-### Community 282 - "A new app in Rust, spec first"
-Cohesion: 0.29
-Nodes (6): 1. Start it, 2. Write the spec with the user, 3. Write the cases, then stop for approval, 4. Write the app until `spec check` says done, 5. Report, A new app in Rust, spec first
+### Community 282 - "GameCategory"
+Cohesion: 0.15
+Nodes (11): 2026-05-26 (Batch : Replikasi UX GameHub Fix Games), GameCategory, Activision, Denuvo, EA, Other, PlayStation, Rockstar (+3 more)
 
 ### Community 283 - "NexaPlay Migration — shell P01"
 Cohesion: 0.40
@@ -1267,25 +1374,33 @@ Nodes (5): Isolasi, NexaPlay Migration — shell P01 dan fondasi Rust P02, Paket
 Cohesion: 0.50
 Nodes (4): Batas dan langkah berikutnya, Instalasi rust-anything — 9 Desember 2026, Pemeriksaan, Permintaan dan hasil
 
-### Community 285 - "P01-04 — Desain dan navigasi shell"
-Cohesion: 0.50
-Nodes (4): Batas pengujian, Navigasi dan fokus, P01-04 — Desain dan navigasi shell, Token dan layout
+### Community 285 - "execute"
+Cohesion: 0.13
+Nodes (14): execute(), MAX_FILES, Outcome, Applied, Available, LegacyRemoved, Present, Removed (+6 more)
 
-### Community 286 - "Lifecycle shell migration — P01-06"
-Cohesion: 0.50
-Nodes (4): Diagnostik backend, Lifecycle shell migration — P01-06, Probe uji terpisah, Startup dan penutupan
+### Community 286 - "P00Fixture"
+Cohesion: 0.16
+Nodes (4): P00Fixture, Ids, Poster, Root
 
 ### Community 287 - "nexaplay-migration"
-Cohesion: 0.50
+Cohesion: 0.83
 Nodes (4): nexaplay-core, nexaplay-migration, nexaplay-profile, nexaplay-runtime
 
-### Community 288 - "csharp.md"
-Cohesion: 0.40
-Nodes (3): C# ports, Constructs, Traps
+### Community 288 - "AppUpdateCheckResult"
+Cohesion: 0.17
+Nodes (11): AppUpdateCheckResult, CurrentVersion, InstallerSha256, InstallerUrl, IsUpdateAvailable, LastCheckedAt, LatestVersion, Mandatory (+3 more)
 
-### Community 291 - "AppConstants"
-Cohesion: 0.29
-Nodes (5): 2026-05-21 (Baseline Recovery MetadataService Contract + Cache TTL), AppConstants, AppDataPath, CatalogDatabasePath, LocalAppDataPath
+### Community 289 - "P03-07 — Penggunaan RAM WebView2 dan pencarian AppID"
+Cohesion: 0.08
+Nodes (23): Lingkup dan hasil, P03 Games — 28 Desember 2026, Perbandingan query Release, Reproduksi dan langkah berikut, Uji UI dan RAM, Diagnosis WebView2, Hasil, Lingkup pengukuran (+15 more)
+
+### Community 290 - "SharingPanel.svelte"
+Cohesion: 0.11
+Nodes (20): { appId, selection }, busy, check(), data, done, failure(), load(), message (+12 more)
+
+### Community 291 - "installer.rs"
+Cohesion: 0.22
+Nodes (8): client(), download(), hex(), MAX, source(), stage(), Staged, verified_or_removed_cancel_partial_and_tamper()
 
 ### Community 292 - "Q: Roadmap bertahap migrasi semua fitur NexaPlay ke Rust Tauri dengan HTML dan progres"
 Cohesion: 0.40
@@ -1295,46 +1410,226 @@ Nodes (4): Answer, Outcome, Q: Roadmap bertahap migrasi semua fitur NexaPlay ke 
 Cohesion: 0.33
 Nodes (6): Distribusi arsip, P01-07 dan penjadwalan ulang Windows minimum, P01-08 — Panel Sharing, P01-09 — Kelayakan dependensi, Penutupan P01 — 27 Desember 2026, Verifikasi penutupan
 
-### Community 297 - "DefenderExclusionResult"
-Cohesion: 0.33
-Nodes (5): DefenderExclusionResult, DefenderMissing, Error, NeedsAdmin, Success
+### Community 295 - "AppUpdateManifest"
+Cohesion: 0.25
+Nodes (7): AppUpdateManifest, InstallerSha256, InstallerUrl, Mandatory, PublishedAt, ReleaseNotes, Version
 
-### Community 298 - "Pemeliharaan roadmap migrasi Rust"
+### Community 297 - "AppUpdateState"
+Cohesion: 0.17
+Nodes (11): AppUpdateState, CurrentVersion, InstallerSha256, InstallerUrl, IsUpdateAvailable, LastCheckedAt, LatestVersion, Mandatory (+3 more)
+
+### Community 298 - "category.rs"
+Cohesion: 0.33
+Nodes (5): ACCOUNT, BYPASS, exact_ids_are_case_insensitive_but_not_trimmed(), is_steam_category(), THIRD_PARTY
+
+### Community 300 - "AddGameSteamService"
 Cohesion: 0.11
-Nodes (15): Analisis urutan migrasi NexaPlay — 5 Desember 2026, Hasil dan dasar pemetaan, Invariant yang berisiko hilang saat rewrite, Keadaan progres awal, Urutan dan alasan dependensi, Batas, Lingkup, Pemeriksaan artifact (+7 more)
-
-### Community 300 - "NativeOperationResponse"
-Cohesion: 0.33
-Nodes (6): NativeOperationResponse, Error, Failure, Nonce, Payload, Success
+Nodes (12): AddGameSteamService, NativeFileJob, AppId, Files, GamePath, LuaRoots, Mode, PluginRoot (+4 more)
 
 ### Community 301 - "probe.js"
 Cohesion: 0.12
 Nodes (13): Batas pemanggil, Menjalankan parity, Metode di luar cakupan CLI, P02 — kontrak domain, pekerjaan dan penyimpanan, Profil dan diagnostik, Reproduksi unit static, Siklus pekerjaan, button (+5 more)
 
-### Community 302 - "C ports"
-Cohesion: 0.40
-Nodes (4): C ports, Constructs, Recording, Traps
+### Community 303 - "MainWindow.CheckCatalogUpdatesInBackgroundAsync"
+Cohesion: 0.12
+Nodes (9): ICatalogUpdateService, CatalogUpdateResult, Changed, CatalogUpdateStatus, Applied, Failed, LocalAhead, NoChange (+1 more)
 
-### Community 303 - "BypassRunOutcome"
-Cohesion: 0.40
-Nodes (4): BypassRunOutcome, Applied, Cancelled, Failed
+### Community 304 - "DateTimeOffset"
+Cohesion: 0.31
+Nodes (4): Clock, BeforeRead, Now, FixtureClock
 
-### Community 304 - "powershell.md"
-Cohesion: 0.50
-Nodes (3): Constructs, PowerShell ports, Traps
+### Community 305 - "Worktree main, migrasi Rust dan kredensial lokal"
+Cohesion: 0.33
+Nodes (6): Batas isolasi runtime, Konfigurasi privat pada port Rust, Melanjutkan pekerjaan AI, Pilih folder dan branch sebelum mengedit, Tiga implementasi privat, Worktree main, migrasi Rust dan kredensial lokal
 
-### Community 308 - "NavigationItem"
+### Community 306 - "DynamicFeedKind"
+Cohesion: 0.22
+Nodes (7): DynamicFeedKind, FixGames, NewFix, Popular, SteamGames, SteamSharingWebsite, FeedSpec
+
+### Community 307 - "arc"
+Cohesion: 0.27
+Nodes (3): install(), MinimizeState, set_target()
+
+### Community 308 - "NexaPlay.Core.Enums"
+Cohesion: 0.13
+Nodes (6): NexaPlay.Core.Helpers, NexaPlay.Contracts.Navigation, NexaPlay.Presentation.ViewModels, NexaPlay.Core.Enums, StringExtensions, GameAvailabilityChecks
+
+### Community 309 - "path"
+Cohesion: 0.13
+Nodes (11): Batas verifikasi, Hasil pengujian, Konfigurasi dan isolasi, P06 — Lisensi, akses dan Settings, Parity C# dan Rust, Perubahan dan cara kerja, Reproduksi di Windows, archive_formats_and_wrong_password() (+3 more)
+
+### Community 310 - "Frame"
+Cohesion: 0.25
+Nodes (8): Frame, Cancel, CheckElevation, Finish, Hello, Progress, Ready, Result
+
+### Community 312 - "Target Tauri dan penghapusan C# — 5 Desember 2026"
+Cohesion: 0.22
+Nodes (9): Boundary dan lifecycle, FTS5 dan kompatibilitas pencarian, Koreksi penting: frontend existing, Migrasi bertahap yang disarankan, Performa dan tampilan, Preferensi pengguna dan status, Stack yang direkomendasikan, Sumber resmi dan batas verifikasi (+1 more)
+
+### Community 313 - "OnlineFixService.RunAsync"
+Cohesion: 0.11
+Nodes (16): Freshness and request policy, Installation, Mapping contract, Online-Fix — current implementation (2026-10-28), Optional archive password, Remove, recovery, and UI lifecycle, Verification, OnlineFixOutcome (+8 more)
+
+### Community 314 - "Pemeliharaan roadmap migrasi Rust"
+Cohesion: 0.33
+Nodes (6): Batas cakupan dan penerimaan akhir, Centang lokal dan ekspor, Langkah setiap batch migrasi, Pemeliharaan roadmap migrasi Rust, Sumber resmi dan kapan dibaca, Versi dan perubahan cakupan
+
+### Community 315 - "NavigationItem"
 Cohesion: 0.40
 Nodes (4): NavigationItem, IconGlyph, PageKey, Title
 
-### Community 310 - "2026-12-05-project-layout-graphify.md"
+### Community 317 - "Migration to Rust with rust-anything"
+Cohesion: 0.22
+Nodes (9): 0. Profile: find what is worth moving, 1. Plan, then stop, 2. Port one unit, 2b. Batch a hot loop, 3. Prove it, 4. Ship it safely, 5. Done means gate passes, Migration to Rust with rust-anything (+1 more)
+
+### Community 318 - "Analisis urutan migrasi NexaPlay — 5 Desember 2026"
+Cohesion: 0.40
+Nodes (5): Analisis urutan migrasi NexaPlay — 5 Desember 2026, Hasil dan dasar pemetaan, Invariant yang berisiko hilang saat rewrite, Keadaan progres awal, Urutan dan alasan dependensi
+
+### Community 319 - "P03-07 — Gate end-to-end Games dan batas WebView2"
+Cohesion: 0.40
+Nodes (4): Batas verifikasi, Hasil, P03-07 — Gate end-to-end Games dan batas WebView2, Perintah dan hasil
+
+### Community 320 - "library.rs"
+Cohesion: 0.36
+Nodes (3): Library, safe(), scan_dir()
+
+### Community 321 - "P08-03 dan P09-01 — 30 Desember 2026"
+Cohesion: 0.18
+Nodes (8): P08-03, P08-03 dan P09-01 — 30 Desember 2026, P09-01, Regresi, Reproduksi, P11 — Target paket dan validasi pada profil terpisah, Perilaku yang diuji, Reproduksi
+
+### Community 322 - "P01-05 — Batas command dan konfigurasi privat"
+Cohesion: 0.40
+Nodes (5): Konfigurasi privat runtime, Kontrak command, Menjalankan probe terpisah, P01-05 — Batas command dan konfigurasi privat, Sumber primer
+
+### Community 323 - "Action"
+Cohesion: 0.22
+Nodes (9): Action, Add, Cloud, Games, Health, Master, Remove, Restart (+1 more)
+
+### Community 326 - "sharing/tests.rs"
+Cohesion: 0.22
+Nodes (6): A, B, C, persistent_quota_wib_midnight_retry_and_separate_accounts(), profile(), strict_index_keeps_variants_and_accepts_authoritative_empty()
+
+### Community 328 - "App.ConfigureServices"
+Cohesion: 0.07
+Nodes (19): 11. Inventaris Source Data, D. Games Catalog, Capability dan kontrak, INavigationService, CanGoBack, ICatalogRefreshState, Generation, IDynamicFeedRefreshService (+11 more)
+
+### Community 330 - "BypassRunOutcome"
+Cohesion: 0.40
+Nodes (4): BypassRunOutcome, Applied, Cancelled, Failed
+
+### Community 331 - "CoverImageCacheService"
+Cohesion: 0.15
+Nodes (5): 11. Home Recent Current Flow, 27. Library Current Flow, 28. Bypass Listing N+1, BypassArchiveDownloader, CoverImageCacheService
+
+### Community 332 - "Audit roadmap setelah pemasangan rust-anything — 9 Desember 2026"
+Cohesion: 0.29
+Nodes (7): Audit roadmap setelah pemasangan rust-anything — 9 Desember 2026, Dependensi yang harus ditutup sebelum perluasan port, Hasil akhir dan batas, Kesimpulan, Metode dan hasil analyzer, Pemeriksaan sumber resmi Tauri, Temuan dan koreksi rencana
+
+### Community 333 - "Steam Sharing — Masalah Ditunda (3 Desember 2026)"
+Cohesion: 0.33
+Nodes (6): Perubahan yang sudah ada dan verifikasi terakhir, Pesan dan temuan terakhir, Saat diminta melanjutkan, Status dan batas pekerjaan, Status terbaru: pekerjaan telah dilanjutkan, Steam Sharing — Masalah Ditunda (3 Desember 2026)
+
+### Community 334 - "src/tests.rs"
+Cohesion: 0.43
+Nodes (6): bounded_queue_cancels_before_dispatch_and_inside_worker(), cancelled_waiter_cannot_free_a_running_workers_permit(), dropping_job_notifies_async_operation(), executor(), late_completion_and_buffered_progress_cannot_update_another_page(), sqlite_hash_scan_and_decompression_run_off_the_runtime_thread()
+
+### Community 335 - "super"
+Cohesion: 0.11
+Nodes (5): main(), after_exit(), parent_death_with_live_transport(), peer(), spawn()
+
+### Community 338 - "Roadmap HTML migrasi — 5 Desember 2026"
+Cohesion: 0.50
+Nodes (4): Batas, Lingkup, Pemeriksaan artifact, Roadmap HTML migrasi — 5 Desember 2026
+
+### Community 341 - "SteamSharingCategories.IsSteamCategory"
+Cohesion: 0.40
+Nodes (4): Batas verifikasi, P02 selesai — 27 Desember 2026, Parity dan gate, Ringkasan
+
+### Community 342 - "P01-04 — Desain dan navigasi shell"
+Cohesion: 0.50
+Nodes (4): Batas pengujian, Navigasi dan fokus, P01-04 — Desain dan navigasi shell, Token dan layout
+
+### Community 343 - "AppConstants"
+Cohesion: 0.29
+Nodes (5): 2026-05-21 (Baseline Recovery MetadataService Contract + Cache TTL), AppConstants, AppDataPath, CatalogDatabasePath, LocalAppDataPath
+
+### Community 345 - "rust-anything untuk migrasi NexaPlay"
+Cohesion: 0.29
+Nodes (7): Cara memilih workflow, Hasil penggunaan P02, Instalasi dan sumber, Kesesuaian dengan target Rust/Tauri, Kesiapan mesin pada pemasangan, Memperbarui instalasi, rust-anything untuk migrasi NexaPlay
+
+### Community 347 - "P07 — checkpoint sementara, pekerjaan dihentikan"
+Cohesion: 0.33
+Nodes (6): Batas keselamatan, Bukti sementara, File penting, Langkah melanjutkan, P07 — checkpoint sementara, pekerjaan dihentikan, Posisi terakhir
+
+### Community 348 - "P07, P08 dan P09 pada profil uji Windows — 30 Desember 2026"
+Cohesion: 0.33
+Nodes (6): Hasil akhir, P07, P07, P08 dan P09 pada profil uji Windows — 30 Desember 2026, P08, P09, Reproduksi
+
+### Community 349 - "AppConstants"
+Cohesion: 0.40
+Nodes (4): AppConstants, AppDataPath, CatalogDatabasePath, LocalAppDataPath
+
+### Community 350 - "Akun manual, pemetaan kode website, dan kesamaan UI — 4 Desember 2026"
+Cohesion: 0.29
+Nodes (6): Akun manual, pemetaan kode website, dan kesamaan UI — 4 Desember 2026, Cara menambah akun, Deploy dan batas pengujian produksi, Field dan identitas, Pengujian dan bukti, UI yang diperbaiki
+
+### Community 351 - "Distribusi desktop Rust dan pemulihan"
+Cohesion: 0.33
+Nodes (5): Distribusi desktop Rust dan pemulihan, Menyiapkan kandidat, Pengujian sebelum promosi, Rollback, Urutan publikasi setelah persetujuan
+
+### Community 354 - "NativeOperationResponse"
+Cohesion: 0.33
+Nodes (6): NativeOperationResponse, Error, Failure, Nonce, Payload, Success
+
+### Community 355 - "scripts"
+Cohesion: 0.33
+Nodes (6): scripts, build, check, dev, preview, tauri
+
+### Community 357 - "Checkpoint 2026-09-14 - Final Data-Flow Optimization"
+Cohesion: 0.50
+Nodes (4): Checkpoint 2026-09-14 - Final Data-Flow Optimization, Online-Fix checkpoint — 2026-10-27, Online-Fix password checkpoint - 2026-10-28, Signing checkpoint — 2026-10-27
+
+### Community 359 - "2026-12-05-project-layout-graphify.md"
 Cohesion: 0.50
 Nodes (3): Backup dan batas pekerjaan, Penataan workspace dan upgrade Graphify, Perubahan
 
+### Community 360 - "SteamSharingCategories.IsSteamCategory"
+Cohesion: 0.33
+Nodes (3): 2026-11-03 — Steam Sharing Bypass dan Akun, Keputusan terbuka dan owner, SteamSharingCategories
+
+### Community 364 - "bypass.rs"
+Cohesion: 0.13
+Nodes (20): acquire_files(), create_fixture(), decline_folder_and_busy_precede_any_input(), finalize(), find_exe(), folder_outside_profile_and_invalid_hint_are_rejected(), mapped_vdf_preserves_display_and_cancel_is_partial(), multipart_in_order_and_missing_archive_preserves_game() (+12 more)
+
+### Community 367 - "P01-07 — Installer uji Windows dan pemeriksaan dependensi"
+Cohesion: 0.40
+Nodes (5): Bukti pengujian, Dependensi dan alat, P01-07 — Installer uji Windows dan pemeriksaan dependensi, Penutupan yang masih diperlukan, WebView2 dan pemulihan
+
+### Community 368 - "P12 — updater, handoff dan state copy-first"
+Cohesion: 0.40
+Nodes (4): Artefak dan verifikasi, Hasil, P12 — updater, handoff dan state copy-first, Terbuka
+
+### Community 369 - "SystemRequirementItem"
+Cohesion: 0.67
+Nodes (3): SystemRequirementItem, Key, Value
+
+### Community 370 - "GameDetailViewModel.CheckGameAvailabilityAsync"
+Cohesion: 0.13
+Nodes (4): AddGameProgress, ConfirmSteamSharingNavigationAsync, ShowAvailabilityDialogAsync, GameOperationFeedbackChecks
+
+### Community 371 - "manifest"
+Cohesion: 1.00
+Nodes (3): manifest(), run(), setup()
+
+### Community 383 - "PluginProbe"
+Cohesion: 0.50
+Nodes (4): PluginProbe, Hash, Length, Stamp
+
 ## Knowledge Gaps
-- **1131 isolated node(s):** `nexaplay-core`, `Other`, `Ubisoft`, `EA`, `Rockstar` (+1126 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2181 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **68 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **1262 isolated node(s):** `Startup`, `Activate`, `Cancel`, `Settings`, `CheckUpdate` (+1257 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2747 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **72 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Work-memory lessons
 
@@ -1353,17 +1648,17 @@ Nodes (3): Backup dan batas pekerjaan, Penataan workspace dan upgrade Graphify, 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `GameDetailViewModel` connect `GameDetailViewModel` to `Task`, `GameDetailPage.xaml.cs`, `FixEntry`, `AddGameService`, `Cara pakai`, `IAppLogService.Log`, `GameDetailEntry`, `DynamicFeedRefreshService`, `GameAvailability`, `GameDetailViewModel.ApplyFixAsync`, `App.ConfigureServices`, `GameDetailViewModel.CheckGameAvailabilityAsync`, `OnlineFixService`, `GameEntry`, `INavigationService`, `IAppLogService.Log`, `IReadOnlyList`, `IAppLogService`, `OnlineFixDialogMode`, `BypassStatus`, `ScreenshotEntry`, `10. Update Log Ringkas`, `MovieEntry`, `Func`, `GamesViewModel.ApplyFiltersAndPaginationAsync`, `GameDetailViewModel.NotifyStatusProperties`, `GameDetailViewModel.LoadAsync`, `GameDetailPage`, `GameDetailPage.OnNavigatedFrom`, `GameDetailViewModel.BuildPostAboutScreenshotUrls`, `GameDetailViewModel.BuildGenreTags`, `GameDetailViewModel.BuildSupportDisplay`, `ObservableObject`?**
-  _High betweenness centrality (0.088) - this node is a cross-community bridge._
+- **Why does `GameDetailViewModel` connect `GameDetailViewModel` to `CancellationToken`, `FixEntry`, `Cara pakai`, `IAppLogService.Log`, `GameDetailEntry`, `LibraryViewModel`, `MovieEntry`, `RelayCommand`, `10. Update Log Ringkas`, `OnlineFixDialogMode`, `BypassStatus`, `GameAvailabilityRoute`, `IAppLogService.GetFullLogAsync`, `ScreenshotEntry`, `IReadOnlyList`, `GameEntry`, `GameDetailPage`, `NexaPlay.Core.Enums`, `App.ConfigureServices`, `ObservableObject`, `GameDetailViewModel.CheckGameAvailabilityAsync`?**
+  _High betweenness centrality (0.071) - this node is a cross-community bridge._
 - **Are the 17 inferred relationships involving `GameDetailViewModel` (e.g. with `2026-06-01 (Batch : Parity Add Game GameDetail dengan GameHub)` and `2026-06-01 (Batch : Parity UX Add/Remove GameDetail + Dialog Installed)`) actually correct?**
   _`GameDetailViewModel` has 17 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `nexaplay-core`, `Other`, `Ubisoft` to the rest of the system?**
-  _1131 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Task` be split into smaller, more focused modules?**
-  _Cohesion score 0.03639846743295019 - nodes in this community are weakly interconnected._
-- **Why does `BypassGameDetailViewModel` connect `BypassGameDetailViewModel` to `Task`, `BypassGameDetailPage`, `Page`, `GameDetailPage.xaml.cs`, `FixEntry`, `IAppLogService.Log`, `GameDetailEntry`, `NativeSharingPageService`, `DynamicFeedRefreshService`, `BypassTutorialVideoService`, `GamesPage`, `Dictionary`, `App.ConfigureServices`, `OnlineFixService`, `SharedAccountPageChecks.RunAsync`, `GameEntry`, `INavigationService`, `SteamSharingWebsiteSource`, `IAppLogService.Log`, `IReadOnlyList`, `IAppLogService`, `IProgress`, `GameCategory`, `10. Update Log Ringkas`, `BypassGameDetailViewModel.StartBypassGameAsync`, `HomeViewModel`, `Func`, `GamesViewModel.ApplyFiltersAndPaginationAsync`, `GameDetailPage`, `BypassGameDetailViewModel.NotifyStatusProperties`, `BypassGameDetailViewModel.BuildGenreTags`, `ObservableObject`?**
-  _High betweenness centrality (0.055) - this node is a cross-community bridge._
+- **What connects `Startup`, `Activate`, `Cancel` to the rest of the system?**
+  _1262 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `CancellationToken` be split into smaller, more focused modules?**
+  _Cohesion score 0.033966781385605264 - nodes in this community are weakly interconnected._
+- **Why does `BypassGameDetailViewModel` connect `BypassGameDetailViewModel` to `CancellationToken`, `Page`, `FixEntry`, `IAppLogService.Log`, `GameDetailEntry`, `LibraryViewModel`, `BypassTutorialVideoService`, `RelayCommand`, `SteamSharingWebsiteSource`, `10. Update Log Ringkas`, `IAppLogService.GetFullLogAsync`, `IReadOnlyList`, `GameEntry`, `BypassGamesDataService`, `GameDetailPage`, `GameCategory`, `NexaPlay.Core.Enums`, `App.ConfigureServices`, `ObservableObject`?**
+  _High betweenness centrality (0.054) - this node is a cross-community bridge._
 - **Are the 29 inferred relationships involving `FixEntry` (e.g. with `2026-05-23` and `2026-05-26 (Batch: BypassGameDetailPage)`) actually correct?**
   _`FixEntry` has 29 INFERRED edges - model-reasoned connections that need verification._
 - **Should `GameDetailViewModel` be split into smaller, more focused modules?**
-  _Cohesion score 0.018867924528301886 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.017833726724364018 - nodes in this community are weakly interconnected._

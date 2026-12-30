@@ -1,0 +1,58 @@
+{
+  "binary": "645066e1186bbb784e149fd57e02fef8e58e99aaa0e65f11817daee00c5feab8",
+  "initial": [
+    40,
+    "18.936 game"
+  ],
+  "scale": 1.25,
+  "poster": [
+    192,
+    287,
+    300
+  ],
+  "keyboard": true,
+  "searchDebouncedMs": 318.5646000019915,
+  "backPageScroll": true,
+  "lastPage": 17,
+  "staleIgnored": true,
+  "retry": true,
+  "tierFilterMs": 147.34200000020792,
+  "combinedBrowse": "134 game",
+  "framesMs": {
+    "n": 520,
+    "median": 6.900000000000546,
+    "p95": 7.099999999999909,
+    "maximum": 69.40000000000009
+  },
+  "maxLimit": 40,
+  "viewports": [
+    [
+      800,
+      560,
+      1.25,
+      30
+    ],
+    [
+      720,
+      540,
+      1.5000000596046448,
+      30
+    ],
+    [
+      360,
+      480,
+      2.0000000298023224,
+      30
+    ]
+  ],
+  "localThenRefreshed": true,
+  "requests": [
+    "fix_games",
+    "manifest",
+    "new_fix",
+    "overrides",
+    "popular",
+    "steam_games",
+    "website_index"
+  ]
+}

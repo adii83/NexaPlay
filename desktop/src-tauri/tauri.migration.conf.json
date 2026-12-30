@@ -1,0 +1,20 @@
+{
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "NexaPlay Migration",
+    "icon": ["icons/icon.ico"],
+    "resources": {
+      "../../target/p12-package/nexaplay-helper.exe": "nexaplay-helper.exe",
+      "../../NexaPlay/data/catalog/catalog_seed.sqlite": "catalog/catalog_seed.sqlite",
+      "LICENSE-unrar-rs.txt": "licenses/unrar-rs.txt"
+    },
+    "windows": {
+      "webviewInstallMode": { "type": "skip" },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerHooks": "package-hooks.nsh"
+      }
+    }
+  }
+}

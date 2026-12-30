@@ -14,9 +14,23 @@ aturan penempatan dokumen berada di [AGENTS root](../../AGENTS.md).
 
 Referensi yang sering dipakai:
 
-- [Penutupan P02, core runtime dan parity](checkpoints/2026-12-27-p02-completion.md). P02 7/7, lanjut P03.\n\n- [Penutupan P01, Sharing dan dependensi](checkpoints/2026-12-27-p01-completion.md).
-  P01 9/9. Lanjut P02 tanpa menunggu atau menanyakan VM sebelum P10.
-  P10-08 mencatat pengujian nyata Windows minimum dan WebView2 offline.
+- [P11 target AppID, izin, arsip multipart dan perubahan parsial](checkpoints/2026-12-30-p11-bypass.md).
+- [Panduan distribusi, signing dan rollback P12](reference/RUST_DISTRIBUTION.md)
+- [P12 updater, handoff dan copy-first](checkpoints/2026-12-30-p12-updater.md).
+- [P10 Online-Fix, pengujian arsip dan pemulihan](checkpoints/2026-12-30-p10-online-fix.md).
+
+- [Penutupan P08-03 dan P09-01, helper Windows dan verifikasi rilis resmi](checkpoints/2026-12-30-p08-p09-verification.md).
+- [Operasi Windows, plugin, Add/Remove dan Restart pada profil uji P08–P09](checkpoints/2026-12-30-p08-p09-operations.md).
+- [P07 Steam Sharing, hasil WebView2 dan batas verifikasi](checkpoints/2026-12-30-p07-sharing.md).
+- [Checkpoint P07 sementara, Steam Sharing dan akun](checkpoints/2026-12-29-p07-paused.md).
+- [Penutupan P06, lisensi, akses dan Settings](checkpoints/2026-12-29-p06-completion.md).
+- [Penutupan P05, Home, Library, detail dan navigasi](checkpoints/2026-12-29-p05-completion.md).
+- [Penutupan P04, katalog, feed dan cache](checkpoints/2026-12-28-p04-completion.md).
+- [Penutupan P03, Games dan anggaran memori](checkpoints/2026-12-28-p03-07-budget-final.md).
+- [Penutupan P02, core runtime dan parity](checkpoints/2026-12-27-p02-completion.md). P02 7/7, lanjut P03.
+
+- [Penutupan P01, Sharing dan dependensi](checkpoints/2026-12-27-p01-completion.md).
+  P01 9/9. Pengujian nyata Windows minimum dan WebView2 offline masuk P12-03.
 - [P01-07 dan audit tool proyek](checkpoints/2026-12-27-p01-package.md).
   Paket NSIS dan recovery WebView2 diuji pada Windows 11.
 

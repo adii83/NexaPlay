@@ -27,6 +27,16 @@ pub enum Failure {
 #[derive(Serialize)]
 #[serde(tag = "event", rename_all = "snake_case")]
 pub enum Event {
+    #[cfg(windows)]
+    WebviewBudget {
+        confirmed: u32,
+        failed: u32,
+    },
+    #[cfg(windows)]
+    MemoryTarget {
+        low: bool,
+        confirmed: bool,
+    },
     StartupStarted,
     ProfileReady,
     ConfigReady,

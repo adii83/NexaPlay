@@ -12,6 +12,7 @@ const MAX_BYTES: u64 = 16 * 1024;
 #[serde(deny_unknown_fields, rename_all = "camelCase")]
 pub struct RuntimeSecrets {
     schema_version: u8,
+    pub license: Option<nexaplay_runtime::license::Config>,
     sharing: Option<Sharing>,
     steam_guard: Option<SteamGuard>,
     account_reports: Option<AccountReports>,
@@ -39,6 +40,21 @@ struct AccountReports {
 }
 
 impl RuntimeSecrets {
+    #[cfg(not(feature = "boundary-probe"))]
+    pub fn website_auth(&self) -> Option<(&str, &str)> {
+        if cfg!(feature = "lifecycle-probe") {
+            return None;
+        }
+        self.sharing
+            .as_ref()
+            .map(|a| (a.username.as_str(), a.password.as_str()))
+    }
+    #[cfg(not(feature = "boundary-probe"))]
+    pub fn report_config(&self) -> Option<(&str, &str)> {
+        self.account_reports
+            .as_ref()
+            .map(|a| (a.bot_token.as_str(), a.chat_id.as_str()))
+    }
     pub fn load(config_dir: &Path) -> io::Result<Self> {
         let path = config_dir.join("secrets.json");
         let metadata = match fs::symlink_metadata(&path) {
@@ -96,6 +112,33 @@ impl RuntimeSecrets {
 
 fn invalid() -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, "invalid_private_config")
+}
+
+/// Optional, backend-only URLs. Missing configuration keeps the fixture offline.
+pub fn catalog_sources(dir: &Path) -> io::Result<Option<nexaplay_runtime::sources::Sources>> {
+    let path = dir.join("catalog-sources.json");
+    let meta = match fs::symlink_metadata(&path) {
+        Ok(m) => m,
+        Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(None),
+        Err(e) => return Err(e),
+    };
+    if !meta.is_file() || meta.len() > MAX_BYTES {
+        return Err(invalid());
+    }
+    #[cfg(windows)]
+    if std::os::windows::fs::MetadataExt::file_attributes(&meta) & 0x400 != 0 {
+        return Err(invalid());
+    }
+    let mut bytes = Vec::new();
+    fs::File::open(path)?
+        .take(MAX_BYTES + 1)
+        .read_to_end(&mut bytes)?;
+    if bytes.len() as u64 > MAX_BYTES {
+        return Err(invalid());
+    }
+    serde_json::from_slice(&bytes)
+        .map(Some)
+        .map_err(|_| invalid())
 }
 
 #[cfg(test)]

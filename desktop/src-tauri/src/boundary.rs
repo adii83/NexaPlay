@@ -1,3 +1,4 @@
+use nexaplay_runtime::catalog::CatalogQuery;
 use serde::{Deserialize, Serialize};
 use tauri::{Url, ipc::InvokeBody};
 
@@ -18,6 +19,12 @@ impl CommandError {
 #[serde(deny_unknown_fields)]
 struct Envelope {
     request: StatusRequest,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct GamesEnvelope {
+    request: CatalogQuery,
 }
 
 #[derive(Deserialize)]
@@ -51,6 +58,33 @@ pub fn authorize(label: &str, url: &Url, development: bool) -> Result<(), Comman
     Ok(())
 }
 
+#[cfg(any(not(feature = "boundary-probe"), test))]
+pub fn validate_browse(
+    body: &InvokeBody,
+) -> Result<nexaplay_runtime::catalog::browse::Request, CommandError> {
+    use nexaplay_runtime::catalog::browse::Request;
+    #[derive(Deserialize)]
+    #[serde(rename_all = "camelCase", deny_unknown_fields)]
+    struct BrowseEnvelope {
+        schema_version: u8,
+        request: Request,
+    }
+    let invalid = || CommandError::new("invalid_payload");
+    let InvokeBody::Json(value) = body else {
+        return Err(invalid());
+    };
+    if value.to_string().len() > MAX_PAYLOAD_BYTES {
+        return Err(invalid());
+    }
+    let envelope: BrowseEnvelope = serde_json::from_value(value.clone()).map_err(|_| invalid())?;
+    if envelope.schema_version != 1
+        || matches!(envelope.request,Request::Rich{id}|Request::Detail{id,..} if id<=0)
+    {
+        return Err(invalid());
+    }
+    Ok(envelope.request)
+}
+
 pub fn validate_status(body: &InvokeBody) -> Result<(), CommandError> {
     let InvokeBody::Json(value) = body else {
         return Err(CommandError::new("invalid_payload"));
@@ -67,11 +101,79 @@ pub fn validate_status(body: &InvokeBody) -> Result<(), CommandError> {
     Ok(())
 }
 
+pub fn validate_games(body: &InvokeBody) -> Result<CatalogQuery, CommandError> {
+    let InvokeBody::Json(value) = body else {
+        return Err(CommandError::new("invalid_payload"));
+    };
+    if value.to_string().len() > 4096 {
+        return Err(CommandError::new("payload_too_large"));
+    }
+    let envelope: GamesEnvelope =
+        serde_json::from_value(value.clone()).map_err(|_| CommandError::new("invalid_payload"))?;
+    if envelope.request.schema_version != 1
+        || envelope.request.search.chars().count() > 128
+        || envelope.request.genres.len() > 48
+        || envelope
+            .request
+            .genres
+            .iter()
+            .any(|g| g.is_empty() || g.len() > 96)
+        || envelope.request.limit == 0
+        || envelope.request.limit > 100
+    {
+        return Err(CommandError::new("invalid_payload"));
+    }
+    Ok(envelope.request)
+}
+
+#[cfg(any(not(feature = "boundary-probe"), test))]
+pub fn validate_cover(body: &InvokeBody) -> Result<(i32, u32), CommandError> {
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct CoverEnvelope {
+        request: Cover,
+    }
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields, rename_all = "camelCase")]
+    struct Cover {
+        schema_version: u8,
+        app_id: i32,
+        width: u32,
+    }
+    let invalid = || CommandError::new("invalid_payload");
+    let InvokeBody::Json(v) = body else {
+        return Err(invalid());
+    };
+    if v.to_string().len() > MAX_PAYLOAD_BYTES {
+        return Err(invalid());
+    }
+    let CoverEnvelope { request: r } = serde_json::from_value(v.clone()).map_err(|_| invalid())?;
+    if r.schema_version != 1 || r.app_id <= 0 || !matches!(r.width, 200 | 300 | 400) {
+        return Err(invalid());
+    }
+    Ok((r.app_id, r.width))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use serde_json::json;
 
+    #[test]
+    fn browse_rejects_external_paths_urls_and_invalid_ids() {
+        for request in [
+            serde_json::json!({"kind":"library","page":1,"search":"","root":"C:/"}),
+            serde_json::json!({"kind":"rich","id":0}),
+            serde_json::json!({"kind":"rich","id":10,"url":"http://example.com"}),
+        ] {
+            assert!(
+                validate_browse(&InvokeBody::Json(
+                    serde_json::json!({"schemaVersion":1,"request":request})
+                ))
+                .is_err()
+            );
+        }
+    }
     #[test]
     fn caller_uses_native_identity_and_exact_origin() {
         for url in [
@@ -135,5 +237,50 @@ mod tests {
             validate_status(&InvokeBody::Raw(vec![0; 4])),
             Err(CommandError::new("invalid_payload"))
         );
+    }
+
+    #[test]
+    fn cover_accepts_only_id_and_bounded_size() {
+        let mut body = json!({"request":{"schemaVersion":1,"appId":10,"width":300}});
+        assert_eq!(
+            validate_cover(&InvokeBody::Json(body.clone())),
+            Ok((10, 300))
+        );
+        body["request"]["url"] = json!("https://example.invalid");
+        assert!(validate_cover(&InvokeBody::Json(body)).is_err());
+        assert!(
+            validate_cover(&InvokeBody::Json(
+                json!({"request":{"schemaVersion":1,"appId":10,"width":8000}})
+            ))
+            .is_err()
+        );
+    }
+
+    #[test]
+    fn games_payload_is_bounded_and_strict() {
+        let valid = serde_json::json!({
+            "request": {
+                "schemaVersion": 1,
+                "search": "cafe",
+                "premium": null,
+                "protection": null,
+                "genres": ["Racing"],
+                "applyDefaultPriceFloor": false,
+                "offset": 0,
+                "limit": 20,
+                "orderSeed": 20261228
+            }
+        });
+        assert!(validate_games(&InvokeBody::Json(valid)).is_ok());
+        for value in [
+            serde_json::json!({"request": {"schemaVersion": 2, "search": "", "offset": 0, "limit": 20, "orderSeed": 1}}),
+            serde_json::json!({"request": {"schemaVersion": 1, "search": "", "offset": 0, "limit": 101, "orderSeed": 1}}),
+            serde_json::json!({"request": {"schemaVersion": 1, "search": "", "offset": 0, "limit": 20, "orderSeed": 1, "path": "C:/"}}),
+        ] {
+            assert_eq!(
+                validate_games(&InvokeBody::Json(value)),
+                Err(CommandError::new("invalid_payload"))
+            );
+        }
     }
 }

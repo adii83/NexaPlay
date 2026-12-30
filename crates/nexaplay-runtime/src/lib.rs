@@ -1,5 +1,16 @@
 //! Bound to a caller-owned Tokio runtime. All clones share the same workload limits.
 #![forbid(unsafe_code)]
+pub mod cache;
+pub mod catalog;
+pub mod catalog_overlay;
+pub mod catalog_update;
+pub mod feeds;
+pub mod license;
+pub mod operations;
+pub mod settings;
+pub mod sharing;
+pub mod sources;
+pub mod update;
 use std::{
     future::Future,
     num::NonZeroUsize,

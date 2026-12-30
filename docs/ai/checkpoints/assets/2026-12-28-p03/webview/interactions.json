@@ -1,0 +1,57 @@
+{
+  "initial": [
+    40,
+    "18.936 game"
+  ],
+  "scale": 1.25,
+  "poster": [
+    192,
+    287,
+    300
+  ],
+  "keyboard": true,
+  "searchDebouncedMs": 321.46409999950265,
+  "backPageScroll": true,
+  "lastPage": 17,
+  "staleIgnored": true,
+  "retry": true,
+  "tierFilterMs": 291.98539999924833,
+  "combinedBrowse": "134 game",
+  "framesMs": {
+    "n": 686,
+    "median": 6.900000000000546,
+    "p95": 7.100000000000364,
+    "maximum": 69.5
+  },
+  "maxLimit": 40,
+  "viewports": [
+    [
+      800,
+      560,
+      1.25,
+      30
+    ],
+    [
+      720,
+      540,
+      1.5000000596046448,
+      30
+    ],
+    [
+      360,
+      480,
+      2.0000000298023224,
+      30
+    ]
+  ],
+  "restoreTargets": [
+    "low",
+    "normal",
+    "low",
+    "normal",
+    "low",
+    "normal"
+  ],
+  "searchAfterRestore": true,
+  "binary": "d9973313fdb76b2d2b6dc7151ab619c96f398c56ef655403721d4590b64ab581"
+}

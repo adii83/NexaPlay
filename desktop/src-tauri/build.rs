@@ -20,12 +20,28 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let commands: &'static [&'static str] = if cfg!(feature = "boundary-probe") {
         &[
             "shell_status",
+            "games_query",
+            "games_refresh",
+            "games_cover",
+            "browse",
+            "account",
+            "sharing",
+            "game_operation",
             "fixture_file_operation",
             "fixture_steam_operation",
             "fixture_sharing",
         ]
     } else {
-        &["shell_status"]
+        &[
+            "shell_status",
+            "games_query",
+            "games_refresh",
+            "games_cover",
+            "browse",
+            "account",
+            "sharing",
+            "game_operation",
+        ]
     };
     tauri_build::try_build(
         tauri_build::Attributes::new()

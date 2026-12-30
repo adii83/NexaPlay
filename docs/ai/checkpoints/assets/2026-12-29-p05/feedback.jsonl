@@ -1,0 +1,24 @@
+{"fn":"FailureMessage","args":["Steam belum berhenti setelah 30 detik. Tutup Steam sepenuhnya lalu coba lagi.",null],"ok":"Steam masih berjalan. Silakan exit Steam lalu coba lagi.","post":true}
+{"fn":"FailureMessage","args":["Lokasi proses Steam belum dapat diperiksa. Tutup Steam lalu coba lagi.",null],"ok":"Steam masih berjalan. Silakan exit Steam lalu coba lagi.","post":true}
+{"fn":"FailureMessage","args":["File game sudah terpasang, tetapi penyegaran cache atau pembukaan Steam belum selesai. Steam belum mengonfirmasi Clear Download Cache atau belum siap.","steam-cache"],"ok":"Steam belum siap. Silakan exit Steam lalu coba lagi.","post":true}
+{"fn":"FailureMessage","args":["Steam gagal dibuka. Buka Steam secara manual.","steam-cache"],"ok":"Silakan buka Steam secara manual, lalu coba lagi.","post":true}
+{"fn":"FailureMessage","args":["steam.exe tidak ditemukan. Periksa pemasangan Steam.","steam-cache"],"ok":"Steam tidak ditemukan. Periksa instalasi Steam.","post":true}
+{"fn":"FailureMessage","args":["localconfig.vdf akun Steam aktif tidak ditemukan. Buka Steam dan login terlebih dahulu.",null],"ok":"Buka Steam dan login, lalu coba lagi.","post":true}
+{"fn":"FailureMessage","args":["localconfig.vdf berstatus read-only. Sinkronisasi belum dapat disimpan.",null],"ok":"Periksa izin tulis folder, lalu coba lagi.","post":true}
+{"fn":"FailureMessage","args":["Struktur Software/Valve/Steam pada localconfig.vdf tidak valid.",null],"ok":"Konfigurasi Steam bermasalah. Buka Steam lalu coba lagi.","post":true}
+{"fn":"FailureMessage","args":["The process cannot access localconfig.vdf because it is being used by another process.",null],"ok":"Tutup Steam dan game, lalu coba lagi.","post":true}
+{"fn":"FailureMessage","args":["Buka NexaPlay sebagai Administrator untuk menjalankan bypass.",null],"ok":"Izin belum cukup. Coba lagi dan setujui Administrator.","post":true}
+{"fn":"FailureMessage","args":["Folder game belum dapat ditambahkan ke pengecualian Defender.",null],"ok":"Izinkan NexaPlay di antivirus, lalu coba lagi.","post":true}
+{"fn":"FailureMessage","args":["Proses Add/Remove/Bypass lain sedang berjalan. Tunggu sampai selesai.",null],"ok":"Tunggu proses lain selesai, lalu coba lagi.","post":true}
+{"fn":"FailureMessage","args":["Proses sedang berjalan","start"],"ok":"Tunggu proses lain selesai, lalu coba lagi.","post":true}
+{"fn":"FailureMessage","args":["Format api.json tidak valid","start"],"ok":"Data aplikasi bermasalah. Hubungi admin.","post":true}
+{"fn":"FailureMessage","args":["There is not enough space on the disk.",null],"ok":"Kosongkan ruang penyimpanan, lalu coba lagi.","post":true}
+{"fn":"FailureMessage","args":["Game masih terinstall di Steam. Uninstall dulu dari Steam sebelum Remove Game.",null],"ok":"Uninstall game dari Steam terlebih dahulu.","post":true}
+{"fn":"FailureMessage","args":["EXE dari exe_hint tidak ditemukan. Periksa folder instalasi dan katalog bypass.",null],"ok":"Periksa folder instalasi game, lalu coba lagi.","post":true}
+{"fn":"FailureMessage","args":["Semua API gagal atau tidak tersedia","download"],"ok":"Unduhan belum tersedia. Coba lagi nanti.","post":true}
+{"fn":"FailureMessage","args":["Koneksi unduhan melewati batas waktu. Periksa koneksi lalu coba lagi.",null],"ok":"Periksa koneksi internet, lalu coba lagi.","post":true}
+{"fn":"FailureMessage","args":["File game mungkin sudah diganti, tetapi bypass belum selesai. Arsip tidak valid atau password salah.",null],"ok":"Paket game bermasalah. Hubungi admin.","post":true}
+{"fn":"FailureMessage","args":["Data paket bypass tidak valid atau kategori bukan bypass file.",null],"ok":"Paket game bermasalah. Hubungi admin.","post":true}
+{"fn":"FailureMessage","args":["Unknown fixture error at C:\\secret\\private-file.exe",null],"ok":"Silakan coba lagi.","post":true}
+{"fn":"FailureMessage","args":[null,null],"ok":"Silakan coba lagi.","post":true}
+{"fn":"FailureMessage","args":["","steam-cache"],"ok":"Steam belum siap. Silakan exit Steam lalu coba lagi.","post":true}

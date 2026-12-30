@@ -79,12 +79,11 @@ Gunakan satu leaf domain dengan corpus/diff pada P02 sebelum Games P03. Untuk
 async/instance/Win32/UI yang tidak didukung bridge, tentukan harness khusus dan
 catat gap; `app lift` atau detector obligation kosong bukan sertifikat GUI.
 
-Keputusan pengguna 27 Desember 2026, v1.2.0. Teruskan P02–P09 tanpa
-menunggu atau menanyakan VM. P01-07 memuat kemasan host dan simulasi.
-P10-08 mengambil alih bukti Windows 10 1809 x64 bersih dan WebView2 offline.
-Jika lingkungan belum tersedia pada P10, lanjutkan pekerjaan independen
-dan catat perpindahan sisa verifikasi ke P12-03 secara eksplisit. Jangan
-mengklaim dukungan atau hasil uji yang belum dijalankan.
+Keputusan pengguna 30 Desember 2026, v1.4.0. P12-03 menampung seluruh
+uji Windows 10 1809 x64 bersih dan WebView2 offline. P01-07 memuat kemasan
+host dan simulasi. Lanjutkan P10 dan P11 tanpa menunggu VM. ID lama P10-08
+dipensiunkan dan usulan centangnya diabaikan. Penetapan dukungan di P12-03
+memerlukan hasil aktual pada PC atau VM bersih dengan dan tanpa runtime.
 
 P00-08 memetakan dependency/end state/cara uji. P01-07–P01-09 membuktikan kemasan,
 bridge Sharing dan dependency berisiko lebih awal. Probe tersebut tidak mengizinkan

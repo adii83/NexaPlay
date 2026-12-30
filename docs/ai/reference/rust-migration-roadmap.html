@@ -35,10 +35,10 @@
 <main id="main" class="content">
   <header class="topbar"><span>NEXAPLAY / ENGINEERING / MIGRATION PLAN</span><span class="branch mono">codex/nexaplay-rust-migration</span></header>
   <section id="overview" aria-labelledby="page-title">
-    <div class="hero"><div><p class="eyebrow">Roadmap migrasi bertahap</p><h1 id="page-title">Satu alur selesai.<br>Baru melangkah berikutnya.</h1><p>Peta untuk membawa seluruh fitur NexaPlay ke Rust dan Tauri, dengan perilaku, data, serta tampilan yang tetap terjaga.</p></div><div class="hero-note"><strong>Mulai dari acuan yang jelas</strong>Implementasi saat ini masih C# / WinUI 3. Port Rust belum dimulai.<br><br><span id="updated"></span></div></div>
+    <div class="hero"><div><p class="eyebrow">Roadmap migrasi bertahap</p><h1 id="page-title">Satu alur selesai.<br>Baru melangkah berikutnya.</h1><p>Peta untuk membawa seluruh fitur NexaPlay ke Rust dan Tauri, dengan perilaku, data, serta tampilan yang tetap terjaga.</p></div><div class="hero-note"><strong>Mulai dari acuan yang jelas</strong>Aplikasi harian memakai C# / WinUI 3. Progres migrasi Rust / Tauri mengikuti hasil pengujian setiap tahap.<br><br><span id="updated"></span></div></div>
     <div class="stats">
       <article class="stat"><span class="eyebrow">Port kode · status resmi</span><strong class="value" id="migration-percent">0%</strong><progress id="migration-progress" max="100" value="0" aria-label="Progres resmi port kode"></progress><p id="migration-count"></p></article>
-      <article class="stat"><span class="eyebrow">Persiapan · status resmi</span><strong class="value" id="prep-count"></strong><p>P00 selesai: baseline Release terisolasi, kontrak uji dan ambang penerimaan tersimpan. P01 menunggu instruksi pengguna.</p></article>
+      <article class="stat"><span class="eyebrow">Persiapan · status resmi</span><strong class="value" id="prep-count"></strong><p>P00 selesai. Baseline Release terisolasi, kontrak uji dan ambang penerimaan tersimpan.</p></article>
       <article class="stat"><span class="eyebrow">Cakupan roadmap</span><strong class="value" id="feature-count"></strong><p id="scope-count"></p></article>
     </div>
     <div class="notice"><strong>Progres berdasarkan bukti.</strong> Centang dalam browser adalah catatan lokal untuk diskusi. Status resmi di file hanya diperbarui AI setelah implementasi dan verifikasinya tercatat. Persentase menghitung butir pekerjaan, bukan estimasi waktu.</div>
@@ -89,8 +89,8 @@
 <script id="roadmap-data" type="application/json">
 {
   "schemaVersion": 1,
-  "version": "1.2.1",
-  "updated": "2026-12-27",
+  "version": "1.4.3",
+  "updated": "2026-12-30",
   "title": "NexaPlay · Roadmap migrasi Rust",
   "phases": [
     {
@@ -270,7 +270,7 @@
         {
           "id": "P01-07",
           "title": "Buktikan kemasan dan pemeriksaan platform pada host uji",
-          "accept": "Build dan install shell x64 dengan identitas terpisah. Uji helper dan resource, aturan versi minimum, WebView2 tersedia dan simulasi runtime hilang atau jaringan gagal, recovery dan uninstall. Tetapkan jalur upgrade berdampingan. Sesuai keputusan 27 Desember, uji Windows 10 1809 x64 bersih secara offline dicatat di P10-08 dan wajib diverifikasi sebelum klaim dukungan P12-03.",
+          "accept": "Build dan install shell x64 dengan identitas terpisah. Uji helper dan resource, aturan versi minimum, WebView2 tersedia dan simulasi runtime hilang atau jaringan gagal, recovery dan uninstall. Tetapkan jalur upgrade berdampingan. Uji minimum nyata dan WebView2 offline di P12-03.",
           "status": "done",
           "evidence": [
             "docs/ai/checkpoints/2026-12-27-p01-package.md",
@@ -403,50 +403,68 @@
           "id": "P03-01",
           "title": "Buka copy katalog pada worker database",
           "accept": "Schema dan format seed existing dibaca; data pengguna tidak diubah; koneksi dan error rusak diuji. Siapkan schema runtime minimal termasuk tabel override dan flag yang diperlukan query effective pada copy/fixture; jangan menunggu bootstrap penuh P04 atau mengubah seed sumber.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p03-games.md"
+          ]
         },
         {
           "id": "P03-02",
           "title": "Port lookup, count dan query effective",
           "accept": "Runtime override, flag protection final, lookup batch/urutan, filter harga/tier/genre dan pagination sama dengan acuan.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p03-games.md"
+          ]
         },
         {
           "id": "P03-03",
           "title": "Port search kompatibel terlebih dahulu",
           "accept": "AppID numerik, nama/normalized_name, substring pendek, Unicode dan tanda baca mempertahankan hasil expected.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p03-games.md"
+          ]
         },
         {
           "id": "P03-04",
           "title": "Evaluasi FTS5 secara terpisah",
           "accept": "Bandingkan tokenizer/trigram, query kurang dari 3 karakter, nama effective/override, ranking, waktu build serta ukuran; pertahankan fallback terdefinisi.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p03-games.md"
+          ]
         },
         {
           "id": "P03-05",
           "title": "Rebuild kartu, filter dan paging Games",
           "accept": "Pagination/virtualisasi, poster sesuai ukuran, loading/empty/error dan fokus keyboard diuji tanpa mengirim seluruh katalog ke JS.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p03-games.md"
+          ]
         },
         {
           "id": "P03-06",
           "title": "Port daily browse dan prefetch terbatas",
           "accept": "Harga floor/band, blok kandidat 3 halaman dan urutan tanggal lokal sama; respons halaman lama tidak menimpa query baru.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p03-games.md"
+          ]
         },
         {
           "id": "P03-07",
           "title": "Bandingkan satu alur end-to-end",
           "accept": "Record cold/warm, search/filter latency, frame time, RAM process tree dan screenshot; lanjut tahap berikut setelah gate lulus.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p03-07-budget-final.md",
+            "docs/ai/checkpoints/2026-12-28-p03-games.md",
+            "docs/ai/checkpoints/2026-12-28-p03-isolasi-ram.md",
+            "docs/ai/checkpoints/2026-12-28-p03-webview-memory.md",
+            "docs/ai/checkpoints/2026-12-28-p03-webview-budget.md"
+          ]
         }
       ]
     },
@@ -470,43 +488,57 @@
           "id": "P04-01",
           "title": "Port bootstrap dan recovery seed",
           "accept": "Validasi quick_check/schema/count/version, additive migration, arsip runtime rusak dan publish copy seed atomik diuji.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p04-01-catalog-bootstrap.md",
+            "docs/ai/checkpoints/2026-12-28-p04-completion.md"
+          ]
         },
         {
           "id": "P04-02",
           "title": "Port manifest dan patch berurutan",
           "accept": "Origin/path/size/SHA, chain versi/minimum, upsert/delete dan transaksi per patch diuji termasuk interrupted update.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p04-02-catalog-patches.md",
+            "docs/ai/checkpoints/2026-12-28-p04-completion.md"
+          ]
         },
         {
           "id": "P04-03",
           "title": "Port lima dynamic feed",
           "accept": "Popular/NewFix/FixGames/SteamGames/website-index memakai downloader bersama, ETag/body atomik, retry 304 tanpa body dan last valid snapshot.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p04-completion.md"
+          ]
         },
         {
           "id": "P04-04",
           "title": "Port override dan invalidasi terarah",
           "accept": "Precedence field sparse, protection final, generation, name effective dan pembaruan index search konsisten setelah patch/override.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p04-completion.md"
+          ]
         },
         {
           "id": "P04-05",
           "title": "Port cache cover dan detail",
           "accept": "TTL/cap/trim, in-flight dedup, concurrency, stale fallback dan ukuran gambar mengikuti kontrak; detail tetap lazy.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p04-completion.md"
+          ]
         },
         {
           "id": "P04-06",
           "title": "Uji Clear Cache dan pekerjaan lama",
           "accept": "Epoch mencegah write-back setelah reset; clear cache mempertahankan katalog/feed sumber, dan hanya satu writer mengelola profil aktif.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p04-completion.md"
+          ]
         }
       ]
     },
@@ -529,43 +561,55 @@
           "id": "P05-01",
           "title": "Port Home dan urutan feed",
           "accept": "Hero, Popular berurutan dan Recent maksimal 12 tampil dari baris lokal dulu, lalu enrichment terbatas.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p05-completion.md"
+          ]
         },
         {
           "id": "P05-02",
           "title": "Port scan Library secara read-only",
           "accept": "Membership Lua terkelola termasuk lokasi plugin suspended; kedua folder Lua didedup; metadata batch, bukan seluruh installed game. Tahap ini menggunakan scanner/path read-only atau fixture, bukan menunggu helper mutasi P08.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p05-completion.md"
+          ]
         },
         {
           "id": "P05-03",
           "title": "Rebuild detail game",
           "accept": "Metadata dasar dulu, detail kaya lazy, screenshot/movie/hero, state installed/applied dan fallback diuji.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p05-completion.md"
+          ]
         },
         {
           "id": "P05-04",
           "title": "Rebuild listing dan detail Bypass",
           "accept": "Index lokal, hydration visible, semua kategori termasuk Denuvo dan Steam Sharing, duplicate AppID serta exact selectedEntry dipertahankan.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p05-completion.md"
+          ]
         },
         {
           "id": "P05-05",
           "title": "Port navigasi dan lifecycle halaman",
           "accept": "Back/scroll/filter, load version, generation, cancellation, disposal video/panel serta keyboard/DPI diuji.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p05-completion.md"
+          ]
         },
         {
           "id": "P05-06",
           "title": "Port tutorial dan feedback bersama",
           "accept": "Pemilihan panduan/video, click-to-play dan copy status ringkas mengikuti acuan; pesan Restart sukses memakai satu konstanta.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p05-completion.md"
+          ]
         }
       ]
     },
@@ -590,43 +634,55 @@
           "id": "P06-01",
           "title": "Port device identity dan kontrak Supabase",
           "accept": "activate_license dan pemetaan valid/banned/reset/not-found/mismatch/offline/network-error parity; backend RPC tidak dianggap sudah diaudit. Adapter identitas read-only berada pada tahap ini; pertahankan algoritme/normalisasi device ID existing dengan fixture sintetis agar pergantian runtime tidak mengikat ulang lisensi.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p06-completion.md"
+          ]
         },
         {
           "id": "P06-02",
           "title": "Port penyimpanan dan migrasi lisensi",
           "accept": "Format existing/AES/legacy dibaca hanya melalui migrasi copy yang teruji; invalid data tidak memberi entitlement. Buktikan byte format cipher/IV/key derivation/encoding yang relevan pada fixture; ganti format hanya melalui migrasi eksplisit. Nilai privat tidak masuk frontend atau fixture versioned.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p06-completion.md"
+          ]
         },
         {
           "id": "P06-03",
           "title": "Port gate Standard/Premium",
           "accept": "Daftar sharing boleh Standard, detail tetap sesuai akses; availability dan dialog memakai protection final.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p06-completion.md"
+          ]
         },
         {
           "id": "P06-04",
           "title": "Port profil Standard pengembangan",
           "accept": "Store terpisah, validasi server asli, tanpa entitlement palsu; opsi development diabaikan pada Release.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p06-completion.md"
+          ]
         },
         {
           "id": "P06-05",
           "title": "Rebuild Settings dan reset data",
           "accept": "Lisensi/versi/Load Games/cache/data/status sistem punya service Rust; scope Clear Data berbeda dari cache dan state plugin.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p06-completion.md"
+          ]
         },
         {
           "id": "P06-06",
           "title": "Port startup orchestration",
           "accept": "Gate lisensi→Home lokal→background refresh; cancel/error dan update prompt tertib, pekerjaan berat tidak memblokir UI.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p06-completion.md"
+          ]
         }
       ]
     },
@@ -650,50 +706,71 @@
           "id": "P07-01",
           "title": "Port index, kategori dan artwork sharing",
           "accept": "Gabungan referensi website/JSON, duplicate AppID, kategori per kartu dan hanya poster yang diwarisi; sumber kredensial tidak tertukar.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p07-sharing.md",
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         },
         {
           "id": "P07-02",
           "title": "Port panel renderer dan bridge Tauri",
           "accept": "Bundle desktop-v1 disesuaikan; validasi origin/navigasi/request, watchdog, ukuran/scroll dan dispose saat pindah halaman diuji.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p07-sharing.md",
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         },
         {
           "id": "P07-03",
           "title": "Port adapter native akun JSON",
           "accept": "Snapshot/kode/laporan local-native mempertahankan entry yang dipilih; kredensial JSON tidak dikirim ke VPS.",
-          "status": "todo",
-          "evidence": []
+          "status": "blocked",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p07-sharing.md",
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         },
         {
           "id": "P07-04",
           "title": "Port identitas website dan provider routing",
           "accept": "access_id/account_id/revision/linked launcher tetap; perubahan capability OTP tidak mengubah identitas login; stale revision ditolak tanpa auto-rebind.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p07-sharing.md",
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         },
         {
           "id": "P07-05",
           "title": "Port kode Steam Guard dan status tanpa kode",
           "accept": "Website memakai provider website; JSON memakai IMAP backend; not_required/unavailable/expired berbeda dan tidak memicu polling palsu.",
-          "status": "todo",
-          "evidence": []
+          "status": "blocked",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p07-sharing.md",
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         },
         {
           "id": "P07-06",
           "title": "Port laporan dan quota",
           "accept": "Jeda 5 menit, 3 per hari per akun, reset 00.00 WIB; quota server dan native terpisah, cancel/retry tidak mengirim ganda.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p07-sharing.md",
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         },
         {
           "id": "P07-07",
           "title": "Port aturan kunjungan dan pengingat",
           "accept": "Persetujuan/48 jam, submenu/tab/Back satu kunjungan, keluar lalu kembali serta Standard/Premium diuji.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p07-sharing.md",
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         }
       ]
     },
@@ -701,10 +778,10 @@
       "id": "P08",
       "title": "Windows, helper & koordinasi",
       "outcome": "Operasi sistem memiliki izin, lock dan hasil pemulihan yang dapat diuji.",
-      "why": "Fondasi ini harus selesai sebelum migrasi tindakan yang menulis Steam atau folder game.",
+      "why": "P08 menggunakan profil uji dan lisensi P06. Akses akun P07 tidak dipakai oleh operasi lokal.",
       "gate": "UAC decline, timeout, cancel, crash, locked file dan lintas proses lolos fixture; parent UI tetap izin pengguna biasa.",
       "depends": [
-        "P07"
+        "P06"
       ],
       "refs": [
         "NexaPlay/Infrastructure/Platform/NativeOperationProcess.cs",
@@ -716,43 +793,56 @@
           "id": "P08-01",
           "title": "Port adapter Steam/registry/path/proses",
           "accept": "Library VDF/manifest, folder terpasang, stop/start bounded, launch options dan shortcut policy parity di Steam fixture.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         },
         {
           "id": "P08-02",
           "title": "Port lease operasi lintas proses",
           "accept": "Add/Remove/Bypass/Online-Fix/Restart/plugin tidak beradu; lock selalu dilepas sesuai ownership ketika cancel/crash.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         },
         {
           "id": "P08-03",
           "title": "Buat helper Rust elevated dan IPC",
           "accept": "Request typed/berversi/terbatas, auth/peer validation, handshake, progres/cancel/result dan parent death diuji; helper bukan service permanen.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-verification.md",
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         },
         {
           "id": "P08-04",
           "title": "Port kebijakan izin dan file terkunci",
           "accept": "Akses ditolak berbeda dari sharing violation; UAC bersyarat untuk maintenance, bypass UAC di awal; startup tidak mengulang penolakan pengguna.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         },
         {
           "id": "P08-05",
           "title": "Port antivirus dan Defender",
           "accept": "Deteksi dan pengecualian scoped melalui adapter fixture, hasil typed dan satu langkah pemulihan; tes tidak mengubah Defender asli.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         },
         {
           "id": "P08-06",
           "title": "Port restart dan pemulihan Steam",
           "accept": "Parent membuka Steam dengan izin biasa, hanya jika diperlukan; timeout/pending/restore state tidak dilaporkan sukses palsu.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         }
       ]
     },
@@ -760,10 +850,10 @@
       "id": "P09",
       "title": "Plugin, Add/Remove & Restart",
       "outcome": "Operasi Lua, manifest dan komponen dapat dijalankan secara terkendali.",
-      "why": "Plugin menentukan lokasi Lua aktif/suspended dan menjadi prasyarat integrasi Library yang menulis.",
+      "why": "P09 pada profil P06 hanya memakai operasi tanpa elevasi. Lease dan pemulihan Steam P08 sudah lulus pada fixture. P10 tetap menunggu kedua tahap selesai.",
       "gate": "Manifest/hash, rollback, opsi off, fallback provider dan restart manual lulus pada filesystem/Steam fixture.",
       "depends": [
-        "P08"
+        "P06"
       ],
       "refs": [
         "docs/ai/reference/NEXAPLAY_PLUGIN.md",
@@ -775,50 +865,65 @@
           "id": "P09-01",
           "title": "Port paket plugin dan verifikasi",
           "accept": "Rilis resmi, schema/groups dinamis, SHA paket/file/deployer, cache kandidat dan penolakan paket rusak parity.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-verification.md",
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         },
         {
           "id": "P09-02",
           "title": "Port toggle, startup dan rollback plugin",
           "accept": "Master/Steam Games/Cloud Fix, pending restart, health, backup/rollback dan fitur off bertahan; state plugin terpisah dari Clear Data.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         },
         {
           "id": "P09-03",
           "title": "Port provider Add Game berurutan",
           "accept": "api.json precedence, status angka/2xx, fallback hanya source failure dan stop saat cancel; error commit bukan error provider.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         },
         {
           "id": "P09-04",
           "title": "Port payload builder",
           "accept": "Mode standard/spin0zai, flatten collision, batas/path, manifest bytes dan footer expected dibanding fixture acuan.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         },
         {
           "id": "P09-05",
           "title": "Port instalasi dan Remove terkelola",
           "accept": "Lua byte-identik ke kedua lokasi, depotcache, staging/backup/rollback, managed manifest dan suspended membership terjaga.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         },
         {
           "id": "P09-06",
           "title": "Hubungkan Restart Steam manual",
           "accept": "Add selesai tanpa menutup Steam; Restart punya job sendiri termasuk clear download cache, timeout dan pesan Berhasil Restart Steam.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         },
         {
           "id": "P09-07",
           "title": "Uji semua entry point operasi",
           "accept": "Detail/Library/Settings/startup memakai orkestrasi yang sama, busy/cancel dan refresh state setelah operasi konsisten.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
         }
       ]
     },
@@ -829,71 +934,77 @@
       "why": "Kesetaraan arsip dan transaksi perlu dibuktikan sebelum memilih library Rust sebagai pengganti.",
       "gate": "Seluruh fixture ZIP/RAR/RAR5/solid/7z/multipart/password dan interrupted recovery lulus; file pengguna yang berubah terlindungi.",
       "depends": [
+        "P08",
         "P09"
       ],
       "refs": [
         "docs/ai/reference/ONLINE_FIX.md",
         "NexaPlay/Infrastructure/Services/OnlineFixFileTransaction.cs",
-        "NexaPlay.SelfCheck/OnlineFixChecks.cs",
-        "docs/ai/checkpoints/2026-12-27-p01-package.md",
-        "docs/ai/checkpoints/2026-12-27-p01-completion.md"
+        "NexaPlay.SelfCheck/OnlineFixChecks.cs"
       ],
       "tasks": [
         {
           "id": "P10-01",
           "title": "Port mapping dan freshness gate",
           "accept": "Satu authority online_fix.json, validasi menyeluruh, success/failure cooldown, ETag/304 dan rate-limit; gagal refresh tidak mengaku unavailable.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p10-online-fix.md"
+          ]
         },
         {
           "id": "P10-02",
           "title": "Port download Drive yang dipetakan",
           "accept": "Semua file wajib input, konfirmasi download public same-ID, login/quota/empty/truncated dan ukuran/deadline diuji.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p10-online-fix.md"
+          ]
         },
         {
           "id": "P10-03",
           "title": "Buktikan kesetaraan engine arsip",
           "accept": "ZIP/RAR/RAR5/7z/solid/multipart, encrypted header, default/custom password dan CRC format-aware lulus corpus existing.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p10-online-fix.md"
+          ]
         },
         {
           "id": "P10-04",
           "title": "Port staging dan validasi payload",
           "accept": "Traversal/ADS/device/reparse/duplicate/reserved paths ditolak, size/file count dibatasi, patch unsteam.ini dilakukan di staging.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p10-online-fix.md"
+          ]
         },
         {
           "id": "P10-05",
           "title": "Port durable journal dan apply",
           "accept": "Backup SHA, write-ahead flush, atomic replace dan status Applied hanya setelah semua commit; cancel/crash mempertahankan recovery.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p10-online-fix.md"
+          ]
         },
         {
           "id": "P10-06",
           "title": "Port Remove dan recovery tertunda",
           "accept": "Original bytes dipulihkan, file baru dihapus, modifikasi pengguna/backup rusak/locked file tidak ditimpa atau dianggap sukses.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p10-online-fix.md"
+          ]
         },
         {
           "id": "P10-07",
           "title": "Hubungkan UI dan regresi operasi",
           "accept": "Availability/confirm/progres/cancel/Back, lease dan stop/restore Steam memakai hasil typed sebagai penentu selesai.",
-          "status": "todo",
-          "evidence": []
-        },
-        {
-          "id": "P10-08",
-          "title": "Uji Windows 10 1809 x64 dan WebView2 offline",
-          "accept": "Tindak lanjut P01-07 pada PC atau VM bersih build 17763. Tanpa jaringan dan tanpa runtime, verifikasi penolakan 73 tanpa payload. Dengan runtime offline yang kompatibel, verifikasi install, helper, resource, startup, Close, reopen, uninstall dan data. Catat build, versi, hasil dan batas. Jangan menyimpulkan dukungan dari simulasi. Bila mesin belum tersedia, teruskan pekerjaan independen dan pertahankan kewajiban pada P12-03.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p10-online-fix.md"
+          ]
         }
       ]
     },
@@ -916,43 +1027,55 @@
           "id": "P11-01",
           "title": "Port pemilihan entry dan target",
           "accept": "AppID tampilan berbeda dari EffectiveTargetAppId; path dan launch config memakai target, Add Game tetap AppID yang dipilih.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p11-bypass.md"
+          ]
         },
         {
           "id": "P11-02",
           "title": "Port persiapan UAC dan pemilihan folder",
           "accept": "Validasi akses→helper Administrator→folder→download; decline UAC/folder berhenti sebelum unduhan.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p11-bypass.md"
+          ]
         },
         {
           "id": "P11-03",
           "title": "Port downloader dan extractor bypass",
           "accept": "Multi-volume, tool UnRAR terpisah dari plugin, resource/version/limits/path dan proses child diuji tanpa menjalankan isi arsip.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p11-bypass.md"
+          ]
         },
         {
           "id": "P11-04",
           "title": "Port stop, extract dan finalize",
           "accept": "Steam berhenti sebelum ekstraksi langsung; use_shortcut/exe_hint dan launch config parity di folder game fixture.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p11-bypass.md"
+          ]
         },
         {
           "id": "P11-05",
           "title": "Port cancel, hasil parsial dan pemulihan",
           "accept": "GameFilesMayHaveChanged tetap benar; kegagalan tidak menjanjikan rollback penuh; lease dan startup Steam diselesaikan sesuai hasil.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p11-bypass.md"
+          ]
         },
         {
           "id": "P11-06",
           "title": "Hubungkan UI dan verifikasi end-to-end",
           "accept": "Progres throttled, stale callback ditolak, input terkunci selama job, error ringkas dan seluruh kombinasi target/izin diuji.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p11-bypass.md"
+          ]
         }
       ]
     },
@@ -969,27 +1092,33 @@
         "NexaPlay/Infrastructure/Services/AppUpdateService.cs",
         "NexaPlay/Infrastructure/Persistence/LicenseStore.cs",
         "NexaPlay/release/README.md",
-        "docs/ai/analysis/2026-12-09-audit-roadmap-rust-anything.md"
+        "docs/ai/analysis/2026-12-09-audit-roadmap-rust-anything.md",
+        "docs/ai/checkpoints/2026-12-27-p01-package.md",
+        "docs/ai/checkpoints/2026-12-27-p01-completion.md"
       ],
       "tasks": [
         {
           "id": "P12-01",
           "title": "Port update manifest dan status",
           "accept": "Versi/URL/SHA/publishedAt/mandatory/releaseNotes, cached status dan force-check/cooldown parity; mandatory existing bukan enforcement. Jika memakai updater Tauri, schema/signature/asset bukan drop-in untuk installerUrl/installerSha256 existing. Adapter manifest existing atau endpoint terpisah diputuskan lebih awal; signature updater berbeda dari Authenticode.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p12-updater.md"
+          ]
         },
         {
           "id": "P12-02",
           "title": "Port download dan handoff installer",
           "accept": "Temp download, cancel/hash validation, parent exit dan helper launch diuji; tidak mengklaim silent install/relaunch otomatis.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p12-updater.md"
+          ]
         },
         {
           "id": "P12-03",
           "title": "Tentukan packaging dan WebView2",
-          "accept": "Arsitektur Windows yang didukung, minimum OS, runtime prerequisite, resource/tool arsip dan jalur upgrade diputuskan serta diuji. Ini finalisasi keputusan/probe platform P01, bukan pertama kali kompatibilitas packaging dinilai. Gunakan bukti aktual P10-08 untuk batas Windows minimum dan WebView2 offline, atau tuntaskan verifikasinya di sini sebelum menetapkan dukungan.",
+          "accept": "Uji arsitektur, OS minimum, runtime, resource/tool arsip dan upgrade. Pada PC atau VM bersih Windows 10 1809 x64 build 17763, putuskan jaringan. Tanpa WebView2, pastikan exit 73 tanpa payload atau registrasi. Pasang runtime offline resmi yang kompatibel, catat versinya dan uji install, helper, resource, startup, Close, reopen, uninstall dan data. Wajib ada hasil nyata sebelum menyatakan dukungan.",
           "status": "todo",
           "evidence": []
         },
@@ -1004,8 +1133,10 @@
           "id": "P12-05",
           "title": "Uji migrasi state copy-first",
           "accept": "License/catalog/feed/setting/quota/applied/journal/plugin paths dipetakan; backup, versi schema dan restore diuji tanpa dua writer.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p12-updater.md"
+          ]
         },
         {
           "id": "P12-06",
@@ -1018,8 +1149,10 @@
           "id": "P12-07",
           "title": "Siapkan runbook distribusi",
           "accept": "Urutan upload installer→verifikasi hash→manifest, staged rollout dan rollback konkret tercatat; publikasi mengikuti instruksi pengguna.",
-          "status": "todo",
-          "evidence": []
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p12-updater.md"
+          ]
         }
       ]
     },
@@ -1030,6 +1163,7 @@
       "why": "Selesai berarti perilaku, performa, data dan distribusi terbukti bersama, bukan sekadar kompilasi.",
       "gate": "Semua gate P00–P12 terpenuhi, gap terselesaikan dan hasil penerimaan cutover dicatat; proses rilis terpisah dari centang lokal.",
       "depends": [
+        "P07",
         "P12"
       ],
       "refs": [
@@ -1100,7 +1234,8 @@
         "P01",
         "P02",
         "P06",
-        "P10"
+        "P10",
+        "P12"
       ],
       "contracts": [],
       "sources": [
@@ -1109,7 +1244,7 @@
       ],
       "checks": [
         "Build shell, cold/warm, offline, gagal startup",
-        "P10-08 pada Windows minimum bersih dengan dan tanpa WebView2 secara offline"
+        "P12-03 pada Windows minimum bersih dengan dan tanpa WebView2 secara offline"
       ],
       "invariant": "Render awal tidak menunggu katalog penuh atau jaringan."
     },
@@ -1718,7 +1853,6 @@
       "target": "Rust updater adapter + pipeline installer",
       "phases": [
         "P01",
-        "P10",
         "P12",
         "P13"
       ],
@@ -1732,7 +1866,7 @@
       ],
       "checks": [
         "SigningChecks.ps1, manifest/hash fixture, installed RC",
-        "P10-08 pada Windows minimum bersih dengan dan tanpa WebView2 secara offline"
+        "P12-03 pada Windows minimum bersih dengan dan tanpa WebView2 secara offline"
       ],
       "invariant": "Versi app, katalog dan plugin berbeda; mandatory existing tidak memaksa update; hash final harus cocok. Schema dan signature updater Tauri berbeda dari manifest existing; kemasan minimal diprobe P01."
     }
@@ -2148,9 +2282,9 @@
       "state": "Dipilih"
     },
     {
-      "title": "Search perlu pembuktian",
-      "text": "FTS5/tokenizer/trigram dievaluasi di P03. Query pendek dan nama override harus mempertahankan perilaku pencarian.",
-      "state": "Terbuka"
+      "title": "Pencarian Games tetap memakai substring",
+      "text": "P03-04 membandingkan unicode61 dan trigram dengan nama effective. Keduanya mengubah hasil pendek atau urutan. Pertahankan AppID dan LIKE pada normalized_name dengan urutan nama lalu AppID.",
+      "state": "Dipilih"
     },
     {
       "title": "Engine arsip belum dipilih",
@@ -2180,7 +2314,7 @@
     {
       "title": "Risiko kelayakan diperiksa lebih awal",
       "state": "Arah dipilih",
-      "text": "P01 membuktikan paket uji Windows 11, panel Sharing terisolasi dan kandidat dependensi. Pengguna menunda mesin uji minimum sampai sekitar P10. Lanjutkan P02–P09 tanpa menanyakan VM lagi. P10-08 menyimpan kewajiban Windows 10 1809 x64 dan WebView2 offline. Dukungan platform belum diklaim."
+      "text": "P01 membuktikan paket uji Windows 11 dan simulasi. Seluruh uji minimum Windows 10 dan WebView2 offline dijadwalkan di P12-03 sesuai keputusan 30 Desember. P10 dan P11 dapat berjalan tanpa VM."
     },
     {
       "title": "Adapter updater existing dipilih",
@@ -2189,6 +2323,86 @@
     }
   ],
   "history": [
+    {
+      "version": "1.4.3",
+      "date": "2026-12-30",
+      "text": "P12-01, P12-02, P12-05 dan P12-07 lulus fixture. Manifest, cooldown, hash download, handoff parent, copy-first dan runbook tersedia. P12-03 tetap menunggu Windows 10 1809 bersih dan WebView2 offline resmi; P12-04 menunggu signer; P12-06 menunggu RC. Total 84/96."
+    },
+    {
+      "version": "1.4.2",
+      "date": "2026-12-30",
+      "text": "P11 6/6 lulus pada profil isolasi. Target, izin, multipart, cancel, perubahan parsial dan WebView2 diuji. Total 80/96, port dan fondasi 72/88. Mulai P12-01. P07-03 dan P07-05 tetap terbuka."
+    },
+    {
+      "version": "1.4.1",
+      "date": "2026-12-30",
+      "text": "P10 7/7 pada profil uji. Katalog, unduhan, arsip terenkripsi dan multipart, pemulihan serta WebView2 lulus. Total 74/96, port dan fondasi 66/88. P11 dimulai pada fixture. P12-03 memuat seluruh verifikasi Windows minimum."
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-12-30",
+      "text": "Sesuai arahan pengguna, P12-03 mengambil alih semua kriteria P10-08. ID lama dipensiunkan. Abaikan centang lokal P10-08 saat meninjau ekspor lama. P12-03 tetap terbuka sampai uji nyata lulus. Total 67/96 dan port serta fondasi 59/88 setelah penggabungan. P10-01 dimulai."
+    },
+    {
+      "version": "1.3.1",
+      "date": "2026-12-30",
+      "text": "P08-03 dan P09-01 selesai. Helper sekali jalan lulus pemeriksaan izin elevated dan autentikasi pipe Windows. Verifikasi rilis resmi 1.0.2 mencakup 14 file, pin deployer dan penggunaan ulang cache pada profil terpisah. Operasi UI tetap pada fixture. P08 6/6, P09 7/7, total 67/97, port dan fondasi 59/89. P07-03 dan P07-05 tetap tertunda. P10 belum dimulai."
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-30",
+      "text": "P07-03 dan P07-05 ditunda sesuai arahan pengguna. P08 dapat berjalan setelah P06 karena operasi lokal di profil uji tidak memakai akses akun Sharing. P07 tetap wajib sebelum P13. P09 dapat diuji pada profil terisolasi setelah lease dan pemulihan P08 lulus. Helper berizin tinggi tidak diperlukan untuk fixture. P10 tetap menunggu P08 dan P09. P08 5/6 dan P09 6/7 pada fixture, total 65/97, port dan fondasi 57/89. Helper elevated P08-03 dan paket resmi P09-01 masih terbuka."
+    },
+    {
+      "date": "2026-12-30",
+      "version": "1.2.11",
+      "text": "P07 terverifikasi 5/7. Indeks, panel Svelte/Tauri, identitas website, laporan, kuota dan pengingat lulus fixture Rust dan WebView2. P07-03 dan P07-05 terhambat pada akses akun dan kode verifikasi. Total 54/97, port dan fondasi 46/89. P08 menunggu P07."
+    },
+    {
+      "date": "2026-12-29",
+      "version": "1.2.10",
+      "text": "P06 selesai 6/6. Identitas perangkat dan penyimpanan lisensi cocok dengan fixture .NET. Validasi lokal, akses Standard dan Premium, Settings, reset dan startup lulus pengujian Rust dan WebView2. StoreDirectory cocok 219/219 dengan C#. Total 49/97, port dan fondasi 41/89. Berikutnya P07-01."
+    },
+    {
+      "date": "2026-12-29",
+      "version": "1.2.9",
+      "text": "P05 selesai 6/6. Home, Library baca saja, detail game dan Bypass, navigasi, tutorial dan feedback lulus uji fixture WebView2 dan Rust. Pemilihan pesan gagal cocok 224/224 dengan C#. Total 43/97, port dan fondasi 35/89. Berikutnya P06-01."
+    },
+    {
+      "date": "2026-12-28",
+      "version": "1.2.8",
+      "text": "P04 selesai 6/6. Uji HTTP lokal dan SQLite membuktikan pemulihan patch, lima feed, ETag, override, pencarian, cache dan pembatalan saat reset. Games native mempertahankan pencarian selama pembaruan. Total 37/97, port dan fondasi 29/89. Berikutnya P05-01."
+    },
+    {
+      "date": "2026-12-28",
+      "version": "1.2.7",
+      "text": "P04-02 selesai. Manifest/chain, validasi path-size-SHA, upsert/delete transaksional dan rollback saat update terinterupsi diuji. P04-03 menjadi task berikutnya."
+    },
+    {
+      "date": "2026-12-28",
+      "version": "1.2.6",
+      "text": "P03-07 selesai. Kandidat batas working set 40 MiB/WebView2 menghasilkan 27/27 gate, median RSS cold 222,03 MiB dan warm 222,04 MiB, di bawah 1,15× P00. P04-01 selesai dengan validasi seed, migrasi schema additive, arsip runtime korup dan publish copy atomik. P04 dilanjutkan ke P04-02."
+    },
+    {
+      "date": "2026-12-28",
+      "version": "1.2.5",
+      "text": "P03-07 dijeda atas permintaan pengguna. Kandidat batas working set WebView2 40 MiB per proses sudah dibangun. Eksperimen awal 218,93 MiB memerlukan verifikasi pada kandidat. Status tetap blocked, P03 6/7, total 30/97. P04 menunggu."
+    },
+    {
+      "date": "2026-12-28",
+      "version": "1.2.4",
+      "text": "P03-07 tetap blocked. Delapan query termasuk AppID dan startup lulus. Optimasi WebView2 menghemat sekitar 70 MiB saat diminimalkan. Median puncak RSS Games aktif cold 384,41 MiB dan warm 384,53 MiB melampaui 1,15× P00. P03 6/7, port dan fondasi 22/89, total 30/97. P04 menunggu."
+    },
+    {
+      "date": "2026-12-28",
+      "version": "1.2.3",
+      "text": "P03-07 tetap blocked. Audit sepuluh run memverifikasi proses dan profil WebView2 milik pengujian. Median puncak RSS cold 383,84 MiB dan warm 382,20 MiB masih melewati 1,15× P00. USS dicatat untuk diagnosis. P03 6/7, total 30/97. P04 menunggu."
+    },
+    {
+      "date": "2026-12-28",
+      "version": "1.2.2",
+      "text": "P03 Games 6/7. P03-01 sampai P03-06 lulus uji SQLite, lookup, pencarian, filter, urutan harian, prefetch dan UI. Delapan hasil query Release cocok dengan P00. P03-07 terhambat RAM seluruh proses termasuk WebView2. Pengguna mempertahankan batas 1,15x P00. P04 menunggu. Port dan fondasi 22/89, total 30/97."
+    },
     {
       "date": "2026-12-27",
       "version": "1.2.1",

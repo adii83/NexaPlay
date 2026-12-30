@@ -1,0 +1,8 @@
+{"fn": "StoreDirectory", "args": ["C:\\fixture\\license", true]}
+{"fn": "StoreDirectory", "args": ["C:\\fixture\\license", false]}
+{"fn": "StoreDirectory", "args": ["D:\\Profil Uji\\", true]}
+{"fn": "StoreDirectory", "args": ["D:\\Profil Uji\\", false]}
+{"fn": "StoreDirectory", "args": ["C:/test/", true]}
+{"fn": "StoreDirectory", "args": ["C:/test/", false]}
+{"fn": "StoreDirectory", "args": ["", true]}
+{"fn": "StoreDirectory", "args": ["", false]}

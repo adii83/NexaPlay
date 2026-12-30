@@ -14,7 +14,14 @@ pub fn profile() -> io::Result<MigrationProfile> {
     let case = std::env::var("NEXAPLAY_LIFECYCLE_CASE").unwrap_or_else(|_| "normal".into());
     if !matches!(
         case.as_str(),
-        "normal" | "invalid-config" | "profile-blocked" | "log-blocked" | "large-data-offline"
+        "normal"
+            | "games"
+            | "license"
+            | "empty"
+            | "invalid-config"
+            | "profile-blocked"
+            | "log-blocked"
+            | "large-data-offline"
     ) {
         return Err(io::Error::other("invalid_probe_case"));
     }
@@ -81,4 +88,12 @@ pub fn configure(
     window.set_zoom(zoom)?;
     log.record(crate::lifecycle::Event::ProbeZoom { zoom });
     Ok(())
+}
+
+pub fn games_active() -> bool {
+    active() && std::env::var("NEXAPLAY_LIFECYCLE_CASE").as_deref() == Ok("games")
+}
+
+pub fn empty_active() -> bool {
+    active() && std::env::var("NEXAPLAY_LIFECYCLE_CASE").as_deref() == Ok("empty")
 }

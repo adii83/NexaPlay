@@ -1686,15 +1686,15 @@
     "semantic_hash": ""
   },
   "docs/ai/AI_HANDOFF_PROMPT.md": {
-    "mtime": 1798367600.9774716,
-    "seen": 1798367733.0790756,
-    "ast_hash": "234d6b8029bbd979262ed92073901fde",
+    "mtime": 1798625182.5440226,
+    "seen": 1798625295.303285,
+    "ast_hash": "2fe55e8c228a38df1a495c73c7c17d6f",
     "semantic_hash": ""
   },
   "docs/ai/README.md": {
-    "mtime": 1798367720.477669,
-    "seen": 1798367733.0790756,
-    "ast_hash": "052650eab67c9141afe436e15b64f79f",
+    "mtime": 1798625182.532621,
+    "seen": 1798625295.303285,
+    "ast_hash": "18c791e0da8849fd5745b03b4bc64fdf",
     "semantic_hash": ""
   },
   "docs/ai/analysis/DATA_FLOW_AUDIT.md": {
@@ -1824,10 +1824,10 @@
     "semantic_hash": ""
   },
   "docs/ai/reference/ADD_GAME_PAYLOAD.md": {
-    "mtime": 1796482004.7949307,
-    "seen": 1796486956.0376477,
-    "ast_hash": "5804644f180975c62f05f5c568a99298",
-    "semantic_hash": "5804644f180975c62f05f5c568a99298"
+    "mtime": 1798601699.397406,
+    "seen": 1798601796.0409093,
+    "ast_hash": "74b3eb06a66a144b39796dc21bea6160",
+    "semantic_hash": ""
   },
   "docs/ai/reference/MIGRATION_PARITY_MATRIX.md": {
     "mtime": 1796482004.7949307,
@@ -1914,9 +1914,9 @@
     "semantic_hash": ""
   },
   "docs/ai/reference/RUST_MIGRATION_ROADMAP.md": {
-    "mtime": 1798364775.8103428,
-    "seen": 1798364830.476744,
-    "ast_hash": "6605df78d3dcf26b4de60e752d0691dd",
+    "mtime": 1798621241.5622866,
+    "seen": 1798622464.5262592,
+    "ast_hash": "9f2c52177c08dcd19cb194201a2fe3a3",
     "semantic_hash": ""
   },
   "docs/ai/reference/WORKTREE_AND_CREDENTIALS.md": {
@@ -1926,9 +1926,9 @@
     "semantic_hash": ""
   },
   "docs/ai/reference/rust-migration-roadmap.html": {
-    "mtime": 1798367508.0279205,
-    "seen": 1798367733.0790756,
-    "ast_hash": "6e7bcfa9a9777816677b6120809ece8c",
+    "mtime": 1798625135.8278632,
+    "seen": 1798625169.1931431,
+    "ast_hash": "54d8767e69995e3b11cb4d69d122ee27",
     "semantic_hash": ""
   },
   "graphify-out/memory/query_20261205_141459_fd278c40_pelajari_semua_project_ini_dahulu_semua_terutama_b.md": {
@@ -2286,9 +2286,9 @@
     "semantic_hash": ""
   },
   "Cargo.toml": {
-    "mtime": 1798366671.3245475,
-    "seen": 1798367733.0780754,
-    "ast_hash": "0bf6968402f769ee343ee7b17d56a3fd",
+    "mtime": 1798604267.1945198,
+    "seen": 1798605069.7837539,
+    "ast_hash": "961ffbe6716e2c112ea20afc6e2be838",
     "semantic_hash": ""
   },
   "crates/nexaplay-profile/Cargo.toml": {
@@ -2310,33 +2310,33 @@
     "semantic_hash": ""
   },
   "desktop/src-tauri/Cargo.toml": {
-    "mtime": 1798366671.3265662,
-    "seen": 1798367733.0780754,
-    "ast_hash": "6021af47965840bec6b74da7005b6d6b",
+    "mtime": 1798625199.4754217,
+    "seen": 1798625295.288634,
+    "ast_hash": "1720b9175f54a0815d8a94aee89529d1",
     "semantic_hash": ""
   },
   "desktop/src-tauri/build.rs": {
-    "mtime": 1798363934.553297,
-    "seen": 1798364830.476744,
-    "ast_hash": "e9568c11747a6c63df0fe51ca1c6651b",
+    "mtime": 1798600674.5265644,
+    "seen": 1798601796.026839,
+    "ast_hash": "44f74a9d4ba50bb59537be594184aa84",
     "semantic_hash": ""
   },
   "desktop/src-tauri/src/main.rs": {
-    "mtime": 1798367053.298986,
-    "seen": 1798367733.0780754,
-    "ast_hash": "8335571599c6c94791a3e61edd0d932f",
+    "mtime": 1798624333.3107395,
+    "seen": 1798625097.425622,
+    "ast_hash": "1c6783717addc6b9eee5bc26386a81ce",
     "semantic_hash": ""
   },
   "desktop/src-tauri/tauri.conf.json": {
-    "mtime": 1796820368.3342981,
-    "seen": 1796821392.5761821,
-    "ast_hash": "df8df5bf9cf686e4b26575ea0c7d8c53",
+    "mtime": 1798622403.4110644,
+    "seen": 1798622464.5262592,
+    "ast_hash": "ab177bfbe2e6242ba601720e6a3c2619",
     "semantic_hash": ""
   },
   "desktop/src/App.svelte": {
-    "mtime": 1798361888.6912627,
-    "seen": 1798362811.6820834,
-    "ast_hash": "6fe9549715b2319e4e923fb4d7687cde",
+    "mtime": 1798600743.9455595,
+    "seen": 1798601796.026839,
+    "ast_hash": "3a04f41d5d703d71978b4e6f16d3cab0",
     "semantic_hash": ""
   },
   "desktop/src/main.ts": {
@@ -2346,9 +2346,9 @@
     "semantic_hash": ""
   },
   "desktop/src/style.css": {
-    "mtime": 1796822402.46613,
-    "seen": 1796824006.6462142,
-    "ast_hash": "930904486ed01106480ac75de9b04d37",
+    "mtime": 1798597181.403283,
+    "seen": 1798599491.9511964,
+    "ast_hash": "b9086e7495a78de2c95b97db8d2e00f0",
     "semantic_hash": ""
   },
   "desktop/tsconfig.json": {
@@ -2418,9 +2418,9 @@
     "semantic_hash": ""
   },
   "tools/migration.ps1": {
-    "mtime": 1798367005.6901488,
-    "seen": 1798367733.0780754,
-    "ast_hash": "4ead1211304491c29a20133ed5e49583",
+    "mtime": 1798624583.8714437,
+    "seen": 1798625097.4308186,
+    "ast_hash": "08731ad1712a29089b5efdbdbb8f75de",
     "semantic_hash": ""
   },
   "desktop/README.md": {
@@ -2832,15 +2832,15 @@
     "semantic_hash": ""
   },
   "desktop/src-tauri/capabilities/main-local.json": {
-    "mtime": 1796820368.3332932,
-    "seen": 1796821392.5761821,
-    "ast_hash": "1d39ce107c1b121f286ce05aed99d10f",
+    "mtime": 1798600674.5265644,
+    "seen": 1798601796.026839,
+    "ast_hash": "de80a75258df2c5432c06232e551aeec",
     "semantic_hash": ""
   },
   "desktop/src-tauri/src/boundary.rs": {
-    "mtime": 1796820462.189232,
-    "seen": 1796821392.5761821,
-    "ast_hash": "0e3e04d9900e6a5715815973142cb48b",
+    "mtime": 1798520360.440009,
+    "seen": 1798521684.8430488,
+    "ast_hash": "c570a2222e9fb7cbec50eef26ca84e82",
     "semantic_hash": ""
   },
   "desktop/src-tauri/src/boundary_probe.rs": {
@@ -2850,9 +2850,9 @@
     "semantic_hash": ""
   },
   "desktop/src-tauri/src/private_config.rs": {
-    "mtime": 1796820462.1968255,
-    "seen": 1796821392.5761821,
-    "ast_hash": "91db1ac0bfe913a919c9b76291749d1a",
+    "mtime": 1798598616.9337275,
+    "seen": 1798599491.9511964,
+    "ast_hash": "49e4f0ca5a676c898627a2da2af3f83e",
     "semantic_hash": ""
   },
   "desktop/src-tauri/tauri.boundary.conf.json": {
@@ -2970,15 +2970,15 @@
     "semantic_hash": ""
   },
   "desktop/src-tauri/src/lifecycle.rs": {
-    "mtime": 1798367148.5551112,
-    "seen": 1798367733.0780754,
-    "ast_hash": "6681517f244bc782717aabcea7376552",
+    "mtime": 1798447194.9497364,
+    "seen": 1798450532.256772,
+    "ast_hash": "c0e4b6d73f0d293677e553c752d7b4e1",
     "semantic_hash": ""
   },
   "desktop/src-tauri/src/lifecycle_probe.rs": {
-    "mtime": 1796822460.1895769,
-    "seen": 1796824006.6462142,
-    "ast_hash": "7b90ffbdea984a67dfc16530f914479d",
+    "mtime": 1798522904.8470838,
+    "seen": 1798523728.7527072,
+    "ast_hash": "936998691d0478207d13d3b492506047",
     "semantic_hash": ""
   },
   "docs/ai/checkpoints/assets/2026-12-09-p01-lifecycle/debug-close.events.json": {
@@ -3582,9 +3582,9 @@
     "semantic_hash": ""
   },
   "crates/nexaplay-core/src/lib.rs": {
-    "mtime": 1798366850.7624621,
-    "seen": 1798367733.0780754,
-    "ast_hash": "40e90cb385a06db965b0aeeedd217bbf",
+    "mtime": 1798520972.2322354,
+    "seen": 1798521684.8430488,
+    "ast_hash": "182ada4e5e4dc5905849d26f00442013",
     "semantic_hash": ""
   },
   "crates/nexaplay-core/src/search.rs": {
@@ -3618,15 +3618,15 @@
     "semantic_hash": ""
   },
   "crates/nexaplay-runtime/Cargo.toml": {
-    "mtime": 1798367005.6878307,
-    "seen": 1798367733.0780754,
-    "ast_hash": "ec6bb1106e1f973c915e4c866efc58b2",
+    "mtime": 1798624235.8717349,
+    "seen": 1798625097.425622,
+    "ast_hash": "2c01522ba16b1af9f19fe1d6c5ba46d5",
     "semantic_hash": ""
   },
   "crates/nexaplay-runtime/src/lib.rs": {
-    "mtime": 1798367121.4555867,
-    "seen": 1798367733.0780754,
-    "ast_hash": "52f68067c48574b7231cf0eee22cf490",
+    "mtime": 1798624235.8707352,
+    "seen": 1798625097.425622,
+    "ast_hash": "e44cb593e660b631adb0f12670db10e0",
     "semantic_hash": ""
   },
   "crates/nexaplay-runtime/src/tests.rs": {
@@ -3687,6 +3687,1638 @@
     "mtime": 1798367540.5702302,
     "seen": 1798367733.0790756,
     "ast_hash": "439b932ef47082889f18511085e83f42",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/examples/catalog_probe.rs": {
+    "mtime": 1798438506.3193638,
+    "seen": 1798438759.1330853,
+    "ast_hash": "7d9bc3443a5c62148dfd31219300e9a5",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/catalog.rs": {
+    "mtime": 1798522344.1543965,
+    "seen": 1798523728.7527072,
+    "ast_hash": "60d304ee42797691c8a0a4b435a080cd",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/catalog/tests.rs": {
+    "mtime": 1798624820.1766646,
+    "seen": 1798625097.425622,
+    "ast_hash": "4d99973f1db4db5de74d5429026bba29",
+    "semantic_hash": ""
+  },
+  "desktop/src/GamesPanel.svelte": {
+    "mtime": 1798520421.3429852,
+    "seen": 1798521684.8430488,
+    "ast_hash": "8790b9f9964b8e8b15b53ef57973f11a",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/fts.json": {
+    "mtime": 1798437441.108388,
+    "seen": 1798438759.133453,
+    "ast_hash": "924a013e58605e31002db61a4b4b837d",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/interactions.json": {
+    "mtime": 1798438718.002253,
+    "seen": 1798438759.133453,
+    "ast_hash": "aa370e9edb368892455f89d7e1033618",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/query.json": {
+    "mtime": 1798438519.5189552,
+    "seen": 1798438759.133453,
+    "ast_hash": "e16eb51506070333e0050358e51b9955",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/ram.json": {
+    "mtime": 1798438708.5412805,
+    "seen": 1798438759.133453,
+    "ast_hash": "11ab6a393f157db74fed07af8a2a976d",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/ui.json": {
+    "mtime": 1798438688.4135492,
+    "seen": 1798438759.133453,
+    "ast_hash": "47410ac044aad3039836e55252c8f0d2",
+    "semantic_hash": ""
+  },
+  "tools/p03/fts_probe.py": {
+    "mtime": 1798438174.1705847,
+    "seen": 1798438759.133453,
+    "ast_hash": "e942f553303ff2db6d0da28e26400d74",
+    "semantic_hash": ""
+  },
+  "tools/p03/games_ui.py": {
+    "mtime": 1798447357.6065216,
+    "seen": 1798450532.256772,
+    "ast_hash": "6c2e6ce87f11dbf55955513883e71aa6",
+    "semantic_hash": ""
+  },
+  "tools/p03/measure.py": {
+    "mtime": 1798466911.3038638,
+    "seen": 1798467543.762318,
+    "ast_hash": "3c2c51be55cf7f3a58dfe99a49f138a5",
+    "semantic_hash": ""
+  },
+  "tools/p03/ram.py": {
+    "mtime": 1798440633.965881,
+    "seen": 1798440739.6112254,
+    "ast_hash": "bf941f529571bab325a21ac8aad3984a",
+    "semantic_hash": ""
+  },
+  "tools/p03/startup.js": {
+    "mtime": 1798437573.5450134,
+    "seen": 1798438759.133453,
+    "ast_hash": "65e88041d571859bb5f9dfb398afbf3e",
+    "semantic_hash": ""
+  },
+  "tools/p03/verify.py": {
+    "mtime": 1798464846.786662,
+    "seen": 1798465274.3995764,
+    "ast_hash": "05603252eda107c3088237ea8e9b451d",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/2026-12-28-p03-games.md": {
+    "mtime": 1798438838.198229,
+    "seen": 1798440739.6112254,
+    "ast_hash": "699d84198a998551c517f3e06b67612e",
+    "semantic_hash": ""
+  },
+  "tools/p03/README.md": {
+    "mtime": 1798443161.2605343,
+    "seen": 1798443259.6891944,
+    "ast_hash": "c23e3debc7f30288a414609cb3659924",
+    "semantic_hash": ""
+  },
+  "desktop/public/logo.png": {
+    "mtime": 1798438262.5183303,
+    "seen": 1798438759.133453,
+    "ast_hash": "cb1c5801f2661acaa74317303ca59474",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/games-small.png": {
+    "mtime": 1798438716.280624,
+    "seen": 1798438759.133453,
+    "ast_hash": "8e2dc04320919075ff9b91b04ec6bc62",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/games.png": {
+    "mtime": 1798438711.8386853,
+    "seen": 1798438759.133453,
+    "ast_hash": "dac6712b92436aefed48cdbcfa6f4684",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/ram-isolated.json": {
+    "mtime": 1798440653.4495237,
+    "seen": 1798440739.6112254,
+    "ast_hash": "f99b79aa1696d65e979915ae8fa2ebde",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/ui-isolated.json": {
+    "mtime": 1798440601.5482895,
+    "seen": 1798440739.6112254,
+    "ast_hash": "bb73426525080ff245ed8016bad95b1b",
+    "semantic_hash": ""
+  },
+  "tools/p03/test_isolation.py": {
+    "mtime": 1798442997.787457,
+    "seen": 1798443259.6891944,
+    "ast_hash": "efe1eeaf7a0c0bc9c926f8790fdb3cb4",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/2026-12-28-p03-isolasi-ram.md": {
+    "mtime": 1798440703.7464008,
+    "seen": 1798440739.6112254,
+    "ast_hash": "a03cb3abdd46b65715b5de9e75be8d60",
+    "semantic_hash": ""
+  },
+  "desktop/src-tauri/src/webview_memory.rs": {
+    "mtime": 1798442052.0790029,
+    "seen": 1798443259.6891944,
+    "ast_hash": "738601dd83a0b21910f3e712deea3471",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/webview/active.json": {
+    "mtime": 1798442906.5553255,
+    "seen": 1798443259.6891944,
+    "ast_hash": "f7e4d2958229ae28790d29f0bba85cb8",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/webview/background.json": {
+    "mtime": 1798442966.827767,
+    "seen": 1798443259.6891944,
+    "ast_hash": "afe4d7bedb15e99d49bec13abe463304",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/webview/interactions.json": {
+    "mtime": 1798443052.4197984,
+    "seen": 1798443259.6891944,
+    "ast_hash": "37c8858658957bd1e56054ba4890fae7",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/webview/query-before-appid.json": {
+    "mtime": 1798442552.490502,
+    "seen": 1798443259.6891944,
+    "ast_hash": "1c57140478b40a2aa8ff27a614627014",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/webview/query.json": {
+    "mtime": 1798442607.7355769,
+    "seen": 1798443259.6891944,
+    "ast_hash": "4017655043d5ee22c5da5a2fe88d49c3",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/webview/release-smoke.json": {
+    "mtime": 1798443064.0575197,
+    "seen": 1798443259.6891944,
+    "ast_hash": "3a3b2e44daf26dfff81f36524c6510d8",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/webview/ui-isolated.json": {
+    "mtime": 1798443034.6438236,
+    "seen": 1798443259.6891944,
+    "ast_hash": "56863e4517d8dc788dbd71be11d61732",
+    "semantic_hash": ""
+  },
+  "tools/p03/webview_memory.py": {
+    "mtime": 1798447357.605404,
+    "seen": 1798450532.256772,
+    "ast_hash": "50c00f9744e3dbea51c25a8e859b57d9",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/2026-12-28-p03-webview-memory.md": {
+    "mtime": 1798443266.1685216,
+    "seen": 1798450532.256772,
+    "ast_hash": "bf6828e1bdc139947089e709d4a28ebc",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/webview/games-small.png": {
+    "mtime": 1798443046.3291621,
+    "seen": 1798443259.6891944,
+    "ast_hash": "8e2dc04320919075ff9b91b04ec6bc62",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/webview/games.png": {
+    "mtime": 1798443040.5671506,
+    "seen": 1798443259.6891944,
+    "ast_hash": "dac6712b92436aefed48cdbcfa6f4684",
+    "semantic_hash": ""
+  },
+  "desktop/src-tauri/src/webview_budget.rs": {
+    "mtime": 1798447260.2075875,
+    "seen": 1798450532.256772,
+    "ast_hash": "03975fc1cf00f5dbdd1fa6bb4a8f60ce",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/2026-12-28-p03-webview-budget.md": {
+    "mtime": 1798450509.9021623,
+    "seen": 1798450532.256772,
+    "ast_hash": "1173d25315d89d1a9ec3126c424df5cd",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/catalog_update.rs": {
+    "mtime": 1798466805.799689,
+    "seen": 1798467543.762318,
+    "ast_hash": "159597dad0b521d58291173ae9a1c878",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/budget/active.json": {
+    "mtime": 1798464763.5212388,
+    "seen": 1798465274.3995764,
+    "ast_hash": "4708001b366c0a320c2032ac0d897028",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/budget/background.json": {
+    "mtime": 1798464818.4707742,
+    "seen": 1798465274.3995764,
+    "ast_hash": "d4f09419739cb543aca85f0da3dcd13a",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/budget/comparison.json": {
+    "mtime": 1798464525.525003,
+    "seen": 1798465274.3995764,
+    "ast_hash": "8c3410004d0f9f291ffe8f83386458f3",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/budget/interactions.json": {
+    "mtime": 1798464605.3561466,
+    "seen": 1798465274.3995764,
+    "ast_hash": "83e92772ed039aa5a83136fc9fd2a02c",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/budget/query.json": {
+    "mtime": 1798464616.1547256,
+    "seen": 1798465274.3995764,
+    "ast_hash": "9dd375b9aa6df01b4eb57e1f707b2197",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/budget/ui-isolated.json": {
+    "mtime": 1798464580.8924506,
+    "seen": 1798465274.3995764,
+    "ast_hash": "2cc5ad90e8d908ad723e249566299337",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/2026-12-28-p03-07-budget-final.md": {
+    "mtime": 1798467369.9274864,
+    "seen": 1798467543.762318,
+    "ast_hash": "044194701e1625c8ca8cade5924976d2",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/2026-12-28-p04-01-catalog-bootstrap.md": {
+    "mtime": 1798465007.385163,
+    "seen": 1798465274.4001102,
+    "ast_hash": "8223a9a033b9cfd0c6d461d0bf14f1b8",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/2026-12-28-p04-02-catalog-patches.md": {
+    "mtime": 1798465231.9794643,
+    "seen": 1798465274.4001102,
+    "ast_hash": "be03ebeb6d606bddc32c8647ec67f73d",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/budget/games-small.png": {
+    "mtime": 1798464597.1781025,
+    "seen": 1798465274.4001102,
+    "ast_hash": "8e2dc04320919075ff9b91b04ec6bc62",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p03/budget/games.png": {
+    "mtime": 1798464592.6277575,
+    "seen": 1798465274.4001102,
+    "ast_hash": "dac6712b92436aefed48cdbcfa6f4684",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/cache.rs": {
+    "mtime": 1798466871.436275,
+    "seen": 1798467543.762318,
+    "ast_hash": "af55030471a89d222b25feebaaf5ab6d",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/catalog_overlay.rs": {
+    "mtime": 1798467326.5166469,
+    "seen": 1798467543.762318,
+    "ast_hash": "4432bbcc79a6cf2386b268696ea1f3f7",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/feeds.rs": {
+    "mtime": 1798598616.7526104,
+    "seen": 1798599491.9511964,
+    "ast_hash": "ef02dcbc76baa7ff18e9bb15f457fc07",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/2026-12-28-p04-completion.md": {
+    "mtime": 1798467535.9946723,
+    "seen": 1798467543.762318,
+    "ast_hash": "875fa4837df3cdbc3502373d956355c8",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/catalog/p04.rs": {
+    "mtime": 1798466594.0512455,
+    "seen": 1798467543.762318,
+    "ast_hash": "401b58a1fbad01c6127d2d2fff9f53d7",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/sources.rs": {
+    "mtime": 1798598254.0784993,
+    "seen": 1798599491.9511964,
+    "ast_hash": "65c78f4613d802dec284d044c107d5f3",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p04/native.json": {
+    "mtime": 1798467433.894033,
+    "seen": 1798467543.762318,
+    "ast_hash": "2bbdb2aa6ba2bd8055ec26a449f61f99",
+    "semantic_hash": ""
+  },
+  "tools/p04/smoke.py": {
+    "mtime": 1798466975.5392587,
+    "seen": 1798467543.762318,
+    "ast_hash": "4b3b9b67fabf0406d0e9fee444ee6621",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p04/games-small.png": {
+    "mtime": 1798467428.464787,
+    "seen": 1798467543.762318,
+    "ast_hash": "40d442f6c7283ba50ecec7814e70b197",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p04/games.png": {
+    "mtime": 1798467424.0355206,
+    "seen": 1798467543.762318,
+    "ast_hash": "dac6712b92436aefed48cdbcfa6f4684",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-28-p04/refreshed.png": {
+    "mtime": 1798467432.838611,
+    "seen": 1798467543.762318,
+    "ast_hash": "81507df233023fec20d01e860cd78a83",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-core/src/feedback.rs": {
+    "mtime": 1798520973.25093,
+    "seen": 1798521684.8430488,
+    "ast_hash": "3465487730968538e022d4b42838ee14",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-core/tests/feedback.rs": {
+    "mtime": 1798521082.2515852,
+    "seen": 1798521684.8430488,
+    "ast_hash": "0b2832cd315cde7fe342554f526684ed",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/catalog/browse.rs": {
+    "mtime": 1798622838.8306215,
+    "seen": 1798624211.1457462,
+    "ast_hash": "fc154c1b4919fff9584ea0a5cbe97046",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/catalog/browse/library.rs": {
+    "mtime": 1798520360.22426,
+    "seen": 1798521684.8430488,
+    "ast_hash": "e5ca7953bfb5da7bb0f0bbf35de9ad63",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/catalog/browse/media.rs": {
+    "mtime": 1798521082.3504484,
+    "seen": 1798521684.8430488,
+    "ast_hash": "780a4436412d0848bd939d5e51e1f4a7",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/catalog/browse/tests.rs": {
+    "mtime": 1798623417.59979,
+    "seen": 1798624211.1457462,
+    "ast_hash": "46bb13a024b0fa8325d8b3f7ef402165",
+    "semantic_hash": ""
+  },
+  "desktop/src/CatalogCard.svelte": {
+    "mtime": 1798597181.403283,
+    "seen": 1798599491.9511964,
+    "ast_hash": "38dca50b30a361f1d85d06f6b2f22e78",
+    "semantic_hash": ""
+  },
+  "desktop/src/CollectionPanel.svelte": {
+    "mtime": 1798600743.94656,
+    "seen": 1798601796.026839,
+    "ast_hash": "cc2f4428ef4bd858721c7c160d121df9",
+    "semantic_hash": ""
+  },
+  "desktop/src/DetailPanel.svelte": {
+    "mtime": 1798622675.3881166,
+    "seen": 1798624211.1457462,
+    "ast_hash": "865af44779a61f3020a7d33069c7414e",
+    "semantic_hash": ""
+  },
+  "desktop/src/HomePanel.svelte": {
+    "mtime": 1798522573.2864382,
+    "seen": 1798523728.7527072,
+    "ast_hash": "a2d60ce9447e1a52394863ba1f5b0137",
+    "semantic_hash": ""
+  },
+  "desktop/src/browse.css": {
+    "mtime": 1798520612.6208978,
+    "seen": 1798521684.8430488,
+    "ast_hash": "98d58e1abc8b526fffaf8d3791028bb6",
+    "semantic_hash": ""
+  },
+  "desktop/src/browse.svelte.ts": {
+    "mtime": 1798622675.3871121,
+    "seen": 1798624211.1457462,
+    "ast_hash": "ec7c9db60cb7d32f112ff0285446bb8e",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p05/native.json": {
+    "mtime": 1798521645.1243522,
+    "seen": 1798521684.8430488,
+    "ast_hash": "e5985702638b945feb1c2de21b4602bd",
+    "semantic_hash": ""
+  },
+  "tools/p05/smoke.py": {
+    "mtime": 1798600743.9490716,
+    "seen": 1798601796.0409093,
+    "ast_hash": "9b5f8adedf62a8b7f7c36c0aaa3b9efa",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/2026-12-29-p05-completion.md": {
+    "mtime": 1798521652.440615,
+    "seen": 1798521684.8430488,
+    "ast_hash": "9ad8ed54ddf59d8f61d23d38756f641e",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p05/bypass.png": {
+    "mtime": 1798521624.4881935,
+    "seen": 1798521684.8430488,
+    "ast_hash": "09c9b18126192527dd6ef409f5d4aed0",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p05/detail-small.png": {
+    "mtime": 1798521633.1604993,
+    "seen": 1798521684.8430488,
+    "ast_hash": "6d219a80fe4edee7e39424424a51830b",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p05/detail.png": {
+    "mtime": 1798521624.889292,
+    "seen": 1798521684.8430488,
+    "ast_hash": "3510497c53677f6f3b8022601cbc32d0",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p05/game-detail.png": {
+    "mtime": 1798521622.9849133,
+    "seen": 1798521684.8430488,
+    "ast_hash": "7c257783f642fa5ec26d97ce6f7eb3ba",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p05/games-small.png": {
+    "mtime": 1798521643.1165147,
+    "seen": 1798521684.8430488,
+    "ast_hash": "8e2dc04320919075ff9b91b04ec6bc62",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p05/games.png": {
+    "mtime": 1798521636.8377352,
+    "seen": 1798521684.8430488,
+    "ast_hash": "57fd0498317e52b83e665e6046bb1c7f",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p05/home.png": {
+    "mtime": 1798521622.429667,
+    "seen": 1798521684.8430488,
+    "ast_hash": "e1b84c272d57245bd1257d9f676a6231",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p05/library.png": {
+    "mtime": 1798521623.2228963,
+    "seen": 1798521684.8430488,
+    "ast_hash": "fffbe041cac9e87bf80139b5386f591a",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/license.rs": {
+    "mtime": 1798522904.8003254,
+    "seen": 1798523728.7527072,
+    "ast_hash": "4e6c814cdcb1a6922f40ed264376143c",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/license/development.rs": {
+    "mtime": 1798522859.7992089,
+    "seen": 1798523728.7527072,
+    "ast_hash": "4eab85347126704e175ffcb178d894ce",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/license/store.rs": {
+    "mtime": 1798523085.3586535,
+    "seen": 1798523728.7527072,
+    "ast_hash": "ccf3e08114cd0551ad9d235d177f186c",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/license/tests.rs": {
+    "mtime": 1798522403.0814984,
+    "seen": 1798523728.7527072,
+    "ast_hash": "fb5077657026f2c54237e1ba5ae64072",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/settings.rs": {
+    "mtime": 1798624247.1143227,
+    "seen": 1798625097.425622,
+    "ast_hash": "b9e99069a5ec73b68d8dacb1e0034377",
+    "semantic_hash": ""
+  },
+  "desktop/src-tauri/src/account.rs": {
+    "mtime": 1798625199.4754217,
+    "seen": 1798625295.288634,
+    "ast_hash": "352bf9c727d5c6421ad7ff37b008f481",
+    "semantic_hash": ""
+  },
+  "desktop/src/LicenseGate.svelte": {
+    "mtime": 1798522494.7225864,
+    "seen": 1798523728.7527072,
+    "ast_hash": "51e0f178b1fd69c72bcd58ce95eccc20",
+    "semantic_hash": ""
+  },
+  "desktop/src/SettingsPanel.svelte": {
+    "mtime": 1798624235.8757348,
+    "seen": 1798625097.425622,
+    "ast_hash": "61ea257d49a67972376b8de34cbd8263",
+    "semantic_hash": ""
+  },
+  "desktop/src/account.css": {
+    "mtime": 1798522603.4064357,
+    "seen": 1798523728.7527072,
+    "ast_hash": "f32b68471cf7c37558d8570980a8df02",
+    "semantic_hash": ""
+  },
+  "desktop/src/account.svelte.ts": {
+    "mtime": 1798624235.8747199,
+    "seen": 1798625097.425622,
+    "ast_hash": "a2f150ae2847b1cb4828a41beba8e4da",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p06/development.json": {
+    "mtime": 1798523681.53727,
+    "seen": 1798523728.7527072,
+    "ast_hash": "f1984a26f56ed25ef830373e19427705",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p06/native.json": {
+    "mtime": 1798523403.9388027,
+    "seen": 1798523728.7527072,
+    "ast_hash": "9d9c3bd82cd3bf40b77b6054bcf0682a",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p06/p05/native.json": {
+    "mtime": 1798523450.497609,
+    "seen": 1798523728.7527072,
+    "ast_hash": "9efe8110426c4f504ce2dc9479af2cc0",
+    "semantic_hash": ""
+  },
+  "tools/p06/development.py": {
+    "mtime": 1798523499.0683773,
+    "seen": 1798523728.7527072,
+    "ast_hash": "c6cc73cb51a46beb26bd18f91b2fb6a0",
+    "semantic_hash": ""
+  },
+  "tools/p06/regression.py": {
+    "mtime": 1798598154.0347142,
+    "seen": 1798599491.9521902,
+    "ast_hash": "9e8084bdfd2af992503fee4388222508",
+    "semantic_hash": ""
+  },
+  "tools/p06/smoke.py": {
+    "mtime": 1798598154.0305612,
+    "seen": 1798599491.9521902,
+    "ast_hash": "824cf7b8d583ed1e7c824e3f4ca9572c",
+    "semantic_hash": ""
+  },
+  "tools/p06/vector.json": {
+    "mtime": 1798522151.1257596,
+    "seen": 1798523728.7527072,
+    "ast_hash": "f002a3bc0801da9e963c90ce36ba3162",
+    "semantic_hash": ""
+  },
+  "tools/p06/vector.ps1": {
+    "mtime": 1798522149.466484,
+    "seen": 1798523728.7527072,
+    "ast_hash": "c78509a225d283ed06941fdf3eec02ae",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/2026-12-29-p06-completion.md": {
+    "mtime": 1798523708.2806683,
+    "seen": 1798523728.7527072,
+    "ast_hash": "85b92cec7f6819c45b9f53f7fcf4ea36",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p06/activation.png": {
+    "mtime": 1798523335.5364168,
+    "seen": 1798523728.7527072,
+    "ast_hash": "e0ca6fec5df22fb5478da71b312dc694",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p06/games-small.png": {
+    "mtime": 1798523400.822818,
+    "seen": 1798523728.7527072,
+    "ast_hash": "c6f81db2762a3bcf03f613842f47fa65",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p06/games.png": {
+    "mtime": 1798523390.1228755,
+    "seen": 1798523728.7527072,
+    "ast_hash": "63dcff210cf861309fe320092956044a",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p06/p05/bypass.png": {
+    "mtime": 1798523426.2071142,
+    "seen": 1798523728.7527072,
+    "ast_hash": "57131bbb837841c128ac40658f2ca41a",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p06/p05/detail-small.png": {
+    "mtime": 1798523437.0708256,
+    "seen": 1798523728.7527072,
+    "ast_hash": "6d219a80fe4edee7e39424424a51830b",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p06/p05/detail.png": {
+    "mtime": 1798523427.0262365,
+    "seen": 1798523728.7527072,
+    "ast_hash": "ea020c774b9ca309acce95473dfa474f",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p06/p05/game-detail.png": {
+    "mtime": 1798523424.592266,
+    "seen": 1798523728.7527072,
+    "ast_hash": "3cc6d47c3976cf99eb48b429b9e9b118",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p06/p05/games-small.png": {
+    "mtime": 1798523448.2286673,
+    "seen": 1798523728.7527072,
+    "ast_hash": "a35b65e3cb71930c0dabfe312df4d81e",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p06/p05/games.png": {
+    "mtime": 1798523441.8097403,
+    "seen": 1798523728.7527072,
+    "ast_hash": "c110c5a5fbb4eec8669900840b8bbee8",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p06/p05/home.png": {
+    "mtime": 1798523424.0029607,
+    "seen": 1798523728.7527072,
+    "ast_hash": "08e35f31c91703de7794602cccb4684c",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p06/p05/library.png": {
+    "mtime": 1798523424.8131557,
+    "seen": 1798523728.7527072,
+    "ast_hash": "d8920b70407c8c2105819a32412d5219",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p06/premium-required.png": {
+    "mtime": 1798523352.9435954,
+    "seen": 1798523728.7527072,
+    "ast_hash": "674c5b66275532b4d79187c3b6978a0f",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p06/settings-small.png": {
+    "mtime": 1798523366.1580124,
+    "seen": 1798523728.7527072,
+    "ast_hash": "83a1ea5ed015b82cd7d6964f5ffaa9f5",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p06/settings.png": {
+    "mtime": 1798523353.9657989,
+    "seen": 1798523728.7527072,
+    "ast_hash": "c8d4a22b559e344e306897e3acde2375",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p06/update.png": {
+    "mtime": 1798523352.442769,
+    "seen": 1798523728.7527072,
+    "ast_hash": "3167789f626c96d3d41dda88213b6c04",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/sharing.rs": {
+    "mtime": 1798598616.8258595,
+    "seen": 1798599491.9511964,
+    "ast_hash": "181b5d96dce89241bceb9354efd2255d",
+    "semantic_hash": ""
+  },
+  "desktop/src/SharingPanel.svelte": {
+    "mtime": 1798598599.1008139,
+    "seen": 1798599491.9511964,
+    "ast_hash": "b59ea8b366dbb9e3978e6fde9300ff34",
+    "semantic_hash": ""
+  },
+  "tools/p07/smoke.py": {
+    "mtime": 1798598599.106354,
+    "seen": 1798599491.9521902,
+    "ast_hash": "13e2e7545d8cb9bc11921669b831d40b",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/2026-12-29-p07-paused.md": {
+    "mtime": 1798525603.4876792,
+    "seen": 1798525625.5268147,
+    "ast_hash": "c820c3488c0d109837fc070023501c44",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p07/activation.png": {
+    "mtime": 1798525218.2727978,
+    "seen": 1798525625.528105,
+    "ast_hash": "e0ca6fec5df22fb5478da71b312dc694",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p07/premium-required.png": {
+    "mtime": 1798525234.5564053,
+    "seen": 1798525625.528105,
+    "ast_hash": "674c5b66275532b4d79187c3b6978a0f",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p07/settings.png": {
+    "mtime": 1798525235.8927283,
+    "seen": 1798525625.528105,
+    "ast_hash": "c8d4a22b559e344e306897e3acde2375",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-29-p07/update.png": {
+    "mtime": 1798525234.0830982,
+    "seen": 1798525625.528105,
+    "ast_hash": "3167789f626c96d3d41dda88213b6c04",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/sharing/delivery.rs": {
+    "mtime": 1798598616.806358,
+    "seen": 1798599491.9511964,
+    "ast_hash": "ea4812bdf956421d91dcd01c75ee3e12",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/sharing/tests.rs": {
+    "mtime": 1798598527.9454186,
+    "seen": 1798599491.9511964,
+    "ast_hash": "257747964836d84aeba103363d27ed24",
+    "semantic_hash": ""
+  },
+  "desktop/src-tauri/src/sharing.rs": {
+    "mtime": 1798598616.9472804,
+    "seen": 1798599491.9511964,
+    "ast_hash": "a1a4070dca181a753ad70573ded83b1a",
+    "semantic_hash": ""
+  },
+  "desktop/src/SharingNotice.svelte": {
+    "mtime": 1798597120.8853056,
+    "seen": 1798599491.9511964,
+    "ast_hash": "61acee2e45429aed72b7d61555bb330d",
+    "semantic_hash": ""
+  },
+  "desktop/src/sharing.css": {
+    "mtime": 1798597257.7878878,
+    "seen": 1798599491.9511964,
+    "ast_hash": "a28521954be43f875083c7dc086363ac",
+    "semantic_hash": ""
+  },
+  "desktop/src/sharing.svelte.ts": {
+    "mtime": 1798597120.0306256,
+    "seen": 1798599491.9511964,
+    "ast_hash": "d48a79947d58de85b5560745d4a2dd24",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/native.json": {
+    "mtime": 1798598960.9594648,
+    "seen": 1798599491.9521902,
+    "ast_hash": "cb770883aaea1204143e7c3fc1374136",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/p06/native.json": {
+    "mtime": 1798599013.3028452,
+    "seen": 1798599491.9521902,
+    "ast_hash": "d7bef4fdb5ec2e8f11635872862826d7",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/p06/p05/native.json": {
+    "mtime": 1798599047.8582184,
+    "seen": 1798599491.9521902,
+    "ast_hash": "5e96af1eedeeaa189de293f4d6238d33",
+    "semantic_hash": ""
+  },
+  "tools/p07/regression.py": {
+    "mtime": 1798598231.596464,
+    "seen": 1798599491.9521902,
+    "ast_hash": "3c8df9cfae030f23944cdf027c606d69",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/2026-12-30-p07-sharing.md": {
+    "mtime": 1798599428.3071516,
+    "seen": 1798599491.9521902,
+    "ast_hash": "bf5ffb748b7f89216ef8b449e4a366f4",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/list.png": {
+    "mtime": 1798598947.5593686,
+    "seen": 1798599491.9531925,
+    "ast_hash": "c8c1d60a25d51636691dc6e7e33314de",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/local.png": {
+    "mtime": 1798598946.5214581,
+    "seen": 1798599491.9531925,
+    "ast_hash": "a64224cece28cfc6f9200368e663a22b",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/p06/activation.png": {
+    "mtime": 1798598965.2387495,
+    "seen": 1798599491.9531925,
+    "ast_hash": "e0ca6fec5df22fb5478da71b312dc694",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/p06/games-small.png": {
+    "mtime": 1798599011.4468112,
+    "seen": 1798599491.9531925,
+    "ast_hash": "38a31d616d0440710eefb9190926588a",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/p06/games.png": {
+    "mtime": 1798599006.2389157,
+    "seen": 1798599491.9531925,
+    "ast_hash": "2db35b6d83639ab38e57e531fbceb29b",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/p06/p05/bypass.png": {
+    "mtime": 1798599020.3655932,
+    "seen": 1798599491.9531925,
+    "ast_hash": "57131bbb837841c128ac40658f2ca41a",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/p06/p05/detail-small.png": {
+    "mtime": 1798599029.7114828,
+    "seen": 1798599491.9531925,
+    "ast_hash": "1aa3d009cf69407ab40139d4b44aee74",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/p06/p05/detail.png": {
+    "mtime": 1798599020.7742858,
+    "seen": 1798599491.9531925,
+    "ast_hash": "ea020c774b9ca309acce95473dfa474f",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/p06/p05/game-detail.png": {
+    "mtime": 1798599018.8857808,
+    "seen": 1798599491.9531925,
+    "ast_hash": "3cc6d47c3976cf99eb48b429b9e9b118",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/p06/p05/games-small.png": {
+    "mtime": 1798599045.29232,
+    "seen": 1798599491.9531925,
+    "ast_hash": "be9ce17106461b11397ad5d64493a062",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/p06/p05/games.png": {
+    "mtime": 1798599035.7891495,
+    "seen": 1798599491.9531925,
+    "ast_hash": "d5fcc9ba06195fa8d7f7fb4551a4d2d6",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/p06/p05/home.png": {
+    "mtime": 1798599018.303251,
+    "seen": 1798599491.9531925,
+    "ast_hash": "e84f85f6e5d512ddedaacda1ee476601",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/p06/p05/library.png": {
+    "mtime": 1798599019.1052394,
+    "seen": 1798599491.9531925,
+    "ast_hash": "d8920b70407c8c2105819a32412d5219",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/p06/premium-required.png": {
+    "mtime": 1798598981.5256863,
+    "seen": 1798599491.9531925,
+    "ast_hash": "c1e60801e459e221032db4fe5137a476",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/p06/settings-small.png": {
+    "mtime": 1798598994.9932914,
+    "seen": 1798599491.9531925,
+    "ast_hash": "83a1ea5ed015b82cd7d6964f5ffaa9f5",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/p06/settings.png": {
+    "mtime": 1798598982.610551,
+    "seen": 1798599491.9531925,
+    "ast_hash": "c8d4a22b559e344e306897e3acde2375",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/p06/update.png": {
+    "mtime": 1798598980.7520747,
+    "seen": 1798599491.9531925,
+    "ast_hash": "c7092331910411e76a190ddaea4ccdd9",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/rules.png": {
+    "mtime": 1798598945.9155898,
+    "seen": 1798599491.9531925,
+    "ast_hash": "49a6b15a7fde4fd01570aa2bdf03759f",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/small.png": {
+    "mtime": 1798598950.3722556,
+    "seen": 1798599491.9531925,
+    "ast_hash": "738859fed90f7b599515ca4191efc7b6",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p07/website.png": {
+    "mtime": 1798598948.0836728,
+    "seen": 1798599491.9531925,
+    "ast_hash": "a42bcd17c2e30f44690a263958597e81",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/examples/operation_helper.rs": {
+    "mtime": 1798600386.2989762,
+    "seen": 1798601796.026839,
+    "ast_hash": "fe13811ebaa1722d284b4caffb296922",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/operations/helper.rs": {
+    "mtime": 1798600386.4460714,
+    "seen": 1798601796.026839,
+    "ast_hash": "66051e2bc063ad161ee92cb61ac01531",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/operations/mod.rs": {
+    "mtime": 1798622839.6570747,
+    "seen": 1798624211.1457462,
+    "ast_hash": "e345f71206e670d2d6311014ae8ab906",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/operations/mode.rs": {
+    "mtime": 1798600193.3842354,
+    "seen": 1798601796.026839,
+    "ast_hash": "7ad290347fff245478f763a0f5b808c3",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/operations/payload.rs": {
+    "mtime": 1798604583.3800395,
+    "seen": 1798605069.7847795,
+    "ast_hash": "b1cd1c08d1ce127e877b7370711a7d58",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/operations/platform.rs": {
+    "mtime": 1798601449.7110085,
+    "seen": 1798601796.026839,
+    "ast_hash": "7e266702b9dc118cb9b9f5fbe15856d7",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/operations/plugin.rs": {
+    "mtime": 1798604583.4102688,
+    "seen": 1798605069.7847795,
+    "ast_hash": "f8c22035127a2de1fa8b5df415afa253",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/operations/tests.rs": {
+    "mtime": 1798622880.0948622,
+    "seen": 1798624211.1457462,
+    "ast_hash": "08a0497726a93f78d770bd88167f105a",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/operations/transaction.rs": {
+    "mtime": 1798600633.4100437,
+    "seen": 1798601796.026839,
+    "ast_hash": "092b6a92b48e52b3db002cd91975e10a",
+    "semantic_hash": ""
+  },
+  "desktop/src-tauri/src/operations.rs": {
+    "mtime": 1798623133.6655903,
+    "seen": 1798624211.1457462,
+    "ast_hash": "4f27cf0e180ea37dbd201a2ab974276b",
+    "semantic_hash": ""
+  },
+  "desktop/src/OperationControls.svelte": {
+    "mtime": 1798622685.7454908,
+    "seen": 1798624211.1457462,
+    "ast_hash": "46b1cb7dceabf264a353fd9bd1cc98e4",
+    "semantic_hash": ""
+  },
+  "desktop/src/operations.svelte.ts": {
+    "mtime": 1798622675.3881166,
+    "seen": 1798624211.1457462,
+    "ast_hash": "1d0345f2b3069784597ea237daf278d6",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p08/p07/native.json": {
+    "mtime": 1798600025.5470076,
+    "seen": 1798601796.0409093,
+    "ast_hash": "d61fd32628b0c5ed6115faca876e5d61",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/native.json": {
+    "mtime": 1798601755.2980857,
+    "seen": 1798601796.0409093,
+    "ast_hash": "d866d83dc8bae7bfb5ce3efbca4eab3a",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p06/native.json": {
+    "mtime": 1798601931.3379154,
+    "seen": 1798605069.787777,
+    "ast_hash": "1f1d0b2b22b855f00380bb572086e34b",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p06/p05/native.json": {
+    "mtime": 1798601960.871116,
+    "seen": 1798605069.787777,
+    "ast_hash": "2e80915656d17c42d6b59df75bab56ce",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p07/native.json": {
+    "mtime": 1798601825.3556876,
+    "seen": 1798605069.787777,
+    "ast_hash": "ac4c9f2632c292fe5370efd3ddcd0c40",
+    "semantic_hash": ""
+  },
+  "tools/p08/helper.py": {
+    "mtime": 1798600376.6458747,
+    "seen": 1798601796.0409093,
+    "ast_hash": "01d14b09a122e4506d54ed4f457b1f16",
+    "semantic_hash": ""
+  },
+  "tools/p09/regression.py": {
+    "mtime": 1798601230.182042,
+    "seen": 1798601796.0409093,
+    "ast_hash": "f3285b48758fbba805165e27e494de8c",
+    "semantic_hash": ""
+  },
+  "tools/p09/smoke.py": {
+    "mtime": 1798601278.2175305,
+    "seen": 1798601796.0409093,
+    "ast_hash": "4ff9232a1d7d80818d3169ce3d88d1ba",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md": {
+    "mtime": 1798602006.836632,
+    "seen": 1798605069.787777,
+    "ast_hash": "a6846884b50328822e1f3a944b53f710",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p08/p07/list.png": {
+    "mtime": 1798600011.8806558,
+    "seen": 1798601796.041909,
+    "ast_hash": "c8c1d60a25d51636691dc6e7e33314de",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p08/p07/local.png": {
+    "mtime": 1798600010.8680909,
+    "seen": 1798601796.041909,
+    "ast_hash": "2359101426b4a8994db75e4bd00bf9fd",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p08/p07/rules.png": {
+    "mtime": 1798600010.1914015,
+    "seen": 1798601796.042913,
+    "ast_hash": "49a6b15a7fde4fd01570aa2bdf03759f",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p08/p07/small.png": {
+    "mtime": 1798600015.212972,
+    "seen": 1798601796.042913,
+    "ast_hash": "738859fed90f7b599515ca4191efc7b6",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p08/p07/website.png": {
+    "mtime": 1798600012.4920855,
+    "seen": 1798601796.042913,
+    "ast_hash": "a42bcd17c2e30f44690a263958597e81",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/library.png": {
+    "mtime": 1798601749.334846,
+    "seen": 1798601796.042913,
+    "ast_hash": "f25a45ba148ed4850db523d3ad5c33e8",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p06/activation.png": {
+    "mtime": 1798601829.321985,
+    "seen": 1798605069.7887607,
+    "ast_hash": "e0ca6fec5df22fb5478da71b312dc694",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p06/games-small.png": {
+    "mtime": 1798601929.3436909,
+    "seen": 1798605069.7887607,
+    "ast_hash": "38a31d616d0440710eefb9190926588a",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p06/games.png": {
+    "mtime": 1798601923.5708325,
+    "seen": 1798605069.7887607,
+    "ast_hash": "2db35b6d83639ab38e57e531fbceb29b",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p06/p05/bypass.png": {
+    "mtime": 1798601939.6125655,
+    "seen": 1798605069.7887607,
+    "ast_hash": "fdfbbaff05ed9fc3c0fd351fd613739e",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p06/p05/detail-small.png": {
+    "mtime": 1798601949.3059795,
+    "seen": 1798605069.7887607,
+    "ast_hash": "9ae220cd9c8a9dc670aa580f878466cc",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p06/p05/detail.png": {
+    "mtime": 1798601940.3525684,
+    "seen": 1798605069.7887607,
+    "ast_hash": "53728eeae9246b103731d6da2b694998",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p06/p05/game-detail.png": {
+    "mtime": 1798601937.9145603,
+    "seen": 1798605069.7887607,
+    "ast_hash": "f37e74d250b25dccefa5ebcb177329c3",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p06/p05/games-small.png": {
+    "mtime": 1798601958.446493,
+    "seen": 1798605069.7887607,
+    "ast_hash": "be9ce17106461b11397ad5d64493a062",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p06/p05/games.png": {
+    "mtime": 1798601953.179914,
+    "seen": 1798605069.7887607,
+    "ast_hash": "d5fcc9ba06195fa8d7f7fb4551a4d2d6",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p06/p05/home.png": {
+    "mtime": 1798601937.3540378,
+    "seen": 1798605069.7887607,
+    "ast_hash": "e84f85f6e5d512ddedaacda1ee476601",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p06/p05/library.png": {
+    "mtime": 1798601938.1798694,
+    "seen": 1798605069.7887607,
+    "ast_hash": "2e19aba57ebc263ece090101a2313930",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p06/premium-required.png": {
+    "mtime": 1798601856.2826076,
+    "seen": 1798605069.7887607,
+    "ast_hash": "c1e60801e459e221032db4fe5137a476",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p06/settings-small.png": {
+    "mtime": 1798601896.1489744,
+    "seen": 1798605069.7887607,
+    "ast_hash": "530b320b2a78f19a791547498e064712",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p06/settings.png": {
+    "mtime": 1798601860.1265123,
+    "seen": 1798605069.7887607,
+    "ast_hash": "d40255602a69447ab15b5cbb7b3db3c4",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p06/update.png": {
+    "mtime": 1798601853.3326483,
+    "seen": 1798605069.7887607,
+    "ast_hash": "c7092331910411e76a190ddaea4ccdd9",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p07/list.png": {
+    "mtime": 1798601802.034599,
+    "seen": 1798605069.7887607,
+    "ast_hash": "566a22b6285849cf777e11c5dc00f201",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p07/local.png": {
+    "mtime": 1798601794.0889816,
+    "seen": 1798601796.042913,
+    "ast_hash": "18bdb961d784ed188158973a01f0e957",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p07/rules.png": {
+    "mtime": 1798601789.7626624,
+    "seen": 1798601796.042913,
+    "ast_hash": "f2397ce7b3f3c8fd03431366f9c090c3",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p07/small.png": {
+    "mtime": 1798601813.68305,
+    "seen": 1798605069.7887607,
+    "ast_hash": "9083b75e15e1fb1354d0ec6b6ef78407",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/p07/website.png": {
+    "mtime": 1798601804.4485605,
+    "seen": 1798605069.7887607,
+    "ast_hash": "22428b4dac10031b434c283226c72111",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09/settings.png": {
+    "mtime": 1798601748.5006213,
+    "seen": 1798601796.042913,
+    "ast_hash": "d9b657d59d3aa6e8ad15e39edd02db6a",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-helper/Cargo.toml": {
+    "mtime": 1798604267.1945198,
+    "seen": 1798605069.7847795,
+    "ast_hash": "b083b4ab99944c059d4267d6e9372ba9",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-helper/src/main.rs": {
+    "mtime": 1798604349.0892277,
+    "seen": 1798605069.7847795,
+    "ast_hash": "ed1851f3c8ed9f48022a4cdef9e99c84",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-helper/src/session.rs": {
+    "mtime": 1798604458.7536829,
+    "seen": 1798605069.7847795,
+    "ast_hash": "be8713f13608c13aa097edb1687caa21",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-helper/src/session/tests.rs": {
+    "mtime": 1798604458.7486823,
+    "seen": 1798605069.7847795,
+    "ast_hash": "0ef1a23d5e337b8a822d733c4fbb0158",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-helper/src/windows.rs": {
+    "mtime": 1798604349.0992458,
+    "seen": 1798605069.7847795,
+    "ast_hash": "50efc6ca43fca905a127eff09d4eb899",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/examples/plugin_verify.rs": {
+    "mtime": 1798604583.038947,
+    "seen": 1798605069.7847795,
+    "ast_hash": "216e7b171f6928c278c1c2701981d6b7",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/operations/plugin/official.rs": {
+    "mtime": 1798604706.7380373,
+    "seen": 1798605069.7847795,
+    "ast_hash": "1e8ce46445998c52615b156395c440f3",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/operations/plugin/official/tests.rs": {
+    "mtime": 1798604706.7067554,
+    "seen": 1798605069.7847795,
+    "ast_hash": "23aeac259af6bca9545f011a502f070a",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/native.json": {
+    "mtime": 1798604890.3900826,
+    "seen": 1798605069.787777,
+    "ast_hash": "ac415e18793b025f8d35dfcad450140b",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p07/native.json": {
+    "mtime": 1798604975.1393957,
+    "seen": 1798605069.787777,
+    "ast_hash": "9b67962c9f3f832e50d705f2041571fe",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/2026-12-30-p08-p09-verification.md": {
+    "mtime": 1798605236.8399138,
+    "seen": 1798622464.5262592,
+    "ast_hash": "92c7ffa99eee448fa61a1e711765c87d",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/library.png": {
+    "mtime": 1798604885.6710713,
+    "seen": 1798605069.7887607,
+    "ast_hash": "8a951141a1e3f46a1ac2af97300bee10",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p06/activation.png": {
+    "mtime": 1798604981.987083,
+    "seen": 1798605069.7887607,
+    "ast_hash": "0e521681298cccf114e69c341b842462",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p06/premium-required.png": {
+    "mtime": 1798605003.0843515,
+    "seen": 1798605069.7887607,
+    "ast_hash": "c1e60801e459e221032db4fe5137a476",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p06/settings.png": {
+    "mtime": 1798605005.9129696,
+    "seen": 1798605069.7887607,
+    "ast_hash": "d40255602a69447ab15b5cbb7b3db3c4",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p06/update.png": {
+    "mtime": 1798605001.0823078,
+    "seen": 1798605069.7887607,
+    "ast_hash": "c7092331910411e76a190ddaea4ccdd9",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p07/list.png": {
+    "mtime": 1798604956.503961,
+    "seen": 1798605069.7887607,
+    "ast_hash": "d8abf867a98fa94467b20ac22a73493a",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p07/local.png": {
+    "mtime": 1798604953.9229958,
+    "seen": 1798605069.7887607,
+    "ast_hash": "e47292e124f64757774875c62453b4b7",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p07/rules.png": {
+    "mtime": 1798604952.514559,
+    "seen": 1798605069.7887607,
+    "ast_hash": "823f8819a39c8efcfef31de4229f8bef",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p07/small.png": {
+    "mtime": 1798604964.323761,
+    "seen": 1798605069.7887607,
+    "ast_hash": "4397f5943d8f01d7740ff237e817fcd8",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p07/website.png": {
+    "mtime": 1798604957.8174844,
+    "seen": 1798605069.7887607,
+    "ast_hash": "41816b733005995e1a74aaa1480cf8c2",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/settings.png": {
+    "mtime": 1798604884.999264,
+    "seen": 1798605069.7887607,
+    "ast_hash": "f99940d88acc71af68a15e9cb17b3b85",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/operations/online/archive.rs": {
+    "mtime": 1798622839.7207096,
+    "seen": 1798624211.1457462,
+    "ast_hash": "6887542cfcba049456855ef815d1d937",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/operations/online/catalog.rs": {
+    "mtime": 1798622086.662591,
+    "seen": 1798622464.5262592,
+    "ast_hash": "f2e9af58c014043a3b2215c93f3b5054",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/operations/online/download.rs": {
+    "mtime": 1798623417.8825998,
+    "seen": 1798624211.1457462,
+    "ast_hash": "b2a3f2d3a12cdd2e13801333f349b06d",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/operations/online/journal.rs": {
+    "mtime": 1798622173.8639026,
+    "seen": 1798622464.5262592,
+    "ast_hash": "b9dda4347f0faf1b86da3ffd35b453c7",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/operations/online/mod.rs": {
+    "mtime": 1798623409.5331995,
+    "seen": 1798624211.1457462,
+    "ast_hash": "9eb933ab4bd28d4875ecd3db6741b847",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/operations/online/tests.rs": {
+    "mtime": 1798622173.8707566,
+    "seen": 1798622464.5262592,
+    "ast_hash": "6228368584b0824f279a20092abccfb9",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p06/native.json": {
+    "mtime": 1798605123.877792,
+    "seen": 1798622464.5262592,
+    "ast_hash": "bdebc58d9826088a8575e7ad64ec5fdd",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p06/p05/native.json": {
+    "mtime": 1798605195.4625385,
+    "seen": 1798622464.5262592,
+    "ast_hash": "c2759b914064f1a570f8823b56c04300",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p10/native.json": {
+    "mtime": 1798622373.992361,
+    "seen": 1798622464.5262592,
+    "ast_hash": "18596ecd877475abfd1d87384ec99bc2",
+    "semantic_hash": ""
+  },
+  "tools/p10/smoke.py": {
+    "mtime": 1798621968.9656603,
+    "seen": 1798622464.5262592,
+    "ast_hash": "aa8cfd60248ac4d12123790c137ad88f",
+    "semantic_hash": ""
+  },
+  "desktop/src-tauri/LICENSE-unrar-rs.txt": {
+    "mtime": 1153704088.0,
+    "seen": 1798622464.5262592,
+    "ast_hash": "33536ae99424aa5175d76a3b29eea98c",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/2026-12-30-p10-online-fix.md": {
+    "mtime": 1798622435.9897974,
+    "seen": 1798622464.5262592,
+    "ast_hash": "445c2d10563111be9a696b2994b56319",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p06/games-small.png": {
+    "mtime": 1798605121.1173248,
+    "seen": 1798622464.5262592,
+    "ast_hash": "be9ce17106461b11397ad5d64493a062",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p06/games.png": {
+    "mtime": 1798605098.991623,
+    "seen": 1798622464.528266,
+    "ast_hash": "d5fcc9ba06195fa8d7f7fb4551a4d2d6",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p06/p05/bypass.png": {
+    "mtime": 1798605135.4779778,
+    "seen": 1798622464.528266,
+    "ast_hash": "fdfbbaff05ed9fc3c0fd351fd613739e",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p06/p05/detail-small.png": {
+    "mtime": 1798605155.3485494,
+    "seen": 1798622464.528266,
+    "ast_hash": "9ae220cd9c8a9dc670aa580f878466cc",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p06/p05/detail.png": {
+    "mtime": 1798605136.3809967,
+    "seen": 1798622464.528266,
+    "ast_hash": "53728eeae9246b103731d6da2b694998",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p06/p05/game-detail.png": {
+    "mtime": 1798605133.632152,
+    "seen": 1798622464.528266,
+    "ast_hash": "3d63f6699e62b902b6373a9890a8730b",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p06/p05/games-small.png": {
+    "mtime": 1798605192.4870596,
+    "seen": 1798622464.528266,
+    "ast_hash": "be9ce17106461b11397ad5d64493a062",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p06/p05/games.png": {
+    "mtime": 1798605169.823552,
+    "seen": 1798622464.528266,
+    "ast_hash": "d5fcc9ba06195fa8d7f7fb4551a4d2d6",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p06/p05/home.png": {
+    "mtime": 1798605132.886655,
+    "seen": 1798622464.528266,
+    "ast_hash": "e84f85f6e5d512ddedaacda1ee476601",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p06/p05/library.png": {
+    "mtime": 1798605133.94564,
+    "seen": 1798622464.528266,
+    "ast_hash": "2e19aba57ebc263ece090101a2313930",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p09-final/p06/settings-small.png": {
+    "mtime": 1798605050.2714536,
+    "seen": 1798622464.528266,
+    "ast_hash": "530b320b2a78f19a791547498e064712",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/operations/bypass.rs": {
+    "mtime": 1798623417.825616,
+    "seen": 1798624211.1457462,
+    "ast_hash": "4092f94c6e2de27f3217dcddc13cbb9e",
+    "semantic_hash": ""
+  },
+  "desktop/src/BypassControls.svelte": {
+    "mtime": 1798622698.1868339,
+    "seen": 1798624211.1457462,
+    "ast_hash": "0cb7fd17846a1c24cd62ebe3551cc52b",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p11/native.json": {
+    "mtime": 1798623853.211946,
+    "seen": 1798624211.1467407,
+    "ast_hash": "1fbdd5803672bf25444126be39096e06",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p11/p09/native.json": {
+    "mtime": 1798624191.253344,
+    "seen": 1798624211.1467407,
+    "ast_hash": "3fa6987faecbacf15ba95d921d11ba28",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p11/p10/native.json": {
+    "mtime": 1798624181.5916586,
+    "seen": 1798624211.1467407,
+    "ast_hash": "b6cd6f86222d09ce1f3ea4156adea799",
+    "semantic_hash": ""
+  },
+  "tools/p11/smoke.py": {
+    "mtime": 1798622954.4796312,
+    "seen": 1798624211.1467407,
+    "ast_hash": "89cc9d6f3cbe2b8eb08b8d6ee58a9a5b",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/2026-12-30-p11-bypass.md": {
+    "mtime": 1798623841.038656,
+    "seen": 1798624211.1467407,
+    "ast_hash": "be9734eefc32b24eaacf41918da54a7e",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p11/p09/library.png": {
+    "mtime": 1798624186.918858,
+    "seen": 1798624211.1477423,
+    "ast_hash": "8a951141a1e3f46a1ac2af97300bee10",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p11/p09/settings.png": {
+    "mtime": 1798624186.278041,
+    "seen": 1798624211.1477423,
+    "ast_hash": "f99940d88acc71af68a15e9cb17b3b85",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-helper/examples/p12_handoff.rs": {
+    "mtime": 1798624556.5191662,
+    "seen": 1798625097.425622,
+    "ast_hash": "79ae80ffe6ee0782de563911bc4f58da",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-helper/src/handoff.rs": {
+    "mtime": 1798624556.5304286,
+    "seen": 1798625097.425622,
+    "ast_hash": "cb26686c9a44b7e06980456ac8df01e8",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/catalog/tests/copy_first.rs": {
+    "mtime": 1798624887.0531046,
+    "seen": 1798625097.425622,
+    "ast_hash": "78427017a7b15e8a958a6e8f49830004",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/update.rs": {
+    "mtime": 1798625210.621692,
+    "seen": 1798625295.288634,
+    "ast_hash": "751a7debdba159dff8d84de7064aca78",
+    "semantic_hash": ""
+  },
+  "crates/nexaplay-runtime/src/update/installer.rs": {
+    "mtime": 1798624434.5112154,
+    "seen": 1798625097.425622,
+    "ast_hash": "f181ba3d1ab4c099ada7df765ce075b3",
+    "semantic_hash": ""
+  },
+  "desktop/src-tauri/tauri.migration.conf.json": {
+    "mtime": 1798624583.8725975,
+    "seen": 1798625097.425622,
+    "ast_hash": "6c04a08365cfec58fd317555d4c99c2d",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p12/handoff.json": {
+    "mtime": 1798624788.0337925,
+    "seen": 1798625097.4308186,
+    "ast_hash": "368f342fc88b02e954f5123fbd3fad7c",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/assets/2026-12-30-p12/native.json": {
+    "mtime": 1798624792.1379192,
+    "seen": 1798625097.4308186,
+    "ast_hash": "c6f10a0ca32f42a5a60d18167243d265",
+    "semantic_hash": ""
+  },
+  "tools/p12/handoff.py": {
+    "mtime": 1798624546.8928828,
+    "seen": 1798625097.4308186,
+    "ast_hash": "f13505fe3ca6e4da258a3cbd0f13f844",
+    "semantic_hash": ""
+  },
+  "tools/p12/smoke.py": {
+    "mtime": 1798624514.9475589,
+    "seen": 1798625097.4308186,
+    "ast_hash": "e09c06ae07dfc8e62bdb447b6c0c68c6",
+    "semantic_hash": ""
+  },
+  "tools/p12/verify-package.ps1": {
+    "mtime": 1798624659.938493,
+    "seen": 1798625097.4308186,
+    "ast_hash": "88bbd0397c7d7b7551319e2c6e2bf626",
+    "semantic_hash": ""
+  },
+  "docs/ai/reference/RUST_DISTRIBUTION.md": {
+    "mtime": 1798624735.109824,
+    "seen": 1798625097.4320314,
+    "ast_hash": "37ec40a1f757b9a4f7c5abd960a77238",
+    "semantic_hash": ""
+  },
+  "docs/ai/checkpoints/2026-12-30-p12-updater.md": {
+    "mtime": 1798625127.74658,
+    "seen": 1798625169.1931431,
+    "ast_hash": "27635a7e9ae34edf8f8f2b1dcb3de5bf",
     "semantic_hash": ""
   },
   "desktop/package-lock.json": {

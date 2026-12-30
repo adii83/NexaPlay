@@ -1,0 +1,104 @@
+{
+  "probe": "ae6a95cdb9133c77bf1025107166e9ef178337f337b19dbed2033ebb50b5e9ad",
+  "statuses": [
+    "banned",
+    "reset",
+    "not_found",
+    "wrong_device",
+    "http",
+    "disconnect",
+    "offline"
+  ],
+  "cancelled": true,
+  "releaseIgnoresDevelopment": true,
+  "standardListAndProtectedDetail": true,
+  "resetSeconds": 9.66,
+  "resetIsolation": true,
+  "premiumDetail": true,
+  "deactivated": true,
+  "invalidCopyRejected": true,
+  "revocations": true,
+  "legacyRevalidated": true,
+  "games": {
+    "initial": [
+      40,
+      "18.936 game"
+    ],
+    "scale": 1.25,
+    "poster": [
+      192,
+      287,
+      300
+    ],
+    "keyboard": true,
+    "searchDebouncedMs": 357.6483000006192,
+    "backPageScroll": true,
+    "lastPage": 17,
+    "staleIgnored": true,
+    "retry": true,
+    "tierFilterMs": 793.5374999997293,
+    "combinedBrowse": "134 game",
+    "framesMs": {
+      "n": 1286,
+      "median": 6.900000000001455,
+      "p95": 7.100000000000364,
+      "maximum": 375
+    },
+    "maxLimit": 40,
+    "viewports": [
+      [
+        800,
+        560,
+        1.25,
+        30
+      ],
+      [
+        720,
+        540,
+        1.5000000596046448,
+        30
+      ],
+      [
+        360,
+        480,
+        2.0000000298023224,
+        30
+      ]
+    ]
+  },
+  "events": [
+    "validate-hold",
+    "validate-banned",
+    "validate-reset",
+    "validate-not_found",
+    "validate-wrong_device",
+    "validate-http",
+    "validate-disconnect",
+    "validate-hold",
+    "validate-standard",
+    "steam_games",
+    "overrides",
+    "fix_games",
+    "website_index",
+    "popular",
+    "new_fix",
+    "popular",
+    "overrides",
+    "fix_games",
+    "new_fix",
+    "website_index",
+    "steam_games",
+    "validate-premium",
+    "fix_games",
+    "overrides",
+    "popular",
+    "new_fix",
+    "steam_games",
+    "website_index",
+    "validate-reset",
+    "validate-banned",
+    "validate-not_found",
+    "validate-standard",
+    "validate-premium"
+  ]
+}

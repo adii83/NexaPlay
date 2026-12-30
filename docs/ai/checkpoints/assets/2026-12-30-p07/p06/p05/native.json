@@ -1,0 +1,160 @@
+{
+  "binary": "d7129822a4d547baf6b9939e42748a13cfee2a41221259d9a41e5b9d49692ddd",
+  "recent": 12,
+  "popular": [
+    "20",
+    "10",
+    "30",
+    "40"
+  ],
+  "keyboardBack": true,
+  "libraryCount": 3,
+  "fallback": true,
+  "lateRejected": true,
+  "duplicateSelection": "Beta",
+  "tutorial": true,
+  "mediaDisposal": true,
+  "viewports": [
+    {
+      "home": [
+        800,
+        560,
+        1.25
+      ],
+      "library": [
+        800,
+        560,
+        1.25
+      ],
+      "bypass": [
+        800,
+        560,
+        1.25
+      ],
+      "detail": [
+        800,
+        560,
+        1.25
+      ],
+      "back": [
+        800,
+        560,
+        1.25
+      ]
+    },
+    {
+      "home": [
+        720,
+        540,
+        1.5000000596046448
+      ],
+      "library": [
+        720,
+        540,
+        1.5000000596046448
+      ],
+      "bypass": [
+        720,
+        540,
+        1.5000000596046448
+      ],
+      "detail": [
+        720,
+        540,
+        1.5000000596046448
+      ],
+      "back": [
+        720,
+        540,
+        1.5000000596046448
+      ]
+    },
+    {
+      "home": [
+        360,
+        480,
+        2.0000000298023224
+      ],
+      "library": [
+        360,
+        480,
+        2.0000000298023224
+      ],
+      "bypass": [
+        360,
+        480,
+        2.0000000298023224
+      ],
+      "detail": [
+        360,
+        480,
+        2.0000000298023224
+      ],
+      "back": [
+        360,
+        480,
+        2.0000000298023224
+      ]
+    }
+  ],
+  "requests": [
+    "website_index",
+    "fix_games",
+    "popular",
+    "steam_games",
+    "new_fix",
+    "details/10.json",
+    "details/20.json",
+    "details/20.json",
+    "details/20.json",
+    "details/20.json",
+    "details/20.json"
+  ],
+  "games": {
+    "initial": [
+      40,
+      "18.936 game"
+    ],
+    "scale": 1.25,
+    "poster": [
+      192,
+      287,
+      300
+    ],
+    "keyboard": true,
+    "searchDebouncedMs": 483.0767999997079,
+    "backPageScroll": true,
+    "lastPage": 17,
+    "staleIgnored": true,
+    "retry": true,
+    "tierFilterMs": 470.0159999997595,
+    "combinedBrowse": "134 game",
+    "framesMs": {
+      "n": 1167,
+      "median": 7,
+      "p95": 7.200000000000728,
+      "maximum": 104.19999999999982
+    },
+    "maxLimit": 40,
+    "viewports": [
+      [
+        800,
+        560,
+        1.25,
+        30
+      ],
+      [
+        720,
+        540,
+        1.5000000596046448,
+        30
+      ],
+      [
+        360,
+        480,
+        2.0000000298023224,
+        30
+      ]
+    ]
+  }
+}
