@@ -1,0 +1,47 @@
+{
+  "initial": [
+    40,
+    "18.936 game"
+  ],
+  "scale": 1.25,
+  "poster": [
+    192,
+    287,
+    300
+  ],
+  "keyboard": true,
+  "searchDebouncedMs": 293.32069999964006,
+  "backPageScroll": true,
+  "lastPage": 17,
+  "staleIgnored": true,
+  "retry": true,
+  "tierFilterMs": 144.4218000001456,
+  "combinedBrowse": "134 game",
+  "framesMs": {
+    "n": 527,
+    "median": 6.900000000000546,
+    "p95": 7,
+    "maximum": 62.5
+  },
+  "maxLimit": 40,
+  "viewports": [
+    [
+      800,
+      560,
+      1.25,
+      30
+    ],
+    [
+      720,
+      540,
+      1.5000000596046448,
+      30
+    ],
+    [
+      360,
+      480,
+      2.0000000298023224,
+      30
+    ]
+  ]
+}

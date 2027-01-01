@@ -1,0 +1,85 @@
+[
+  {
+    "schema_version": 1,
+    "pid": 13636,
+    "unix_ms": 1796823441946,
+    "elapsed_ms": 62,
+    "event": "startup_started"
+  },
+  {
+    "schema_version": 1,
+    "pid": 13636,
+    "unix_ms": 1796823441946,
+    "elapsed_ms": 63,
+    "event": "profile_ready"
+  },
+  {
+    "schema_version": 1,
+    "pid": 13636,
+    "unix_ms": 1796823441947,
+    "elapsed_ms": 63,
+    "event": "config_ready"
+  },
+  {
+    "schema_version": 1,
+    "pid": 13636,
+    "unix_ms": 1796823442733,
+    "elapsed_ms": 849,
+    "event": "window_created",
+    "width": 1375,
+    "height": 925,
+    "scale": 1.25
+  },
+  {
+    "schema_version": 1,
+    "pid": 13636,
+    "unix_ms": 1796823442734,
+    "elapsed_ms": 850,
+    "event": "probe_zoom",
+    "zoom": 1.0
+  },
+  {
+    "schema_version": 1,
+    "pid": 13636,
+    "unix_ms": 1796823442794,
+    "elapsed_ms": 910,
+    "event": "ui_ready"
+  },
+  {
+    "schema_version": 1,
+    "pid": 13636,
+    "unix_ms": 1796823442947,
+    "elapsed_ms": 1063,
+    "event": "page_loaded"
+  },
+  {
+    "schema_version": 1,
+    "pid": 13636,
+    "unix_ms": 1796823477969,
+    "elapsed_ms": 36086,
+    "event": "close_requested"
+  },
+  {
+    "schema_version": 1,
+    "pid": 13636,
+    "unix_ms": 1796823477970,
+    "elapsed_ms": 36087,
+    "event": "exit_requested",
+    "code": 0
+  },
+  {
+    "schema_version": 1,
+    "pid": 13636,
+    "unix_ms": 1796823477971,
+    "elapsed_ms": 36087,
+    "event": "exit"
+  },
+  {
+    "schema_version": 1,
+    "pid": 13636,
+    "unix_ms": 1796823478017,
+    "elapsed_ms": 36134,
+    "event": "process_exit",
+    "code": 0
+  }
+]

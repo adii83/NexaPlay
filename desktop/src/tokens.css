@@ -1,0 +1,29 @@
+/* Ported from NexaPlay/App.xaml and the MainWindow shell. */
+:root {
+  --font-ui: 'Segoe UI Variable', 'Segoe UI', sans-serif;
+  --sidebar: #080808;
+  --surface: #080808;
+  --surface-elevated: #121212;
+  --surface-hover: #1a1a1a;
+  --card: #101010;
+  --border: #ffffff1f;
+  --border-strong: #ffffff66;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-disabled: #666666;
+  --accent: #ffffff;
+  --nav-active: #ffffff0a;
+  --nav-active-border: #ffffff1a;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-small: 4px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --sidebar-compact: 68px;
+  --sidebar-expanded: 200px;
+}

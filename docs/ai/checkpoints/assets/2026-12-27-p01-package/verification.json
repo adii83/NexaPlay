@@ -1,0 +1,71 @@
+{
+  "platform": "Windows 11 26300 x64",
+  "webview2": "159.0.4402.78",
+  "agentDesktop": "1.3.1",
+  "packageBytes": 2810747,
+  "packageSha256": {
+    "uninstall.exe": "B55762E465EBD98763464130D6911CEF28375DEB748604D14B5C09B26D137254",
+    "helper.exe": "A6687AFFA0A7D31728BA9B04D24D9DA2F1C41D09DFA6F96EDF71E63DD787717B",
+    "NexaPlay Migration Probe_0.1.0_x64-setup.exe": "0893CD09D34A51AE34ADC6B7910B045401CC9443FE236C30D457A46F827DB522",
+    "nexaplay-migration.exe": "14863C7EAD10EAAB3871C666D2C017E2FF918E2F49A01ABD2807FD8D4AAE4CE6",
+    "resource.txt": "03B03C724513EDE437A8AC0F2EE8F105F1A6DACF7A4EB204033CBB9D0559C64E"
+  },
+  "platformTests": [
+    {
+      "Case": "minimum",
+      "ExitCode": 0
+    },
+    {
+      "Case": "old",
+      "ExitCode": 72
+    },
+    {
+      "Case": "x86",
+      "ExitCode": 71
+    },
+    {
+      "Case": "arm64",
+      "ExitCode": 71
+    },
+    {
+      "Case": "missing",
+      "ExitCode": 73
+    },
+    {
+      "Case": "empty-version",
+      "ExitCode": 73
+    },
+    {
+      "Case": "host",
+      "ExitCode": 0
+    }
+  ],
+  "native": [
+    {
+      "case": "unavailable",
+      "exit": 1,
+      "readyMs": null
+    },
+    {
+      "case": "recovery",
+      "exit": 0,
+      "readyMs": 478
+    },
+    {
+      "case": "proxy-final",
+      "exit": 0,
+      "readyMs": 437
+    }
+  ],
+  "normalSha256": {
+    "debug": "80B761D36780E5A87B7DE55BF6F32A5398C4F806DDA5B97C42B3E2D8896EF32D",
+    "release": "751BB3CC546FADED54A65850E8FBA076F0FC0767FC19A09F6E8393532C26D5F5"
+  },
+  "permissions": [
+    "allow-shell-status",
+    "deny-shell-status"
+  ],
+  "dailyFilesUnchanged": 587,
+  "windows1809Tested": false,
+  "physicalNetworkDisconnected": false
+}

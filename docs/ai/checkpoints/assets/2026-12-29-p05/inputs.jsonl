@@ -1,0 +1,24 @@
+{"fn": "FailureMessage", "args": ["Steam belum berhenti setelah 30 detik. Tutup Steam sepenuhnya lalu coba lagi.", null]}
+{"fn": "FailureMessage", "args": ["Lokasi proses Steam belum dapat diperiksa. Tutup Steam lalu coba lagi.", null]}
+{"fn": "FailureMessage", "args": ["File game sudah terpasang, tetapi penyegaran cache atau pembukaan Steam belum selesai. Steam belum mengonfirmasi Clear Download Cache atau belum siap.", "steam-cache"]}
+{"fn": "FailureMessage", "args": ["Steam gagal dibuka. Buka Steam secara manual.", "steam-cache"]}
+{"fn": "FailureMessage", "args": ["steam.exe tidak ditemukan. Periksa pemasangan Steam.", "steam-cache"]}
+{"fn": "FailureMessage", "args": ["localconfig.vdf akun Steam aktif tidak ditemukan. Buka Steam dan login terlebih dahulu.", null]}
+{"fn": "FailureMessage", "args": ["localconfig.vdf berstatus read-only. Sinkronisasi belum dapat disimpan.", null]}
+{"fn": "FailureMessage", "args": ["Struktur Software/Valve/Steam pada localconfig.vdf tidak valid.", null]}
+{"fn": "FailureMessage", "args": ["The process cannot access localconfig.vdf because it is being used by another process.", null]}
+{"fn": "FailureMessage", "args": ["Buka NexaPlay sebagai Administrator untuk menjalankan bypass.", null]}
+{"fn": "FailureMessage", "args": ["Folder game belum dapat ditambahkan ke pengecualian Defender.", null]}
+{"fn": "FailureMessage", "args": ["Proses Add/Remove/Bypass lain sedang berjalan. Tunggu sampai selesai.", null]}
+{"fn": "FailureMessage", "args": ["Proses sedang berjalan", "start"]}
+{"fn": "FailureMessage", "args": ["Format api.json tidak valid", "start"]}
+{"fn": "FailureMessage", "args": ["There is not enough space on the disk.", null]}
+{"fn": "FailureMessage", "args": ["Game masih terinstall di Steam. Uninstall dulu dari Steam sebelum Remove Game.", null]}
+{"fn": "FailureMessage", "args": ["EXE dari exe_hint tidak ditemukan. Periksa folder instalasi dan katalog bypass.", null]}
+{"fn": "FailureMessage", "args": ["Semua API gagal atau tidak tersedia", "download"]}
+{"fn": "FailureMessage", "args": ["Koneksi unduhan melewati batas waktu. Periksa koneksi lalu coba lagi.", null]}
+{"fn": "FailureMessage", "args": ["File game mungkin sudah diganti, tetapi bypass belum selesai. Arsip tidak valid atau password salah.", null]}
+{"fn": "FailureMessage", "args": ["Data paket bypass tidak valid atau kategori bukan bypass file.", null]}
+{"fn": "FailureMessage", "args": ["Unknown fixture error at C:\\secret\\private-file.exe", null]}
+{"fn": "FailureMessage", "args": [null, null]}
+{"fn": "FailureMessage", "args": ["", "steam-cache"]}

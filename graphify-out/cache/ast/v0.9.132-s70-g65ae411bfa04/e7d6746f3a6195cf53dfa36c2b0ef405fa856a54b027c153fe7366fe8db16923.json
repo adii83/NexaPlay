@@ -1,0 +1,1 @@
+{"nodes": [{"id": "pkg_p01_dependencies", "label": "p01-dependencies", "file_type": "code", "type": "package", "ecosystem": "cargo", "source_file": "tools/p01/dependencies/Cargo.toml", "source_location": "L1", "version": "0.1.0"}], "edges": []}

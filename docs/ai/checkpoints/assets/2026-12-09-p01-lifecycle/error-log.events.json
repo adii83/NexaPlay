@@ -1,0 +1,40 @@
+[
+  {
+    "schema_version": 1,
+    "pid": 9952,
+    "unix_ms": 1796823182541,
+    "elapsed_ms": 247,
+    "event": "startup_started"
+  },
+  {
+    "schema_version": 1,
+    "pid": 9952,
+    "unix_ms": 1796823182541,
+    "elapsed_ms": 247,
+    "event": "startup_failed",
+    "code": "log"
+  },
+  {
+    "schema_version": 1,
+    "pid": 9952,
+    "unix_ms": 1796823207388,
+    "elapsed_ms": 25094,
+    "event": "exit_requested",
+    "code": 1
+  },
+  {
+    "schema_version": 1,
+    "pid": 9952,
+    "unix_ms": 1796823207397,
+    "elapsed_ms": 25102,
+    "event": "exit"
+  },
+  {
+    "schema_version": 1,
+    "pid": 9952,
+    "unix_ms": 1796823207444,
+    "elapsed_ms": 25150,
+    "event": "process_exit",
+    "code": 1
+  }
+]

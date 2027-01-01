@@ -1,0 +1,44 @@
+Window: "NexaPlay Migration", App: nexaplay-migration.exe.
+	0 window NexaPlay Migration Secondary Actions: Raise
+		1 pane
+			2 pane Home | NexaPlay Migration
+				3 pane (disabled)
+				4 pane (region) Home | NexaPlay Migration - Web content
+					5 pane (region)
+						6 pane (region)
+						7 pane (region)
+							8 pane (region)
+								9 document Home | NexaPlay Migration Value: http://tauri.localhost/ ID: RootWebArea
+									10 group (header)
+										11 hyperlink (link) NexaPlay Migration Value: http://tauri.localhost/#home
+										12 text Versi uji
+									13 group (main) ID: home
+										14 text Home
+										15 text (heading) NexaPlay Migration
+										16 text Ruang uji untuk aplikasi NexaPlay berikutnya.
+										17 group (region) Persiapan aplikasi
+											18 text (heading) Persiapan aplikasi ID: shell-title
+											19 status bar (status)
+												20 text Aplikasi siap.
+											21 text Fitur akan tersedia secara bertahap.
+									22 group (footer)
+										23 text NexaPlay · Profil pengujian
+								24 pane (region)
+		25 title bar (settable, string) Value: NexaPlay Migration
+			26 menu bar System ID: MenuBar
+				27 menu item System
+			28 button Minimise
+			29 button Maximise
+			30 button Close
+
+Document text: ```
+NexaPlay Migration
+Versi uji
+Home
+NexaPlay Migration
+Ruang uji untuk aplikasi NexaPlay berikutnya.
+Persiapan aplikasi
+Aplikasi siap.
+Fitur akan tersedia secara bertahap.
+NexaPlay · Profil pengujian
+```

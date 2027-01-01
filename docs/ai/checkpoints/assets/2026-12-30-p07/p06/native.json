@@ -1,0 +1,104 @@
+{
+  "probe": "d7129822a4d547baf6b9939e42748a13cfee2a41221259d9a41e5b9d49692ddd",
+  "statuses": [
+    "banned",
+    "reset",
+    "not_found",
+    "wrong_device",
+    "http",
+    "disconnect",
+    "offline"
+  ],
+  "cancelled": true,
+  "releaseIgnoresDevelopment": true,
+  "standardListAndProtectedDetail": true,
+  "resetSeconds": 9.66,
+  "resetIsolation": true,
+  "premiumDetail": true,
+  "deactivated": true,
+  "invalidCopyRejected": true,
+  "revocations": true,
+  "legacyRevalidated": true,
+  "games": {
+    "initial": [
+      40,
+      "18.936 game"
+    ],
+    "scale": 1.25,
+    "poster": [
+      192,
+      287,
+      300
+    ],
+    "keyboard": true,
+    "searchDebouncedMs": 357.5504999998884,
+    "backPageScroll": true,
+    "lastPage": 17,
+    "staleIgnored": true,
+    "retry": true,
+    "tierFilterMs": 178.22839999962525,
+    "combinedBrowse": "134 game",
+    "framesMs": {
+      "n": 614,
+      "median": 6.900000000000546,
+      "p95": 7.100000000000136,
+      "maximum": 75.29999999999973
+    },
+    "maxLimit": 40,
+    "viewports": [
+      [
+        800,
+        560,
+        1.25,
+        30
+      ],
+      [
+        720,
+        540,
+        1.5000000596046448,
+        30
+      ],
+      [
+        360,
+        480,
+        2.0000000298023224,
+        30
+      ]
+    ]
+  },
+  "events": [
+    "validate-hold",
+    "validate-banned",
+    "validate-reset",
+    "validate-not_found",
+    "validate-wrong_device",
+    "validate-http",
+    "validate-disconnect",
+    "validate-hold",
+    "validate-standard",
+    "overrides",
+    "steam_games",
+    "popular",
+    "website_index",
+    "new_fix",
+    "fix_games",
+    "website_index",
+    "steam_games",
+    "fix_games",
+    "popular",
+    "new_fix",
+    "overrides",
+    "validate-premium",
+    "fix_games",
+    "overrides",
+    "steam_games",
+    "popular",
+    "new_fix",
+    "website_index",
+    "validate-reset",
+    "validate-banned",
+    "validate-not_found",
+    "validate-standard",
+    "validate-premium"
+  ]
+}

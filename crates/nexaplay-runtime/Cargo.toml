@@ -1,0 +1,40 @@
+[package]
+name = "nexaplay-runtime"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+tokio = { version = "1", features = ["rt", "sync", "macros", "time", "fs", "io-util"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+rusqlite = { version = "0.37", features = ["bundled", "hooks"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+reqwest = { version = "0.13", default-features = false, features = ["native-tls"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+nexaplay-profile = { path = "../nexaplay-profile" }
+sha2 = "0.11"
+nexaplay-core = { path = "../nexaplay-core" }
+tempfile = "3"
+url = { version = "2", features = ["serde"] }
+
+aes = "0.8.4"
+cbc = { version = "0.1.2", features = ["std"] }
+base64 = "0.22"
+getrandom = "0.3"
+time = {version = "0.3", features = ["formatting", "macros", "parsing"]}
+semver = { version = "1", features = ["serde"] }
+uuid = "1"
+zip = { version = "6.0", default-features = false, features = ["deflate-flate2-zlib-rs", "aes-crypto"] }
+sevenz-rust2 = { version = "0.30", default-features = false, features = ["aes256", "deflate"] }
+unrar-rs = { version = "0.17.1", default-features = false, features = ["crypto-rust"] }
+httpdate = "1"
+scraper = { version = "0.27", default-features = false }
+regex = "1"
+
+[target.'cfg(windows)'.dependencies]
+wmi = "0.18.4"
+
+[dev-dependencies]
+flate2 = "1"

@@ -1,0 +1,35 @@
+{
+  "profile_id": "org.nexaplay.migration",
+  "directories": [
+    "cache",
+    "config",
+    "data",
+    "license",
+    "logs",
+    "plugin-fixture",
+    "steam-fixture",
+    "temp",
+    "webview"
+  ],
+  "webview_profile_present": true,
+  "artifacts": {
+    "debug": {
+      "bytes": 13079040,
+      "sha256": "259275ea1f5b7e9461a8ab5e8b466ffaab4d3d6abdc6a372e1e74c20370f4ad9",
+      "machine": "AMD64",
+      "clr_directory": [
+        0,
+        0
+      ]
+    },
+    "release": {
+      "bytes": 9155072,
+      "sha256": "70d389364f830179b878fe067bc0df27aac28101468e846b3d34b31a4a3ef22f",
+      "machine": "AMD64",
+      "clr_directory": [
+        0,
+        0
+      ]
+    }
+  }
+}

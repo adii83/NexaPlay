@@ -1,0 +1,40 @@
+[
+  {
+    "schema_version": 1,
+    "pid": 20688,
+    "unix_ms": 1796823654856,
+    "elapsed_ms": 29,
+    "event": "startup_started"
+  },
+  {
+    "schema_version": 1,
+    "pid": 20688,
+    "unix_ms": 1796823654857,
+    "elapsed_ms": 30,
+    "event": "startup_failed",
+    "code": "profile"
+  },
+  {
+    "schema_version": 1,
+    "pid": 20688,
+    "unix_ms": 1796823693481,
+    "elapsed_ms": 38654,
+    "event": "exit_requested",
+    "code": 1
+  },
+  {
+    "schema_version": 1,
+    "pid": 20688,
+    "unix_ms": 1796823693491,
+    "elapsed_ms": 38664,
+    "event": "exit"
+  },
+  {
+    "schema_version": 1,
+    "pid": 20688,
+    "unix_ms": 1796823693513,
+    "elapsed_ms": 38687,
+    "event": "process_exit",
+    "code": 1
+  }
+]

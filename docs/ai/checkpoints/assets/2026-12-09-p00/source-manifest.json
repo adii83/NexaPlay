@@ -1,0 +1,1119 @@
+{
+  "head": "5a55eaa13688d8617599bddcd2ab6f4b32e1cc82",
+  "files": [
+    {
+      "path": "NexaPlay/AGENTS.md",
+      "sha256": "cebb4304019a5c89c3d1f47bc21dcf199ae4cc487e174434cf7ebb73d07f3df7"
+    },
+    {
+      "path": "NexaPlay/App.xaml",
+      "sha256": "b50b669faa100c85a2c3df7c51493378134c782e8abae08f5b6b65da09b62b07"
+    },
+    {
+      "path": "NexaPlay/App.xaml.cs",
+      "sha256": "057a4dcf605198a39eec0c39393657cf1f324d5ce6a687bfd6cf4ea9b9b82834"
+    },
+    {
+      "path": "NexaPlay/Assets/Icons/Lucide-LICENSE.txt",
+      "sha256": "36248922db9882bf279fbb70fe555cb418e989f5f072adcd9465eecb43684f6e"
+    },
+    {
+      "path": "NexaPlay/Assets/Icons/app.ico",
+      "sha256": "6611921490b9b8c4f0ca5bfcfc9b176bec4c9af68275a288ca319857e54a3c31"
+    },
+    {
+      "path": "NexaPlay/Assets/Icons/logo.png",
+      "sha256": "0c019eda90b63e0f059e901bd2b566c3e560c0a3bb16723390a38e49335c9ec6"
+    },
+    {
+      "path": "NexaPlay/Assets/Icons/plug-zap.svg",
+      "sha256": "faadf8add4bd9c3494786e77538953fdb2d656a0868914865d3e48ff98b841f5"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0001.bmp",
+      "sha256": "61bcb1f08351098c213369cf6744eee3648dc3a13c3aff84f0392e57100bac4f"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0002.bmp",
+      "sha256": "650606402962f8181749244a5a68183e9b64682ce2022e86c42722a7fb42a659"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0003.bmp",
+      "sha256": "3a20162590a30ed9d97c7ccf021e964bb2f998927aed3f5c851f775e63c2d9ac"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0004.bmp",
+      "sha256": "8fcadd90b8c9a73e39fc62e256610a76e501ce4c15a649e57a8daf0514f2a28e"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0005.bmp",
+      "sha256": "7f61c72f672b8f378c4cb896274e0e276e1e9583428ff31c790a7879d32d9f10"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0006.bmp",
+      "sha256": "fa214bf4ba03579ab532d3cd818cde67bbf0742f1f637982315a8000dbabde3a"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0007.bmp",
+      "sha256": "2f018e34e81509b30c42296275c92b9bc94b3347bba5e013c140bd3e6e66d6c1"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0008.bmp",
+      "sha256": "bd2aa76251ff29519ee88ca7ea690d8d467136e43a40db66c281ad2cc32c44aa"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0009.bmp",
+      "sha256": "3e853f66cff2b39c7c0de0b709ad851189f17d0147053ef58400b5a17a48120e"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0010.bmp",
+      "sha256": "82f62220d2f0141c447f960472600ed8ad75b4dd98baaa534fbd2bacb0dec20f"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0011.bmp",
+      "sha256": "c5a2a4bb2f2f30582de5e2dff40a3c6709dce7e559a3dc1ae1c7f0814ce2caab"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0012.bmp",
+      "sha256": "19f79a977f98cd531cf5eddebbc7dcf07359e41f26e35f969d8005e26c98e822"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0013.bmp",
+      "sha256": "e892f6b4d336770f2772cc4d9156aa446558ae2458a38173da3518b16528cdfe"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0014.bmp",
+      "sha256": "1546d79e9d3d8f4eae206d6ac9b9708ca213a55af9939d46788d4b69d30285ce"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0015.bmp",
+      "sha256": "8afcacff56423815907920bd745e933088a1a5749f89e0a5c8b9ca0b0b150ed3"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0016.bmp",
+      "sha256": "30da5b5774195c3818d3a9949975de65e21488bd9a74562a97ccfc56e71a9bea"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0017.bmp",
+      "sha256": "8203202a28a52fd311e39a9f413fe6f41e2798ddce93670371337480c7470eea"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0018.bmp",
+      "sha256": "b0130e61546c572a89e5a72d6c7d2c0e8c6c433c4e2eb000eea99cd73b4125d5"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0019.bmp",
+      "sha256": "52461dc1d4bb49ad812d3cfa804fe9505cbb92c514703caf6252a68ef9c361b5"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0020.bmp",
+      "sha256": "43b029c9797daaf8af7a96b33ba0b862aa0053e4d2164bda27e9767eb3bb5ad5"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0021.bmp",
+      "sha256": "3c1b9bb99e220d83bb47e00882db5fbb02e6f2c7b9e788ebdbef2d6e29e85791"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0022.bmp",
+      "sha256": "790ba328b70dd5b46e902e41382c48f33b33e42b3a27c92139f47ea9da968fb9"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0023.bmp",
+      "sha256": "990a7496233a451f032fb9bf4e9227a333f8dcb504eb73fa7138905eecde1345"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0024.bmp",
+      "sha256": "e332eae75fe5a91e2b17c98538fd347628f6b8a1150f6f8cce58a14f5eeb3f22"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0025.bmp",
+      "sha256": "4fd5cbbd08056d81f5bbfc2d055df9e60966bbb30bba07a79be0f53877a986c9"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0026.bmp",
+      "sha256": "b9c1d49832e89a36dd2cfeb271b81898316b619aba70873607d5b2a3d9613049"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0027.bmp",
+      "sha256": "cf7795b203cbb5307c086fcb8c539d7393859319c26a9e28db90533b2d90733f"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0028.bmp",
+      "sha256": "13a30227fc075921423d2f51a89390ddc48c4b285100fd37999d289fe0c5a203"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0029.bmp",
+      "sha256": "095cb9ea66be57d5d227523f2eaa32bf0c5ee25be892e6cd5f16d4a31e3aa132"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0030.bmp",
+      "sha256": "3ca128cb67d1347f5e3ee82a2bed3ae7a851ed4bf59386e8a721bfd49b29bf4e"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0031.bmp",
+      "sha256": "1241a24dee06b84642fb6f3081820d099d55b4de201e307b52a95a193832e414"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0032.bmp",
+      "sha256": "c983b2e68aa9d3e4c9aa901fec8ef166044ed6819ea527e8198d6c05d0b3af9c"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0033.bmp",
+      "sha256": "4f8940214b941e03935014ca9d0009be94a8718459445acfa83a55b9185d4706"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0034.bmp",
+      "sha256": "730e0af78d471f6a4fbfc8c2d824e80fdeefd659d8585597ecc1cee3a6f89e50"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0035.bmp",
+      "sha256": "bbb3b1f4cb3e57f64998801db02a727859f18ec29693f93ce91f282b7378caf2"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0036.bmp",
+      "sha256": "e30b009ae47be94e49e7b236e482fc8c1cccaa11d3654fda316f9b1bf774d12f"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0037.bmp",
+      "sha256": "247025d68b6c11a4ef619cc28a91ceab2606e7e8a30a40a568dfa53ced9b2978"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0038.bmp",
+      "sha256": "ce631f987e432712ab3ac6440974571fa742b5a75b20dab6cd3f2f18e8a5a6c6"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0039.bmp",
+      "sha256": "81c128b3226b33701505f48f2adcfccd554fb60d743b8d3d5fd65edd24b71654"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0040.bmp",
+      "sha256": "fa231dbc027c153c3b9e208192fcf393371fe33107b22b463ec6603fef3b5d24"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0041.bmp",
+      "sha256": "f94f9886d298ae82bca56c83acbf8734bc8654c19c401c1fae0a5c98548373ea"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0042.bmp",
+      "sha256": "e85f2357f9baed4dac2df0ad9684db88fa781d8918f1e7dab7e856271276f303"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0043.bmp",
+      "sha256": "4f4e96001d6dbe96e553326e5ecbbcd8eddb4630c5a5aaa1da2fd58732550fda"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0044.bmp",
+      "sha256": "feec25251e05754291cf637a75574aaccc37cd1a7f3e453b60790640db6e1382"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0045.bmp",
+      "sha256": "7eaf1a09f0b601a5f575e81b91a83884fc07cbc056736e37a0debbf93a9e20b9"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0046.bmp",
+      "sha256": "7fc59562752fe0a1a233a1be92c3b872b91b11f30287aeace206a8bd2d460b64"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0047.bmp",
+      "sha256": "98521180be7f85d5c1ab3a4eac78d81e60bfb1ddf0c1aaae72b8461e18f61ddf"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0048.bmp",
+      "sha256": "779d7a14dfb9f2ddc38581c60a3dcf84c75ae5078485fdbb2cea7b1fdd19315d"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0049.bmp",
+      "sha256": "356c738aed7c3b5ada24cb831ef6effef3c29038f778df6d801d4d3fdd21fe31"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/anim/frame_0050.bmp",
+      "sha256": "f2d937442dcc41bf37823b3607b0febf5650d0c5b7a401c684d2686b294a4221"
+    },
+    {
+      "path": "NexaPlay/Assets/Installer/wizard-small.bmp",
+      "sha256": "23af0866c8a344f033a293edfbedb416d4bb47aba2599142bbd984ec06f0982e"
+    },
+    {
+      "path": "NexaPlay/Assets/LockScreenLogo.scale-200.png",
+      "sha256": "b073f9d5a044ac933649d34d20e8736ceb8259b463e1ccce40e1defc2ca907bc"
+    },
+    {
+      "path": "NexaPlay/Assets/SplashScreen.scale-200.png",
+      "sha256": "57c6258e22792ca7908504dc6d8eab8824ec61db73880263650715981e63fb91"
+    },
+    {
+      "path": "NexaPlay/Assets/Square150x150Logo.scale-200.png",
+      "sha256": "f22563c0a145778d0edffd1078fa38b0a4e7b69676e78df3044f5548400fb7b8"
+    },
+    {
+      "path": "NexaPlay/Assets/Square44x44Logo.scale-200.png",
+      "sha256": "91838f7620751591de0c917511cad34465101560a1ff7e4d169945a07d718bef"
+    },
+    {
+      "path": "NexaPlay/Assets/Square44x44Logo.targetsize-24_altform-unplated.png",
+      "sha256": "cb979790588becdc908bab6889a7bed8551f841942d96ee78218056f4e85e5e4"
+    },
+    {
+      "path": "NexaPlay/Assets/StoreLogo.png",
+      "sha256": "aa6cf9ff54dcaa65af4ca9c0a5da3e5f2af8110c786aaaa24892565b6371a5aa"
+    },
+    {
+      "path": "NexaPlay/Assets/Tools/README.md",
+      "sha256": "f666c52a989d479d05d9b13f4d1bf7959539f8615239310ef23082a8cf796114"
+    },
+    {
+      "path": "NexaPlay/Assets/Tools/UnRAR.exe",
+      "sha256": "0d6b63ab2cf10c9b55eabc046580fcbf36c85f9459d3c2316493315674aadc72"
+    },
+    {
+      "path": "NexaPlay/Assets/Web/steam-sharing/app/v1/assets/account-ui.js",
+      "sha256": "66dc0e6a2246ae10263c6acaeec7a35df21232011fe92d80add7c9123d49ab37"
+    },
+    {
+      "path": "NexaPlay/Assets/Web/steam-sharing/app/v1/assets/desktop.css",
+      "sha256": "f0bbb1bc94de4e1c6e03a9de909bb610b87c069965300912f35ac53a39695445"
+    },
+    {
+      "path": "NexaPlay/Assets/Web/steam-sharing/app/v1/assets/desktop.js",
+      "sha256": "1f11fd902438a93ffee8e72630d815fc7db8a60ab8c111821ce36d4a2859b1e4"
+    },
+    {
+      "path": "NexaPlay/Assets/Web/steam-sharing/app/v1/assets/font-inter-latin.woff2",
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    {
+      "path": "NexaPlay/Assets/Web/steam-sharing/app/v1/assets/font-space-grotesk-latin.woff2",
+      "sha256": "0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d"
+    },
+    {
+      "path": "NexaPlay/Assets/Web/steam-sharing/app/v1/assets/game.html",
+      "sha256": "bfa4669991436ec613ffc1d4fe57630ea7b6b4ec34ac92f8d55035df222a1d71"
+    },
+    {
+      "path": "NexaPlay/Assets/Web/steam-sharing/app/v1/assets/nexaplay-logo.png",
+      "sha256": "ede24a0675c10081af1ebf65c50bd7e28f26413c5b2d4237beb18183629c3672"
+    },
+    {
+      "path": "NexaPlay/Assets/Web/steam-sharing/asset-manifest.json",
+      "sha256": "edd48717629f29e1105d75984c7c487e3ec9fbb2a3e12f06830c6d7040f115f6"
+    },
+    {
+      "path": "NexaPlay/Assets/Web/steam-sharing/steam-sharing/assets/guide-01b35192148b.jpg",
+      "sha256": "01b35192148b6bd2b9be3988ad57510970bbb8aab9410e21d0a633219f9a1d69"
+    },
+    {
+      "path": "NexaPlay/Assets/Web/steam-sharing/steam-sharing/assets/guide-04648b55e36d.jpeg",
+      "sha256": "b17a66cd393e8091ac20f913431bd79932f4c849a740c70a1cb11d24e95b71bf"
+    },
+    {
+      "path": "NexaPlay/Assets/Web/steam-sharing/steam-sharing/assets/guide-0e66f527349b.png",
+      "sha256": "0e66f527349b44a51ecf592d2eda1510ec8e1b8ddac000b123e20d85eecd6a45"
+    },
+    {
+      "path": "NexaPlay/Assets/Web/steam-sharing/steam-sharing/assets/guide-6889ba15dff9.png",
+      "sha256": "e25d3dd999e83f1be013d6b559b553033efe260fe07373454e2673302deab340"
+    },
+    {
+      "path": "NexaPlay/Assets/Web/steam-sharing/steam-sharing/assets/guide-7e8c3894022c.png",
+      "sha256": "7e8c3894022cf20577a5f399ceb9d0388a00246d426cf5b7a75f3427ede9bffa"
+    },
+    {
+      "path": "NexaPlay/Assets/Web/steam-sharing/steam-sharing/assets/guide-83133541863d.png",
+      "sha256": "0858721d1884c0228bb771ed4d4a3de76e5172dcf0d68ebe7856b5e6ef50accb"
+    },
+    {
+      "path": "NexaPlay/Assets/Web/steam-sharing/steam-sharing/assets/guide-e120f050ec15.jpg",
+      "sha256": "bdf372788f058e352d5597472eff1aa48d3dd6c57194545568da2829dc0c2d05"
+    },
+    {
+      "path": "NexaPlay/Assets/Web/steam-sharing/steam-sharing/assets/nexaplay-logo.png",
+      "sha256": "ede24a0675c10081af1ebf65c50bd7e28f26413c5b2d4237beb18183629c3672"
+    },
+    {
+      "path": "NexaPlay/Assets/Web/steam-sharing/steam-sharing/assets/nexaplay-logo.svg",
+      "sha256": "f12e274de34a0520788562663c66b604136021dacbbbf4e9c31f58e6bbba9897"
+    },
+    {
+      "path": "NexaPlay/Assets/Web/youtube-player.html",
+      "sha256": "c07ae68f314402049694ede42f4e65e59c3a50d525bb20b9e28dd148ac8c324f"
+    },
+    {
+      "path": "NexaPlay/Assets/Wide310x150Logo.scale-200.png",
+      "sha256": "4c23789b20a9f52e812d4c9d89f4fa183a1d5a29443ee479d060ff957816d9d5"
+    },
+    {
+      "path": "NexaPlay/Assets/logo.svg",
+      "sha256": "f0ff9fd7acc6d5b2e1255035e0a0098985d90b7d8d8e3044482ce60e72ca5544"
+    },
+    {
+      "path": "NexaPlay/Assets/logo_terbaru.png",
+      "sha256": "4a235d00de2828bd8efcc6223f1a758dd6bb82965abf9df3fd6ea796c7600267"
+    },
+    {
+      "path": "NexaPlay/Assets/logo_text.svg",
+      "sha256": "86d76cd4e4d675107fc15bccebde3e600bf419ffe189ef660968d45134186ce2"
+    },
+    {
+      "path": "NexaPlay/Assets/nexaplay.svg",
+      "sha256": "9286281bafaccb1b5148da5a2197f4a8d0bc20a8aa5d059b4b1355a0425a5feb"
+    },
+    {
+      "path": "NexaPlay/Contracts/Navigation/INavigationService.cs",
+      "sha256": "2f33011093736aa8f67da27c95605d5d031a530da63bee01da61e7f478bc80f7"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/IAccountReportService.cs",
+      "sha256": "76f09cbd239dcc933ad2a340c5a7477e0c72ea84b4a333e79ffbbf7c341ffd4a"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/IAddGameService.cs",
+      "sha256": "45ff81993af98cfd917b9e7f76f80d20a64bfa012f550db299d14bcaf19a3aa9"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/IAddGameSteamService.cs",
+      "sha256": "acd27a38a63750a95af3b0d362ce08e5da569399555a2d288d19e10aac833250"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/IAppLogService.cs",
+      "sha256": "d0b90e85cc8dc67029a7b10fd66a4ae7871ef09145658fc670f12fc85fd16292"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/IAppUpdateService.cs",
+      "sha256": "b85b2c799d450a9439be46dd1e01f0bd9a1ecce4518da0c7fa2447aeb9987f05"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/IBypassExecutionService.cs",
+      "sha256": "f3dbb8bd74678942c149b2e1ab64cef8a83a860f75ae5d75d35c15d8cad2b737"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/IBypassGamesDataService.cs",
+      "sha256": "5e857af2d4da8dd36029b440d84b78ae46f17e672a626e0fd81bd6f32504e03b"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/IBypassSteamService.cs",
+      "sha256": "a7b3f3573804ba894bf0ded0040090febf55c2ae9163fb6b780b6460cbbd86cd"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/IBypassTutorialVideoService.cs",
+      "sha256": "0b180a27ee6a120de0363257974641cee5599179ef7dec085315c76dbc2aaa94"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/ICatalogBootstrapService.cs",
+      "sha256": "81e3947799329ee4c98ba3cc1444a77f8a6106cb16fe40a53a6fdd474de51840"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/ICatalogRefreshState.cs",
+      "sha256": "b8dcee77bbb90b2e0c15271508b350d9223816019c53b249d3626568f7300c05"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/ICatalogRepository.cs",
+      "sha256": "9fda603bc7f141e2d08efd2e7c6d3b2a7ca454235f260cd7dd09fa54c453d942"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/ICatalogUpdateService.cs",
+      "sha256": "e3b0f963e099ece828b568f3b6e754380ea0cc8021ea5360d0fad48a40895982"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/ICoverImageCacheService.cs",
+      "sha256": "bc91ef923b7f268bb0e3d4a67171719f8f4f066d906207606a8ada498238accc"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/IDynamicFeedRefreshService.cs",
+      "sha256": "b31c03374f72298ae2b6c4e4353cfbd1fcc1146b81ff8b3db8f3cd0e4f8db432"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/ILicenseService.cs",
+      "sha256": "a9dd168dc491432021512ab55f842a848db50ec2e0c151cdb24e1276ccf6797e"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/IMetadataService.cs",
+      "sha256": "b0665ad555c844c76802f6a2d11fdfd80fd3787b85897dd5dd50fbb797c3ac35"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/INativeSharingPageService.cs",
+      "sha256": "cdebe41e72a506b2a4adac97a5f781c3b3649d424ada64ca221264f78d498e77"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/INexaPlayOverrideService.cs",
+      "sha256": "6e0d81e79d7b34bb6e985070add6e423b3f3a984f22ece9f243dc65ef5e2e4fc"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/INexaPlayPluginService.cs",
+      "sha256": "062bbcb8fa821d9562bd662598efd7c32b7e08b532a446ca376bcf8df0d78be8"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/IOnlineFixCatalogService.cs",
+      "sha256": "336932e77820bbac30248fd9d2f65211c11deb0f64aba6c7f1fca54c46c68191"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/IOnlineFixService.cs",
+      "sha256": "ab053d8a0cc0a5366cf6641c8b6ffb344d34ab786d28a0f6c550bbce8ab53b15"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/IStandardLicenseLauncher.cs",
+      "sha256": "9d47378b92fb26b1a6cd7800688e9f9c52966b18ba3af774e0489bf36eb57ad5"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/ISteamGuardService.cs",
+      "sha256": "766dd54fcd6a4067e3639703d2a3a9ea273324e251a6796f87f3760ec78ebd4b"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/ISteamService.cs",
+      "sha256": "714e41c6e9efd14d4a55b29470a3b48b3cbf206107f4d43fcf1ed1051bc01ddf"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/ISteamSharingNoticeService.cs",
+      "sha256": "9e95060d7e29f36db648625d0eb05509421243d1422a86f5fb9b9364343330ef"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/ISteamSharingWebsiteSource.cs",
+      "sha256": "db0d12ff7ad6a070a722f902677b7cd80d81b2f310d3aaa5a33fa849c58b032d"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/ISteamStoreService.cs",
+      "sha256": "afb7ae64793b2cf051c86f76312291051647ea12aa8c33eca7f6c0c3b4a20dff"
+    },
+    {
+      "path": "NexaPlay/Contracts/Services/IWindowsDefenderService.cs",
+      "sha256": "47895315d24601922630324db58e0a418fee08fdc7d4f537abf08e88e9074d07"
+    },
+    {
+      "path": "NexaPlay/Core/Constants/AppConstants.cs",
+      "sha256": "4798614f8e73aaa1d0c2d83c596dac217bea068004f079147c730b2831681459"
+    },
+    {
+      "path": "NexaPlay/Core/Constants/SteamSharingWebsiteSettings.cs.example",
+      "sha256": "5e8cd34d319e67d45b3680816b5267ee3f75fd3cc0a8141d69fa09df39629057"
+    },
+    {
+      "path": "NexaPlay/Core/Enums/AntivirusVendor.cs",
+      "sha256": "80bcd0bd5213379788b2cf4e1d2d5fb084e5a02b83adb8b621b5e030e3b99eef"
+    },
+    {
+      "path": "NexaPlay/Core/Enums/BypassStatus.cs",
+      "sha256": "e2a0d1fc65fa77d8733dba626bd21bc9fc4ad71c4543d30d14c56a542b2abef3"
+    },
+    {
+      "path": "NexaPlay/Core/Enums/GameCategory.cs",
+      "sha256": "ddf48f2bb49702130f917aa09ec4f71a2a56fc07fe769b6a0c77031bac61024f"
+    },
+    {
+      "path": "NexaPlay/Core/Enums/LicensePlan.cs",
+      "sha256": "cfc6bf201627ce49f2a0e68646236e2e5e1f7970507c48596d4d078ec22b8881"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/BypassAppIdRules.cs",
+      "sha256": "a81da1b42cb1a238b3dcf35847c61b2be5146d71d536d9776e4dc9a2ed967837"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/BypassListingIndex.cs",
+      "sha256": "24aaaad2776e9fffe1a993bdec8c963b74fefd198e6c237b5e2566770c3f78c9"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/CatalogLoadCoordinator.cs",
+      "sha256": "32230900cb43d1e9b6012b2adf92982466af4904dbaf722e62bb33f019812059"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/CatalogManifestRules.cs",
+      "sha256": "693388be7b2c4b66ba7e267b507ca57dddec22e6a3de9bf4cb00272b3697b637"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/CatalogProtectionResolver.cs",
+      "sha256": "9e543bca90a92a4afe2393e3fe44b3f061d585c32a0698990955a37e928f3eaf"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/DetailHeroSelector.cs",
+      "sha256": "a7054f7688e287c98ffc3cdd4da00551b3c5e805821b11b89d5dec526836bbd1"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/GameAvailabilityRules.cs",
+      "sha256": "d65cc380b1b727672a0898638cfe7854aa0b9a59a6659ec60e541349296e3a9d"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/ImageUriResolver.cs",
+      "sha256": "b3d8cece6b06d0113a39d91bc3a5469adefd81d6251adb114df79b8b7cdfe167"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/SteamSharingCategories.cs",
+      "sha256": "fe8a381e855c45ed9a54a476808e0df02ae35d3c88881e2daf1faa824f649a28"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/SteamSharingNativeRules.cs",
+      "sha256": "9f7997f0ff8989050cc3127efa07d84e8f0f7da78ccc443bf073e5ce52904ece"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/SteamSharingNoticeRules.cs",
+      "sha256": "1f9698adb3a8466b532afd251772bcfc9fee690a289f11c371729c2781f39859"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/SteamSharingWebsiteRules.cs",
+      "sha256": "10c5663b094fed35b21034875d4b683385cd929491450116396dee5642dae3f7"
+    },
+    {
+      "path": "NexaPlay/Core/Helpers/StringExtensions.cs",
+      "sha256": "6e5319e625dfefdc4af47d1b95410aa60fd578a99b0de33b402cb8c96f8d0367"
+    },
+    {
+      "path": "NexaPlay/Core/Models/AccountReportResult.cs",
+      "sha256": "73359fcf8ac8efb60fceba676dbeafa2ba8ee9a40028abcb50066dbc93937563"
+    },
+    {
+      "path": "NexaPlay/Core/Models/AppUpdateCheckResult.cs",
+      "sha256": "738cf3d6b3e988abdeaf06d1fb5541ce251dc560fdd043db4ea8f942add249d7"
+    },
+    {
+      "path": "NexaPlay/Core/Models/AppUpdateManifest.cs",
+      "sha256": "b12e1d21b7ccdc9677b74eb81171413c5fff0101c160d9537d8690e88604b338"
+    },
+    {
+      "path": "NexaPlay/Core/Models/AppUpdateState.cs",
+      "sha256": "85cdfe395961485f8310ce12ec1507bbb752225270690df5ab6090cb5d16aeed"
+    },
+    {
+      "path": "NexaPlay/Core/Models/BypassProgressState.cs",
+      "sha256": "805f9f9b4ef978e6e7b7e313f0c1b58b4d443dd0dce116bfcc1da3a22075d017"
+    },
+    {
+      "path": "NexaPlay/Core/Models/BypassRunResult.cs",
+      "sha256": "943bdec752cfa60978a178cff2ce9711e0d546cafc2e64a8cf1285d9a6319f37"
+    },
+    {
+      "path": "NexaPlay/Core/Models/BypassTutorialVideo.cs",
+      "sha256": "e304c63383e7ebbb49c8a7df1ecb6a0315ca1ca73297ea0d9963e0e2b7a1f5d0"
+    },
+    {
+      "path": "NexaPlay/Core/Models/CatalogManifestModels.cs",
+      "sha256": "6b62a2aa031a7a4273d769fb5784b51da9bacce45eee91e722152d2425b48d3d"
+    },
+    {
+      "path": "NexaPlay/Core/Models/CatalogModels.cs",
+      "sha256": "de1590626d269e498f26c2ef601fceeb9f8584a8156ce85db8dc41d01040b497"
+    },
+    {
+      "path": "NexaPlay/Core/Models/DefenderExclusionResult.cs",
+      "sha256": "7eb115ed8eae3aadb566971e1724dc51dd833ac31f1d6da7c52f6ff68af0cfba"
+    },
+    {
+      "path": "NexaPlay/Core/Models/DynamicFeedModels.cs",
+      "sha256": "24e1793f1f91353fba77f9fb6ebc046ddba07d6aa24b7e971598a03c875bf4e9"
+    },
+    {
+      "path": "NexaPlay/Core/Models/FixEntry.cs",
+      "sha256": "7e0e382bb5fb43479c881a781427271aca5e43b1c36568c00504695e8ecd991e"
+    },
+    {
+      "path": "NexaPlay/Core/Models/GameAvailability.cs",
+      "sha256": "fa3722ff9d09380e6303bf15aa34b7f6f2dfa85fee3e2c17bc979f3552795d26"
+    },
+    {
+      "path": "NexaPlay/Core/Models/GameDetailEntry.cs",
+      "sha256": "ce0e62bb0760b42a936c69493ab07c5ffcd0caed2ffc0a108a07b11f10e3b09c"
+    },
+    {
+      "path": "NexaPlay/Core/Models/GameEntry.cs",
+      "sha256": "ec25dc4eb676dcff904944aa1ddc355c3ef0a245e43a8c5fd981f3a38dde2e3b"
+    },
+    {
+      "path": "NexaPlay/Core/Models/LicenseInfo.cs",
+      "sha256": "ddd8c613d25a2225f2c8f79c57b95b9245b0e8e3440f061066075308c612b924"
+    },
+    {
+      "path": "NexaPlay/Core/Models/MetadataWarmupProgress.cs",
+      "sha256": "f53dfbe28c11bf79d7af68cc98b51af00a3c5d3fa033e6a22d4188af8b68aa97"
+    },
+    {
+      "path": "NexaPlay/Core/Models/MovieEntry.cs",
+      "sha256": "c45becdfef6cd877d6c2b972dcf622aa9f5d78ff16ff2e03060252b60d2d0d94"
+    },
+    {
+      "path": "NexaPlay/Core/Models/NativeSharingResponse.cs",
+      "sha256": "88a29e469ce3f1e710ef60d0858086165a9deaa578ed85bd35ad343fa4b4dce1"
+    },
+    {
+      "path": "NexaPlay/Core/Models/NavigationItem.cs",
+      "sha256": "29d11d1975f16f12a391b2ea57db2fbb7a241acb061511b574735fbf9a815fa3"
+    },
+    {
+      "path": "NexaPlay/Core/Models/NexaPlayOverrideModels.cs",
+      "sha256": "846731aa9edf2ddc41c20a49168573f5b0b9d0be2142e9b73d13091540bb9d1f"
+    },
+    {
+      "path": "NexaPlay/Core/Models/NexaPlayPluginState.cs",
+      "sha256": "7b6b5c601f362c063d4cadb28ddd50d7dd68bb25a3bd9d24b6063ba6c57d2c3e"
+    },
+    {
+      "path": "NexaPlay/Core/Models/OnlineFixModels.cs",
+      "sha256": "ac025d8a4eefda20718924ac6fe2758ac89af95fa27f82a30363e51948e9a8f5"
+    },
+    {
+      "path": "NexaPlay/Core/Models/RemoveGameResult.cs",
+      "sha256": "88a7a98be6e1a0b46d3fc48e44330d49c95356908cc224e3490ee54dd42d65d9"
+    },
+    {
+      "path": "NexaPlay/Core/Models/ScreenshotEntry.cs",
+      "sha256": "bea3b12a739a12a5e203ce85f11d1b8feda256609358cebdf3671a41fe8d40b1"
+    },
+    {
+      "path": "NexaPlay/Core/Models/SteamFinalizeResult.cs",
+      "sha256": "034d6dbd9e013d19bfece8f8e4493e0e2dc1b5f2c4fd6a0a96e3edcce36e4aa2"
+    },
+    {
+      "path": "NexaPlay/Core/Models/SteamSharingAppAccess.cs",
+      "sha256": "77bb28bddba55454d538a3389177c7cf0f28710a6cab50f21203fc1d49d538f3"
+    },
+    {
+      "path": "NexaPlay/Core/Models/SteamSharingNoticeState.cs",
+      "sha256": "a3476054c0672864b22b7b87a0e7448ae536749aa12d1750b369bc9d89393b4d"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Logging/AppLogService.cs",
+      "sha256": "3963795d6100dfb68b7a677dccd589a04bff4803916dcf304071d5b0b135481a"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Persistence/AccountReportLimitStore.cs",
+      "sha256": "2e14b423e50f67e05be2f73701960fdcbcf6aaa243b6044a9361bf83bce468e3"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Persistence/AppliedStateStore.cs",
+      "sha256": "a62b5edc087191c9ab21acb1e41692f08d5cd89367b29cafbfbd802c6949d59e"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Persistence/LicenseStore.cs",
+      "sha256": "f6b4dd109f6f3a0377ec900f428a874333921fbdaa18d0372bc1c323f3141bce"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Persistence/ManagedManifestStore.cs",
+      "sha256": "dd5dee536e3dddbd88df4c6d56edfa201ca741cb9387bc6fde9182058324d490"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Platform/AddGameSteamService.cs",
+      "sha256": "594af26a1f4cbe0b1e5a938f227d84112278801023be9defa77c0a065351550e"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Platform/BypassSteamService.cs",
+      "sha256": "91fd501c81a8225c9a96d5b9360c32b13f9540035fa64f94a9bf6ed63094b2eb"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Platform/DeviceIdHelper.cs",
+      "sha256": "a4af76a546b4ce8b49e13638bc2f2f4187c80f2c955b105a453f5714a14ee06c"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Platform/NativeFileOperations.cs",
+      "sha256": "eb4de65f50a10c8f99452e245c7de5cbe7ba457d27e2baebe2be39465081568f"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Platform/NativeOperationProcess.cs",
+      "sha256": "5ba0ee40bbaf226755bb4a7a025516a5934492f4d6333400432e638512bb10d4"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Platform/NativeOperationWorker.cs",
+      "sha256": "8feb267967dd7152aee3c7cb89e3b21893bdeb38a467c9eb62dd009c6b21ad02"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Platform/PluginMaintenanceProcess.cs",
+      "sha256": "31d2ee86dc4983e032c6ff6e4cdd5639418bf300afa419f8815a75eee8c609a7"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Platform/SteamLaunchConfiguration.cs",
+      "sha256": "27a6b99fa6c897a0c95b3fae39d42d80ed6a894cde86d2297a1f7dcb14b1ea3d"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Platform/SteamPlatformService.cs",
+      "sha256": "d8050551ae6a6daa1b2bba1cf4fa93ef39a3e9e82f3a50ee771717b1d7657549"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Platform/SteamRestartCoordinator.cs",
+      "sha256": "621cd1525ccf5e6051d593dc6c89eb0bc92a82b9ba28f367201a02bdf66c40a6"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Platform/WindowsDefenderService.cs",
+      "sha256": "cd00c0793d92b195734d47e782fe39a50e754e4eada6553fa43f4cca17b2a35f"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/AddGameFileInstaller.cs",
+      "sha256": "2c4da1d5cd38b5f5792f8667f8150c26766f868924627e83ef403e56ee1fd1cc"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/AddGamePayloadBuilder.cs",
+      "sha256": "e6e04175d5b1764c23d30a2756b618444915cc706c8c062b600de315415ab1b6"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/AddGameService.cs",
+      "sha256": "28451734d77bc9f38847abcf7c4fbb90a2540b454a4e5cedf6bb2c2aa5591c2b"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/AppUpdateService.cs",
+      "sha256": "0068112c030da3a6b5f32c8c02c88614c55580b5e71227912dae5ea138ebc72f"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/BypassArchiveDownloader.cs",
+      "sha256": "36b1e7c62c2efce8279af74a9a6db8e5aa2b3a6a63717591419a967457e57101"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/BypassExecutionService.cs",
+      "sha256": "4633d19ab43a68b1a4d66595a7b232ba286e008ceacf517d24077508e87abd2b"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/BypassGamesDataService.cs",
+      "sha256": "d0989f2a76f3ea64e9d7218bcb6f0f3b8fcf14de24ce75ee8e25d82097a37984"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/BypassTutorialVideoService.cs",
+      "sha256": "fee35e7f32b76238e86945d9df2c2c54cc586e1a49be71db30f1e1129f148d6f"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/CatalogBootstrapService.cs",
+      "sha256": "0746d910eb57fe6d12490ad835bed566797f242d6fa2af55c984258f58428fac"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/CatalogRefreshState.cs",
+      "sha256": "d2fe3899135566e793fed7cc78ff003b4ec20dfc2d2a8484c067d3f54da376d0"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/CatalogUpdateService.cs",
+      "sha256": "18060f3f198cadb9756fec3c21de931f0ecb0d7e9076de5d0edb125c74d19cdd"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/CoverImageCacheService.cs",
+      "sha256": "c87c1d9ba72d441b31f7c4cbee16cc5a602409da30bbdb24ee32a36a225c9611"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/DevelopmentLicenseProfile.cs",
+      "sha256": "4c65650c59ce3e1c2fee257d43efc3d53cdf15351ee2911223bf6e3b86e32f95"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/DynamicFeedRefreshService.cs",
+      "sha256": "ea630c8d1c8eec0ef2860886974a8541bb63514b293f4046cab29c8370ac2905"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/EmbeddedBypassExtractor.cs",
+      "sha256": "88fc40cfe2a9cdb86f763a333def50084e0e5a5acbc458ad34c352b7f57fec09"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/GameOperationLease.cs",
+      "sha256": "52401d12583269c13271005ab0eebfebc75eecf6d008f608623a5058e11b4c86"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/LicenseService.cs",
+      "sha256": "ba7277ac37666fd8478f75427f9f354f4320cbdb4a0a3194063b9c1e9444a21b"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/MetadataService.cs",
+      "sha256": "d7c77dc8450bfe53bcf0ae20a569f0933606daa2892d27606b532f61e8ed1289"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/NativeSharingPageService.cs",
+      "sha256": "743be3816d63cafe18f5f38e6325c16a4b34b81c2c9aae9b6eb9182626c723a8"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/NexaPlayOverrideService.cs",
+      "sha256": "eda6c94c00111469f0494ad0f8f265b5311687972267d70596570a3ab9bfcb65"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/NexaPlayPluginService.cs",
+      "sha256": "7425f885496ce806adcde8e9766f9c9aede6b7e715c3a5f95155481f60fe4a57"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/OnlineFixArchiveDownloader.cs",
+      "sha256": "e464d05b902c8b52654d3f2dd72a06f66bb3dd75c2273d2e839b606ba4a4dffb"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/OnlineFixCatalogService.cs",
+      "sha256": "529a3b28cca313a1dc380b3ca6d5284f6f685d9280a27d735f90ec41038bf1c6"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/OnlineFixFileTransaction.cs",
+      "sha256": "14c672cf777c14d8c195e2bd16af3ccc4ecefd32c7e9ad311300565303ec342e"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/OnlineFixService.cs",
+      "sha256": "a88cd38fcf8e2e9de2eb2e9e92f3af4297e1363c6824726aba2359cc3ccd6917"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/OperationAccessRules.cs",
+      "sha256": "361494e2755ca6c1ba8bfc4b401dc9c04473d482b27b274ba64917946aeaaebc"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/PluginEngine.cs",
+      "sha256": "f9092f617bb0370fd4e44315829cfd22b0d0ef8f4bac16d830d3248022dd2bac"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/PluginFileTransaction.cs",
+      "sha256": "ea930d2a2997bdbbf3986810e042409ee5edbea2662cd9865f6843a54f786037"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/PluginPackage.cs",
+      "sha256": "4d2b11da5e81d69188acecf7bd0a8e9f847458bc0f4bc7b741267ea873cfd244"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/PluginPaths.cs",
+      "sha256": "a8edf755b15d37e991edafe17eba4cfb445654ff6e16386a1730cb8e79da163d"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/SqliteCatalogRepository.cs",
+      "sha256": "70b79933d9331729021ec13b86a008f49ee1bf462412cdda7830f0382859d2ea"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/StandardLicenseLauncher.cs",
+      "sha256": "2b1cc5bdcd11584e5952e872929ff97495f7176da06ae07bac81c21d0d6dff8c"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/SteamGuardService.cs.example",
+      "sha256": "7cdddf6b5a9725daa69d69dc4817acff8085b837d2aa6160141709acd6a2a1e0"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/SteamSharingLocalManifest.cs",
+      "sha256": "d53f74491aa58ad4468cba9c01a5f8012b4cf958694a94b56e8755ed21d308da"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/SteamSharingNoticeService.cs",
+      "sha256": "9003dbcede8f98ed0d8d1b2ab6102f2c7e2c96f709dab5c9e67bf50ed01aae6d"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/SteamSharingWebsiteSource.cs",
+      "sha256": "7fc8361ed1165529da29fbb18b5b99cd44892f52ce13c046875f6811c64bb871"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/SteamStoreService.cs",
+      "sha256": "cbd116cb5657364fd4624256a5a35044da06d054018bd8b4dff8446bc13e95fe"
+    },
+    {
+      "path": "NexaPlay/Infrastructure/Services/TelegramAccountReportService.cs.example",
+      "sha256": "aef58768145360a55029d87b2a1fd310a5853289be103dc0f3fd159be37680e8"
+    },
+    {
+      "path": "NexaPlay/MainWindow.xaml",
+      "sha256": "a0b545d0276e9ff24a29aff13bb66f3bb63a9fd176e67416ad9db7b298c4a9e6"
+    },
+    {
+      "path": "NexaPlay/MainWindow.xaml.cs",
+      "sha256": "681de03c0b143e27964a0b143211b59b170fea9aff1ef4726b69297b8a129655"
+    },
+    {
+      "path": "NexaPlay/NexaPlay.csproj",
+      "sha256": "7357a4612690e87761560d39438852c9f904bc28c3b6db01be519c7b82ee6fe9"
+    },
+    {
+      "path": "NexaPlay/Package.appxmanifest",
+      "sha256": "c5f66ea73356267f1c1f174e632790e8978cb64f77cda114b1bf473bfbbece59"
+    },
+    {
+      "path": "NexaPlay/Presentation/Converters/BoolToVisibilityConverter.cs",
+      "sha256": "281fd9a3bdf45a71107a055965828d1277cd7c4d1a9f935773ea5208f22ed836"
+    },
+    {
+      "path": "NexaPlay/Presentation/Helpers/AppUpdateDialogContent.cs",
+      "sha256": "ed4ee47c7bd5fac74908c0e78798252e7f13a3bbf8284b3b264c8ad49add0281"
+    },
+    {
+      "path": "NexaPlay/Presentation/Helpers/GameAvailabilityDialogText.cs",
+      "sha256": "338ce6519db2dfc0319143c3d53c9c23090f927a6264eee696e8cd879497b285"
+    },
+    {
+      "path": "NexaPlay/Presentation/Helpers/GameOperationFeedback.cs",
+      "sha256": "a6f8f1e853729c1346b8a3a1f6e5479eeb29eea3174b30ae5f9d5760daee86c8"
+    },
+    {
+      "path": "NexaPlay/Presentation/Helpers/LicenseAccessDialogHelper.cs",
+      "sha256": "26566197acae217d052402abfc91b6f4612d2cdd9131e811719bcd394e0d8170"
+    },
+    {
+      "path": "NexaPlay/Presentation/Helpers/SteamRestartDialog.cs",
+      "sha256": "d2410e2f4814baf75dd7be2ded87c3c7fb6804b9d18b22624bd6715bd06c78c3"
+    },
+    {
+      "path": "NexaPlay/Presentation/Helpers/SteamSharingWebsiteScripts.cs",
+      "sha256": "e144302d05c9214a805b3f40abd1a7b2325e98df4f1cd9b09810ef704730eab0"
+    },
+    {
+      "path": "NexaPlay/Presentation/Helpers/WebView2EnvironmentHelper.cs",
+      "sha256": "62243fb1e180faccf9024e7032456c6ec5ddc4b3bb9c3f13b5c16a2f1ad61992"
+    },
+    {
+      "path": "NexaPlay/Presentation/Navigation/NavigationService.cs",
+      "sha256": "89541120cd47ff8b75365720cdf17f4f1bb14f56fbfba2b397cf79409e9f640a"
+    },
+    {
+      "path": "NexaPlay/Presentation/ViewModels/BypassGameDetailViewModel.cs",
+      "sha256": "4d6dcd8233e7dc6968aca73f9796715bbf46ca0426ec3fe5558841c6cd93ad01"
+    },
+    {
+      "path": "NexaPlay/Presentation/ViewModels/BypassGamesViewModel.cs",
+      "sha256": "883f163fc2319ffd2eb3080b852333349b5fc7d53a02c9d763673303ed114f42"
+    },
+    {
+      "path": "NexaPlay/Presentation/ViewModels/GameDetailViewModel.cs",
+      "sha256": "6e23765ac1c340acbb45f37d3802b965cd942e3d799fe54f401e636e5309774d"
+    },
+    {
+      "path": "NexaPlay/Presentation/ViewModels/GamesViewModel.cs",
+      "sha256": "05d31991e729acc96bb0b92afe22999419343390cf5e6e9039a81e98aeb6851f"
+    },
+    {
+      "path": "NexaPlay/Presentation/ViewModels/HomeViewModel.cs",
+      "sha256": "8281d6f182581d777af1c369ebc4f763bca666d64bb9263606acced4999c6f9b"
+    },
+    {
+      "path": "NexaPlay/Presentation/ViewModels/LibraryViewModel.cs",
+      "sha256": "36b1ae0ddc4a85d59a609747f4dc44388d7f674c444826e1c6b5a7ab7bd0e3fb"
+    },
+    {
+      "path": "NexaPlay/Presentation/ViewModels/MainViewModel.cs",
+      "sha256": "4cb6f12b9c62d25262a1f9306ba2f523b18384fe32db1588dc7c7723f6c7cb93"
+    },
+    {
+      "path": "NexaPlay/Presentation/ViewModels/SettingsViewModel.cs",
+      "sha256": "8bebd7fa255148eb26296125d1b530b62103e6b674d6b282d812f66f0c6c6c2e"
+    },
+    {
+      "path": "NexaPlay/Presentation/Views/Controls/SteamSharingWebPanel.xaml",
+      "sha256": "4bbac7b3a2530599f58a2b95780e32d5b55b13dbf847ab38c5b45d7a481048fb"
+    },
+    {
+      "path": "NexaPlay/Presentation/Views/Controls/SteamSharingWebPanel.xaml.cs",
+      "sha256": "8f877122b4f35bc1954689e18825956d5ecaa2d9eccd61cce5a0ed784f0cb52a"
+    },
+    {
+      "path": "NexaPlay/Presentation/Views/Dialogs/SteamSharingRulesDialog.xaml",
+      "sha256": "17d5d612db4f5da33acfc46332afe23f159bf0b24b3577e7947f77554e61e99a"
+    },
+    {
+      "path": "NexaPlay/Presentation/Views/Dialogs/SteamSharingRulesDialog.xaml.cs",
+      "sha256": "4a4ee5f53cd8863781c3320554c36e02936e56c770b411e5c8d9e0e8f14508c9"
+    },
+    {
+      "path": "NexaPlay/Presentation/Views/Pages/BypassGameDetailPage.xaml",
+      "sha256": "994897adc54029245ddda6756558f9b5b2c99ed47c0c8e2d3e4abe752171fc99"
+    },
+    {
+      "path": "NexaPlay/Presentation/Views/Pages/BypassGameDetailPage.xaml.cs",
+      "sha256": "a3238c87ff85d8a9b1e894b6c22b26694211c177f5987eb6d1675333e4cfaf53"
+    },
+    {
+      "path": "NexaPlay/Presentation/Views/Pages/BypassGamesPage.xaml",
+      "sha256": "cc8e27a8e1c44bd11f7e029c92c861b4d46af757b9f414bedd5b8b6c635c546a"
+    },
+    {
+      "path": "NexaPlay/Presentation/Views/Pages/BypassGamesPage.xaml.cs",
+      "sha256": "4fcce7ee2f14af8af768c54bb5f02dc04a4f5b3c8866fceeadd2b5352bc2323f"
+    },
+    {
+      "path": "NexaPlay/Presentation/Views/Pages/GameDetailPage.xaml",
+      "sha256": "c3eee1a8013f0d6e66bcb2b734282262c1793272434c447a36075cc2cc3c1e20"
+    },
+    {
+      "path": "NexaPlay/Presentation/Views/Pages/GameDetailPage.xaml.cs",
+      "sha256": "7668583a1e43f8c6571d836fe2b7d522465314020b6cb040b03ead60e4c3dce0"
+    },
+    {
+      "path": "NexaPlay/Presentation/Views/Pages/GamesPage.xaml",
+      "sha256": "b4ac957b2cdd1f0b7801af6dc7c285e54d57fb2b7bc3f44af9d1aee7c8e49853"
+    },
+    {
+      "path": "NexaPlay/Presentation/Views/Pages/GamesPage.xaml.cs",
+      "sha256": "6ae3996399c3474ed6881e4630623710f1204e545e52f68be03adc823e07c214"
+    },
+    {
+      "path": "NexaPlay/Presentation/Views/Pages/HomePage.xaml",
+      "sha256": "57a6be75608c40c034cd80a2c770351f05f442b1a3d35a03440e6735eb4d4a02"
+    },
+    {
+      "path": "NexaPlay/Presentation/Views/Pages/HomePage.xaml.cs",
+      "sha256": "787cc41943105c4a65a3c6ce7fe228a7c78d60a5a2fcbbb1fe30ea666079b523"
+    },
+    {
+      "path": "NexaPlay/Presentation/Views/Pages/LibraryPage.xaml",
+      "sha256": "be43fbbdb90e438882dcae0d8d41f3ca278476b22d6a459bb0ea52afa2c2dacb"
+    },
+    {
+      "path": "NexaPlay/Presentation/Views/Pages/LibraryPage.xaml.cs",
+      "sha256": "159b694842055e426c0d81ec480eaf3468373ae0facc95e6185465c8012ac48b"
+    },
+    {
+      "path": "NexaPlay/Presentation/Views/Pages/SettingsPage.xaml",
+      "sha256": "cb6e3739533a7f70428ce2a485778337ae8151e31a138647e043e4783e6d7123"
+    },
+    {
+      "path": "NexaPlay/Presentation/Views/Pages/SettingsPage.xaml.cs",
+      "sha256": "8f7c50b8928667d9c52b69cdc051b153bb0d0c73e63e5c0a5ab476fd7d7dd8cd"
+    },
+    {
+      "path": "NexaPlay/Properties/PublishProfiles/win-arm64.pubxml",
+      "sha256": "b0088e45e2f4ccc36f674cad06bd8634e3297192d13b4e6872f190c37f8b9a67"
+    },
+    {
+      "path": "NexaPlay/Properties/PublishProfiles/win-x64.pubxml",
+      "sha256": "0ade15d26cee00a4123baa0c3d05d0ee89a2b081ffd0a6ce0f5193a2f5480de6"
+    },
+    {
+      "path": "NexaPlay/Properties/PublishProfiles/win-x86.pubxml",
+      "sha256": "3a94e0b26a0109f0e718cec016e890e74930249acb06ce2c9e3f923094722df3"
+    },
+    {
+      "path": "NexaPlay/Properties/launchSettings.json",
+      "sha256": "37d5adcfeeb06e1cbf6cfcb9cdb9eee18690b03c55d7166a39a19dc4bf6c88d0"
+    },
+    {
+      "path": "NexaPlay/README.md",
+      "sha256": "642e956b2ab98d7e60a3a36ccaa62a3c9006f89827cbcb6b49f8a12dd9b71752"
+    },
+    {
+      "path": "NexaPlay/app.manifest",
+      "sha256": "ae3e0174c78c56df231c8f4d1b6589fb050a94693d81f2b1b45ca3690877ca67"
+    },
+    {
+      "path": "NexaPlay/data/api.json",
+      "sha256": "742010a8cbc317c29eb65a9d1e03ed5223e1c6262083305bef5300b5965c7660"
+    },
+    {
+      "path": "NexaPlay/data/steam_web_appids.json",
+      "sha256": "94e521a20a3d3d29fba894144d23ac552c3122cb367af55bb3d8c8bb488d7165"
+    },
+    {
+      "path": "NexaPlay/data/testing/bypass-categories.local.json",
+      "sha256": "5bd5d1b09b9eff478629770670da8887433d5d6f5e908c6d562917235de489e3"
+    },
+    {
+      "path": "NexaPlay/release/Generate-AppIcon.ps1",
+      "sha256": "053ff00c1e0c9ba3880782ae12fbb8971004bd2f6aec25e6bb47ef3c4fe1010f"
+    },
+    {
+      "path": "NexaPlay/release/Generate-UpdateManifest.ps1",
+      "sha256": "8a71c35e221ab6ed0a7f860f7327cb2ab4efe872f96d9c790849d882d30535b6"
+    },
+    {
+      "path": "NexaPlay/release/NexaPlaySetup.iss",
+      "sha256": "d74d9ec6e3a31dd8bdf4b421176df7d2eec3106ed8c0bd88739dceab011d0e64"
+    },
+    {
+      "path": "NexaPlay/release/README.md",
+      "sha256": "716efab86c3904bebfeff722c942f9ed1f778d1048854b77c0a8ea61b4890e2d"
+    },
+    {
+      "path": "NexaPlay/release/sign-build.ps1",
+      "sha256": "0a52ecdf9bff0bf88cce7c9573db89a27a764f60aa02cf30078e1c5052c337ae"
+    },
+    {
+      "path": "NexaPlay/release/sign-installer.ps1",
+      "sha256": "7dbf33c98f96fa7c0677c02a3c66792472b687267b581da76bce10be9ec51e47"
+    },
+    {
+      "path": "NexaPlay/release/update-stable.json",
+      "sha256": "f431ffe3df35514520a6456b09cbbd5d3a5981992d4c60b0a1f84c30ea170faa"
+    },
+    {
+      "path": "NexaPlay/verify-manifest-recovery.ps1",
+      "sha256": "8c625a49598dad25f496fe969d16595901a3432f28679cbac7a66a782f39bf18"
+    }
+  ],
+  "seed_sha256": "52949732ea9f446a3c427860f22b063e17c88a992466e6c14171e09941d4d990",
+  "profile": "C# Release offline fixture; not normal production startup",
+  "patches": [
+    "AppDataFolder",
+    "fixture-only service composition",
+    "two-render ready marker",
+    "private init-error diagnostic",
+    "local initial tutorial thumbnail"
+  ],
+  "fixture_sha256": "d8c145a8b512bb4859c77b25934447ab0d60f71f0a0e9daa0c4f61350dcedb9b"
+}

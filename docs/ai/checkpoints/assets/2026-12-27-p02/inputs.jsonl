@@ -1,0 +1,22 @@
+{"fn": "IsSteamCategory", "args": [null]}
+{"fn": "IsSteamCategory", "args": [""]}
+{"fn": "IsSteamCategory", "args": ["steam-sharing"]}
+{"fn": "IsSteamCategory", "args": ["steam-sharing-third-party"]}
+{"fn": "IsSteamCategory", "args": ["steam-sharing-akun"]}
+{"fn": "IsSteamCategory", "args": ["STEAM-SHARING"]}
+{"fn": "IsSteamCategory", "args": ["STEAM-SHARING-THIRD-PARTY"]}
+{"fn": "IsSteamCategory", "args": ["STEAM-SHARING-AKUN"]}
+{"fn": "IsSteamCategory", "args": [" steam-sharing"]}
+{"fn": "IsSteamCategory", "args": ["steam-sharing "]}
+{"fn": "IsSteamCategory", "args": ["Steam-Sharing-Akun"]}
+{"fn": "IsSteamCategory", "args": ["steam-sharing-\u0130"]}
+{"fn": "IsSteamCategory", "args": ["\u017fteam-sharing"]}
+{"fn": "IsSteamCategory", "args": ["steam-shar\u0131ng"]}
+{"fn": "IsSteamCategory", "args": ["steam-sharing-a\u212aun"]}
+{"fn": "IsSteamCategory", "args": ["steam-sharing-\ud83c\udfae"]}
+{"fn": "IsSteamCategory", "args": ["steam-sharing\u0000"]}
+{"fn": "IsSteamCategory", "args": ["steam-sharing\r"]}
+{"fn": "IsSteamCategory", "args": ["steam-sharing\n"]}
+{"fn": "IsSteamCategory", "args": ["steam-sharing-\uff21\uff2b\uff35\uff2e"]}
+{"fn": "IsSteamCategory", "args": ["stEAM-sharIng-THird-PaRTY"]}
+{"fn": "IsSteamCategory", "args": ["steam\u2013sharing"]}

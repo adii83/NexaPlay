@@ -1,0 +1,11 @@
+{
+  "probe": "35aaa0d41138562631fd717142d1a8faa8a6c0394476c76a548dd5c93f45eb13",
+  "confirm": true,
+  "cancel": true,
+  "busy": true,
+  "apply": true,
+  "restore": true,
+  "protected": true,
+  "back": true,
+  "twoPackages": true
+}

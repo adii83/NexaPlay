@@ -1,0 +1,46 @@
+.sharing-panel, .sharing-report, .sharing-notice {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-elevated);
+  padding: 22px;
+  overflow-wrap: anywhere;
+}
+.sharing-panel { margin-block: 18px; }
+.sharing-report, .sharing-notice { width: min(460px,90vw); max-height: 90vh; }
+.sharing-heading, .sharing-actions, .sharing-tabs, .sharing-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sharing-heading, .sharing-row { justify-content: space-between; }
+.sharing-row > div:first-child { flex: 1 1 250px; min-width: 0; }
+.sharing-row { border-top: 1px solid var(--border); padding-top: 18px; margin-top: 16px; }
+.sharing-row h3 { margin: 6px 0; font-size: 17px; }
+.sharing-panel p, .sharing-report p, .sharing-notice li { font-size: 14px; color: var(--text-secondary); line-height: 1.55; margin: 6px 0; }
+.sharing-notice h2 { margin: 8px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.sharing-notice ul { padding-left: 20px; margin-block: 18px; }
+.sharing-notice label, .sharing-report label { display: flex; align-items: center; gap: 10px; font-size: 14px; margin-block: 14px; }
+.sharing-notice input { width: 18px; height: 18px; flex: none; margin: 0; accent-color: #f2bf66; }
+.sharing-report label { flex-direction: column; align-items: stretch; }
+.sharing-report select, .sharing-report textarea { background: var(--surface); color: inherit; padding: 10px; font: inherit; border-radius: 7px; border: 1px solid var(--border); }
+.sharing-report textarea { min-height: 88px; resize: vertical; }
+dialog .sharing-actions { margin-top: 22px; justify-content: flex-end; }
+.sharing-actions button { margin: 0; }
+.sharing-tabs { margin-block: 18px; gap: 6px; }
+.sharing-tabs button, .sharing-submenu button, button.rules { background: transparent; color: var(--text-secondary); border: 1px solid transparent; border-radius: 8px; padding: 9px 12px; cursor: pointer; font: inherit; font-size: 13px; }
+.sharing-tabs button[aria-pressed=true], .sharing-submenu button[aria-pressed=true] { background: var(--surface-hover); color: #ffcf80; border-color: var(--border); }
+.sharing-tabs button:hover, .sharing-submenu button:hover, button.rules:hover { color: white; }
+button.rules { text-decoration: underline; text-underline-offset: 4px; }
+.sharing-tabs .rules { margin-left: auto; }
+.sharing-submenu { margin: 4px 0 8px 32px; display: grid; border-left: 1px solid var(--border); padding-left: 8px; }
+.sharing-submenu button { text-align: left; }
+.games-toolbar select.compact-select { display: none; }
+@media(max-width: 900px) { .sharing-submenu { display: none; } }
+@media(max-width: 540px) {
+  .sharing-panel, .sharing-report, .sharing-notice { padding: 14px; }
+  .sharing-actions { width: 100%; }
+  .sharing-actions button { justify-content: center; flex: 1 1 120px; }
+  .sharing-tabs button { padding-inline: 7px; }
+  .sharing-tabs .rules { margin-left: 0; }
+}

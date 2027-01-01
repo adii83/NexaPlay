@@ -1,0 +1,85 @@
+{
+  "command": "agent-desktop close-app nexaplay-migration.exe",
+  "error": "TIMEOUT",
+  "delivery": "delivered_unverified",
+  "pid": 23408,
+  "observedEvents": [
+    {
+      "schema_version": 1,
+      "pid": 23408,
+      "unix_ms": 1796823501528,
+      "elapsed_ms": 27,
+      "event": "startup_started"
+    },
+    {
+      "schema_version": 1,
+      "pid": 23408,
+      "unix_ms": 1796823501528,
+      "elapsed_ms": 27,
+      "event": "profile_ready"
+    },
+    {
+      "schema_version": 1,
+      "pid": 23408,
+      "unix_ms": 1796823501528,
+      "elapsed_ms": 27,
+      "event": "config_ready"
+    },
+    {
+      "schema_version": 1,
+      "pid": 23408,
+      "unix_ms": 1796823502144,
+      "elapsed_ms": 643,
+      "event": "window_created",
+      "width": 1375,
+      "height": 925,
+      "scale": 1.25
+    },
+    {
+      "schema_version": 1,
+      "pid": 23408,
+      "unix_ms": 1796823502191,
+      "elapsed_ms": 690,
+      "event": "ui_ready"
+    },
+    {
+      "schema_version": 1,
+      "pid": 23408,
+      "unix_ms": 1796823502273,
+      "elapsed_ms": 772,
+      "event": "page_loaded"
+    },
+    {
+      "schema_version": 1,
+      "pid": 23408,
+      "unix_ms": 1796823514199,
+      "elapsed_ms": 12698,
+      "event": "close_requested"
+    },
+    {
+      "schema_version": 1,
+      "pid": 23408,
+      "unix_ms": 1796823598616,
+      "elapsed_ms": 97115,
+      "event": "close_requested"
+    },
+    {
+      "schema_version": 1,
+      "pid": 23408,
+      "unix_ms": 1796823598627,
+      "elapsed_ms": 97126,
+      "event": "window_destroyed"
+    },
+    {
+      "schema_version": 1,
+      "pid": 23408,
+      "unix_ms": 1796823598697,
+      "elapsed_ms": 97196,
+      "event": "exit_requested",
+      "code": null
+    }
+  ],
+  "nativeCloseAfterTimeoutAlsoExited": false,
+  "cleanup": "Stop-Process on verified exact migration Release path/PID",
+  "countedAsPass": false
+}

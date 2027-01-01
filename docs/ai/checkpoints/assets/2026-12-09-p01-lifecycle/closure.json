@@ -1,0 +1,16 @@
+{
+  "roadmap": "1.1.5",
+  "roadmapReferences": 127,
+  "markdownLinksVerified": 134,
+  "rustTestsPassed": 8,
+  "frontendErrors": 0,
+  "frontendWarnings": 0,
+  "graphNodes": 5485,
+  "graphEdges": 12682,
+  "graphCommunities": 303,
+  "shellAndProbeProcessesRemaining": 0,
+  "migrationWebViewProcessesRemaining": 0,
+  "nativeDesktopTool": "agent-desktop",
+  "dailyWorktreeBranch": "main",
+  "migrationBranch": "codex/nexaplay-rust-migration"
+}

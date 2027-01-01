@@ -1,0 +1,16 @@
+{
+  "app": {
+    "security": {
+      "capabilities": ["main-local", {
+        "identifier": "sharing-fixture",
+        "local": true,
+        "webviews": ["main"],
+        "permissions": ["allow-fixture-sharing"]
+      }]
+    }
+  },
+  "build": {
+    "beforeBuildCommand": "",
+    "frontendDist": "../../tools/p01/boundary"
+  }
+}

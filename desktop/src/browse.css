@@ -1,0 +1,38 @@
+button.game-card { min-width: 0; padding: 0; color: inherit; text-align: left; }
+.home-panel, .detail, .collection { display: grid; grid-template-columns: minmax(0,1fr); gap: 18px; margin-top: 22px; }
+.home-panel h2, .detail h2, .detail p, .detail dl, .detail dd { margin: 0; }
+.home-panel h2, .detail h2 { font-size: 19px; font-weight: 600; }
+.section-label, .facts, .operations, .routes, .detail dl, .tiers { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.section-label { justify-content: space-between; }
+.tiers { font-size: 13px; }
+.recent-strip, .thumbs { display: flex; gap: 14px; overflow-x: auto; padding: 4px 4px 12px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.recent-strip .catalog-card { flex: none; width: clamp(128px, 16vw, 178px); scroll-snap-align: start; }
+.hero { position: relative; display: flex; align-items: end; min-height: clamp(210px, 30vw, 332px); padding: clamp(20px, 4vw, 44px); isolation: isolate; border-radius: 16px; color: white; text-align: left; border: 1px solid var(--border); background: radial-gradient(ellipse at 85% 15%, #304960, #111821 70%); overflow: hidden; }
+.hero img { position: absolute; inset: 0 0 0 auto; height: 100%; width: 74%; object-fit: cover; z-index: -2; }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0e1219 5%, #0e1219ee 26%, transparent 95%),linear-gradient(0deg,#080b10bd,transparent); z-index: -1; }
+.hero-copy { display: grid; justify-items: start; gap: 12px; overflow-wrap: anywhere; min-width: 0; }
+.hero-copy strong { font-size: clamp(24px, 3.5vw, 42px); letter-spacing: -.03em; line-height: 1.15; max-width: 25ch; }
+.eyebrow { color: #c0d6ee; text-transform: uppercase; font-size: 11px; font-weight: 650; letter-spacing: .11em; }
+.hero-link { display: inline-block; color: #121212; background: white; font-size: 13px; font-weight: 600; border-radius: 8px; border: 0; padding: 11px 16px; margin-top: 6px; }
+.home-panel > .primary-button { justify-self: center; }
+.detail { overflow-wrap: anywhere; }
+.detail dl { gap: 14px 32px; font-size: 14px; }
+.detail dt, .guide p, .operations { color: var(--text-secondary); font-size: 13px; }
+.detail dd { margin-top: 4px; }
+.facts span { padding: 5px 10px; background: var(--surface-hover); border-radius: 6px; font-size: 12px; }
+.detail .synopsis { max-width: 80ch; line-height: 1.65; color: #ddd; }
+.routes .back-button, .operations .back-button { border-color: var(--border); text-align: left; }
+.guide { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.guide p { margin-block: 6px 14px; }
+.guide .primary-button { margin: 0; }
+.player { margin-top: 12px; }
+.player video, .player iframe, .screenshot { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; border-radius: 10px; border: 0; background: black; }
+.thumbs button { border: 2px solid transparent; border-radius: 6px; padding: 2px; background: transparent; }
+.thumbs button[aria-pressed=true] { border-color: white; }
+.thumbs img { width: 110px; aspect-ratio: 16/9; object-fit: cover; display: block; }
+.collection .games-toolbar select { max-width: 100%; }
+@media (max-width: 540px) {
+  .home-panel .games-grid, .collection .games-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .collection .games-toolbar select { width: 100%; }
+  .hero-copy { gap: 8px; }
+}

@@ -1,0 +1,33 @@
+{
+  "daily_profiles": {
+    "NexaPlay": {
+      "unchanged": true,
+      "files_before": 567,
+      "files_after": 567
+    },
+    "NexaPlayPlugin": {
+      "unchanged": true,
+      "files_before": 56,
+      "files_after": 56
+    }
+  },
+  "profile_directories": 9,
+  "debug_ready": true,
+  "release_ready": true,
+  "release_reopen_ready": true,
+  "release_close_button_process_exited": true,
+  "debug_resize_physical_px": [
+    500,
+    680
+  ],
+  "display_scale": 1.25,
+  "tool": "agent-desktop",
+  "limits": [
+    "One wait --text timed out; deep snapshot and screenshot observed ready.",
+    "One close-app request left a windowless process; stopped the verified test PID. Native Close button subsequently exited successfully.",
+    "Keyboard/Back, full DPI matrix, startup failures and all later P01 gates remain pending."
+  ],
+  "native_close_successful_runs": 2,
+  "normal_release_reopen_after_close": true,
+  "migration_processes_remaining": 0
+}

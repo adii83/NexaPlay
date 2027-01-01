@@ -1,0 +1,76 @@
+{
+  "binary": "4db4b5aa41495bb5113673b651cd165c2939371a0291d1df5646be47b0030a6f",
+  "exitCode": 0,
+  "checkedProcesses": 7,
+  "events": [
+    {
+      "elapsed_ms": 19,
+      "event": "startup_started"
+    },
+    {
+      "elapsed_ms": 20,
+      "event": "profile_ready"
+    },
+    {
+      "elapsed_ms": 20,
+      "event": "config_ready"
+    },
+    {
+      "elapsed_ms": 408,
+      "event": "window_created",
+      "width": 1375,
+      "height": 925,
+      "scale": 1.25
+    },
+    {
+      "elapsed_ms": 445,
+      "event": "ui_ready"
+    },
+    {
+      "elapsed_ms": 467,
+      "event": "page_loaded"
+    },
+    {
+      "elapsed_ms": 552,
+      "event": "memory_target",
+      "low": true,
+      "confirmed": true
+    },
+    {
+      "elapsed_ms": 552,
+      "event": "resized",
+      "width": 0,
+      "height": 0
+    },
+    {
+      "elapsed_ms": 1459,
+      "event": "memory_target",
+      "low": false,
+      "confirmed": true
+    },
+    {
+      "elapsed_ms": 1460,
+      "event": "resized",
+      "width": 1375,
+      "height": 925
+    },
+    {
+      "elapsed_ms": 2356,
+      "event": "close_requested"
+    },
+    {
+      "elapsed_ms": 2357,
+      "event": "exit_requested",
+      "code": 0
+    },
+    {
+      "elapsed_ms": 2358,
+      "event": "exit"
+    },
+    {
+      "elapsed_ms": 2370,
+      "event": "process_exit",
+      "code": 0
+    }
+  ]
+}

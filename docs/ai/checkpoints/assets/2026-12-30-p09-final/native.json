@@ -1,0 +1,15 @@
+{
+  "probe": "45fd5feeac3efa40940b4ae786faa48af7f233f55e367b1b0b12ee62cdebe208",
+  "startup": true,
+  "suspended": true,
+  "restore": true,
+  "cloudOff": true,
+  "health": true,
+  "add": true,
+  "remove": true,
+  "restart": true,
+  "libraryRefresh": true,
+  "corruptRejected": true,
+  "busy": true,
+  "cancel": true
+}

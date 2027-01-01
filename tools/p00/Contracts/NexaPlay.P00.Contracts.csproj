@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.20" />
+    <PackageReference Include="SharpCompress" Version="0.48.1" />
+    <Compile Include="../../../NexaPlay/Core/Models/OnlineFixModels.cs" Link="Source/OnlineFixModels.cs" />
+    <Compile Include="../../../NexaPlay/Core/Models/AccountReportResult.cs" Link="Source/AccountReportResult.cs" />
+    <Compile Include="../../../NexaPlay/Core/Models/BypassProgressState.cs" Link="Source/BypassProgressState.cs" />
+    <Compile Include="../../../NexaPlay/Core/Enums/BypassStatus.cs" Link="Source/BypassStatus.cs" />
+    <Compile Include="../../../NexaPlay/Core/Enums/AntivirusVendor.cs" Link="Source/AntivirusVendor.cs" />
+    <Compile Include="../../../NexaPlay/Core/Helpers/SteamSharingNativeRules.cs" Link="Source/SteamSharingNativeRules.cs" />
+    <Compile Include="../../../NexaPlay/Contracts/Services/IOnlineFixCatalogService.cs" Link="Source/IOnlineFixCatalogService.cs" />
+    <Compile Include="../../../NexaPlay/Infrastructure/Services/OnlineFixCatalogService.cs" Link="Source/OnlineFixCatalogService.cs" />
+    <Compile Include="../../../NexaPlay/Infrastructure/Services/OnlineFixFileTransaction.cs" Link="Source/OnlineFixFileTransaction.cs" />
+    <Compile Include="../../../NexaPlay/Infrastructure/Services/OperationAccessRules.cs" Link="Source/OperationAccessRules.cs" />
+    <Compile Include="../../../NexaPlay/Infrastructure/Services/PluginPaths.cs" Link="Source/PluginPaths.cs" />
+    <Compile Include="../../../NexaPlay/Infrastructure/Platform/NativeOperationProcess.cs" Link="Source/NativeOperationProcess.cs" />
+    <Compile Include="../../../NexaPlay/Infrastructure/Persistence/AccountReportLimitStore.cs" Link="Source/AccountReportLimitStore.cs" />
+    <Compile Include="../../../NexaPlay/Core/Enums/GameCategory.cs" Link="Source/GameCategory.cs" />
+    <Compile Include="../../../NexaPlay/Core/Models/FixEntry.cs" Link="Source/FixEntry.cs" />
+    <Compile Include="../../../NexaPlay/Core/Models/GameEntry.cs" Link="Source/GameEntry.cs" />
+    <Compile Include="../../../NexaPlay/Core/Models/GameAvailability.cs" Link="Source/GameAvailability.cs" />
+    <Compile Include="../../../NexaPlay/Core/Models/SteamSharingAppAccess.cs" Link="Source/SteamSharingAppAccess.cs" />
+    <Compile Include="../../../NexaPlay/Core/Models/CatalogModels.cs" Link="Source/CatalogModels.cs" />
+    <Compile Include="../../../NexaPlay/Core/Models/CatalogManifestModels.cs" Link="Source/CatalogManifestModels.cs" />
+    <Compile Include="../../../NexaPlay/Core/Helpers/StringExtensions.cs" Link="Source/StringExtensions.cs" />
+    <Compile Include="../../../NexaPlay/Core/Helpers/SteamSharingCategories.cs" Link="Source/SteamSharingCategories.cs" />
+    <Compile Include="../../../NexaPlay/Core/Helpers/GameAvailabilityRules.cs" Link="Source/GameAvailabilityRules.cs" />
+    <Compile Include="../../../NexaPlay/Core/Helpers/BypassAppIdRules.cs" Link="Source/BypassAppIdRules.cs" />
+    <Compile Include="../../../NexaPlay/Core/Helpers/CatalogProtectionResolver.cs" Link="Source/CatalogProtectionResolver.cs" />
+    <Compile Include="../../../NexaPlay/Core/Helpers/CatalogManifestRules.cs" Link="Source/CatalogManifestRules.cs" />
+    <Compile Include="../../../NexaPlay/Contracts/Services/IAppLogService.cs" Link="Source/IAppLogService.cs" />
+    <Compile Include="../../../NexaPlay/Contracts/Services/ICatalogBootstrapService.cs" Link="Source/ICatalogBootstrapService.cs" />
+    <Compile Include="../../../NexaPlay/Contracts/Services/ICatalogRepository.cs" Link="Source/ICatalogRepository.cs" />
+    <Compile Include="../../../NexaPlay/Infrastructure/Services/CatalogBootstrapService.cs" Link="Source/CatalogBootstrapService.cs" />
+    <Compile Include="../../../NexaPlay/Infrastructure/Services/SqliteCatalogRepository.cs" Link="Source/SqliteCatalogRepository.cs" />
+  </ItemGroup>
+</Project>

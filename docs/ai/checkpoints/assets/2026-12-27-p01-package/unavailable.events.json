@@ -1,0 +1,47 @@
+[
+  {
+    "schema_version": 1,
+    "pid": 24384,
+    "unix_ms": 1798362433019,
+    "elapsed_ms": 13,
+    "event": "startup_started"
+  },
+  {
+    "schema_version": 1,
+    "pid": 24384,
+    "unix_ms": 1798362433019,
+    "elapsed_ms": 14,
+    "event": "profile_ready"
+  },
+  {
+    "schema_version": 1,
+    "pid": 24384,
+    "unix_ms": 1798362433020,
+    "elapsed_ms": 14,
+    "event": "startup_failed",
+    "code": "webview"
+  },
+  {
+    "schema_version": 1,
+    "pid": 24384,
+    "unix_ms": 1798362433969,
+    "elapsed_ms": 963,
+    "event": "exit_requested",
+    "code": 1
+  },
+  {
+    "schema_version": 1,
+    "pid": 24384,
+    "unix_ms": 1798362433970,
+    "elapsed_ms": 964,
+    "event": "exit"
+  },
+  {
+    "schema_version": 1,
+    "pid": 24384,
+    "unix_ms": 1798362433989,
+    "elapsed_ms": 983,
+    "event": "process_exit",
+    "code": 1
+  }
+]

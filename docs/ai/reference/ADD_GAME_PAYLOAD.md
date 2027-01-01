@@ -24,9 +24,10 @@ HTTP gagal, arsip rusak, atau hasil tanpa Lua numerik melanjutkan sumber berikut
 Pembatalan pengguna menghentikan seluruh rantai. Kesalahan menulis ke Steam
 ditampilkan sebagai kegagalan pemasangan, bukan kegagalan sumber API.
 
-Pemilihan konfigurasi tetap: `%LOCALAPPDATA%\NexaPlay\api.json` jika tersedia,
-lalu `data/api.json` di sebelah executable, lalu `public/data/api.json`.
-Konfigurasi lokal eksplisit harus diperbarui sendiri jika ingin memakai daftar baru.
+Sesuai `AddGameService.SelectApiJsonPath` dan `AddGameSafetyChecks`, aplikasi
+memilih `data/api.json` di sebelah executable terlebih dahulu, kemudian
+`public/data/api.json`, dan terakhir `%LOCALAPPDATA%\NexaPlay\api.json`.
+Pengujian migrasi P09 meniru urutan ini di bawah `plugin-fixture/providers`.
 
 ## Persiapan khusus lima sumber GitHub
 

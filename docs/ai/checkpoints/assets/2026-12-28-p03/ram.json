@@ -1,0 +1,74 @@
+[
+  {
+    "case": "normal",
+    "args": "",
+    "warm": false,
+    "startupMs": 564.21760000012,
+    "cards": 0,
+    "peak_tree_rss": 369848320,
+    "rss_at_peak": {
+      "host": 29077504,
+      "browser": 108953600,
+      "crashpad-handler": 11141120,
+      "gpu-process": 97746944,
+      "utility": 61698048,
+      "renderer": 61231104
+    },
+    "peak_tree_private": 237248512,
+    "max_processes": 7
+  },
+  {
+    "case": "games",
+    "args": "--js-flags=--optimize-for-size",
+    "warm": true,
+    "startupMs": 1230.3001000000222,
+    "cards": 40,
+    "peak_tree_rss": 399953920,
+    "rss_at_peak": {
+      "host": 33476608,
+      "browser": 110088192,
+      "crashpad-handler": 11141120,
+      "gpu-process": 106315776,
+      "utility": 61833216,
+      "renderer": 77099008
+    },
+    "peak_tree_private": 284221440,
+    "max_processes": 7
+  },
+  {
+    "case": "games",
+    "args": "--disable-gpu",
+    "warm": true,
+    "startupMs": 1211.3223999999718,
+    "cards": 40,
+    "peak_tree_rss": 383193088,
+    "rss_at_peak": {
+      "host": 33427456,
+      "browser": 112005120,
+      "crashpad-handler": 11137024,
+      "gpu-process": 69402624,
+      "utility": 61808640,
+      "renderer": 95412224
+    },
+    "peak_tree_private": 125001728,
+    "max_processes": 7
+  },
+  {
+    "case": "games",
+    "args": "--disable-gpu --js-flags=--optimize-for-size",
+    "warm": true,
+    "startupMs": 1216.5179999997235,
+    "cards": 40,
+    "peak_tree_rss": 384655360,
+    "rss_at_peak": {
+      "host": 33378304,
+      "browser": 112050176,
+      "crashpad-handler": 11128832,
+      "gpu-process": 70627328,
+      "utility": 61861888,
+      "renderer": 95608832
+    },
+    "peak_tree_private": 122290176,
+    "max_processes": 7
+  }
+]

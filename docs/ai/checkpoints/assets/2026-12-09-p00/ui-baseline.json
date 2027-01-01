@@ -1,0 +1,229 @@
+{
+  "profile": "C# Release offline fixture, synthetic license/services/local artwork; not production/network startup",
+  "cold_definition": "runtime DB absent; OS file cache not flushed",
+  "machine": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "arch": "AMD64",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 16,
+    "physical_cpus": 10,
+    "ram_bytes": 16763621376
+  },
+  "binary_sha256": "ac5a2ea6fbbd079353f3cd8df5929616cf5176dc3c1c0f3a5a63b57e835587fa",
+  "assembly_sha256": "27d7622b4ea3e1e10fcb3d5fc22730ca755f64449c1b8231fba2f742481de013",
+  "fixture_sha256": "d8c145a8b512bb4859c77b25934447ab0d60f71f0a0e9daa0c4f61350dcedb9b",
+  "runner_sha256": "5c0ffda8e50a4e86e1f2457bcbea727de3b2bf76ca27d38a911c543008792f5d",
+  "published_seed_sha256": "51755d0575f796032adb279559dedcacd8138dd4cb32698cb693cb03de92dba7",
+  "results": [
+    {
+      "name": "official-cold-1",
+      "cold_data": true,
+      "ready": {
+        "started": "2026-12-09T11:36:12.7475522Z",
+        "ready": "2026-12-09T11:36:16.4182592+00:00",
+        "startupMs": 3670.707,
+        "cards": 24,
+        "appData": "\\\\?\\D:\\My Project\\NEXAPLAY\\Apps\\NexaPlay-Rust\\.private\\p00-20261209\\runs\\official-cold-1\\localappdata\\NexaPlayP00Baseline",
+        "profile": "offline-fixture-release",
+        "width": 1444.800048828125,
+        "height": 904,
+        "scale": 1.25
+      },
+      "peak_tree_rss": 212094976,
+      "peak_tree_private": 155561984,
+      "steady_tree_rss": 211021824.0,
+      "tree_cpu_seconds": 5.375,
+      "max_processes": 1
+    },
+    {
+      "name": "official-cold-2",
+      "cold_data": true,
+      "ready": {
+        "started": "2026-12-09T11:36:19.6746505Z",
+        "ready": "2026-12-09T11:36:23.2780762+00:00",
+        "startupMs": 3603.4257,
+        "cards": 24,
+        "appData": "\\\\?\\D:\\My Project\\NEXAPLAY\\Apps\\NexaPlay-Rust\\.private\\p00-20261209\\runs\\official-cold-2\\localappdata\\NexaPlayP00Baseline",
+        "profile": "offline-fixture-release",
+        "width": 1444.800048828125,
+        "height": 904,
+        "scale": 1.25
+      },
+      "peak_tree_rss": 215859200,
+      "peak_tree_private": 156098560,
+      "steady_tree_rss": 215220224.0,
+      "tree_cpu_seconds": 5.765625,
+      "max_processes": 1
+    },
+    {
+      "name": "official-cold-3",
+      "cold_data": true,
+      "ready": {
+        "started": "2026-12-09T11:36:26.5445989Z",
+        "ready": "2026-12-09T11:36:30.2598553+00:00",
+        "startupMs": 3715.2564,
+        "cards": 24,
+        "appData": "\\\\?\\D:\\My Project\\NEXAPLAY\\Apps\\NexaPlay-Rust\\.private\\p00-20261209\\runs\\official-cold-3\\localappdata\\NexaPlayP00Baseline",
+        "profile": "offline-fixture-release",
+        "width": 1444.800048828125,
+        "height": 904,
+        "scale": 1.25
+      },
+      "peak_tree_rss": 214441984,
+      "peak_tree_private": 153604096,
+      "steady_tree_rss": 213782528.0,
+      "tree_cpu_seconds": 5.765625,
+      "max_processes": 1
+    },
+    {
+      "name": "official-cold-4",
+      "cold_data": true,
+      "ready": {
+        "started": "2026-12-09T11:36:33.5013719Z",
+        "ready": "2026-12-09T11:36:37.295125+00:00",
+        "startupMs": 3793.7531,
+        "cards": 24,
+        "appData": "\\\\?\\D:\\My Project\\NEXAPLAY\\Apps\\NexaPlay-Rust\\.private\\p00-20261209\\runs\\official-cold-4\\localappdata\\NexaPlayP00Baseline",
+        "profile": "offline-fixture-release",
+        "width": 1444.800048828125,
+        "height": 904,
+        "scale": 1.25
+      },
+      "peak_tree_rss": 215007232,
+      "peak_tree_private": 155934720,
+      "steady_tree_rss": 215003136.0,
+      "tree_cpu_seconds": 5.703125,
+      "max_processes": 1
+    },
+    {
+      "name": "official-cold-5",
+      "cold_data": true,
+      "ready": {
+        "started": "2026-12-09T11:36:40.4736263Z",
+        "ready": "2026-12-09T11:36:44.0964566+00:00",
+        "startupMs": 3622.8303,
+        "cards": 24,
+        "appData": "\\\\?\\D:\\My Project\\NEXAPLAY\\Apps\\NexaPlay-Rust\\.private\\p00-20261209\\runs\\official-cold-5\\localappdata\\NexaPlayP00Baseline",
+        "profile": "offline-fixture-release",
+        "width": 1444.800048828125,
+        "height": 904,
+        "scale": 1.25
+      },
+      "peak_tree_rss": 214859776,
+      "peak_tree_private": 155123712,
+      "steady_tree_rss": 212635648.0,
+      "tree_cpu_seconds": 5.828125,
+      "max_processes": 1
+    },
+    {
+      "name": "official-warm-1",
+      "cold_data": false,
+      "ready": {
+        "started": "2026-12-09T11:36:47.48683Z",
+        "ready": "2026-12-09T11:36:51.019582+00:00",
+        "startupMs": 3532.752,
+        "cards": 24,
+        "appData": "\\\\?\\D:\\My Project\\NEXAPLAY\\Apps\\NexaPlay-Rust\\.private\\p00-20261209\\runs\\official-warm-1\\localappdata\\NexaPlayP00Baseline",
+        "profile": "offline-fixture-release",
+        "width": 1444.800048828125,
+        "height": 904,
+        "scale": 1.25
+      },
+      "peak_tree_rss": 216215552,
+      "peak_tree_private": 158314496,
+      "steady_tree_rss": 216150016.0,
+      "tree_cpu_seconds": 5.546875,
+      "max_processes": 1
+    },
+    {
+      "name": "official-warm-2",
+      "cold_data": false,
+      "ready": {
+        "started": "2026-12-09T11:36:54.4358973Z",
+        "ready": "2026-12-09T11:36:58.094596+00:00",
+        "startupMs": 3658.6987,
+        "cards": 24,
+        "appData": "\\\\?\\D:\\My Project\\NEXAPLAY\\Apps\\NexaPlay-Rust\\.private\\p00-20261209\\runs\\official-warm-2\\localappdata\\NexaPlayP00Baseline",
+        "profile": "offline-fixture-release",
+        "width": 1444.800048828125,
+        "height": 904,
+        "scale": 1.25
+      },
+      "peak_tree_rss": 214458368,
+      "peak_tree_private": 155852800,
+      "steady_tree_rss": 213542912.0,
+      "tree_cpu_seconds": 5.640625,
+      "max_processes": 1
+    },
+    {
+      "name": "official-warm-3",
+      "cold_data": false,
+      "ready": {
+        "started": "2026-12-09T11:37:01.5000624Z",
+        "ready": "2026-12-09T11:37:05.0185631+00:00",
+        "startupMs": 3518.5007,
+        "cards": 24,
+        "appData": "\\\\?\\D:\\My Project\\NEXAPLAY\\Apps\\NexaPlay-Rust\\.private\\p00-20261209\\runs\\official-warm-3\\localappdata\\NexaPlayP00Baseline",
+        "profile": "offline-fixture-release",
+        "width": 1444.800048828125,
+        "height": 904,
+        "scale": 1.25
+      },
+      "peak_tree_rss": 214921216,
+      "peak_tree_private": 156794880,
+      "steady_tree_rss": 214855680.0,
+      "tree_cpu_seconds": 5.21875,
+      "max_processes": 1
+    },
+    {
+      "name": "official-warm-4",
+      "cold_data": false,
+      "ready": {
+        "started": "2026-12-09T11:37:08.3412294Z",
+        "ready": "2026-12-09T11:37:11.9347714+00:00",
+        "startupMs": 3593.542,
+        "cards": 24,
+        "appData": "\\\\?\\D:\\My Project\\NEXAPLAY\\Apps\\NexaPlay-Rust\\.private\\p00-20261209\\runs\\official-warm-4\\localappdata\\NexaPlayP00Baseline",
+        "profile": "offline-fixture-release",
+        "width": 1444.800048828125,
+        "height": 904,
+        "scale": 1.25
+      },
+      "peak_tree_rss": 214618112,
+      "peak_tree_private": 153976832,
+      "steady_tree_rss": 214179840.0,
+      "tree_cpu_seconds": 5.21875,
+      "max_processes": 1
+    },
+    {
+      "name": "official-warm-5",
+      "cold_data": false,
+      "ready": {
+        "started": "2026-12-09T11:37:15.3011558Z",
+        "ready": "2026-12-09T11:37:18.945361+00:00",
+        "startupMs": 3644.2052,
+        "cards": 24,
+        "appData": "\\\\?\\D:\\My Project\\NEXAPLAY\\Apps\\NexaPlay-Rust\\.private\\p00-20261209\\runs\\official-warm-5\\localappdata\\NexaPlayP00Baseline",
+        "profile": "offline-fixture-release",
+        "width": 1444.800048828125,
+        "height": 904,
+        "scale": 1.25
+      },
+      "peak_tree_rss": 218169344,
+      "peak_tree_private": 157634560,
+      "steady_tree_rss": 217479168.0,
+      "tree_cpu_seconds": 5.03125,
+      "max_processes": 1
+    }
+  ],
+  "aggregate": {
+    "cold": {
+      "median_startup_ms": 3670.707,
+      "median_peak_tree_rss": 214859776
+    },
+    "warm": {
+      "median_startup_ms": 3593.542,
+      "median_peak_tree_rss": 214921216
+    }
+  }
+}

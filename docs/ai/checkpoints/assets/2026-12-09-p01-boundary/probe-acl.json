@@ -1,0 +1,67 @@
+{
+  "default_permission": null,
+  "permissions": {
+    "allow-fixture-file-operation": {
+      "identifier": "allow-fixture-file-operation",
+      "description": "Enables the fixture_file_operation command without any pre-configured scope.",
+      "commands": {
+        "allow": [
+          "fixture_file_operation"
+        ],
+        "deny": []
+      }
+    },
+    "allow-fixture-steam-operation": {
+      "identifier": "allow-fixture-steam-operation",
+      "description": "Enables the fixture_steam_operation command without any pre-configured scope.",
+      "commands": {
+        "allow": [
+          "fixture_steam_operation"
+        ],
+        "deny": []
+      }
+    },
+    "allow-shell-status": {
+      "identifier": "allow-shell-status",
+      "description": "Enables the shell_status command without any pre-configured scope.",
+      "commands": {
+        "allow": [
+          "shell_status"
+        ],
+        "deny": []
+      }
+    },
+    "deny-fixture-file-operation": {
+      "identifier": "deny-fixture-file-operation",
+      "description": "Denies the fixture_file_operation command without any pre-configured scope.",
+      "commands": {
+        "allow": [],
+        "deny": [
+          "fixture_file_operation"
+        ]
+      }
+    },
+    "deny-fixture-steam-operation": {
+      "identifier": "deny-fixture-steam-operation",
+      "description": "Denies the fixture_steam_operation command without any pre-configured scope.",
+      "commands": {
+        "allow": [],
+        "deny": [
+          "fixture_steam_operation"
+        ]
+      }
+    },
+    "deny-shell-status": {
+      "identifier": "deny-shell-status",
+      "description": "Denies the shell_status command without any pre-configured scope.",
+      "commands": {
+        "allow": [],
+        "deny": [
+          "shell_status"
+        ]
+      }
+    }
+  },
+  "permission_sets": {},
+  "global_scope_schema": null
+}

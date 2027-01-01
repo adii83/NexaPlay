@@ -1,0 +1,147 @@
+{
+  "sqlite": "3.49.1",
+  "results": [
+    {
+      "tokenizer": "unicode61",
+      "bytes": 10899456,
+      "buildMs": 3413.9586999999665,
+      "cases": [
+        {
+          "term": "a",
+          "like": 111503,
+          "match": 3546,
+          "sameSet": false,
+          "sameRank": false,
+          "overrideFound": false
+        },
+        {
+          "term": "ar",
+          "like": 23704,
+          "match": 9,
+          "sameSet": false,
+          "sameRank": false,
+          "overrideFound": false
+        },
+        {
+          "term": "war",
+          "like": 3037,
+          "match": 957,
+          "sameSet": false,
+          "sameRank": false,
+          "overrideFound": true
+        },
+        {
+          "term": "counter strike",
+          "like": 4,
+          "match": 4,
+          "sameSet": true,
+          "sameRank": false,
+          "overrideFound": false
+        },
+        {
+          "term": "fixturealias",
+          "like": 1,
+          "match": 1,
+          "sameSet": true,
+          "sameRank": true,
+          "overrideFound": true
+        },
+        {
+          "term": "fixtureali",
+          "like": 1,
+          "match": 0,
+          "sameSet": false,
+          "sameRank": false,
+          "overrideFound": false
+        },
+        {
+          "term": "cafe",
+          "like": 177,
+          "match": 168,
+          "sameSet": false,
+          "sameRank": false,
+          "overrideFound": false
+        },
+        {
+          "term": "\u6771\u4eac",
+          "like": 6,
+          "match": 0,
+          "sameSet": false,
+          "sameRank": false,
+          "overrideFound": false
+        }
+      ]
+    },
+    {
+      "tokenizer": "trigram",
+      "bytes": 17756160,
+      "buildMs": 5573.671799999829,
+      "cases": [
+        {
+          "term": "a",
+          "like": 111503,
+          "match": 0,
+          "sameSet": false,
+          "sameRank": false,
+          "overrideFound": false
+        },
+        {
+          "term": "ar",
+          "like": 23704,
+          "match": 0,
+          "sameSet": false,
+          "sameRank": false,
+          "overrideFound": false
+        },
+        {
+          "term": "war",
+          "like": 3037,
+          "match": 3037,
+          "sameSet": true,
+          "sameRank": false,
+          "overrideFound": true
+        },
+        {
+          "term": "counter strike",
+          "like": 4,
+          "match": 4,
+          "sameSet": true,
+          "sameRank": false,
+          "overrideFound": false
+        },
+        {
+          "term": "fixturealias",
+          "like": 1,
+          "match": 1,
+          "sameSet": true,
+          "sameRank": true,
+          "overrideFound": true
+        },
+        {
+          "term": "fixtureali",
+          "like": 1,
+          "match": 1,
+          "sameSet": true,
+          "sameRank": true,
+          "overrideFound": true
+        },
+        {
+          "term": "cafe",
+          "like": 177,
+          "match": 177,
+          "sameSet": true,
+          "sameRank": false,
+          "overrideFound": false
+        },
+        {
+          "term": "\u6771\u4eac",
+          "like": 6,
+          "match": 0,
+          "sameSet": false,
+          "sameRank": false,
+          "overrideFound": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "probe": "95c636829d4e66ace1a17788a47ea995414edcb50ff6fb28b430c372b784a274",
+  "plan": "standard",
+  "dismissMandatory": true,
+  "cooldown": true,
+  "forced": true,
+  "cachedOnError": true,
+  "current": true
+}

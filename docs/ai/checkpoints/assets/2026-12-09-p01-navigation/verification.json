@@ -1,0 +1,529 @@
+{
+  "date": "2026-12-09",
+  "task": "P01-04",
+  "roadmap_version": "1.1.3",
+  "desktop_tool": "agent-desktop",
+  "build_debug_exit": 0,
+  "build_release_exit": 0,
+  "check_exit": 0,
+  "rust_profile_tests": 3,
+  "daily_files_unchanged": 623,
+  "native_debug_release_closed": true,
+  "keyboard_cases": [
+    "Tab Home to Games",
+    "Enter Games and focus heading",
+    "Shift+Tab heading to Back",
+    "Enter Back Home",
+    "Shift+Tab brand to skip link",
+    "Enter skip focuses same page without changing route"
+  ],
+  "history_cases": [
+    "all six destinations",
+    "repeat current page creates no entry",
+    "five Back to disabled root",
+    "new navigation replaces forward branch",
+    "native Alt+Right forward",
+    "Ctrl+R preserves active route and Back depth"
+  ],
+  "display_scale": 1.25,
+  "compact_window_physical_px": [
+    500,
+    680
+  ],
+  "snapshots": [
+    {
+      "file": "branch-back-games-2.json",
+      "page": "Games",
+      "url": "http://tauri.localhost/#games",
+      "heading_focused": true
+    },
+    {
+      "file": "branch-back-games.json",
+      "page": "Games",
+      "url": "http://tauri.localhost/#games",
+      "heading_focused": true
+    },
+    {
+      "file": "branch-back-root.json",
+      "page": "Home",
+      "url": "http://tauri.localhost/#home",
+      "heading_focused": true
+    },
+    {
+      "file": "branch-games.json",
+      "page": "Games",
+      "url": "http://tauri.localhost/#games",
+      "heading_focused": true
+    },
+    {
+      "file": "branch-library.json",
+      "page": "Library",
+      "url": "http://tauri.localhost/#library",
+      "heading_focused": true
+    },
+    {
+      "file": "branch-new-sharing.json",
+      "page": "Steam Sharing",
+      "url": "http://tauri.localhost/#sharing",
+      "heading_focused": true
+    },
+    {
+      "file": "debug-back-bypass-games.json",
+      "page": "Bypass Games",
+      "url": "http://tauri.localhost/#bypass",
+      "heading_focused": true
+    },
+    {
+      "file": "debug-back-games.json",
+      "page": "Games",
+      "url": "http://tauri.localhost/#games",
+      "heading_focused": true
+    },
+    {
+      "file": "debug-back-home.json",
+      "page": "Home",
+      "url": "http://tauri.localhost/#home",
+      "heading_focused": true
+    },
+    {
+      "file": "debug-back-library.json",
+      "page": "Library",
+      "url": "http://tauri.localhost/#library",
+      "heading_focused": true
+    },
+    {
+      "file": "debug-back-steam-sharing.json",
+      "page": "Steam Sharing",
+      "url": "http://tauri.localhost/#sharing",
+      "heading_focused": true
+    },
+    {
+      "file": "debug-bypass-games.json",
+      "page": "Bypass Games",
+      "url": "http://tauri.localhost/#bypass",
+      "heading_focused": true
+    },
+    {
+      "file": "debug-compact-games.json",
+      "page": "Games",
+      "url": "http://tauri.localhost/#games",
+      "heading_focused": true
+    },
+    {
+      "file": "debug-compact-settings.json",
+      "page": "Settings",
+      "url": "http://tauri.localhost/#settings",
+      "heading_focused": true
+    },
+    {
+      "file": "debug-games.json",
+      "page": "Games",
+      "url": "http://tauri.localhost/#games",
+      "heading_focused": true
+    },
+    {
+      "file": "debug-home.json",
+      "page": "Home",
+      "url": "http://tauri.localhost/#home",
+      "heading_focused": false
+    },
+    {
+      "file": "debug-keyboard-games.json",
+      "page": "Games",
+      "url": "http://tauri.localhost/#games",
+      "heading_focused": true
+    },
+    {
+      "file": "debug-keyboard-home.json",
+      "page": "Home",
+      "url": "http://tauri.localhost/#home",
+      "heading_focused": true
+    },
+    {
+      "file": "debug-library.json",
+      "page": "Library",
+      "url": "http://tauri.localhost/#library",
+      "heading_focused": true
+    },
+    {
+      "file": "debug-settings-repeat.json",
+      "page": "Settings",
+      "url": "http://tauri.localhost/#settings",
+      "heading_focused": false
+    },
+    {
+      "file": "debug-settings.json",
+      "page": "Settings",
+      "url": "http://tauri.localhost/#settings",
+      "heading_focused": true
+    },
+    {
+      "file": "debug-shift-tab-back.json",
+      "page": "Games",
+      "url": "http://tauri.localhost/#games",
+      "heading_focused": false
+    },
+    {
+      "file": "debug-skip-link.json",
+      "page": "Settings",
+      "url": "http://tauri.localhost/#settings",
+      "heading_focused": false
+    },
+    {
+      "file": "debug-skip-target.json",
+      "page": "Settings",
+      "url": "http://tauri.localhost/#settings",
+      "heading_focused": true
+    },
+    {
+      "file": "debug-steam-sharing.json",
+      "page": "Steam Sharing",
+      "url": "http://tauri.localhost/#sharing",
+      "heading_focused": true
+    },
+    {
+      "file": "debug-tab-games.json",
+      "page": "Home",
+      "url": "http://tauri.localhost/#home",
+      "heading_focused": false
+    },
+    {
+      "file": "debug-tab-home.json",
+      "page": "Home",
+      "url": "http://tauri.localhost/#home",
+      "heading_focused": false
+    },
+    {
+      "file": "debug-tab.json",
+      "page": "Home",
+      "url": "http://tauri.localhost/#home",
+      "heading_focused": true
+    },
+    {
+      "file": "forward-games.json",
+      "page": "Games",
+      "url": "http://tauri.localhost/#games",
+      "heading_focused": true
+    },
+    {
+      "file": "forward-sharing.json",
+      "page": "Steam Sharing",
+      "url": "http://tauri.localhost/#sharing",
+      "heading_focused": true
+    },
+    {
+      "file": "release-back-bypass-games.json",
+      "page": "Bypass Games",
+      "url": "http://tauri.localhost/#bypass",
+      "heading_focused": true
+    },
+    {
+      "file": "release-back-games.json",
+      "page": "Games",
+      "url": "http://tauri.localhost/#games",
+      "heading_focused": true
+    },
+    {
+      "file": "release-back-home.json",
+      "page": "Home",
+      "url": "http://tauri.localhost/#home",
+      "heading_focused": true
+    },
+    {
+      "file": "release-back-library.json",
+      "page": "Library",
+      "url": "http://tauri.localhost/#library",
+      "heading_focused": true
+    },
+    {
+      "file": "release-back-steam-sharing.json",
+      "page": "Steam Sharing",
+      "url": "http://tauri.localhost/#sharing",
+      "heading_focused": true
+    },
+    {
+      "file": "release-bypass-games.json",
+      "page": "Bypass Games",
+      "url": "http://tauri.localhost/#bypass",
+      "heading_focused": true
+    },
+    {
+      "file": "release-games.json",
+      "page": "Games",
+      "url": "http://tauri.localhost/#games",
+      "heading_focused": true
+    },
+    {
+      "file": "release-home.json",
+      "page": "Home",
+      "url": "http://tauri.localhost/#home",
+      "heading_focused": false
+    },
+    {
+      "file": "release-library.json",
+      "page": "Library",
+      "url": "http://tauri.localhost/#library",
+      "heading_focused": true
+    },
+    {
+      "file": "release-settings.json",
+      "page": "Settings",
+      "url": "http://tauri.localhost/#settings",
+      "heading_focused": true
+    },
+    {
+      "file": "release-steam-sharing.json",
+      "page": "Steam Sharing",
+      "url": "http://tauri.localhost/#sharing",
+      "heading_focused": true
+    },
+    {
+      "file": "reload-back-games.json",
+      "page": "Games",
+      "url": "http://tauri.localhost/#games",
+      "heading_focused": true
+    },
+    {
+      "file": "reload-sharing.json",
+      "page": "Steam Sharing",
+      "url": "http://tauri.localhost/#sharing",
+      "heading_focused": false
+    }
+  ],
+  "binaries": {
+    "debug": {
+      "bytes": 13848576,
+      "sha256": "2a7d98ca6d8071e4fdd996ad0e05e8e55df28b4d0fd7a2be64212115d20cb65a"
+    },
+    "release": {
+      "bytes": 9925632,
+      "sha256": "338672c7532362f91c45198d78dde18a9437c66693e7b352d0da949a766775e0"
+    }
+  },
+  "local_markdown_links_checked": 120,
+  "artifact_fingerprints": {
+    "branch-back-games-2.json": {
+      "bytes": 73338,
+      "sha256": "62b3cea7d387a10071b026bc12af3fb24e2eb97b57e023395673bf62c9a98266"
+    },
+    "branch-back-games.json": {
+      "bytes": 73338,
+      "sha256": "6e04f3c186d7d240a9718199089718035d91c9171f08dbfc14f0eeca1cf52c8b"
+    },
+    "branch-back-root.json": {
+      "bytes": 73442,
+      "sha256": "27d50c993dda8668fd3c84a60e5929d0ad91969925feacf09bda3e63e87a4bd4"
+    },
+    "branch-games.json": {
+      "bytes": 73338,
+      "sha256": "190a7954618a1ca77c72626a32fe7a5219b07b04f6ba11f408ff82617a7ed3e6"
+    },
+    "branch-library.json": {
+      "bytes": 73352,
+      "sha256": "810812ecfacef7d51edc4d9069326a13b535613a2bbd63bc42165bcbaf9535d8"
+    },
+    "branch-new-sharing.json": {
+      "bytes": 73394,
+      "sha256": "46cf6c3d6fa7be3d7a9429e481086f9f3773fea45ffd055a0ff0a1c057e705f6"
+    },
+    "debug-back-bypass-games.json": {
+      "bytes": 73387,
+      "sha256": "488771892b223b8de53069306024bc4de79b2c69b5a7610b3f2869dbd7043182"
+    },
+    "debug-back-games.json": {
+      "bytes": 73338,
+      "sha256": "48e42b36f6a7dcd35fb1d499c9373b9c5bc184794aab26a7e23472f35a6aee5d"
+    },
+    "debug-back-home.json": {
+      "bytes": 73586,
+      "sha256": "cd99f3c42120f4fcebbb0f9bd9e44715f1f67b4065211b857f9ac9b7e97fba5e"
+    },
+    "debug-back-library.json": {
+      "bytes": 73352,
+      "sha256": "e99b11f8e2887d6a95993e73bd649111ee75a079ebb85726054d5a5a7ff68c99"
+    },
+    "debug-back-steam-sharing.json": {
+      "bytes": 73394,
+      "sha256": "2e815b9be2ffe36587e447a71cf3eefa4e7347707186adf270863b3fedfa4c62"
+    },
+    "debug-bypass-games.json": {
+      "bytes": 73387,
+      "sha256": "b2a40055380c1d44a295d3d04dd533b78e868d7f0f2f17919c0d3064e1ad3afd"
+    },
+    "debug-compact-games.json": {
+      "bytes": 73298,
+      "sha256": "8c79b076308fd4a0618914c504798d48ac251437ceb0f407631b92f440f09a93"
+    },
+    "debug-compact-settings.json": {
+      "bytes": 73300,
+      "sha256": "a9ea33d8f928504a3e69d7b6bec6a6edca6b064587ce3510ffa7135fe0cddb94"
+    },
+    "debug-compact-settings.png": {
+      "bytes": 29002,
+      "sha256": "0fab90ae821682cee6e7877fba390cebd35e619836b282c44593f764438a293b"
+    },
+    "debug-games.json": {
+      "bytes": 13992,
+      "sha256": "fc2c2cfbc4fd46e1aad36fc02e628da82feffac47c8bc092063f0a6e31e4a3e6"
+    },
+    "debug-home.json": {
+      "bytes": 13956,
+      "sha256": "fc0512a454702c145b6289907b1fe2c09c8a8aa1e8f70994a1499806f42addbf"
+    },
+    "debug-home.png": {
+      "bytes": 44507,
+      "sha256": "693f9b4dfd88c587938650f384cae9288585745cb1265a05a9c4bed35234ef2d"
+    },
+    "debug-keyboard-focus.png": {
+      "bytes": 48720,
+      "sha256": "e85e81c1ef0b83c57200d3b913f63697dd25c1f65b7c42d155c347181d65ae16"
+    },
+    "debug-keyboard-games.json": {
+      "bytes": 73338,
+      "sha256": "eecb76f736b53fa88ad8235ece852c6ed57065994701d92d924dcc1abfa31653"
+    },
+    "debug-keyboard-home.json": {
+      "bytes": 73442,
+      "sha256": "92f2ec33b07afe60a9f1dd5d37e3247d03331be8c742067432e0e9bf9efcd591"
+    },
+    "debug-library.json": {
+      "bytes": 73352,
+      "sha256": "5bf1d817c20d750d6ffe4e64a3b6d97ebb181a9a02f09e2783f37686b0006a02"
+    },
+    "debug-settings-repeat.json": {
+      "bytes": 73226,
+      "sha256": "bd72ab4bd1bf119a4f27f2dc703157c2b99bca757690268f36e1a51ae17c0ff8"
+    },
+    "debug-settings.json": {
+      "bytes": 73362,
+      "sha256": "b3f2a2f6865148515558be30d04211874c91798c744f2220947d789e4df4487c"
+    },
+    "debug-shift-tab-back.json": {
+      "bytes": 49717,
+      "sha256": "73223bb4cc739f1421dd960f39886d6f8ad560ee91414e721f7cf95e8a9d27e3"
+    },
+    "debug-skip-link.json": {
+      "bytes": 49350,
+      "sha256": "619b7b3f5c4b9c6d3de421cfd5af99188f2039c3114dc4566e4627348410ae7b"
+    },
+    "debug-skip-link.png": {
+      "bytes": 30872,
+      "sha256": "e61a65e83e7821a4d7986faac928d224c16751a4a5bd90fb25949738edca79fb"
+    },
+    "debug-skip-target.json": {
+      "bytes": 73323,
+      "sha256": "270e43f83b253b7a02101bc3255c96c0cd7079d42963ebe0a96078272ad34edc"
+    },
+    "debug-steam-sharing.json": {
+      "bytes": 73394,
+      "sha256": "c27e0dcc82e264129bd6cffa4316c64c3ad5cd53fe577346391327c11c0ea2dd"
+    },
+    "debug-tab-games.json": {
+      "bytes": 49710,
+      "sha256": "39e77841e645ac1ee9b007c8d77b6793408a9b0612deee285f613db493655f93"
+    },
+    "debug-tab-home.json": {
+      "bytes": 49710,
+      "sha256": "3b2f50ac587697fc2b081ba22464c9662bf5d846a0370de018285ea6e83e731a"
+    },
+    "debug-tab.json": {
+      "bytes": 49966,
+      "sha256": "434c2913e4e78ac6b97ded9ba3a40bb6180105ceddf039a0ce50f81e2d6caea3"
+    },
+    "forward-games.json": {
+      "bytes": 73338,
+      "sha256": "22e4451d75eeaffba391e0217f45e1ceccd6abea58c4a9f30c1546b2776e54fc"
+    },
+    "forward-sharing.json": {
+      "bytes": 73394,
+      "sha256": "70ce7dc82d8a56a218ef8f1a3e409b8a41735ed4cae271047a74cc50db1a4288"
+    },
+    "history-results.json": {
+      "bytes": 1892,
+      "sha256": "8942f5d0c6cc2185f049689646174b2b11a1c8cbd1163a2bf361255d20afd531"
+    },
+    "navigation-results.json": {
+      "bytes": 1148,
+      "sha256": "cf775d45cc6fe0b5c350b2ec5bc30f6da3db4922ab43cad0b8962f668816582d"
+    },
+    "release-back-bypass-games.json": {
+      "bytes": 73387,
+      "sha256": "5480512809e435aacd0a28cbd1014629bef9eb12120c76b7206e62f295b61657"
+    },
+    "release-back-games.json": {
+      "bytes": 73458,
+      "sha256": "c67c2336431ca8aa2bdfed3c44df84fe86827f7007b90ace4d4afc6baa724f55"
+    },
+    "release-back-home.json": {
+      "bytes": 73442,
+      "sha256": "2c0be3fccdef1f89e05b160de8e9d2de4a8bb2e9ae2eb92de1fd966b99fbb821"
+    },
+    "release-back-library.json": {
+      "bytes": 73352,
+      "sha256": "2a486e2d2ab270c5159a08e6c5c403dd4b6b6133170e23738ca92809aced553c"
+    },
+    "release-back-steam-sharing.json": {
+      "bytes": 73370,
+      "sha256": "b2865b5e514c1e8e83b27d6f3fcba6b0bcab4d0d0156640f579e2390efd89904"
+    },
+    "release-bypass-games.json": {
+      "bytes": 73387,
+      "sha256": "1493e00fb748e6993fb9ea9a305390bec0cee73528f8b35f9b0cef2bd914d392"
+    },
+    "release-games.json": {
+      "bytes": 73338,
+      "sha256": "14bfc126d541c48645691bfe03c5a55951b525ee9f58e5640cd126f79575dfe0"
+    },
+    "release-home.json": {
+      "bytes": 73282,
+      "sha256": "ac87279c54fbbc42f637cf966d9c5f92cf9bcbc71d13f68ae4f35e451dc93765"
+    },
+    "release-home.png": {
+      "bytes": 48598,
+      "sha256": "1a76ac40613569c078d19ad6f7c89797952548b66c31c6a3fdd87174f6e23ac6"
+    },
+    "release-library.json": {
+      "bytes": 73352,
+      "sha256": "7bf4d80bac204f4e037a4ee876f484f8e199b5fc587ed9520bc9629ed93f6aca"
+    },
+    "release-navigation-results.json": {
+      "bytes": 1918,
+      "sha256": "671f74ea3a50b2684e02ec7d983500ea4f9b46b4f86af40d6804ec527249dc9e"
+    },
+    "release-settings.json": {
+      "bytes": 73362,
+      "sha256": "d804dfc6fec13c55f0477d0fe56bfd703d5bf1219c8758b57894c12885e1cfbe"
+    },
+    "release-settings.png": {
+      "bytes": 51542,
+      "sha256": "79264e079d64b19aba15b3df2869938e104e106d21ae08eb01b0a5143acecfb5"
+    },
+    "release-steam-sharing.json": {
+      "bytes": 73394,
+      "sha256": "dab60a1d930a2cea7ada4ab4c66fb5d4ac6308471cc30e8e99fbbc79bf7ed5d1"
+    },
+    "reload-back-games.json": {
+      "bytes": 73338,
+      "sha256": "cbe77d64104356a4031c8e8fc937bad559403cea5e0464dd5ddfa022b7e3c1f1"
+    },
+    "reload-sharing.json": {
+      "bytes": 73258,
+      "sha256": "e17b67adf2b0712494cb187cb0015f3d231fb451857101e3c09e604570695270"
+    }
+  },
+  "source_fingerprints": {
+    "desktop/src/App.svelte": "073e736a2c408231aa4424f6d1ea0bf6c76ce0115c3513d72d4d6b6660fb0ee1",
+    "desktop/src/navigation.ts": "1e39a88b9f7ac275a3e0a0adaa65351282c40a35369181695385f6a3ca44516d",
+    "desktop/src/style.css": "23545434368e8f71f2e688cc6ff528ac1355cdd74aaeafba4661535130dabfad",
+    "desktop/src/tokens.css": "88ffe428283e9d92bfa9acbe92943d5d298cc5f559fbc575e31661dab01af4bb",
+    "desktop/public/logo.svg": "f0ff9fd7acc6d5b2e1255035e0a0098985d90b7d8d8e3044482ce60e72ca5544"
+  },
+  "graphify": {
+    "mode": "AST only",
+    "exit_code": 0,
+    "nodes": 5368,
+    "edges": 12475,
+    "communities": 297,
+    "aggregated_html": true
+  }
+}

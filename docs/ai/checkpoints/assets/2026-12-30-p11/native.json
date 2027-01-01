@@ -1,0 +1,12 @@
+{
+  "probe": "35aaa0d41138562631fd717142d1a8faa8a6c0394476c76a548dd5c93f45eb13",
+  "helper": "0606a40fc9b2687123ee3f3d74c0764d857608caad6c8e05ee0cc33ef65b2654",
+  "display": 10,
+  "target": 20,
+  "confirm": true,
+  "cancel": true,
+  "busy": true,
+  "apply": true,
+  "invalidTargetRejected": true,
+  "back": true
+}

@@ -1,0 +1,9 @@
+{"fn": "IsSteamCategory", "args": [null]}
+{"fn": "IsSteamCategory", "args": ["steam-sharing"]}
+{"fn": "IsSteamCategory", "args": ["steam-sharing-akun"]}
+{"fn": "IsSteamCategory", "args": ["steam-sharing-third-party"]}
+{"fn": "IsSteamCategory", "args": ["Steam-Sharing"]}
+{"fn": "IsSteamCategory", "args": [" steam-sharing"]}
+{"fn": "IsSteamCategory", "args": ["\u017fteam-sharing"]}
+{"fn": "IsSteamCategory", "args": ["steam-sharing "]}
+{"fn": "IsSteamCategory", "args": ["STEAM-SHARING-AKUN"]}

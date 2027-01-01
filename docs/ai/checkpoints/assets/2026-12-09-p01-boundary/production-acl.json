@@ -1,0 +1,27 @@
+{
+  "default_permission": null,
+  "permissions": {
+    "allow-shell-status": {
+      "identifier": "allow-shell-status",
+      "description": "Enables the shell_status command without any pre-configured scope.",
+      "commands": {
+        "allow": [
+          "shell_status"
+        ],
+        "deny": []
+      }
+    },
+    "deny-shell-status": {
+      "identifier": "deny-shell-status",
+      "description": "Denies the shell_status command without any pre-configured scope.",
+      "commands": {
+        "allow": [],
+        "deny": [
+          "shell_status"
+        ]
+      }
+    }
+  },
+  "permission_sets": {},
+  "global_scope_schema": null
+}

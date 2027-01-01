@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-09",
+  "task": "P01-05",
+  "roadmap_version": "1.1.4",
+  "desktop_tool": "agent-desktop",
+  "native_probe": {
+    "local": {
+      "passed": 11,
+      "cases": [
+        "local-status-dto",
+        "local-missing-envelope",
+        "local-extra-argument",
+        "local-extra-field",
+        "local-version",
+        "local-type",
+        "local-oversize",
+        "local-binary",
+        "local-file-denied",
+        "local-steam-denied",
+        "local-unregistered-file-denied"
+      ],
+      "document_url": "http://tauri.localhost/"
+    },
+    "remote": {
+      "passed": 4,
+      "cases": [
+        "remote-status-denied",
+        "remote-file-denied",
+        "remote-steam-denied",
+        "remote-origin-spoof-denied"
+      ],
+      "document_url": "http://127.0.0.1:60245/"
+    }
+  },
+  "rust_tests_passed": 7,
+  "check_all_features_exit": 0,
+  "normal_debug_build_exit": 0,
+  "normal_release_build_exit": 0,
+  "runtime_fixture_secret_absent_from_frontend_and_ui_evidence": true,
+  "normal_probe_markers_absent": true,
+  "daily_files_unchanged": 623,
+  "binaries": {
+    "debug": {
+      "bytes": 14005248,
+      "sha256": "cce53e93ed5c92e8515e9cf86362c541f553a3045dda6c125b850f9d93bd291c"
+    },
+    "release": {
+      "bytes": 10010112,
+      "sha256": "0299fc4dbbdcdae668eca44caf3a700ee772116db54e410891955baa432fc359"
+    }
+  },
+  "source_fingerprints": {
+    "desktop\\src-tauri\\build.rs": "0109790f93c18b97b531f3aaef5abc16bb2faf17dd89e1682d72f0138cbebc61",
+    "desktop\\src-tauri\\src\\main.rs": "6586e920f1ef0f86727fe99be38e302a2af3c5ec40d65b873c1b3df5f19b6926",
+    "desktop\\src-tauri\\src\\boundary.rs": "f3048beed7ab659ade4672d9b6f48ee0035360c37e9c340e2ace32fe3af7d4be",
+    "desktop\\src-tauri\\src\\private_config.rs": "58068af3a3ae0abdfad3ffd5dbb004f64686a7eedc3367b7ef95f2ad20efe22f",
+    "desktop\\src-tauri\\src\\boundary_probe.rs": "e6578cd4b88d45f6633c7399a8d00d2d7f210e3e65d6fcee9ef702c5d3847b53",
+    "tools\\p01\\boundary\\probe.js": "e81a9ba0712408cc34efa2751337f9993f20d528acd3d507fe6414485ac208ff"
+  },
+  "local_markdown_links_checked": 129,
+  "graphify": {
+    "mode": "AST only",
+    "exit": 0,
+    "nodes": 5420,
+    "edges": 12572,
+    "communities": 303,
+    "aggregated_html": true
+  },
+  "artifact_fingerprints": {
+    "debug-shell.json": {
+      "bytes": 10252,
+      "sha256": "0b5ad01d6dbb8c14a27a3d8ef96a572c6376841072c1ad696185e1b60c4489fc"
+    },
+    "debug-shell.png": {
+      "bytes": 47633,
+      "sha256": "20546bdf3f4e0188ccb13469043a26c1208b2ef33e18f8457c3a2fec4e4ce1c9"
+    },
+    "local-probe.json": {
+      "bytes": 4668,
+      "sha256": "d9941cf2f7d1f624f0c087a337ab17e4beaf44d9775331455bff76418f91edf0"
+    },
+    "local-probe.png": {
+      "bytes": 42363,
+      "sha256": "6c0244d94338e62af8e01ea41dfa33317c1a49a6459a1364740322de7bf9ef2f"
+    },
+    "probe-acl.json": {
+      "bytes": 1956,
+      "sha256": "c585b55bb71e81bb83ee8cf3d3ffe3d601b5221c2535816156d7ab71d451f29e"
+    },
+    "production-acl.json": {
+      "bytes": 674,
+      "sha256": "b5a59c7dc5938e9c87bc1b9d38c0d236c9217e823dc6326a92c914045d49cb08"
+    },
+    "production-capability.json": {
+      "bytes": 231,
+      "sha256": "df8c627e00d388a7b3ee1b1be9d272603aa8e215b3771612281d1b80fa0e4bc4"
+    },
+    "release-back-home.json": {
+      "bytes": 10296,
+      "sha256": "8e6623abde5899d2371130494dbbcceaa4f03e0f3699320c1fa037f21287e7ec"
+    },
+    "release-settings.json": {
+      "bytes": 10329,
+      "sha256": "c112241ca3804aa5c4cfcf248be18f91c0680a413e42b0df7cea165014351067"
+    },
+    "release-shell.json": {
+      "bytes": 10276,
+      "sha256": "920840eedb7285534ab70563706650627de53433b8bfd35eefb15b0d529d87fa"
+    },
+    "release-shell.png": {
+      "bytes": 46492,
+      "sha256": "d25bf0f85dd1b9461854e46b712c28893e027f2e7b9c8f96e6ad23f5a53b6567"
+    },
+    "remote-probe.json": {
+      "bytes": 4526,
+      "sha256": "c540fbd67465ff9c6463fb10fad6989d64c2842ff4bcd02c17141e3135b62c12"
+    },
+    "remote-probe.png": {
+      "bytes": 32752,
+      "sha256": "222a04e3090f3d6d4076b189c5172f0cd6a239e21c13a3c83bf0f21588acfc0f"
+    }
+  }
+}

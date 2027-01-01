@@ -1,0 +1,11 @@
+{
+  "identifier": "main-local",
+  "description": "Only the bundled main webview may request the public shell status DTO.",
+  "local": true,
+  "webviews": [
+    "main"
+  ],
+  "permissions": [
+    "allow-shell-status"
+  ]
+}

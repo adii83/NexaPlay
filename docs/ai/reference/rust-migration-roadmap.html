@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Peta arsitektur, inventaris fungsi dan tahapan migrasi bertahap NexaPlay dari WinUI C# ke Rust dan Tauri.">
+<title>NexaPlay — Roadmap migrasi Rust</title>
+<style>
+:root{--ink:#202320;--muted:#62675f;--paper:#f5f5f0;--card:#fff;--line:#dcded6;--rail:#191c19;--accent:#205d4e;--soft:#eaf1eb;--warn:#79531d;--radius:14px;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.6;scroll-behavior:smooth;scroll-padding-top:2rem}
+*{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:3px}button,input,select{font:inherit}button,a,input,select,summary{-webkit-tap-highlight-color:transparent}button,summary,select{cursor:pointer}button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:9px 14px;transition:background .18s,border-color .18s}button:hover{background:var(--paper);border-color:#9da597}button.primary{background:var(--ink);color:white;border-color:var(--ink)}button.primary:hover{background:#3d463d}:focus-visible{outline:3px solid #397dce;outline-offset:4px}input[type=checkbox]{accent-color:var(--accent);width:1.2rem;height:1.2rem;flex:none;margin:.3rem 0 0}input[type=search],select{width:100%;min-height:46px;padding:10px 13px;border:1px solid #b8bfb1;border-radius:8px;background:white;color:var(--ink)}[hidden]{display:none!important}h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{line-height:1.2;letter-spacing:-.035em}h1{font-size:clamp(2.2rem,1.4rem + 2.5vw,3.8rem);font-weight:650;max-width:810px;margin-bottom:20px}h2{font-size:1.8rem;margin-bottom:12px}h3{font-size:1.2rem}h4{font-size:1rem;margin-bottom:8px}p{margin-bottom:1rem}.muted{color:var(--muted)}.eyebrow{font-size:.75rem;letter-spacing:.14em;font-weight:700;text-transform:uppercase}.mono,code{font-family:Consolas,"Cascadia Code",monospace;font-size:.86em}code{overflow-wrap:anywhere}ul,ol{padding-left:1.3rem}li+li{margin-top:.35rem}.skip{position:fixed;top:-80px;left:12px;z-index:20;background:white;padding:12px}.skip:focus{top:8px}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:100dvh}.sidebar{background:var(--rail);color:#f6f7f2;padding:30px 22px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:32px;overflow:auto}.brand{display:flex;align-items:center;gap:11px}.brand-mark{border:1px solid #64705f;width:36px;height:36px;display:grid;place-items:center;border-radius:9px;font-size:20px;font-weight:600}.brand strong{display:block;font-size:1.1rem;line-height:1.2}.brand small{display:block;color:#adb6a7;font-size:.75rem;margin-top:3px}.sidebar nav{display:grid;gap:6px}.sidebar nav a{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;color:#c1c8bc;padding:10px 12px;border-radius:7px;font-size:.9rem}.sidebar nav a:hover,.sidebar nav a[aria-current]{background:#2d342b;color:white}.sidebar nav .num{color:#a0ab98;font-size:.75rem}.rail-note{margin-top:auto;border-top:1px solid #3c4439;padding-top:22px;color:#b9c2b1;font-size:.8rem}.rail-note strong{display:block;color:white;margin-bottom:6px}.sidebar .version{display:inline-block;border:1px solid #465140;border-radius:5px;padding:2px 7px;color:#d0dbc8;font-size:.75rem}.content{width:100%;max-width:1515px;margin:0 auto;padding:30px clamp(20px,3.5vw,65px) 50px;min-width:0}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:28px;border-bottom:1px solid var(--line);font-size:.8rem;color:var(--muted)}.branch{border:1px solid var(--line);border-radius:100px;padding:5px 12px;background:#eeefe8;overflow-wrap:anywhere}.hero{padding:46px 0 32px;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:24px;align-items:end}.hero .eyebrow{color:var(--accent);margin-bottom:17px}.hero p{max-width:680px;font-size:1.05rem;color:var(--muted)}.hero-note{border-left:2px solid #b4c0ac;padding-left:17px;font-size:.83rem;color:var(--muted)}.hero-note strong{display:block;color:var(--ink);font-size:.9rem;margin-bottom:6px}.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:5px;padding:3px 8px;font-size:.74rem;font-weight:600;line-height:1.5;background:#f4f5ef;color:#4e5846}.pill.done{background:var(--soft);color:var(--accent);border-color:#b5ccb8}.pill.doing{background:#fff3d9;color:#765115;border-color:#d7c79b}.pill.blocked{background:#f8eae7;color:#8d3e31;border-color:#d7b7af}.stats{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}.stat{padding:24px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}.stat .value{font-size:2.65rem;letter-spacing:-.06em;line-height:1.2;display:block;font-weight:650;margin:8px 0}.stat p{font-size:.8rem;color:var(--muted);margin-bottom:0}.stat progress{margin:15px 0 7px}.stat .eyebrow{color:var(--muted);font-size:.7rem}progress{display:block;width:100%;height:7px;accent-color:var(--accent);border:0;border-radius:9px;background:#e9ece3}progress::-webkit-progress-bar{background:#e9ece3;border-radius:9px}progress::-webkit-progress-value{background:var(--accent);border-radius:9px}progress::-moz-progress-bar{background:var(--accent);border-radius:9px}.notice{padding:16px 20px;border:1px solid #c6d6c0;background:#eef3e9;border-radius:10px;font-size:.85rem;margin-top:18px}.notice strong{font-weight:650}.section{padding-top:52px;scroll-margin-top:20px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.section-head p{margin-bottom:0;max-width:770px;color:var(--muted);font-size:.92rem}.section-index{display:block;color:var(--accent);font-size:.75rem;letter-spacing:.12em;margin-bottom:9px}.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}.next{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;margin-top:20px}.next h3{margin:8px 0 12px}.next-list{margin:0;font-size:.9rem}.next-list li{padding:7px 0}.next-list span{display:block;color:var(--muted);font-size:.8rem}.section-actions{display:flex;gap:8px;flex-wrap:wrap}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tabs button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}figure{margin:24px 0 0}.flow{display:grid;grid-template-columns:1fr 28px 1.2fr 28px 1fr;align-items:center;gap:8px}.flow-column{display:grid;gap:12px;min-width:0}.node{border:1px solid var(--line);border-radius:10px;background:#f7f8f3;padding:17px;min-width:0}.node strong{display:block;font-size:.9rem;margin-bottom:4px}.node span{display:block;font-size:.8rem;color:var(--muted)}.node.main-node{background:var(--rail);color:white;border-color:var(--rail)}.node.main-node span{color:#c4cebe}.arrow{text-align:center;font-size:1.4rem;color:#8b9784}.architecture-extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}.architecture-extra .node{border-style:dashed}figcaption{color:var(--muted);font-size:.8rem;margin-top:20px}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:16px}.guardrails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.guardrails p{font-size:.85rem;color:var(--muted);margin-bottom:0}.route{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:0;margin:0 0 24px;counter-reset:phase}.route li{margin:0;min-width:0}.route a{display:block;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:12px;text-decoration:none;color:var(--ink);height:100%;min-height:86px;font-size:.76rem}.route a:hover{border-color:var(--accent);background:var(--soft)}.route strong{display:block;font-size:.7rem;color:var(--accent);margin-bottom:5px}.searchbar{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:12px;margin-bottom:12px}.searchbar label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:6px}.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0}.toolbar .muted{font-size:.8rem}.phases{display:grid;gap:16px}.phase{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;scroll-margin-top:20px}.phase-head{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:start;gap:14px;padding:24px 24px 16px}.phase-index{font:500 1.25rem Consolas,monospace;color:var(--accent);padding-top:1px}.phase h3{margin-bottom:8px}.phase-head p{font-size:.86rem;margin-bottom:0;color:var(--muted)}.phase-meter{padding:0 24px 17px}.phase-meter small{display:block;font-size:.75rem;color:var(--muted);margin:6px 0 0}.phase details{border-top:1px solid var(--line)}summary{padding:13px 24px;font-size:.85rem;font-weight:600;min-height:48px}summary:hover{background:#f4f6ef}details[open]>summary{background:#f5f7f0}.phase-body{padding:22px 24px}.reason{font-size:.85rem;color:var(--muted);margin-bottom:12px}.depends{font-size:.8rem;margin-bottom:18px}.depends a{margin-right:8px}.tasks{list-style:none;padding:0;margin:0}.task{padding:15px 0;border-top:1px solid #e9ebe4}.task:first-child{border-top:0}.task label{display:flex;align-items:flex-start;gap:12px;min-height:44px;cursor:pointer}.task-title{font-size:.94rem;font-weight:600;display:block;line-height:1.5}.task-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:5px}.task .accept{display:block;color:var(--muted);font-size:.82rem;margin:7px 0 0 32px}.task .evidence{font-size:.75rem;margin:8px 0 0 32px;overflow-wrap:anywhere}.task .evidence a{display:block}.task[data-done=true] .task-title{color:var(--accent)}.gate{border-left:3px solid var(--accent);background:#f1f5ee;padding:15px 18px;margin-top:20px;font-size:.85rem}.gate strong{display:block;margin-bottom:4px}.refs{margin-top:15px;font-size:.76rem;overflow-wrap:anywhere}.refs a{display:block;margin-top:5px}.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.feature{border:1px solid var(--line);border-radius:10px;background:white;min-width:0;align-self:start}.feature summary{font-weight:600;padding:17px 18px}.feature summary .mono{color:var(--accent);margin-right:7px}.feature-body{padding:18px;font-size:.85rem}.feature-body p{margin-bottom:14px}.feature-body dt{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:16px}.feature-body dd{margin:4px 0 0}.feature-body .invariant{background:#f2f5ef;padding:12px;border-radius:7px;font-size:.8rem}.feature-body a{overflow-wrap:anywhere}.contract{padding:10px 0;border-top:1px solid var(--line)}.contract pre{font-size:.72rem;line-height:1.7;margin:7px 0;white-space:pre-wrap;overflow-wrap:anywhere}.feature-stages{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.decision h3{font-size:1rem;margin:12px 0 9px}.decision p{font-size:.86rem;color:var(--muted);margin-bottom:0}.gate-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}.gate-list h3{font-size:1rem}.gate-list li{font-size:.85rem}.foot{border-top:1px solid var(--line);margin-top:42px;padding-top:20px;font-size:.8rem;color:var(--muted)}.foot p{margin-bottom:7px}.draft-banner{margin-top:14px;padding:13px 16px;border:1px solid #d7c79b;background:#fff8e8;border-radius:8px;font-size:.82rem}.storage-error{color:#8d3e31}.empty{padding:30px;border:1px dashed #aeb8a5;border-radius:10px;color:var(--muted)}.no-js{padding:20px;background:#fff4da}.history{font-size:.83rem;color:var(--muted)}.sync-help{font-size:.82rem;color:var(--muted);margin-top:16px}.sync-help strong{color:var(--ink)}
+@media(min-width:1100px){.feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){.layout{grid-template-columns:195px minmax(0,1fr)}.sidebar{padding:25px 15px}.hero{grid-template-columns:1fr}.hero-note{max-width:650px}.route{grid-template-columns:repeat(4,minmax(0,1fr))}.stats{gap:10px}.stat{padding:18px}.next{grid-template-columns:1fr}.guardrails{grid-template-columns:1fr}.guardrails .panel{padding:18px}}
+@media(max-width:760px){.layout{display:block}.sidebar{height:auto;position:static;padding:18px 20px;gap:18px}.sidebar nav{display:flex;gap:4px;flex-wrap:wrap}.sidebar nav a{font-size:.78rem;padding:7px 10px}.rail-note{display:none}.content{padding:20px}.topbar{align-items:start;flex-direction:column;gap:10px;padding-bottom:20px}.hero{padding-top:30px}.stats{grid-template-columns:1fr}.stat .value{font-size:2.2rem}.section{padding-top:36px}.section-head{align-items:start;flex-direction:column;gap:12px}.flow{grid-template-columns:1fr;gap:12px}.arrow{transform:rotate(90deg);line-height:1}.architecture-extra{grid-template-columns:1fr}.feature-grid,.decisions,.gate-list{grid-template-columns:1fr}.searchbar{grid-template-columns:1fr}.route{grid-template-columns:repeat(2,minmax(0,1fr))}.phase-head{grid-template-columns:32px minmax(0,1fr);padding:19px 18px 14px;gap:10px}.phase-head>.pill{grid-column:2}.phase-body{padding:18px}.phase-meter{padding-inline:18px}summary{padding-inline:18px}.panel{padding:19px}.branch{font-size:.72rem}.task .accept,.task .evidence{margin-left:31px}.next{gap:18px}.toolbar{align-items:start}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{:root{font-size:10pt;background:white;color:black}.layout{display:block}.sidebar,.searchbar,.toolbar,.section-actions,.tabs,.draft-banner,.no-print{display:none!important}.content{max-width:none;padding:0}.hero{padding-top:15px}.section{padding-top:25px}.stats{grid-template-columns:repeat(3,1fr)}.phase,.feature,.panel{break-inside:avoid}.feature-grid{display:block}.feature{margin:10px 0}.flow{grid-template-columns:1fr 20px 1fr 20px 1fr}.architecture-extra{grid-template-columns:repeat(3,1fr)}details>summary{display:none}.phase-body,.feature-body{display:block!important}.route{grid-template-columns:repeat(7,1fr)}a{color:black}.foot{margin-top:20px}.task label{min-height:0}.task .accept{font-size:9pt}#architecture-current{display:block!important}#architecture-target{display:block!important;margin-top:20px}.topbar{padding-bottom:10px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke konten</a>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">N</span><div><strong>NexaPlay</strong><small>Migration workspace</small></div></div>
+  <nav aria-label="Bagian roadmap">
+    <a href="#overview" aria-current="location"><span class="num">01</span>Ringkasan</a>
+    <a href="#architecture"><span class="num">02</span>Peta arsitektur</a>
+    <a href="#roadmap"><span class="num">03</span>Tahapan & progres</a>
+    <a href="#inventory"><span class="num">04</span>Fitur & fungsi</a>
+    <a href="#quality"><span class="num">05</span>Syarat kelulusan</a>
+    <a href="#decisions"><span class="num">06</span>Keputusan & catatan</a>
+  </nav>
+  <div class="rail-note"><strong>Satu tahap. Satu bukti.</strong><p>Setiap batch menghasilkan alur yang bisa diuji, lalu progres dan handoff diperbarui.</p><span class="version" data-version></span><p class="mono">C# / WinUI → Rust / Tauri</p></div>
+</aside>
+<main id="main" class="content">
+  <header class="topbar"><span>NEXAPLAY / ENGINEERING / MIGRATION PLAN</span><span class="branch mono">codex/nexaplay-rust-migration</span></header>
+  <section id="overview" aria-labelledby="page-title">
+    <div class="hero"><div><p class="eyebrow">Roadmap migrasi bertahap</p><h1 id="page-title">Satu alur selesai.<br>Baru melangkah berikutnya.</h1><p>Peta untuk membawa seluruh fitur NexaPlay ke Rust dan Tauri, dengan perilaku, data, serta tampilan yang tetap terjaga.</p></div><div class="hero-note"><strong>Mulai dari acuan yang jelas</strong>Aplikasi harian memakai C# / WinUI 3. Progres migrasi Rust / Tauri mengikuti hasil pengujian setiap tahap.<br><br><span id="updated"></span></div></div>
+    <div class="stats">
+      <article class="stat"><span class="eyebrow">Port kode · status resmi</span><strong class="value" id="migration-percent">0%</strong><progress id="migration-progress" max="100" value="0" aria-label="Progres resmi port kode"></progress><p id="migration-count"></p></article>
+      <article class="stat"><span class="eyebrow">Persiapan · status resmi</span><strong class="value" id="prep-count"></strong><p>P00 selesai. Baseline Release terisolasi, kontrak uji dan ambang penerimaan tersimpan.</p></article>
+      <article class="stat"><span class="eyebrow">Cakupan roadmap</span><strong class="value" id="feature-count"></strong><p id="scope-count"></p></article>
+    </div>
+    <div class="notice"><strong>Progres berdasarkan bukti.</strong> Centang dalam browser adalah catatan lokal untuk diskusi. Status resmi di file hanya diperbarui AI setelah implementasi dan verifikasinya tercatat. Persentase menghitung butir pekerjaan, bukan estimasi waktu.</div>
+    <div class="next panel"><div><span class="eyebrow muted">Tahap aktif berikutnya</span><h3 id="next-title"></h3><p id="next-description" class="muted"></p><a href="#roadmap">Lihat urutan lengkap →</a></div><ol id="next-list" class="next-list"></ol></div>
+  </section>
+  <section class="section" id="architecture" aria-labelledby="architecture-title">
+    <div class="section-head"><div><span class="section-index">02 / SYSTEM MAP</span><h2 id="architecture-title">Batas sistem tetap jelas.</h2><p>Database katalog, akun Sharing, lisensi dan state operasi memiliki pemilik berbeda. Yang dipindahkan adalah client beserta integrasi lokalnya.</p></div></div>
+    <div class="panel">
+      <div class="tabs" aria-label="Pilihan diagram"><button type="button" data-diagram="current" aria-pressed="false">Saat ini · WinUI</button><button type="button" data-diagram="target" aria-pressed="true">Target · Rust/Tauri</button></div>
+      <figure id="architecture-target"><div class="flow">
+        <div class="flow-column"><div class="node"><strong>Catalog Builder · Python</strong><span>Master SQLite → seed installer<br>R2 → manifest & patch berurutan</span></div><div class="node"><strong>Metadata & feed</strong><span>R2 detail per AppID<br>GitHub feed & sparse override</span></div><div class="node"><strong>Sharing · Python / Supabase</strong><span>Server akun + SQLite tetap<br>Supabase tetap untuk lisensi</span></div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="flow-column"><div class="node main-node"><strong>Rust core · pemilik logika</strong><span>Domain, use case, HTTP, job/cancel<br>Cache, persistence dan validasi</span></div><div class="node"><strong>Worker SQLite + index pencarian</strong><span>Query effective, lookup, paging<br>Patch, overlay & index konsisten</span></div><div class="node"><strong>Adapter Tauri yang terbatas</strong><span>DTO per halaman, typed commands<br>Channel progres & lifecycle</span></div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="flow-column"><div class="node main-node"><strong>Frontend web lokal</strong><span>Layout dan komponen baru<br>Svelte/TypeScript masih usulan</span></div><div class="node"><strong>Halaman & interaksi</strong><span>Home · Games · Library<br>Bypass · Sharing · Settings</span></div><div class="node"><strong>WebView utama</strong><span>Lazy detail/media, paging<br>Keyboard, Back dan disposal</span></div></div>
+      </div><div class="architecture-extra"><div class="node"><strong>Rust helper Administrator</strong><span>On-demand dari core melalui IPC; lock/cancel/hasil terstruktur. Parent tetap izin biasa.</span></div><div class="node"><strong>Steam, plugin & file game</strong><span>Helper menjalankan operasi lokal sesuai izin, dengan journal/rollback bila kontraknya mendukung.</span></div><div class="node"><strong>Konfigurasi & data migrasi</strong><span>Profil terpisah; rahasia hanya backend runtime. Tidak memakai data aktif harian secara otomatis.</span></div></div><figcaption>Alur target: sumber existing → Rust core dan worker data → adapter Tauri → frontend. Core mengirim operasi berizin melalui IPC ke helper, lalu Steam/file game. Panah adalah alur konseptual, bukan klaim satu call chain.</figcaption></figure>
+      <figure id="architecture-current" hidden><div class="flow"><div class="flow-column"><div class="node"><strong>Data & layanan existing</strong><span>Builder Python → seed/R2 patches<br>GitHub feed/override, detail R2<br>Sharing Python + SQLite<br>Supabase RPC lisensi</span></div></div><span class="arrow" aria-hidden="true">→</span><div class="flow-column"><div class="node main-node"><strong>Infrastructure C#</strong><span>Services, Platform, Persistence<br>SQLite / HTTP / cache / worker</span></div><div class="node"><strong>Core + Contracts + DI</strong><span>Model/aturan domain dan interface<br>App.ConfigureServices</span></div></div><span class="arrow" aria-hidden="true">→</span><div class="flow-column"><div class="node main-node"><strong>WinUI 3 / .NET 8</strong><span>XAML + ViewModel + code-behind<br>Panel Sharing/video via WebView2</span></div></div></div><div class="architecture-extra"><div class="node"><strong>Worker child C#</strong><span>Executable yang sama, switch khusus, elevated IPC dan koordinasi operasi.</span></div><div class="node"><strong>Steam & folder game</strong><span>Lua/manifest, plugin, proses Steam, Online-Fix dan bypass.</span></div><div class="node"><strong>State lokal</strong><span>AppData client dan plugin, lisensi, cache, quota, manifest/journal.</span></div></div><figcaption>Alur saat ini: sumber data → Infrastructure C# melalui Contracts/domain → Presentation WinUI. Worker child menangani operasi sistem. Ini baseline perilaku untuk port.</figcaption></figure>
+    </div>
+    <div class="guardrails section"><article class="panel"><span class="eyebrow muted">01 / Data</span><h3>Satu pemilik penulisan</h3><p>Gunakan copy/fixture. Engine C# dan Rust tidak memperbarui state aktif yang sama secara bersamaan.</p></article><article class="panel"><span class="eyebrow muted">02 / Migrasi</span><h3>Satu alur yang bisa diuji</h3><p>Mulai dari Games lokal. Operasi berizin dan pemasangan file menunggu gate fondasi sistem lulus.</p></article><article class="panel"><span class="eyebrow muted">03 / Penerimaan</span><h3>Perilaku + visual + performa</h3><p>Build hijau adalah awal. Error, cancel, recovery, identitas akun dan responsivitas ikut menentukan selesai.</p></article></div>
+  </section>
+  <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+    <div class="section-head"><div><span class="section-index">03 / EXECUTION ORDER</span><h2 id="roadmap-title">Urutan kerja, dengan gerbang kelulusan.</h2><p>Setiap tahap mengandalkan tahap sebelumnya. Kerjakan satu butir kecil, uji, catat bukti, lalu perbarui roadmap sebelum mengambil batch berikutnya.</p></div></div>
+    <ol class="route" id="route" aria-label="Urutan tahapan migrasi"></ol>
+    <search class="searchbar" aria-label="Pencarian roadmap dan fitur"><div><label for="query">Cari tahap, fitur, kontrak atau fungsi</label><input id="query" type="search" placeholder="Contoh: Steam Guard, SQLite, cancel, ApplyAsync" autocomplete="off"></div><div><label for="status-filter">Tampilkan butir resmi</label><select id="status-filter"><option value="all">Semua status</option><option value="todo">Belum dikerjakan</option><option value="doing">Sedang dikerjakan</option><option value="blocked">Terhambat</option><option value="done">Selesai</option></select></div></search>
+    <div class="toolbar"><span class="muted" id="result-count" role="status" aria-live="polite"></span><div class="section-actions"><button type="button" id="expand">Buka semua</button><button type="button" id="collapse">Tutup semua</button><button type="button" id="export">Ekspor catatan</button><button type="button" id="reset">Hapus centang lokal</button></div></div>
+    <div class="draft-banner" id="draft-banner" hidden role="status"></div>
+    <p class="sync-help"><strong>Cara memakai centang:</strong> status dan bukti resmi tetap terlihat di setiap butir. Perubahan centang tersimpan di browser ini jika penyimpanan tersedia; ekspor JSON untuk dibawa ke sesi AI. Ekspor berisi usulan, bukan bukti selesai dan tidak menulis file repository.</p>
+    <div class="phases" id="phases"></div><p class="empty" id="empty-phases" hidden>Tidak ada tahap yang cocok. Ubah kata pencarian atau filter status.</p>
+  </section>
+  <section class="section" id="inventory" aria-labelledby="inventory-title">
+    <div class="section-head"><div><span class="section-index">04 / FEATURE INVENTORY</span><h2 id="inventory-title">Setiap fitur punya tujuan migrasi.</h2><p id="inventory-summary"></p></div></div>
+    <div class="feature-grid" id="features"></div><p class="empty" id="empty-features" hidden>Tidak ada fitur yang cocok dengan kata pencarian.</p>
+  </section>
+  <section class="section" id="quality" aria-labelledby="quality-title">
+    <div class="section-head"><div><span class="section-index">05 / DEFINITION OF DONE</span><h2 id="quality-title">Kapan sebuah butir boleh selesai?</h2><p>Centang resmi selalu mengikuti hasil implementasi dan bukti. Pemeriksaan yang belum dilakukan tetap ditulis sebagai batas verifikasi.</p></div></div>
+    <div class="gate-list"><article class="panel"><h3>Gerbang setiap batch</h3><ol><li>Perilaku normal, kosong dan gagal sesuai kontrak.</li><li>Build/lint serta tes yang relevan lulus pada versi yang dicatat.</li><li>Cancel, Back dan hasil pekerjaan lama tidak merusak state.</li><li>Smoke UI/performa atau failure/recovery dilakukan sesuai risiko perubahan.</li><li>Task ID, bukti checkpoint, gap dan langkah berikutnya masuk HTML + handoff.</li></ol></article><article class="panel"><h3>Gerbang sebelum cutover</h3><ol><li>Semua fitur dan anggota kontrak memiliki hasil parity.</li><li>Data migrasi, backup dan rollback sudah diuji.</li><li>Standar performa Release pada perangkat rendah terpenuhi.</li><li>Installer/update/signing diuji dari artifact rilis yang sama.</li><li>Penerimaan pengguna dan scope integrasi nyata tercatat.</li></ol></article></div>
+    <div class="notice"><strong>Bukti lama tetap berguna, tetapi cakupannya terbatas.</strong> Checkpoint 5 Desember mencatat build C#, SelfCheck, 55 tes Builder dan 273 tes backend (1 skip). Itu acuan sesi sebelumnya; bukan pengujian Rust, GUI penuh, provider produksi atau installer baru.</div>
+  </section>
+  <section class="section" id="decisions" aria-labelledby="decisions-title">
+    <div class="section-head"><div><span class="section-index">06 / DECISIONS & HANDOFF</span><h2 id="decisions-title">Keputusan terbuka tetap terlihat.</h2><p>Rencana ini dapat disempurnakan saat bukti baru tersedia. Perubahan urutan harus menjelaskan dampak dependensinya.</p></div></div>
+    <div id="decision-list" class="decisions"></div>
+    <div class="panel section"><h3>Pemeliharaan oleh AI</h3><p>Awali sesi dari roadmap resmi. Akhiri setiap batch dengan pembaruan status, bukti, versi dan riwayat. Butir yang belum memenuhi gate tetap terbuka. Instruksi lengkap berada di <a href="RUST_MIGRATION_ROADMAP.md">panduan pemeliharaan roadmap</a>.</p><p class="muted">Rencana ini menganalisis capability dan permukaan seluruh interface publik, bukan audit setiap fungsi privat atau bukti keadaan layanan produksi.</p><h4>Riwayat versi</h4><ul class="history" id="history"></ul></div>
+  </section>
+  <footer class="foot"><p><strong>NexaPlay migration roadmap</strong> · File mandiri, CSS/JS/data tertanam, tanpa dependency jaringan.</p><p>Sumber: <a href="../analysis/2026-12-05-peta-arsitektur-menyeluruh.md">peta arsitektur</a> · <a href="../analysis/2026-12-05-target-tauri-rust.md">target Tauri/Rust</a> · <a href="../analysis/2026-12-05-roadmap-migrasi-bertahap.md">analisis urutan</a> · <a href="../AI_HANDOFF_PROMPT.md">handoff aktif</a></p><button type="button" class="no-print" id="print">Cetak / simpan PDF</button></footer>
+</main>
+</div>
+<noscript><div class="no-js">Aktifkan JavaScript untuk menampilkan checklist dan inventaris. Peta arsitektur dan syarat kelulusan tetap dapat dibaca; panduan Markdown tersedia di tautan pemeliharaan.</div></noscript>
+<script id="roadmap-data" type="application/json">
+{
+  "schemaVersion": 1,
+  "version": "1.4.3",
+  "updated": "2026-12-30",
+  "title": "NexaPlay · Roadmap migrasi Rust",
+  "phases": [
+    {
+      "id": "P00",
+      "title": "Kunci acuan & rencana",
+      "outcome": "Acuan perilaku dan ukuran keberhasilan disepakati sebelum port.",
+      "why": "Memisahkan persiapan yang sudah dilakukan dari fitur Rust yang belum diimplementasikan.",
+      "gate": "Kontrak, fixture dan baseline Release tersimpan; keputusan terbuka memiliki pemilik dan hasil yang jelas. Ledger capability/unit/dependensi mencatat gap dan keputusan terbuka beserta tahap pembuktiannya; laporan tool yang salah mengklasifikasi aplikasi tidak menjadi acuan otomatis.",
+      "depends": [],
+      "refs": [
+        "docs/ai/reference/WORKTREE_AND_CREDENTIALS.md",
+        "docs/ai/analysis/2026-12-05-target-tauri-rust.md",
+        "docs/ai/checkpoints/2026-12-05-pembelajaran-arsitektur-verifikasi.md",
+        "docs/ai/analysis/2026-12-09-audit-roadmap-rust-anything.md",
+        "docs/ai/reference/P00_FEATURE_ACCEPTANCE.md",
+        "docs/ai/reference/P00_ACCEPTANCE_AND_CUTOVER.md",
+        "docs/ai/reference/P00_UNIT_DEPENDENCY_LEDGER.md",
+        "docs/ai/checkpoints/2026-12-09-p00-completion.md"
+      ],
+      "tasks": [
+        {
+          "id": "P00-01",
+          "title": "Pisahkan workspace harian dan migrasi",
+          "accept": "Folder Rust berada di branch migrasi; file privat tetap ignored; main tetap terpisah.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-05-worktree-kredensial.md"
+          ]
+        },
+        {
+          "id": "P00-02",
+          "title": "Catat target dan batas sistem",
+          "accept": "Target bebas C# tercatat; Python Sharing/Builder, SQLite, R2 dan Supabase tetap pada domainnya.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/analysis/2026-12-05-target-tauri-rust.md"
+          ]
+        },
+        {
+          "id": "P00-03",
+          "title": "Terbitkan roadmap yang dapat dipelihara",
+          "accept": "Inventaris, urutan, gate, sumber, progres dan aturan AI tersedia; HTML lolos pemeriksaan interaksi dan layout.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-05-roadmap-migrasi-html.md"
+          ]
+        },
+        {
+          "id": "P00-04",
+          "title": "Rekam baseline Release yang dapat diulang",
+          "accept": "Catat commit, konfigurasi, mesin/DPI, cold/warm startup, RAM seluruh process tree, CPU, first-card dan p95 pencarian. Hasil Debug lama bukan pengganti.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-09-p00-baseline-release.md"
+          ]
+        },
+        {
+          "id": "P00-05",
+          "title": "Bekukan matriks perilaku per fitur",
+          "accept": "Rekam happy/error/empty/offline/cancel, Standard/Premium, Back/reopen dan screenshot ukuran/DPI yang sama; bedakan kondisi source dari tabel historis. Ledger juga mencakup entry point helper/updater, event UI, konfigurasi dan efek file/registry/proses/network; 30 interface saja bukan bukti seluruh perilaku tercakup.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-09-p00-baseline-release.md"
+          ]
+        },
+        {
+          "id": "P00-06",
+          "title": "Siapkan fixture kontrak tanpa data privat",
+          "accept": "Katalog/patch/feed/override, identitas akun sintetis, journal, arsip dan IPC punya input serta expected output yang dapat dipakai Rust. Pertahankan expected output/corpus, pesan/error yang relevan, encoding, urutan, budaya, waktu dan batas numerik. Normalisasi atau perbedaan yang disengaja membutuhkan keputusan tercatat, bukan pelemahan tes.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-09-p00-contract-fixtures.md"
+          ]
+        },
+        {
+          "id": "P00-07",
+          "title": "Tentukan ambang penerimaan dan strategi cutover",
+          "accept": "Tentukan target performa pada perangkat rendah, toleransi visual, syarat rilis dan pemulihan ke aplikasi lama; belum ada klaim lebih hemat tanpa ukur.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-09-p00-baseline-release.md"
+          ]
+        },
+        {
+          "id": "P00-08",
+          "title": "Petakan unit, dependensi dan jalur verifikasinya",
+          "accept": "Rekonsiliasi analyzer dengan source/Graphify: WinUI adalah desktop, status ready bukan bukti bridgeable, parse error dan test yang tidak terdeteksi dijelaskan. Petakan dependency gap, owner, risiko, end state per unit serta cara uji CLI atau harness khusus. Catat keputusan yang sudah disetujui tanpa mengulangnya.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-09-p00-unit-dependency-ledger.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P01",
+      "title": "Shell Tauri & profil uji",
+      "outcome": "Aplikasi baru membuka shell dengan identitas data tersendiri.",
+      "why": "Memastikan UI baru dapat dijalankan aman sebelum menghubungkannya ke fitur nyata.",
+      "gate": "Build debug/release shell berhasil, navigasi dasar berfungsi, dan uji isolasi membuktikan data harian tidak tersentuh. Probe platform/kemasan, panel Sharing dan dependency berisiko memiliki bukti atau strategi pengganti yang terverifikasi sebelum perluasan implementasi.",
+      "depends": [
+        "P00"
+      ],
+      "refs": [
+        "docs/ai/analysis/2026-12-05-target-tauri-rust.md",
+        "docs/ai/reference/WORKTREE_AND_CREDENTIALS.md",
+        "docs/ai/analysis/2026-12-09-audit-roadmap-rust-anything.md",
+        "docs/ai/reference/P01_SHELL_FOUNDATION.md",
+        "docs/ai/checkpoints/2026-12-09-p01-shell-foundation.md",
+        "desktop/README.md",
+        "docs/ai/reference/P01_NAVIGATION_SHELL.md",
+        "docs/ai/checkpoints/2026-12-09-p01-navigation.md",
+        "docs/ai/reference/P01_COMMAND_BOUNDARY.md",
+        "docs/ai/checkpoints/2026-12-09-p01-command-boundary.md",
+        "docs/ai/reference/P01_SHELL_LIFECYCLE.md",
+        "docs/ai/checkpoints/2026-12-09-p01-lifecycle.md",
+        "tools/p01/dependencies/Cargo.toml",
+        "tools/p01/dependencies/tests/archives.rs",
+        "tools/p01/dependencies/tests/windows.rs",
+        "desktop/src-tauri/src/boundary_probe.rs"
+      ],
+      "tasks": [
+        {
+          "id": "P01-01",
+          "title": "Putuskan frontend dan struktur workspace",
+          "accept": "Tauri 2 + Rust menjadi arah; pilihan Svelte/TypeScript/Vite dicatat sebagai keputusan sebelum dipasang, termasuk versi/toolchain yang diuji. Tentukan kandidat versi toolchain/dependency, Windows minimum/arsitektur sasaran, strategi update existing atau plugin, dan probe berisiko; hindari keputusan platform baru baru muncul di P12.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-09-p01-shell-foundation.md"
+          ]
+        },
+        {
+          "id": "P01-02",
+          "title": "Buat shell minimal dan build yang berulang",
+          "accept": "Window tunggal memakai asset lokal; perintah setup/build/dev serta kebutuhan WebView2 terdokumentasi. Verifikasi Cargo/Rustup stable-msvc, MSVC linker/Windows SDK, Node/package manager bila dipakai, dan WebView2; catat versi/lockfile serta uji compile native. Cargo belum tersedia pada audit 9 Desember.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-09-p01-shell-foundation.md"
+          ]
+        },
+        {
+          "id": "P01-03",
+          "title": "Implementasikan isolasi runtime",
+          "accept": "App identifier, data/cache/license/log/temp dan adapter Steam/plugin memakai profil migration; ada uji yang memeriksa seluruh path.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-09-p01-shell-foundation.md"
+          ]
+        },
+        {
+          "id": "P01-04",
+          "title": "Bawa token desain dan navigasi dasar",
+          "accept": "Warna netral, tipografi, spacing, sidebar Home/Games/Library/Bypass/Sharing/Settings, Back dan fokus keyboard mengikuti desain acuan.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-09-p01-navigation.md"
+          ]
+        },
+        {
+          "id": "P01-05",
+          "title": "Batasi command dan konfigurasi privat",
+          "accept": "Frontend hanya menerima DTO; kapabilitas shell/IPC dibatasi; rahasia dibaca backend runtime, tanpa literal maupun VITE_*. Uji penolakan privileged commands dari panel remote dan payload tidak sah; custom commands perlu pembatasan serta validasi backend, bukan asumsi capability plugin sudah mengamankan semua invoke.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-09-p01-command-boundary.md"
+          ]
+        },
+        {
+          "id": "P01-06",
+          "title": "Verifikasi lifecycle shell",
+          "accept": "Resize/DPI, close/reopen, error awal dan log diuji; startup tidak menunggu jaringan atau data besar.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-09-p01-lifecycle.md"
+          ]
+        },
+        {
+          "id": "P01-07",
+          "title": "Buktikan kemasan dan pemeriksaan platform pada host uji",
+          "accept": "Build dan install shell x64 dengan identitas terpisah. Uji helper dan resource, aturan versi minimum, WebView2 tersedia dan simulasi runtime hilang atau jaringan gagal, recovery dan uninstall. Tetapkan jalur upgrade berdampingan. Uji minimum nyata dan WebView2 offline di P12-03.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-27-p01-package.md",
+            "docs/ai/checkpoints/2026-12-27-p01-completion.md"
+          ]
+        },
+        {
+          "id": "P01-08",
+          "title": "Buktikan batas panel Sharing dan bridge",
+          "accept": "Probe Tauri kecil dengan data akun sintetis membuktikan local asset/custom protocol, remote page atau frame yang dipilih, routing native-versus-website, origin/navigation dan lifecycle. Konten remote tidak memperoleh command file/Steam; tidak ada OTP/laporan nyata. Kelayakan bridge harus diketahui sebelum P07.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-27-p01-completion.md"
+          ]
+        },
+        {
+          "id": "P01-09",
+          "title": "Buktikan kandidat dependency yang berisiko",
+          "accept": "Catat probe minimal per dependency: arsip terenkripsi/multipart dan lisensi redistribusi; IMAP/MIME/TLS; format enkripsi store lisensi dan identitas device; Windows API/COM/WMI/IPC yang dipakai. Kegagalan atau fitur belum didukung memiliki pengganti/strategi tercatat sebelum gate lulus. Ini probe kelayakan, bukan port fitur atau QA penuh P06–P12.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-27-p01-completion.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "title": "Domain Rust & fondasi pekerjaan",
+      "outcome": "Core, adapter dan model hasil operasi punya batas yang jelas.",
+      "why": "Semua fitur berikut memakai kontrak cancellation, persistence dan error yang sama.",
+      "gate": "Core dapat dites tanpa Tauri; I/O terisolasi, job identity dan hasil lama ditolak dengan pengujian yang bermakna. Satu unit domain kecil telah terbukti setara; pure core dapat dipakai Tauri tanpa runtime C# dan tanpa efek sistem asli.",
+      "depends": [
+        "P01"
+      ],
+      "refs": [
+        "NexaPlay/App.xaml.cs",
+        "NexaPlay/Core/Models/GameEntry.cs",
+        "NexaPlay/Core/Models/FixEntry.cs",
+        "docs/ai/analysis/2026-12-09-audit-roadmap-rust-anything.md",
+        ".codex/skills/rust-anything/SKILL.md",
+        ".codex/skills/rust-anything/languages/csharp.md",
+        "docs/ai/reference/P02_CORE_RUNTIME.md",
+        "crates/nexaplay-core/tests/parity.rs",
+        "crates/nexaplay-runtime/src/tests.rs",
+        "crates/nexaplay-profile/src/store.rs"
+      ],
+      "tasks": [
+        {
+          "id": "P02-01",
+          "title": "Port model dan aturan domain",
+          "accept": "AppID/target AppID, tier/protection/Denuvo/third-party, kategori, akun/access/revision dan availability tetap terpisah; expected output sama.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-27-p02-completion.md"
+          ]
+        },
+        {
+          "id": "P02-02",
+          "title": "Tetapkan batas core dan adapter",
+          "accept": "Use case tidak bergantung DOM/Tauri; port service/trait terarah menggantikan Contracts, tanpa satu command serbaguna.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-27-p02-completion.md"
+          ]
+        },
+        {
+          "id": "P02-03",
+          "title": "Siapkan job, progres dan cancel",
+          "accept": "Satu runtime async bersama, job ID, bounded channel/progres, cancellation kooperatif dan penolakan hasil dari halaman lama diuji.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-27-p02-completion.md"
+          ]
+        },
+        {
+          "id": "P02-04",
+          "title": "Siapkan executor pekerjaan blocking",
+          "accept": "SQLite, hash, scan dan dekompresi memakai executor/worker terbatas; pembatalan bukan sekadar abort handle.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-27-p02-completion.md"
+          ]
+        },
+        {
+          "id": "P02-05",
+          "title": "Port persistence dan log dasar",
+          "accept": "Atomic write, versi schema, pemulihan data rusak, redaksi log dan direktori profil diuji menggunakan temp fixture.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-27-p02-completion.md"
+          ]
+        },
+        {
+          "id": "P02-06",
+          "title": "Buat harness parity lintas bahasa",
+          "accept": "Rust menjalankan fixture acuan C# dengan diff DTO/hasil; pipeline format, lint dan tes core tersedia. Untuk method yang tidak dapat dijembatani CLI (termasuk async/instance/UI/Win32), tentukan differential/characterization harness tersendiri; jangan menandai export hilang sebagai parity.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-27-p02-completion.md"
+          ]
+        },
+        {
+          "id": "P02-07",
+          "title": "Buktikan satu unit domain kecil sebelum Games",
+          "accept": "Pilih leaf rule murni dari Core setelah memeriksa source dan izin scope/end state; contohnya klasifikasi kategori yang tidak melakukan I/O. Rekam karakterisasi C# atau gunakan harness yang setara, tulis Rust, jalankan diff N/N, tes/fmt/clippy dan gate tool bila didukung. Uji null/UTF-16/culture/casing/overflow/rounding/urutan yang relevan. Simpan corpus dan hasil sebelum P03; jangan membuat bridge permanen .NET.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-27-p02-completion.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "title": "Games: satu alur utuh",
+      "outcome": "Games tampil dari SQLite copy, dapat dicari, difilter dan dipaginasi.",
+      "why": "Ini jalur pembuktian awal sebelum memindahkan semua layar dan operasi yang menulis file.",
+      "gate": "Hasil query dan tampilan parity, responsif pada dataset nyata, serta pengukuran dibanding baseline memenuhi ambang P00.",
+      "depends": [
+        "P02"
+      ],
+      "refs": [
+        "NexaPlay/Infrastructure/Services/SqliteCatalogRepository.cs",
+        "NexaPlay/Presentation/ViewModels/GamesViewModel.cs",
+        "NexaPlay.SelfCheck/Program.cs"
+      ],
+      "tasks": [
+        {
+          "id": "P03-01",
+          "title": "Buka copy katalog pada worker database",
+          "accept": "Schema dan format seed existing dibaca; data pengguna tidak diubah; koneksi dan error rusak diuji. Siapkan schema runtime minimal termasuk tabel override dan flag yang diperlukan query effective pada copy/fixture; jangan menunggu bootstrap penuh P04 atau mengubah seed sumber.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p03-games.md"
+          ]
+        },
+        {
+          "id": "P03-02",
+          "title": "Port lookup, count dan query effective",
+          "accept": "Runtime override, flag protection final, lookup batch/urutan, filter harga/tier/genre dan pagination sama dengan acuan.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p03-games.md"
+          ]
+        },
+        {
+          "id": "P03-03",
+          "title": "Port search kompatibel terlebih dahulu",
+          "accept": "AppID numerik, nama/normalized_name, substring pendek, Unicode dan tanda baca mempertahankan hasil expected.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p03-games.md"
+          ]
+        },
+        {
+          "id": "P03-04",
+          "title": "Evaluasi FTS5 secara terpisah",
+          "accept": "Bandingkan tokenizer/trigram, query kurang dari 3 karakter, nama effective/override, ranking, waktu build serta ukuran; pertahankan fallback terdefinisi.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p03-games.md"
+          ]
+        },
+        {
+          "id": "P03-05",
+          "title": "Rebuild kartu, filter dan paging Games",
+          "accept": "Pagination/virtualisasi, poster sesuai ukuran, loading/empty/error dan fokus keyboard diuji tanpa mengirim seluruh katalog ke JS.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p03-games.md"
+          ]
+        },
+        {
+          "id": "P03-06",
+          "title": "Port daily browse dan prefetch terbatas",
+          "accept": "Harga floor/band, blok kandidat 3 halaman dan urutan tanggal lokal sama; respons halaman lama tidak menimpa query baru.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p03-games.md"
+          ]
+        },
+        {
+          "id": "P03-07",
+          "title": "Bandingkan satu alur end-to-end",
+          "accept": "Record cold/warm, search/filter latency, frame time, RAM process tree dan screenshot; lanjut tahap berikut setelah gate lulus.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p03-07-budget-final.md",
+            "docs/ai/checkpoints/2026-12-28-p03-games.md",
+            "docs/ai/checkpoints/2026-12-28-p03-isolasi-ram.md",
+            "docs/ai/checkpoints/2026-12-28-p03-webview-memory.md",
+            "docs/ai/checkpoints/2026-12-28-p03-webview-budget.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "title": "Katalog, feed & cache",
+      "outcome": "Data baru dapat masuk tanpa mengganggu render lokal dan konsistensi index.",
+      "why": "Home, detail dan sharing membutuhkan satu pemilik data serta invalidasi yang benar.",
+      "gate": "Patch/feed/cache lolos corrupt, stale, cancel, restart dan clear-epoch; schema publik Builder/R2 tetap kompatibel.",
+      "depends": [
+        "P03"
+      ],
+      "refs": [
+        "NexaPlay/Infrastructure/Services/CatalogBootstrapService.cs",
+        "NexaPlay/Infrastructure/Services/CatalogUpdateService.cs",
+        "NexaPlay/Infrastructure/Services/DynamicFeedRefreshService.cs",
+        "NexaPlay/Infrastructure/Services/MetadataService.cs"
+      ],
+      "tasks": [
+        {
+          "id": "P04-01",
+          "title": "Port bootstrap dan recovery seed",
+          "accept": "Validasi quick_check/schema/count/version, additive migration, arsip runtime rusak dan publish copy seed atomik diuji.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p04-01-catalog-bootstrap.md",
+            "docs/ai/checkpoints/2026-12-28-p04-completion.md"
+          ]
+        },
+        {
+          "id": "P04-02",
+          "title": "Port manifest dan patch berurutan",
+          "accept": "Origin/path/size/SHA, chain versi/minimum, upsert/delete dan transaksi per patch diuji termasuk interrupted update.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p04-02-catalog-patches.md",
+            "docs/ai/checkpoints/2026-12-28-p04-completion.md"
+          ]
+        },
+        {
+          "id": "P04-03",
+          "title": "Port lima dynamic feed",
+          "accept": "Popular/NewFix/FixGames/SteamGames/website-index memakai downloader bersama, ETag/body atomik, retry 304 tanpa body dan last valid snapshot.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p04-completion.md"
+          ]
+        },
+        {
+          "id": "P04-04",
+          "title": "Port override dan invalidasi terarah",
+          "accept": "Precedence field sparse, protection final, generation, name effective dan pembaruan index search konsisten setelah patch/override.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p04-completion.md"
+          ]
+        },
+        {
+          "id": "P04-05",
+          "title": "Port cache cover dan detail",
+          "accept": "TTL/cap/trim, in-flight dedup, concurrency, stale fallback dan ukuran gambar mengikuti kontrak; detail tetap lazy.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p04-completion.md"
+          ]
+        },
+        {
+          "id": "P04-06",
+          "title": "Uji Clear Cache dan pekerjaan lama",
+          "accept": "Epoch mencegah write-back setelah reset; clear cache mempertahankan katalog/feed sumber, dan hanya satu writer mengelola profil aktif.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-28-p04-completion.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "title": "Home, Library & halaman detail",
+      "outcome": "Seluruh halaman baca utama terhubung ke data Rust.",
+      "why": "Menyelesaikan alur navigasi dan data sebelum tombol mutasi diaktifkan.",
+      "gate": "Home→Games→Detail→Back dan Library lulus visual/perilaku; tombol operasi yang belum tersedia tidak mengaku berhasil.",
+      "depends": [
+        "P04"
+      ],
+      "refs": [
+        "NexaPlay/Presentation/ViewModels/HomeViewModel.cs",
+        "NexaPlay/Presentation/ViewModels/LibraryViewModel.cs",
+        "NexaPlay/Presentation/ViewModels/GameDetailViewModel.cs"
+      ],
+      "tasks": [
+        {
+          "id": "P05-01",
+          "title": "Port Home dan urutan feed",
+          "accept": "Hero, Popular berurutan dan Recent maksimal 12 tampil dari baris lokal dulu, lalu enrichment terbatas.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p05-completion.md"
+          ]
+        },
+        {
+          "id": "P05-02",
+          "title": "Port scan Library secara read-only",
+          "accept": "Membership Lua terkelola termasuk lokasi plugin suspended; kedua folder Lua didedup; metadata batch, bukan seluruh installed game. Tahap ini menggunakan scanner/path read-only atau fixture, bukan menunggu helper mutasi P08.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p05-completion.md"
+          ]
+        },
+        {
+          "id": "P05-03",
+          "title": "Rebuild detail game",
+          "accept": "Metadata dasar dulu, detail kaya lazy, screenshot/movie/hero, state installed/applied dan fallback diuji.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p05-completion.md"
+          ]
+        },
+        {
+          "id": "P05-04",
+          "title": "Rebuild listing dan detail Bypass",
+          "accept": "Index lokal, hydration visible, semua kategori termasuk Denuvo dan Steam Sharing, duplicate AppID serta exact selectedEntry dipertahankan.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p05-completion.md"
+          ]
+        },
+        {
+          "id": "P05-05",
+          "title": "Port navigasi dan lifecycle halaman",
+          "accept": "Back/scroll/filter, load version, generation, cancellation, disposal video/panel serta keyboard/DPI diuji.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p05-completion.md"
+          ]
+        },
+        {
+          "id": "P05-06",
+          "title": "Port tutorial dan feedback bersama",
+          "accept": "Pemilihan panduan/video, click-to-play dan copy status ringkas mengikuti acuan; pesan Restart sukses memakai satu konstanta.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p05-completion.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "title": "Lisensi, akses & Settings",
+      "outcome": "Akses fitur dan konfigurasi berjalan sesuai entitlement existing.",
+      "why": "Gate lisensi harus tersedia sebelum panel akun dan operasi nyata diaktifkan.",
+      "gate": "Seluruh status lisensi, Standard/Premium, reset dan startup diuji melalui fixture; store profil tidak berbagi data harian.",
+      "depends": [
+        "P05"
+      ],
+      "refs": [
+        "NexaPlay/Infrastructure/Services/LicenseService.cs",
+        "NexaPlay/Infrastructure/Persistence/LicenseStore.cs",
+        "NexaPlay/Infrastructure/Services/StandardLicenseLauncher.cs",
+        "NexaPlay/Presentation/ViewModels/SettingsViewModel.cs",
+        "docs/ai/analysis/2026-12-09-audit-roadmap-rust-anything.md"
+      ],
+      "tasks": [
+        {
+          "id": "P06-01",
+          "title": "Port device identity dan kontrak Supabase",
+          "accept": "activate_license dan pemetaan valid/banned/reset/not-found/mismatch/offline/network-error parity; backend RPC tidak dianggap sudah diaudit. Adapter identitas read-only berada pada tahap ini; pertahankan algoritme/normalisasi device ID existing dengan fixture sintetis agar pergantian runtime tidak mengikat ulang lisensi.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p06-completion.md"
+          ]
+        },
+        {
+          "id": "P06-02",
+          "title": "Port penyimpanan dan migrasi lisensi",
+          "accept": "Format existing/AES/legacy dibaca hanya melalui migrasi copy yang teruji; invalid data tidak memberi entitlement. Buktikan byte format cipher/IV/key derivation/encoding yang relevan pada fixture; ganti format hanya melalui migrasi eksplisit. Nilai privat tidak masuk frontend atau fixture versioned.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p06-completion.md"
+          ]
+        },
+        {
+          "id": "P06-03",
+          "title": "Port gate Standard/Premium",
+          "accept": "Daftar sharing boleh Standard, detail tetap sesuai akses; availability dan dialog memakai protection final.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p06-completion.md"
+          ]
+        },
+        {
+          "id": "P06-04",
+          "title": "Port profil Standard pengembangan",
+          "accept": "Store terpisah, validasi server asli, tanpa entitlement palsu; opsi development diabaikan pada Release.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p06-completion.md"
+          ]
+        },
+        {
+          "id": "P06-05",
+          "title": "Rebuild Settings dan reset data",
+          "accept": "Lisensi/versi/Load Games/cache/data/status sistem punya service Rust; scope Clear Data berbeda dari cache dan state plugin.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p06-completion.md"
+          ]
+        },
+        {
+          "id": "P06-06",
+          "title": "Port startup orchestration",
+          "accept": "Gate lisensi→Home lokal→background refresh; cancel/error dan update prompt tertib, pekerjaan berat tidak memblokir UI.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-29-p06-completion.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "title": "Steam Sharing & akun",
+      "outcome": "Akun website dan JSON dapat ditampilkan dengan identitas serta routing yang tetap.",
+      "why": "Panel dan browser bridge perlu diuji ulang; reuse asset tidak menjamin lifecycle dan origin kompatibel.",
+      "gate": "Fixture website/native lulus, quota dan identitas akun parity, tanpa OTP/klaim/laporan produksi sebagai efek tes otomatis.",
+      "depends": [
+        "P06"
+      ],
+      "refs": [
+        "docs/ai/reference/STEAM_SHARING.md",
+        "NexaPlay/Infrastructure/Services/SteamSharingWebsiteSource.cs",
+        "NexaPlay/Infrastructure/Services/NativeSharingPageService.cs",
+        "docs/ai/analysis/2026-12-09-audit-roadmap-rust-anything.md"
+      ],
+      "tasks": [
+        {
+          "id": "P07-01",
+          "title": "Port index, kategori dan artwork sharing",
+          "accept": "Gabungan referensi website/JSON, duplicate AppID, kategori per kartu dan hanya poster yang diwarisi; sumber kredensial tidak tertukar.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p07-sharing.md",
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        },
+        {
+          "id": "P07-02",
+          "title": "Port panel renderer dan bridge Tauri",
+          "accept": "Bundle desktop-v1 disesuaikan; validasi origin/navigasi/request, watchdog, ukuran/scroll dan dispose saat pindah halaman diuji.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p07-sharing.md",
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        },
+        {
+          "id": "P07-03",
+          "title": "Port adapter native akun JSON",
+          "accept": "Snapshot/kode/laporan local-native mempertahankan entry yang dipilih; kredensial JSON tidak dikirim ke VPS.",
+          "status": "blocked",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p07-sharing.md",
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        },
+        {
+          "id": "P07-04",
+          "title": "Port identitas website dan provider routing",
+          "accept": "access_id/account_id/revision/linked launcher tetap; perubahan capability OTP tidak mengubah identitas login; stale revision ditolak tanpa auto-rebind.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p07-sharing.md",
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        },
+        {
+          "id": "P07-05",
+          "title": "Port kode Steam Guard dan status tanpa kode",
+          "accept": "Website memakai provider website; JSON memakai IMAP backend; not_required/unavailable/expired berbeda dan tidak memicu polling palsu.",
+          "status": "blocked",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p07-sharing.md",
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        },
+        {
+          "id": "P07-06",
+          "title": "Port laporan dan quota",
+          "accept": "Jeda 5 menit, 3 per hari per akun, reset 00.00 WIB; quota server dan native terpisah, cancel/retry tidak mengirim ganda.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p07-sharing.md",
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        },
+        {
+          "id": "P07-07",
+          "title": "Port aturan kunjungan dan pengingat",
+          "accept": "Persetujuan/48 jam, submenu/tab/Back satu kunjungan, keluar lalu kembali serta Standard/Premium diuji.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p07-sharing.md",
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "title": "Windows, helper & koordinasi",
+      "outcome": "Operasi sistem memiliki izin, lock dan hasil pemulihan yang dapat diuji.",
+      "why": "P08 menggunakan profil uji dan lisensi P06. Akses akun P07 tidak dipakai oleh operasi lokal.",
+      "gate": "UAC decline, timeout, cancel, crash, locked file dan lintas proses lolos fixture; parent UI tetap izin pengguna biasa.",
+      "depends": [
+        "P06"
+      ],
+      "refs": [
+        "NexaPlay/Infrastructure/Platform/NativeOperationProcess.cs",
+        "NexaPlay/Infrastructure/Platform/NativeOperationWorker.cs",
+        "NexaPlay/Infrastructure/Services/GameOperationLease.cs"
+      ],
+      "tasks": [
+        {
+          "id": "P08-01",
+          "title": "Port adapter Steam/registry/path/proses",
+          "accept": "Library VDF/manifest, folder terpasang, stop/start bounded, launch options dan shortcut policy parity di Steam fixture.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        },
+        {
+          "id": "P08-02",
+          "title": "Port lease operasi lintas proses",
+          "accept": "Add/Remove/Bypass/Online-Fix/Restart/plugin tidak beradu; lock selalu dilepas sesuai ownership ketika cancel/crash.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        },
+        {
+          "id": "P08-03",
+          "title": "Buat helper Rust elevated dan IPC",
+          "accept": "Request typed/berversi/terbatas, auth/peer validation, handshake, progres/cancel/result dan parent death diuji; helper bukan service permanen.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-verification.md",
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        },
+        {
+          "id": "P08-04",
+          "title": "Port kebijakan izin dan file terkunci",
+          "accept": "Akses ditolak berbeda dari sharing violation; UAC bersyarat untuk maintenance, bypass UAC di awal; startup tidak mengulang penolakan pengguna.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        },
+        {
+          "id": "P08-05",
+          "title": "Port antivirus dan Defender",
+          "accept": "Deteksi dan pengecualian scoped melalui adapter fixture, hasil typed dan satu langkah pemulihan; tes tidak mengubah Defender asli.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        },
+        {
+          "id": "P08-06",
+          "title": "Port restart dan pemulihan Steam",
+          "accept": "Parent membuka Steam dengan izin biasa, hanya jika diperlukan; timeout/pending/restore state tidak dilaporkan sukses palsu.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "title": "Plugin, Add/Remove & Restart",
+      "outcome": "Operasi Lua, manifest dan komponen dapat dijalankan secara terkendali.",
+      "why": "P09 pada profil P06 hanya memakai operasi tanpa elevasi. Lease dan pemulihan Steam P08 sudah lulus pada fixture. P10 tetap menunggu kedua tahap selesai.",
+      "gate": "Manifest/hash, rollback, opsi off, fallback provider dan restart manual lulus pada filesystem/Steam fixture.",
+      "depends": [
+        "P06"
+      ],
+      "refs": [
+        "docs/ai/reference/NEXAPLAY_PLUGIN.md",
+        "docs/ai/reference/ADD_GAME_PAYLOAD.md",
+        "NexaPlay.SelfCheck/AddGameSafetyChecks.cs"
+      ],
+      "tasks": [
+        {
+          "id": "P09-01",
+          "title": "Port paket plugin dan verifikasi",
+          "accept": "Rilis resmi, schema/groups dinamis, SHA paket/file/deployer, cache kandidat dan penolakan paket rusak parity.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-verification.md",
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        },
+        {
+          "id": "P09-02",
+          "title": "Port toggle, startup dan rollback plugin",
+          "accept": "Master/Steam Games/Cloud Fix, pending restart, health, backup/rollback dan fitur off bertahan; state plugin terpisah dari Clear Data.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        },
+        {
+          "id": "P09-03",
+          "title": "Port provider Add Game berurutan",
+          "accept": "api.json precedence, status angka/2xx, fallback hanya source failure dan stop saat cancel; error commit bukan error provider.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        },
+        {
+          "id": "P09-04",
+          "title": "Port payload builder",
+          "accept": "Mode standard/spin0zai, flatten collision, batas/path, manifest bytes dan footer expected dibanding fixture acuan.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        },
+        {
+          "id": "P09-05",
+          "title": "Port instalasi dan Remove terkelola",
+          "accept": "Lua byte-identik ke kedua lokasi, depotcache, staging/backup/rollback, managed manifest dan suspended membership terjaga.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        },
+        {
+          "id": "P09-06",
+          "title": "Hubungkan Restart Steam manual",
+          "accept": "Add selesai tanpa menutup Steam; Restart punya job sendiri termasuk clear download cache, timeout dan pesan Berhasil Restart Steam.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        },
+        {
+          "id": "P09-07",
+          "title": "Uji semua entry point operasi",
+          "accept": "Detail/Library/Settings/startup memakai orkestrasi yang sama, busy/cancel dan refresh state setelah operasi konsisten.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p08-p09-operations.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "title": "Online-Fix & recovery",
+      "outcome": "Apply/Remove berjalan dengan journal dan pemulihan byte asli.",
+      "why": "Kesetaraan arsip dan transaksi perlu dibuktikan sebelum memilih library Rust sebagai pengganti.",
+      "gate": "Seluruh fixture ZIP/RAR/RAR5/solid/7z/multipart/password dan interrupted recovery lulus; file pengguna yang berubah terlindungi.",
+      "depends": [
+        "P08",
+        "P09"
+      ],
+      "refs": [
+        "docs/ai/reference/ONLINE_FIX.md",
+        "NexaPlay/Infrastructure/Services/OnlineFixFileTransaction.cs",
+        "NexaPlay.SelfCheck/OnlineFixChecks.cs"
+      ],
+      "tasks": [
+        {
+          "id": "P10-01",
+          "title": "Port mapping dan freshness gate",
+          "accept": "Satu authority online_fix.json, validasi menyeluruh, success/failure cooldown, ETag/304 dan rate-limit; gagal refresh tidak mengaku unavailable.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p10-online-fix.md"
+          ]
+        },
+        {
+          "id": "P10-02",
+          "title": "Port download Drive yang dipetakan",
+          "accept": "Semua file wajib input, konfirmasi download public same-ID, login/quota/empty/truncated dan ukuran/deadline diuji.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p10-online-fix.md"
+          ]
+        },
+        {
+          "id": "P10-03",
+          "title": "Buktikan kesetaraan engine arsip",
+          "accept": "ZIP/RAR/RAR5/7z/solid/multipart, encrypted header, default/custom password dan CRC format-aware lulus corpus existing.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p10-online-fix.md"
+          ]
+        },
+        {
+          "id": "P10-04",
+          "title": "Port staging dan validasi payload",
+          "accept": "Traversal/ADS/device/reparse/duplicate/reserved paths ditolak, size/file count dibatasi, patch unsteam.ini dilakukan di staging.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p10-online-fix.md"
+          ]
+        },
+        {
+          "id": "P10-05",
+          "title": "Port durable journal dan apply",
+          "accept": "Backup SHA, write-ahead flush, atomic replace dan status Applied hanya setelah semua commit; cancel/crash mempertahankan recovery.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p10-online-fix.md"
+          ]
+        },
+        {
+          "id": "P10-06",
+          "title": "Port Remove dan recovery tertunda",
+          "accept": "Original bytes dipulihkan, file baru dihapus, modifikasi pengguna/backup rusak/locked file tidak ditimpa atau dianggap sukses.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p10-online-fix.md"
+          ]
+        },
+        {
+          "id": "P10-07",
+          "title": "Hubungkan UI dan regresi operasi",
+          "accept": "Availability/confirm/progres/cancel/Back, lease dan stop/restore Steam memakai hasil typed sebagai penentu selesai.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p10-online-fix.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "title": "Bypass file & target AppID",
+      "outcome": "Bypass file mengikuti target, UAC awal dan semantik perubahan parsial.",
+      "why": "Alur ini berbeda dari Online-Fix; parity membutuhkan pengujian perubahan file parsial, bukan janji rollback penuh.",
+      "gate": "Target AppID, UAC sebelum download, multipart, cancel dan restart lulus fixture; partial-change flag tetap terlihat pada hasil.",
+      "depends": [
+        "P10"
+      ],
+      "refs": [
+        "NexaPlay/Infrastructure/Services/BypassExecutionService.cs",
+        "NexaPlay/Infrastructure/Services/EmbeddedBypassExtractor.cs",
+        "NexaPlay.SelfCheck/BypassTargetAppIdChecks.cs"
+      ],
+      "tasks": [
+        {
+          "id": "P11-01",
+          "title": "Port pemilihan entry dan target",
+          "accept": "AppID tampilan berbeda dari EffectiveTargetAppId; path dan launch config memakai target, Add Game tetap AppID yang dipilih.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p11-bypass.md"
+          ]
+        },
+        {
+          "id": "P11-02",
+          "title": "Port persiapan UAC dan pemilihan folder",
+          "accept": "Validasi akses→helper Administrator→folder→download; decline UAC/folder berhenti sebelum unduhan.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p11-bypass.md"
+          ]
+        },
+        {
+          "id": "P11-03",
+          "title": "Port downloader dan extractor bypass",
+          "accept": "Multi-volume, tool UnRAR terpisah dari plugin, resource/version/limits/path dan proses child diuji tanpa menjalankan isi arsip.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p11-bypass.md"
+          ]
+        },
+        {
+          "id": "P11-04",
+          "title": "Port stop, extract dan finalize",
+          "accept": "Steam berhenti sebelum ekstraksi langsung; use_shortcut/exe_hint dan launch config parity di folder game fixture.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p11-bypass.md"
+          ]
+        },
+        {
+          "id": "P11-05",
+          "title": "Port cancel, hasil parsial dan pemulihan",
+          "accept": "GameFilesMayHaveChanged tetap benar; kegagalan tidak menjanjikan rollback penuh; lease dan startup Steam diselesaikan sesuai hasil.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p11-bypass.md"
+          ]
+        },
+        {
+          "id": "P11-06",
+          "title": "Hubungkan UI dan verifikasi end-to-end",
+          "accept": "Progres throttled, stale callback ditolak, input terkunci selama job, error ringkas dan seluruh kombinasi target/izin diuji.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p11-bypass.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "title": "Updater, installer & migrasi state",
+      "outcome": "Aplikasi Rust bisa didistribusikan dan diperbarui dengan jalur pemulihan jelas.",
+      "why": "Kemampuan rilis dan kompatibilitas state harus siap sebelum aplikasi lama dihentikan.",
+      "gate": "Install/update/uninstall/rollback diuji pada lingkungan terpisah; asset/manifest cocok dengan hash binary yang ditandatangani.",
+      "depends": [
+        "P11"
+      ],
+      "refs": [
+        "NexaPlay/Infrastructure/Services/AppUpdateService.cs",
+        "NexaPlay/Infrastructure/Persistence/LicenseStore.cs",
+        "NexaPlay/release/README.md",
+        "docs/ai/analysis/2026-12-09-audit-roadmap-rust-anything.md",
+        "docs/ai/checkpoints/2026-12-27-p01-package.md",
+        "docs/ai/checkpoints/2026-12-27-p01-completion.md"
+      ],
+      "tasks": [
+        {
+          "id": "P12-01",
+          "title": "Port update manifest dan status",
+          "accept": "Versi/URL/SHA/publishedAt/mandatory/releaseNotes, cached status dan force-check/cooldown parity; mandatory existing bukan enforcement. Jika memakai updater Tauri, schema/signature/asset bukan drop-in untuk installerUrl/installerSha256 existing. Adapter manifest existing atau endpoint terpisah diputuskan lebih awal; signature updater berbeda dari Authenticode.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p12-updater.md"
+          ]
+        },
+        {
+          "id": "P12-02",
+          "title": "Port download dan handoff installer",
+          "accept": "Temp download, cancel/hash validation, parent exit dan helper launch diuji; tidak mengklaim silent install/relaunch otomatis.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p12-updater.md"
+          ]
+        },
+        {
+          "id": "P12-03",
+          "title": "Tentukan packaging dan WebView2",
+          "accept": "Uji arsitektur, OS minimum, runtime, resource/tool arsip dan upgrade. Pada PC atau VM bersih Windows 10 1809 x64 build 17763, putuskan jaringan. Tanpa WebView2, pastikan exit 73 tanpa payload atau registrasi. Pasang runtime offline resmi yang kompatibel, catat versinya dan uji install, helper, resource, startup, Close, reopen, uninstall dan data. Wajib ada hasil nyata sebelum menyatakan dukungan.",
+          "status": "todo",
+          "evidence": []
+        },
+        {
+          "id": "P12-04",
+          "title": "Siapkan signing dan provenance",
+          "accept": "Binary/helper/installer diverifikasi, versi app/catalog/plugin terpisah, kunci privat tetap lokal dan scope signing terdokumentasi.",
+          "status": "todo",
+          "evidence": []
+        },
+        {
+          "id": "P12-05",
+          "title": "Uji migrasi state copy-first",
+          "accept": "License/catalog/feed/setting/quota/applied/journal/plugin paths dipetakan; backup, versi schema dan restore diuji tanpa dua writer.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p12-updater.md"
+          ]
+        },
+        {
+          "id": "P12-06",
+          "title": "Uji release candidate terpasang",
+          "accept": "Fresh install, upgrade, repair/uninstall, restart mesin dan app-update pada mesin/VM bersih memakai artifact Release final.",
+          "status": "todo",
+          "evidence": []
+        },
+        {
+          "id": "P12-07",
+          "title": "Siapkan runbook distribusi",
+          "accept": "Urutan upload installer→verifikasi hash→manifest, staged rollout dan rollback konkret tercatat; publikasi mengikuti instruksi pengguna.",
+          "status": "done",
+          "evidence": [
+            "docs/ai/checkpoints/2026-12-30-p12-updater.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "title": "Parity akhir & cutover",
+      "outcome": "Seluruh kemampuan tervalidasi sebelum dependency C# diakhiri.",
+      "why": "Selesai berarti perilaku, performa, data dan distribusi terbukti bersama, bukan sekadar kompilasi.",
+      "gate": "Semua gate P00–P12 terpenuhi, gap terselesaikan dan hasil penerimaan cutover dicatat; proses rilis terpisah dari centang lokal.",
+      "depends": [
+        "P07",
+        "P12"
+      ],
+      "refs": [
+        "docs/ai/reference/MIGRATION_PARITY_MATRIX.md",
+        "docs/ai/analysis/2026-12-05-target-tauri-rust.md",
+        "docs/ai/analysis/2026-12-09-audit-roadmap-rust-anything.md"
+      ],
+      "tasks": [
+        {
+          "id": "P13-01",
+          "title": "Tutup matriks parity semua fitur",
+          "accept": "Setiap capability/contract inventaris punya hasil Rust dan bukti; gap/deferral disetujui secara eksplisit, bukan tersembunyi. Ledger menyertakan UI, helper, state, integrasi serta fallback C# yang tidak ditemukan tool. obligations/app lift dipakai hanya pada harness CLI/library yang sesuai; detector kosong atau app lift bukan sertifikat parity desktop.",
+          "status": "todo",
+          "evidence": []
+        },
+        {
+          "id": "P13-02",
+          "title": "Jalankan regresi failure dan recovery",
+          "accept": "Offline/corrupt/UAC decline/cancel/crash/lock/concurrent ops, akun stale, update parsial dan restore original lulus.",
+          "status": "todo",
+          "evidence": []
+        },
+        {
+          "id": "P13-03",
+          "title": "Ukur ulang pada perangkat rendah",
+          "accept": "Release process-tree RAM/CPU/startup, p95 query/frame time/cache dan long-session memenuhi ambang P00 pada setup yang sama.",
+          "status": "todo",
+          "evidence": []
+        },
+        {
+          "id": "P13-04",
+          "title": "Selesaikan penerimaan UI dan aksesibilitas",
+          "accept": "Screenshot/DPI/resize, keyboard/focus, loading/empty/error/progres dan Back semua halaman diterima pengguna.",
+          "status": "todo",
+          "evidence": []
+        },
+        {
+          "id": "P13-05",
+          "title": "Lakukan validasi integrasi terkontrol",
+          "accept": "Uji endpoint/akun/provider/game nyata hanya sesuai scope yang diminta, dengan data/mesin uji dan bukti batas verifikasi.",
+          "status": "todo",
+          "evidence": []
+        },
+        {
+          "id": "P13-06",
+          "title": "Lakukan cutover dan pantau hasil",
+          "accept": "Backup state dan rollback artifact tersedia, satu pemilik data aktif, staged rollout serta hasil pengguna dicatat.",
+          "status": "todo",
+          "evidence": []
+        },
+        {
+          "id": "P13-07",
+          "title": "Akhiri dependency C# setelah gate lulus",
+          "accept": "Paket Rust tidak memerlukan client/helper .NET; baseline lama tetap tersedia untuk rollback/arsip; roadmap/handoff final diperbarui. Audit runtime process tree, import/dependency dan pemanggilan fallback; keluaran analyzer yang menamai aplikasi library tidak menghapus kewajiban membuktikan target desktop.",
+          "status": "todo",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "F01",
+      "title": "Startup & shell",
+      "description": "App membentuk DI; MainWindow mengurus lisensi, konten awal dan background refresh.",
+      "target": "Shell Tauri + startup use case Rust",
+      "phases": [
+        "P01",
+        "P02",
+        "P06",
+        "P10",
+        "P12"
+      ],
+      "contracts": [],
+      "sources": [
+        "NexaPlay/App.xaml.cs",
+        "NexaPlay/MainWindow.xaml.cs"
+      ],
+      "checks": [
+        "Build shell, cold/warm, offline, gagal startup",
+        "P12-03 pada Windows minimum bersih dengan dan tanpa WebView2 secara offline"
+      ],
+      "invariant": "Render awal tidak menunggu katalog penuh atau jaringan."
+    },
+    {
+      "id": "F02",
+      "title": "Navigasi & state halaman",
+      "description": "Frame, Back dan parameter detail mempertahankan entry/akun terpilih.",
+      "target": "Router frontend + DTO navigasi",
+      "phases": [
+        "P01",
+        "P05",
+        "P07"
+      ],
+      "contracts": [
+        "INavigationService"
+      ],
+      "sources": [
+        "NexaPlay/Presentation/Navigation/NavigationService.cs"
+      ],
+      "checks": [
+        "Back/reopen, cancel load, tab/submenu sharing"
+      ],
+      "invariant": "Duplicate AppID tidak berarti kartu akun yang sama."
+    },
+    {
+      "id": "F03",
+      "title": "Games & query katalog",
+      "description": "SQLite melakukan lookup/count/search/filter/paging dan browse harian dengan runtime override.",
+      "target": "Worker SQLite Rust + UI virtual/paging",
+      "phases": [
+        "P03",
+        "P04"
+      ],
+      "contracts": [
+        "ICatalogRepository",
+        "IMetadataService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/SqliteCatalogRepository.cs",
+        "NexaPlay/Presentation/ViewModels/GamesViewModel.cs"
+      ],
+      "checks": [
+        "SelfCheck: SQLite/search/filter/batch/daily browse"
+      ],
+      "invariant": "Search memakai nama effective; FTS5 bukan pengganti substring tanpa bukti parity."
+    },
+    {
+      "id": "F04",
+      "title": "Bootstrap seed",
+      "description": "Seed lokal membentuk runtime katalog, memeriksa integritas dan memulihkan data rusak.",
+      "target": "Bootstrap service Rust",
+      "phases": [
+        "P04"
+      ],
+      "contracts": [
+        "ICatalogBootstrapService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/CatalogBootstrapService.cs"
+      ],
+      "checks": [
+        "SelfCheck: seed/meta/count/quick_check/recovery"
+      ],
+      "invariant": "Schema publik dan minimum versi dipertahankan; database aktif tidak di-overwrite sembarang."
+    },
+    {
+      "id": "F05",
+      "title": "Patch katalog",
+      "description": "Manifest R2 dan patch berurutan diverifikasi lalu diterapkan per transaksi.",
+      "target": "Catalog update service Rust",
+      "phases": [
+        "P04"
+      ],
+      "contracts": [
+        "ICatalogUpdateService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/CatalogUpdateService.cs"
+      ],
+      "checks": [
+        "SelfCheck: chain/size/SHA/upsert/delete/rollback"
+      ],
+      "invariant": "Manifest patch R2 berbeda dari manifest files/revision feed metadata."
+    },
+    {
+      "id": "F06",
+      "title": "Lima feed & invalidasi",
+      "description": "Downloader bersama mengurus Popular, NewFix, FixGames, SteamGames, website-index serta generation.",
+      "target": "Feed manager Rust + bounded jobs",
+      "phases": [
+        "P04"
+      ],
+      "contracts": [
+        "IDynamicFeedRefreshService",
+        "ICatalogRefreshState"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/DynamicFeedRefreshService.cs",
+        "NexaPlay/Infrastructure/Services/CatalogRefreshState.cs"
+      ],
+      "checks": [
+        "SelfCheck: ETag/304/atomic writes/invalidation"
+      ],
+      "invariant": "304 tanpa body diulang; last valid body tetap ada setelah gagal refresh."
+    },
+    {
+      "id": "F07",
+      "title": "Override katalog & detail",
+      "description": "Sparse override melengkapi field katalog/detail dan proteksi final dari feed.",
+      "target": "Overlay resolver Rust",
+      "phases": [
+        "P02",
+        "P04"
+      ],
+      "contracts": [
+        "INexaPlayOverrideService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/NexaPlayOverrideService.cs",
+        "NexaPlay/Core/Helpers/CatalogProtectionResolver.cs"
+      ],
+      "checks": [
+        "SelfCheck: sparse field, protection, generation"
+      ],
+      "invariant": "Tier, Denuvo, third-party dan protection dasar adalah konsep berbeda."
+    },
+    {
+      "id": "F08",
+      "title": "Cache gambar & detail",
+      "description": "Cover cache dan detail R2 memakai dedup, batas ukuran, TTL dan stale fallback.",
+      "target": "Cache Rust + lazy asset delivery",
+      "phases": [
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "contracts": [
+        "ICoverImageCacheService",
+        "ISteamStoreService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/CoverImageCacheService.cs",
+        "NexaPlay/Infrastructure/Services/SteamStoreService.cs"
+      ],
+      "checks": [
+        "SelfCheck: detail/cover cache, clear epoch"
+      ],
+      "invariant": "Detail 7 hari/100 MiB; cover 250 MiB; pekerjaan lama tidak menulis setelah clear."
+    },
+    {
+      "id": "F09",
+      "title": "Home",
+      "description": "Hero/Recent/Popular memakai katalog lokal dahulu, urutan feed dan enrichment Recent terbatas.",
+      "target": "Komponen Home + home use case Rust",
+      "phases": [
+        "P05"
+      ],
+      "contracts": [],
+      "sources": [
+        "NexaPlay/Presentation/ViewModels/HomeViewModel.cs"
+      ],
+      "checks": [
+        "SelfCheck: home ordering, hydration; visual acceptance"
+      ],
+      "invariant": "Recent maksimal 12; detail penuh tidak diambil untuk setiap kartu."
+    },
+    {
+      "id": "F10",
+      "title": "Library",
+      "description": "Membership mengikuti Lua terkelola termasuk state suspended, dilengkapi metadata dan applied state.",
+      "target": "Library read/write use case Rust",
+      "phases": [
+        "P05",
+        "P09"
+      ],
+      "contracts": [],
+      "sources": [
+        "NexaPlay/Presentation/ViewModels/LibraryViewModel.cs",
+        "NexaPlay/Infrastructure/Persistence/ManagedManifestStore.cs"
+      ],
+      "checks": [
+        "AddGameChecks, AddGameSafetyChecks, PluginChecks"
+      ],
+      "invariant": "Library bukan daftar seluruh game installed Steam."
+    },
+    {
+      "id": "F11",
+      "title": "Detail & availability",
+      "description": "Detail menggabungkan metadata, installed/applied, akses dan prioritas bypass/sharing.",
+      "target": "Detail state frontend + domain Rust",
+      "phases": [
+        "P02",
+        "P05",
+        "P06"
+      ],
+      "contracts": [],
+      "sources": [
+        "NexaPlay/Presentation/ViewModels/GameDetailViewModel.cs",
+        "NexaPlay/Core/Helpers/GameAvailabilityRules.cs"
+      ],
+      "checks": [
+        "GameAvailabilityChecks, GameOperationFeedbackChecks"
+      ],
+      "invariant": "Gate memakai proteksi final dan entry yang dipilih; callback lama ditolak."
+    },
+    {
+      "id": "F12",
+      "title": "Bypass listing & kategori",
+      "description": "Feed fix/new/steam dan referensi website membentuk kategori serta hydration visible.",
+      "target": "Bypass catalog use case Rust",
+      "phases": [
+        "P02",
+        "P05",
+        "P07"
+      ],
+      "contracts": [
+        "IBypassGamesDataService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/BypassGamesDataService.cs",
+        "NexaPlay/Presentation/ViewModels/BypassGamesViewModel.cs"
+      ],
+      "checks": [
+        "BypassDenuvoTabChecks, SteamSharingProtectionChecks"
+      ],
+      "invariant": "Preview Denuvo build opt-in tidak mengubah feed publik."
+    },
+    {
+      "id": "F13",
+      "title": "Lisensi & device identity",
+      "description": "Supabase RPC dan local store memetakan status serta plan pengguna.",
+      "target": "License service/store Rust",
+      "phases": [
+        "P06",
+        "P12"
+      ],
+      "contracts": [
+        "ILicenseService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/LicenseService.cs",
+        "NexaPlay/Infrastructure/Persistence/LicenseStore.cs",
+        "NexaPlay/Infrastructure/Platform/DeviceIdHelper.cs"
+      ],
+      "checks": [
+        "License fixture + StandardLicenseLauncherChecks"
+      ],
+      "invariant": "File offline bukan entitlement otomatis; schema/RLS Supabase belum diaudit penuh. Byte format lisensi dan normalisasi device ID harus kompatibel pada migrasi."
+    },
+    {
+      "id": "F14",
+      "title": "Profil Standard development",
+      "description": "Launcher memakai store terpisah dan validasi Standard asli.",
+      "target": "Development profile Rust",
+      "phases": [
+        "P01",
+        "P06"
+      ],
+      "contracts": [
+        "IStandardLicenseLauncher"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/StandardLicenseLauncher.cs",
+        "NexaPlay/Infrastructure/Services/DevelopmentLicenseProfile.cs"
+      ],
+      "checks": [
+        "StandardLicenseLauncherChecks"
+      ],
+      "invariant": "Release mengabaikan profil pengembangan; kunci tidak masuk bundle."
+    },
+    {
+      "id": "F15",
+      "title": "Sharing website",
+      "description": "Index dan halaman VPS v1 membawa referensi akses/akun/kategori.",
+      "target": "Website adapter Rust + panel frontend",
+      "phases": [
+        "P07"
+      ],
+      "contracts": [
+        "ISteamSharingWebsiteSource"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/SteamSharingWebsiteSource.cs",
+        "NexaPlay/Core/Models/SteamSharingAppAccess.cs"
+      ],
+      "checks": [
+        "SharedAccountPageChecks, backend Python suite"
+      ],
+      "invariant": "access_id/account_id/revision stabil; tidak auto-rebind berdasarkan AppID."
+    },
+    {
+      "id": "F16",
+      "title": "Sharing native & renderer",
+      "description": "Akun JSON memakai renderer bersama melalui origin/request interception native.",
+      "target": "Tauri bridge tervalidasi + native adapter Rust",
+      "phases": [
+        "P01",
+        "P07"
+      ],
+      "contracts": [
+        "INativeSharingPageService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/NativeSharingPageService.cs",
+        "NexaPlay/Presentation/Views/Controls/SteamSharingWebPanel.xaml.cs",
+        "NexaPlay/Assets/Web/steam-sharing"
+      ],
+      "checks": [
+        "SharedAccountPageChecks, SteamSharingEmbedChecks.mjs"
+      ],
+      "invariant": "JSON dan website memiliki sumber kredensial/kode terpisah; reuse asset perlu adaptasi bridge. Probe kelayakan Tauri/remote-origin dilakukan P01 sebelum implementasi penuh P07."
+    },
+    {
+      "id": "F17",
+      "title": "Steam Guard",
+      "description": "Kode akun JSON diambil IMAP, akun website memakai provider website.",
+      "target": "Backend Rust dengan konfigurasi privat",
+      "phases": [
+        "P07"
+      ],
+      "contracts": [
+        "ISteamGuardService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/SteamGuardService.cs.example"
+      ],
+      "checks": [
+        "SteamGuardCodeChecks, backend identity/revision tests"
+      ],
+      "invariant": "not_required berbeda dari unavailable; capability bukan identitas login; nilai rahasia tidak di-embed."
+    },
+    {
+      "id": "F18",
+      "title": "Laporan & quota",
+      "description": "Laporan akun memakai jalur native atau server dan pembatasan per akun.",
+      "target": "Report use case/store Rust; server tetap",
+      "phases": [
+        "P07"
+      ],
+      "contracts": [
+        "IAccountReportService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/TelegramAccountReportService.cs.example",
+        "NexaPlay/Infrastructure/Persistence/AccountReportLimitStore.cs"
+      ],
+      "checks": [
+        "AccountReportLimitChecks, backend reports"
+      ],
+      "invariant": "5 menit, 3/hari, reset 00.00 WIB; retry tidak mengirim ganda; quota terpisah per sumber."
+    },
+    {
+      "id": "F19",
+      "title": "Aturan kunjungan Sharing",
+      "description": "Persetujuan, pengingat 48 jam dan scope kunjungan tab/submenu/Back.",
+      "target": "Visit state frontend + notice store Rust",
+      "phases": [
+        "P07"
+      ],
+      "contracts": [
+        "ISteamSharingNoticeService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/SteamSharingNoticeService.cs",
+        "NexaPlay/Core/Helpers/SteamSharingNoticeRules.cs"
+      ],
+      "checks": [
+        "SteamSharingNoticeChecks"
+      ],
+      "invariant": "Keluar ke menu lain mengakhiri kunjungan; Standard/Premium tetap diuji."
+    },
+    {
+      "id": "F20",
+      "title": "Steam & filesystem Windows",
+      "description": "Registry, VDF, manifest, library path, install folder, launch options dan kontrol proses.",
+      "target": "windows-rs + filesystem adapter",
+      "phases": [
+        "P05",
+        "P08"
+      ],
+      "contracts": [
+        "ISteamService",
+        "IAddGameSteamService",
+        "IBypassSteamService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Platform/SteamPlatformService.cs",
+        "NexaPlay/Infrastructure/Platform/SteamRestartCoordinator.cs",
+        "NexaPlay/Infrastructure/Platform/SteamLaunchConfiguration.cs"
+      ],
+      "checks": [
+        "NativeOperationChecks, BypassTargetAppIdChecks"
+      ],
+      "invariant": "Parent membuka Steam dengan izin pengguna biasa; stop/start bounded dan pemulihan terukur."
+    },
+    {
+      "id": "F21",
+      "title": "Helper & lease operasi",
+      "description": "Parent/child IPC, UAC, cancel/progres dan gate lintas proses.",
+      "target": "Helper Rust on-demand + typed IPC",
+      "phases": [
+        "P02",
+        "P08"
+      ],
+      "contracts": [],
+      "sources": [
+        "NexaPlay/Infrastructure/Platform/NativeOperationProcess.cs",
+        "NexaPlay/Infrastructure/Platform/NativeOperationWorker.cs",
+        "NexaPlay/Infrastructure/Services/GameOperationLease.cs"
+      ],
+      "checks": [
+        "NativeOperationChecks, AddGameSafetyChecks"
+      ],
+      "invariant": "Locked file berbeda dari access denied; bypass meminta UAC di awal; operasi saling eksklusif."
+    },
+    {
+      "id": "F22",
+      "title": "Antivirus & Defender",
+      "description": "Deteksi antivirus dan pengecualian path sebelum penulisan komponen yang memerlukan.",
+      "target": "Windows adapter Rust di helper",
+      "phases": [
+        "P08",
+        "P09"
+      ],
+      "contracts": [
+        "IWindowsDefenderService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Platform/WindowsDefenderService.cs"
+      ],
+      "checks": [
+        "NativeOperationChecks, PluginChecks dengan adapter fixture"
+      ],
+      "invariant": "Pengujian otomatis memakai simulasi; perubahan Defender nyata punya scope eksplisit."
+    },
+    {
+      "id": "F23",
+      "title": "NexaPlay Plugin",
+      "description": "Rilis paket resmi, file groups, preferences, health, pending restart dan rollback.",
+      "target": "Plugin engine/store Rust",
+      "phases": [
+        "P09"
+      ],
+      "contracts": [
+        "INexaPlayPluginService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/NexaPlayPluginService.cs",
+        "NexaPlay/Infrastructure/Services/PluginEngine.cs",
+        "NexaPlay/Infrastructure/Services/PluginFileTransaction.cs"
+      ],
+      "checks": [
+        "PluginChecks"
+      ],
+      "invariant": "Fitur off tetap off; state di luar reset client; UnRAR bukan kepemilikan plugin."
+    },
+    {
+      "id": "F24",
+      "title": "Add/Remove & Restart",
+      "description": "Provider berurutan, payload builder, Lua ganda/depotcache dan restart manual terpisah.",
+      "target": "AddGame use case Rust",
+      "phases": [
+        "P09"
+      ],
+      "contracts": [
+        "IAddGameService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/AddGameService.cs",
+        "NexaPlay/Infrastructure/Services/AddGamePayloadBuilder.cs",
+        "NexaPlay/Infrastructure/Services/AddGameFileInstaller.cs"
+      ],
+      "checks": [
+        "AddGameChecks, AddGameSafetyChecks"
+      ],
+      "invariant": "Byte Lua final dipertahankan; kegagalan commit bukan alasan fallback provider; sukses restart wajib Berhasil Restart Steam."
+    },
+    {
+      "id": "F25",
+      "title": "Online-Fix catalog",
+      "description": "Mapping resmi tunggal dan freshness gate bersama startup/detail/action.",
+      "target": "OnlineFix catalog service Rust",
+      "phases": [
+        "P10"
+      ],
+      "contracts": [
+        "IOnlineFixCatalogService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/OnlineFixCatalogService.cs"
+      ],
+      "checks": [
+        "OnlineFixChecks"
+      ],
+      "invariant": "Gagal revalidate mempertahankan cache tetapi tidak mengizinkan apply stale; semua packages adalah input wajib."
+    },
+    {
+      "id": "F26",
+      "title": "Online-Fix apply/remove",
+      "description": "Staging arsip, backup byte asli, durable journal dan recovery.",
+      "target": "Transactional archive use case Rust",
+      "phases": [
+        "P10"
+      ],
+      "contracts": [
+        "IOnlineFixService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/OnlineFixService.cs",
+        "NexaPlay/Infrastructure/Services/OnlineFixFileTransaction.cs"
+      ],
+      "checks": [
+        "OnlineFixChecks, OnlineFixPasswordChecks, archive fixtures"
+      ],
+      "invariant": "Remove menjaga file pengguna yang berubah; salah explicit password tidak fallback ke default."
+    },
+    {
+      "id": "F27",
+      "title": "Bypass file",
+      "description": "Target AppID, UAC awal, multipart download/extract langsung dan finalize Steam.",
+      "target": "Bypass use case + helper Rust",
+      "phases": [
+        "P11"
+      ],
+      "contracts": [
+        "IBypassExecutionService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/BypassExecutionService.cs",
+        "NexaPlay/Infrastructure/Services/BypassArchiveDownloader.cs",
+        "NexaPlay/Infrastructure/Services/EmbeddedBypassExtractor.cs"
+      ],
+      "checks": [
+        "BypassExecutionChecks, BypassTargetAppIdChecks"
+      ],
+      "invariant": "GameFilesMayHaveChanged harus benar; ekstraksi langsung tidak mempunyai rollback penuh seperti Online-Fix."
+    },
+    {
+      "id": "F28",
+      "title": "Tutorial, video & feedback",
+      "description": "Pemilihan tutorial, click-to-play, dialog ringkas dan hasil operasi bersama.",
+      "target": "UI components + tutorial Rust service",
+      "phases": [
+        "P05",
+        "P07",
+        "P11"
+      ],
+      "contracts": [
+        "IBypassTutorialVideoService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/BypassTutorialVideoService.cs",
+        "NexaPlay/Presentation/Helpers/GameOperationFeedback.cs"
+      ],
+      "checks": [
+        "GameOperationFeedbackChecks + visual/keyboard"
+      ],
+      "invariant": "Status pengguna ringkas; detail teknis berada di log; media di-dispose saat meninggalkan halaman."
+    },
+    {
+      "id": "F29",
+      "title": "Settings, cache & reset",
+      "description": "Load Games, preferensi, cache/data, sistem, plugin, lisensi dan status updater.",
+      "target": "Settings frontend + Rust services",
+      "phases": [
+        "P04",
+        "P06",
+        "P09",
+        "P12"
+      ],
+      "contracts": [],
+      "sources": [
+        "NexaPlay/Presentation/ViewModels/SettingsViewModel.cs"
+      ],
+      "checks": [
+        "Cache/feed SelfCheck + reset fixture"
+      ],
+      "invariant": "Clear Data berbeda dari Clear Cache dan plugin; IO reset dipindahkan keluar presentation."
+    },
+    {
+      "id": "F30",
+      "title": "Log & diagnostics",
+      "description": "Log service, crash capture, pemetaan feedback dan bukti operasi.",
+      "target": "Rust logging + crash handling",
+      "phases": [
+        "P01",
+        "P02",
+        "P13"
+      ],
+      "contracts": [
+        "IAppLogService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Logging/AppLogService.cs",
+        "NexaPlay/App.xaml.cs"
+      ],
+      "checks": [
+        "Redaction fixture, crash/cancel/timeout diagnostics"
+      ],
+      "invariant": "Email/token/password/key/cookie dan isi akun privat tidak masuk roadmap/log."
+    },
+    {
+      "id": "F31",
+      "title": "Update aplikasi & rilis",
+      "description": "Manifest aplikasi, status/download installer, handoff parent exit, signing dan distribusi.",
+      "target": "Rust updater adapter + pipeline installer",
+      "phases": [
+        "P01",
+        "P12",
+        "P13"
+      ],
+      "contracts": [
+        "IAppUpdateService"
+      ],
+      "sources": [
+        "NexaPlay/Infrastructure/Services/AppUpdateService.cs",
+        "NexaPlay/Presentation/Helpers/AppUpdateDialogContent.cs",
+        "NexaPlay/release/README.md"
+      ],
+      "checks": [
+        "SigningChecks.ps1, manifest/hash fixture, installed RC",
+        "P12-03 pada Windows minimum bersih dengan dan tanpa WebView2 secara offline"
+      ],
+      "invariant": "Versi app, katalog dan plugin berbeda; mandatory existing tidak memaksa update; hash final harus cocok. Schema dan signature updater Tauri berbeda dari manifest existing; kemasan minimal diprobe P01."
+    }
+  ],
+  "contracts": [
+    {
+      "name": "INavigationService",
+      "source": "NexaPlay/Contracts/Navigation/INavigationService.cs",
+      "members": [
+        "void Initialize(Frame frame);",
+        "bool Navigate<T>(object? parameter = null) where T : Microsoft.UI.Xaml.Controls.Page;",
+        "bool Navigate(Type pageType, object? parameter = null);",
+        "bool CanGoBack { get; }",
+        "void GoBack();"
+      ],
+      "features": [
+        "F02"
+      ]
+    },
+    {
+      "name": "IAccountReportService",
+      "source": "NexaPlay/Contracts/Services/IAccountReportService.cs",
+      "members": [
+        "Task<AccountReportResult> ReportAsync(FixEntry entry, CancellationToken ct = default);",
+        "Task<AccountReportResult> ReportDetailsAsync(FixEntry entry,string reason,string note,CancellationToken ct=default) => ReportAsync(entry,ct);"
+      ],
+      "features": [
+        "F18"
+      ]
+    },
+    {
+      "name": "IAddGameService",
+      "source": "NexaPlay/Contracts/Services/IAddGameService.cs",
+      "members": [
+        "bool IsGameInstalled(string appId);",
+        "IReadOnlyList<string> ListLibraryGames();",
+        "Task AddGameAsync(string appId, IProgress<BypassProgressState> progress, CancellationToken ct = default);",
+        "void CancelAdd(string appId);",
+        "Task<RemoveGameResult> RemoveGameAsync(string appId);",
+        "Task RestartSteamAsync(CancellationToken ct = default);"
+      ],
+      "features": [
+        "F24"
+      ]
+    },
+    {
+      "name": "IAddGameSteamService",
+      "source": "NexaPlay/Contracts/Services/IAddGameSteamService.cs",
+      "members": [
+        "Task StopAsync(string steamPath, CancellationToken ct = default);",
+        "Task StartAsync(string steamPath, CancellationToken ct = default) => throw new NotSupportedException();",
+        "Task ClearDownloadCacheAndRestartAsync(string steamPath, CancellationToken ct = default);"
+      ],
+      "features": [
+        "F20"
+      ]
+    },
+    {
+      "name": "IAppLogService",
+      "source": "NexaPlay/Contracts/Services/IAppLogService.cs",
+      "members": [
+        "event EventHandler<string> LogAppended;",
+        "void Log(string message);",
+        "void Log(string category, string message);",
+        "IReadOnlyList<string> GetRecentLogs(int count = 200);",
+        "Task<string> GetFullLogAsync();",
+        "void Clear();"
+      ],
+      "features": [
+        "F30"
+      ]
+    },
+    {
+      "name": "IAppUpdateService",
+      "source": "NexaPlay/Contracts/Services/IAppUpdateService.cs",
+      "members": [
+        "string CurrentVersion { get; }",
+        "Task<AppUpdateCheckResult> GetCachedStatusAsync();",
+        "Task<AppUpdateCheckResult> CheckForUpdatesAsync(bool force = false, CancellationToken ct = default);",
+        "Task<string> DownloadInstallerAsync(AppUpdateCheckResult update, IProgress<double>? progress = null, CancellationToken ct = default);",
+        "Task LaunchInstallerAndExitAsync(string installerPath, CancellationToken ct = default);"
+      ],
+      "features": [
+        "F31"
+      ]
+    },
+    {
+      "name": "IBypassExecutionService",
+      "source": "NexaPlay/Contracts/Services/IBypassExecutionService.cs",
+      "members": [
+        "Task<string?> FindGamePathAsync(FixEntry entry, CancellationToken ct = default);",
+        "Task<BypassRunResult> RunPreparedAsync(FixEntry entry, Func<CancellationToken, Task<string?>> prepareGamePath,",
+        "IProgress<BypassProgressState> progress, CancellationToken ct = default);",
+        "Task<BypassRunResult> RunAsync(FixEntry entry, string gamePath, IProgress<BypassProgressState> progress, CancellationToken ct = default);"
+      ],
+      "features": [
+        "F27"
+      ]
+    },
+    {
+      "name": "IBypassGamesDataService",
+      "source": "NexaPlay/Contracts/Services/IBypassGamesDataService.cs",
+      "members": [
+        "Task<IReadOnlyList<FixEntry>> GetAllFixesAsync(CancellationToken ct = default);",
+        "Task<IReadOnlyList<FixEntry>> GetNewFixesAsync(CancellationToken ct = default);",
+        "Task<IReadOnlyList<FixEntry>> GetSteamGamesAsync(CancellationToken ct = default);",
+        "Task<FixEntry?> GetFixAsync(int appId, CancellationToken ct = default);",
+        "Task RefreshAsync(CancellationToken ct = default);",
+        "void UpdateCacheItem(FixEntry updatedEntry);"
+      ],
+      "features": [
+        "F12"
+      ]
+    },
+    {
+      "name": "IBypassSteamService",
+      "source": "NexaPlay/Contracts/Services/IBypassSteamService.cs",
+      "members": [
+        "Task SynchronizeAsync(int appId, string gamePath, string exeHint, CancellationToken ct = default);",
+        "Task StopAsync(CancellationToken ct = default) => throw new NotSupportedException();",
+        "Task RestartAsync(CancellationToken ct = default) => throw new NotSupportedException();"
+      ],
+      "features": [
+        "F20"
+      ]
+    },
+    {
+      "name": "IBypassTutorialVideoService",
+      "source": "NexaPlay/Contracts/Services/IBypassTutorialVideoService.cs",
+      "members": [
+        "Task<BypassTutorialVideo> GetTutorialVideoAsync(int appId, GameCategory category, CancellationToken ct = default);"
+      ],
+      "features": [
+        "F28"
+      ]
+    },
+    {
+      "name": "ICatalogBootstrapService",
+      "source": "NexaPlay/Contracts/Services/ICatalogBootstrapService.cs",
+      "members": [
+        "string BundledSeedPath { get; }",
+        "string RuntimeDatabasePath { get; }",
+        "Task EnsureReadyAsync(CancellationToken ct = default);"
+      ],
+      "features": [
+        "F04"
+      ]
+    },
+    {
+      "name": "ICatalogRefreshState",
+      "source": "NexaPlay/Contracts/Services/ICatalogRefreshState.cs",
+      "members": [
+        "long Generation { get; }",
+        "long Advance();"
+      ],
+      "features": [
+        "F06"
+      ]
+    },
+    {
+      "name": "ICatalogRepository",
+      "source": "NexaPlay/Contracts/Services/ICatalogRepository.cs",
+      "members": [
+        "Task<GameEntry?> GetByAppIdAsync(int appId, CancellationToken ct = default);",
+        "Task<IReadOnlyList<GameEntry>> GetByAppIdsAsync(IReadOnlyList<int> appIds, CancellationToken ct = default);",
+        "Task<IReadOnlyDictionary<int, CatalogListingIndexEntry>> GetListingIndexByAppIdsAsync(IReadOnlyList<int> appIds, CancellationToken ct = default);",
+        "Task<IReadOnlyDictionary<int, bool>> GetEffectiveProtectionByAppIdsAsync(IReadOnlyList<int> appIds, CancellationToken ct = default);",
+        "Task<CatalogPage> QueryAsync(CatalogQuery query, CancellationToken ct = default);",
+        "Task<int> GetVersionAsync(CancellationToken ct = default);",
+        "Task ReplaceRuntimeOverridesAsync(IReadOnlyDictionary<int, CatalogRuntimeOverride> overrides, CancellationToken ct = default);",
+        "Task ApplyPatchAsync(CatalogPatch patch, CancellationToken ct = default);"
+      ],
+      "features": [
+        "F03"
+      ]
+    },
+    {
+      "name": "ICatalogUpdateService",
+      "source": "NexaPlay/Contracts/Services/ICatalogUpdateService.cs",
+      "members": [
+        "Task<CatalogUpdateResult> CheckAndApplyPatchesAsync(bool force = false, CancellationToken ct = default);"
+      ],
+      "features": [
+        "F05"
+      ]
+    },
+    {
+      "name": "ICoverImageCacheService",
+      "source": "NexaPlay/Contracts/Services/ICoverImageCacheService.cs",
+      "members": [
+        "Task<string?> GetCachedOrFetchAsync(int appId, string? sourceUrl, CancellationToken ct = default);",
+        "Task ClearCacheAsync();"
+      ],
+      "features": [
+        "F08"
+      ]
+    },
+    {
+      "name": "IDynamicFeedRefreshService",
+      "source": "NexaPlay/Contracts/Services/IDynamicFeedRefreshService.cs",
+      "members": [
+        "string GetLocalPath(DynamicFeedKind feed);",
+        "Task<DynamicFeedRefreshResult> RefreshAsync(bool force = false, CancellationToken ct = default);"
+      ],
+      "features": [
+        "F06"
+      ]
+    },
+    {
+      "name": "ILicenseService",
+      "source": "NexaPlay/Contracts/Services/ILicenseService.cs",
+      "members": [
+        "Task<LicenseInfo> LoadAsync();",
+        "Task<LicenseInfo> ValidateOnlineAsync(string licenseKey, string deviceId, CancellationToken ct = default);",
+        "Task<LicenseInfo> ValidateExistingAsync(CancellationToken ct = default);",
+        "Task<LicenseInfo> ActivateAsync(string licenseKey, CancellationToken ct = default);",
+        "Task SaveAsync(LicenseInfo info);",
+        "Task DeactivateAsync();",
+        "string GetDeviceId();"
+      ],
+      "features": [
+        "F13"
+      ]
+    },
+    {
+      "name": "IMetadataService",
+      "source": "NexaPlay/Contracts/Services/IMetadataService.cs",
+      "members": [
+        "bool IsCacheAvailable { get; }",
+        "Task<GameEntry?> GetMetadataAsync(int appId, CancellationToken ct = default);",
+        "Task<IReadOnlyList<GameEntry>> GetMetadataBatchAsync(IReadOnlyList<int> appIds, CancellationToken ct = default);",
+        "Task<IReadOnlyList<GameEntry>> SearchAsync(string query, int maxResults = 50, CancellationToken ct = default);",
+        "Task<IReadOnlyList<int>> GetPopularAppIdsAsync(CancellationToken ct = default);",
+        "Task<IReadOnlyList<int>> GetNewFixAppIdsAsync(CancellationToken ct = default);",
+        "Task RefreshAsync(bool forceDownload = false, CancellationToken ct = default);",
+        "Task<MetadataRefreshResult> RefreshDynamicSourcesAsync(bool force = false, IProgress<double>? progress = null, CancellationToken ct = default);",
+        "Task WarmupEssentialSourcesAsync(IProgress<MetadataWarmupProgress>? progress = null, CancellationToken ct = default);",
+        "Task ClearCacheAsync();"
+      ],
+      "features": [
+        "F03"
+      ]
+    },
+    {
+      "name": "INativeSharingPageService",
+      "source": "NexaPlay/Contracts/Services/INativeSharingPageService.cs",
+      "members": [
+        "string AssetsRoot { get; }",
+        "Task<NativeSharingResponse> HandleAsync(FixEntry account,string requestUri,string method,string body,CancellationToken ct);"
+      ],
+      "features": [
+        "F16"
+      ]
+    },
+    {
+      "name": "INexaPlayOverrideService",
+      "source": "NexaPlay/Contracts/Services/INexaPlayOverrideService.cs",
+      "members": [
+        "Task<NexaPlayCatalogOverride?> GetCatalogOverrideAsync(int appId, CancellationToken ct = default);",
+        "Task<NexaPlayDetailOverride?> GetDetailOverrideAsync(int appId, CancellationToken ct = default);",
+        "Task<IReadOnlySet<int>> GetOverriddenAppIdsAsync(CancellationToken ct = default);",
+        "Task<IReadOnlyDictionary<int, NexaPlayCatalogOverride>> GetCachedCatalogOverridesAsync(CancellationToken ct = default);",
+        "Task RefreshAsync(CancellationToken ct = default);"
+      ],
+      "features": [
+        "F07"
+      ]
+    },
+    {
+      "name": "INexaPlayPluginService",
+      "source": "NexaPlay/Contracts/Services/INexaPlayPluginService.cs",
+      "members": [
+        "NexaPlayPluginStatus Status { get; }",
+        "event Action? Changed;",
+        "Task CheckStartupAsync(CancellationToken ct = default);",
+        "Task SetupFirstRunAsync(CancellationToken ct = default);",
+        "Task<NexaPlayPluginStatus> SetOptionsAsync(bool enabled, bool steamGames, bool cloudFix, CancellationToken ct = default);",
+        "Task<NexaPlayPluginStatus> StageOptionsAsync(bool enabled, bool steamGames, bool cloudFix, CancellationToken ct = default);",
+        "Task<NexaPlayPluginStatus> ApplyPendingAndRestartAsync(CancellationToken ct = default);",
+        "Task<NexaPlayPluginStatus> CheckHealthAsync(CancellationToken ct = default);",
+        "string GetLuaRoot(string steamPath);",
+        "IReadOnlyList<string> GetLuaRoots(string steamPath);",
+        "void RegisterLuaGame(string steamPath, string appId);"
+      ],
+      "features": [
+        "F23"
+      ]
+    },
+    {
+      "name": "IOnlineFixCatalogService",
+      "source": "NexaPlay/Contracts/Services/IOnlineFixCatalogService.cs",
+      "members": [
+        "Task RefreshAsync(CancellationToken ct = default);",
+        "Task<OnlineFixEntry?> GetAsync(int appId, CancellationToken ct = default);"
+      ],
+      "features": [
+        "F25"
+      ]
+    },
+    {
+      "name": "IOnlineFixService",
+      "source": "NexaPlay/Contracts/Services/IOnlineFixService.cs",
+      "members": [
+        "Task RefreshCatalogAsync(CancellationToken ct = default);",
+        "Task<bool> CheckAvailabilityAsync(int appId, CancellationToken ct = default);",
+        "Task<OnlineFixResult> ApplyAsync(int appId, IProgress<BypassProgressState> progress, CancellationToken ct = default);",
+        "Task<OnlineFixResult> UnfixAsync(int appId, CancellationToken ct = default);",
+        "bool IsApplied(int appId);"
+      ],
+      "features": [
+        "F26"
+      ]
+    },
+    {
+      "name": "IStandardLicenseLauncher",
+      "source": "NexaPlay/Contracts/Services/IStandardLicenseLauncher.cs",
+      "members": [
+        "bool IsEnabled { get; }",
+        "Task<LicenseInfo?> PrepareAsync(CancellationToken ct = default);"
+      ],
+      "features": [
+        "F14"
+      ]
+    },
+    {
+      "name": "ISteamGuardService",
+      "source": "NexaPlay/Contracts/Services/ISteamGuardService.cs",
+      "members": [
+        "Task<string> FetchLatestSteamGuardCodeAsync(string username, CancellationToken cancellationToken = default);"
+      ],
+      "features": [
+        "F17"
+      ]
+    },
+    {
+      "name": "ISteamService",
+      "source": "NexaPlay/Contracts/Services/ISteamService.cs",
+      "members": [
+        "string? GetSteamBasePath();",
+        "IReadOnlyList<string> GetLibraryPaths();",
+        "IReadOnlyList<InstalledGame> ScanInstalledGames();",
+        "string? ResolveGameInstallPath(int appId);",
+        "string? GetGameName(int appId);",
+        "Task<SteamFinalizeResult> FinalizeBypassAsync(int appId, string? launchOptions);",
+        "Task RestoreManagedManifestReadOnlyAsync(CancellationToken ct = default);",
+        "Task RestartAsync();"
+      ],
+      "features": [
+        "F20"
+      ]
+    },
+    {
+      "name": "ISteamSharingNoticeService",
+      "source": "NexaPlay/Contracts/Services/ISteamSharingNoticeService.cs",
+      "members": [
+        "bool IsVisitAccepted { get; }",
+        "Task<bool> NeedsAcknowledgementAsync(CancellationToken ct = default);",
+        "Task<bool> AcknowledgeAsync(bool hasRead, bool suppressTwoDays, CancellationToken ct = default);",
+        "void EndVisit();"
+      ],
+      "features": [
+        "F19"
+      ]
+    },
+    {
+      "name": "ISteamSharingWebsiteSource",
+      "source": "NexaPlay/Contracts/Services/ISteamSharingWebsiteSource.cs",
+      "members": [
+        "bool UsesAppPages => false;",
+        "Task<IReadOnlyList<FixEntry>> GetGamesAsync(CancellationToken ct = default);",
+        "Task<int> ResolvePlayGuideAppIdAsync(int appId, CancellationToken ct = default);"
+      ],
+      "features": [
+        "F15"
+      ]
+    },
+    {
+      "name": "ISteamStoreService",
+      "source": "NexaPlay/Contracts/Services/ISteamStoreService.cs",
+      "members": [
+        "Task<GameDetailEntry?> GetDetailAsync(int appId, CancellationToken ct = default);",
+        "Task InvalidateCacheAsync(int appId);",
+        "Task ClearCacheAsync();"
+      ],
+      "features": [
+        "F08"
+      ]
+    },
+    {
+      "name": "IWindowsDefenderService",
+      "source": "NexaPlay/Contracts/Services/IWindowsDefenderService.cs",
+      "members": [
+        "Task<IReadOnlyList<AntivirusInfo>> DetectAntivirusAsync();",
+        "Task<bool> AddExclusionAsync(string path);",
+        "Task<DefenderExclusionResult> EnsurePathExcludedAsync(string path);",
+        "Task<bool> IsPathExcludedAsync(string path);",
+        "Task<IReadOnlyList<string>> GetExclusionsAsync();"
+      ],
+      "features": [
+        "F22"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Target disepakati",
+      "text": "Seluruh C# dipindahkan bertahap ke Rust/Tauri. XAML direbuild; desain, aset dan perilaku menjadi acuan.",
+      "state": "Tetap"
+    },
+    {
+      "title": "Frontend dipilih pada P01",
+      "text": "Tauri 2 + Svelte 5/TypeScript 6/Vite 8 dipakai untuk shell SPA lokal; versi diuji dan lockfile dicatat. P01-04 membuktikan token desain, enam tujuan, Back/Forward dan fokus keyboard; isi/behavior halaman fitur tetap tahap pemilik.",
+      "state": "Dipilih"
+    },
+    {
+      "title": "Pencarian Games tetap memakai substring",
+      "text": "P03-04 membandingkan unicode61 dan trigram dengan nama effective. Keduanya mengubah hasil pendek atau urutan. Pertahankan AppID dan LIKE pada normalized_name dengan urutan nama lalu AppID.",
+      "state": "Dipilih"
+    },
+    {
+      "title": "Engine arsip belum dipilih",
+      "text": "Library/tool pengganti harus melewati corpus ZIP/RAR/RAR5/7z/solid/multipart/enkripsi yang sudah ada.",
+      "state": "Terbuka"
+    },
+    {
+      "title": "Backend tetap terpisah",
+      "text": "Python Sharing/Builder, SQLite server Sharing, R2 dan Supabase tetap. Migrasi client tidak memindahkan database akun ke Supabase.",
+      "state": "Tetap"
+    },
+    {
+      "title": "Performa harus diukur",
+      "text": "P00 menyimpan baseline Release offline dan ambang pengguna: exact behavior, startup median/query p95 maksimal 1,10x, RAM process tree 1,15x. Perangkat rendah dan hasil Rust tetap diuji sebelum cutover.",
+      "state": "Ambang disetujui"
+    },
+    {
+      "title": "Hasil analyzer harus direkonsiliasi",
+      "state": "Tercatat",
+      "text": "Audit snapshot: tool menamai WinUI sebagai library, ui_files=0, satu parse error dan beberapa ready dengan export=0. Discovery tool membantu memilih kandidat; scope desktop dan sumber tetap menentukan rencana."
+    },
+    {
+      "title": "Bukti per unit dan jalur fallback",
+      "state": "Terbuka",
+      "text": "P00 memetakan unit/dependency, end state dan cara uji. P02 membuktikan satu leaf domain sebelum Games. Method async/instance/Win32/UI membutuhkan harness khusus bila bridge CLI tidak mendukung."
+    },
+    {
+      "title": "Risiko kelayakan diperiksa lebih awal",
+      "state": "Arah dipilih",
+      "text": "P01 membuktikan paket uji Windows 11 dan simulasi. Seluruh uji minimum Windows 10 dan WebView2 offline dijadwalkan di P12-03 sesuai keputusan 30 Desember. P10 dan P11 dapat berjalan tanpa VM."
+    },
+    {
+      "title": "Adapter updater existing dipilih",
+      "state": "Arah dipilih",
+      "text": "P01 memilih adapter Rust untuk manifest installer NexaPlay existing; plugin updater Tauri tidak dipasang. Installer migrasi terpisah/side-by-side diprobe di P01-07; implementasi, signing dan upgrade/rollback final tetap P12/P13. Manifest publik tidak diubah."
+    }
+  ],
+  "history": [
+    {
+      "version": "1.4.3",
+      "date": "2026-12-30",
+      "text": "P12-01, P12-02, P12-05 dan P12-07 lulus fixture. Manifest, cooldown, hash download, handoff parent, copy-first dan runbook tersedia. P12-03 tetap menunggu Windows 10 1809 bersih dan WebView2 offline resmi; P12-04 menunggu signer; P12-06 menunggu RC. Total 84/96."
+    },
+    {
+      "version": "1.4.2",
+      "date": "2026-12-30",
+      "text": "P11 6/6 lulus pada profil isolasi. Target, izin, multipart, cancel, perubahan parsial dan WebView2 diuji. Total 80/96, port dan fondasi 72/88. Mulai P12-01. P07-03 dan P07-05 tetap terbuka."
+    },
+    {
+      "version": "1.4.1",
+      "date": "2026-12-30",
+      "text": "P10 7/7 pada profil uji. Katalog, unduhan, arsip terenkripsi dan multipart, pemulihan serta WebView2 lulus. Total 74/96, port dan fondasi 66/88. P11 dimulai pada fixture. P12-03 memuat seluruh verifikasi Windows minimum."
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-12-30",
+      "text": "Sesuai arahan pengguna, P12-03 mengambil alih semua kriteria P10-08. ID lama dipensiunkan. Abaikan centang lokal P10-08 saat meninjau ekspor lama. P12-03 tetap terbuka sampai uji nyata lulus. Total 67/96 dan port serta fondasi 59/88 setelah penggabungan. P10-01 dimulai."
+    },
+    {
+      "version": "1.3.1",
+      "date": "2026-12-30",
+      "text": "P08-03 dan P09-01 selesai. Helper sekali jalan lulus pemeriksaan izin elevated dan autentikasi pipe Windows. Verifikasi rilis resmi 1.0.2 mencakup 14 file, pin deployer dan penggunaan ulang cache pada profil terpisah. Operasi UI tetap pada fixture. P08 6/6, P09 7/7, total 67/97, port dan fondasi 59/89. P07-03 dan P07-05 tetap tertunda. P10 belum dimulai."
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-30",
+      "text": "P07-03 dan P07-05 ditunda sesuai arahan pengguna. P08 dapat berjalan setelah P06 karena operasi lokal di profil uji tidak memakai akses akun Sharing. P07 tetap wajib sebelum P13. P09 dapat diuji pada profil terisolasi setelah lease dan pemulihan P08 lulus. Helper berizin tinggi tidak diperlukan untuk fixture. P10 tetap menunggu P08 dan P09. P08 5/6 dan P09 6/7 pada fixture, total 65/97, port dan fondasi 57/89. Helper elevated P08-03 dan paket resmi P09-01 masih terbuka."
+    },
+    {
+      "date": "2026-12-30",
+      "version": "1.2.11",
+      "text": "P07 terverifikasi 5/7. Indeks, panel Svelte/Tauri, identitas website, laporan, kuota dan pengingat lulus fixture Rust dan WebView2. P07-03 dan P07-05 terhambat pada akses akun dan kode verifikasi. Total 54/97, port dan fondasi 46/89. P08 menunggu P07."
+    },
+    {
+      "date": "2026-12-29",
+      "version": "1.2.10",
+      "text": "P06 selesai 6/6. Identitas perangkat dan penyimpanan lisensi cocok dengan fixture .NET. Validasi lokal, akses Standard dan Premium, Settings, reset dan startup lulus pengujian Rust dan WebView2. StoreDirectory cocok 219/219 dengan C#. Total 49/97, port dan fondasi 41/89. Berikutnya P07-01."
+    },
+    {
+      "date": "2026-12-29",
+      "version": "1.2.9",
+      "text": "P05 selesai 6/6. Home, Library baca saja, detail game dan Bypass, navigasi, tutorial dan feedback lulus uji fixture WebView2 dan Rust. Pemilihan pesan gagal cocok 224/224 dengan C#. Total 43/97, port dan fondasi 35/89. Berikutnya P06-01."
+    },
+    {
+      "date": "2026-12-28",
+      "version": "1.2.8",
+      "text": "P04 selesai 6/6. Uji HTTP lokal dan SQLite membuktikan pemulihan patch, lima feed, ETag, override, pencarian, cache dan pembatalan saat reset. Games native mempertahankan pencarian selama pembaruan. Total 37/97, port dan fondasi 29/89. Berikutnya P05-01."
+    },
+    {
+      "date": "2026-12-28",
+      "version": "1.2.7",
+      "text": "P04-02 selesai. Manifest/chain, validasi path-size-SHA, upsert/delete transaksional dan rollback saat update terinterupsi diuji. P04-03 menjadi task berikutnya."
+    },
+    {
+      "date": "2026-12-28",
+      "version": "1.2.6",
+      "text": "P03-07 selesai. Kandidat batas working set 40 MiB/WebView2 menghasilkan 27/27 gate, median RSS cold 222,03 MiB dan warm 222,04 MiB, di bawah 1,15× P00. P04-01 selesai dengan validasi seed, migrasi schema additive, arsip runtime korup dan publish copy atomik. P04 dilanjutkan ke P04-02."
+    },
+    {
+      "date": "2026-12-28",
+      "version": "1.2.5",
+      "text": "P03-07 dijeda atas permintaan pengguna. Kandidat batas working set WebView2 40 MiB per proses sudah dibangun. Eksperimen awal 218,93 MiB memerlukan verifikasi pada kandidat. Status tetap blocked, P03 6/7, total 30/97. P04 menunggu."
+    },
+    {
+      "date": "2026-12-28",
+      "version": "1.2.4",
+      "text": "P03-07 tetap blocked. Delapan query termasuk AppID dan startup lulus. Optimasi WebView2 menghemat sekitar 70 MiB saat diminimalkan. Median puncak RSS Games aktif cold 384,41 MiB dan warm 384,53 MiB melampaui 1,15× P00. P03 6/7, port dan fondasi 22/89, total 30/97. P04 menunggu."
+    },
+    {
+      "date": "2026-12-28",
+      "version": "1.2.3",
+      "text": "P03-07 tetap blocked. Audit sepuluh run memverifikasi proses dan profil WebView2 milik pengujian. Median puncak RSS cold 383,84 MiB dan warm 382,20 MiB masih melewati 1,15× P00. USS dicatat untuk diagnosis. P03 6/7, total 30/97. P04 menunggu."
+    },
+    {
+      "date": "2026-12-28",
+      "version": "1.2.2",
+      "text": "P03 Games 6/7. P03-01 sampai P03-06 lulus uji SQLite, lookup, pencarian, filter, urutan harian, prefetch dan UI. Delapan hasil query Release cocok dengan P00. P03-07 terhambat RAM seluruh proses termasuk WebView2. Pengguna mempertahankan batas 1,15x P00. P04 menunggu. Port dan fondasi 22/89, total 30/97."
+    },
+    {
+      "date": "2026-12-27",
+      "version": "1.2.1",
+      "text": "P02 7/7 selesai. Core domain, adapter boundary, shared Tokio executor, blocking worker limits, atomic profile store, parity harness, supplementary identity and leaf gate lulus. P02 mereplay 278 owner cases serta 4 identity cases, tanpa klaim bahwa seluruh 326 kasus sudah dipindahkan. P10-08 dan P12-03 tetap menyimpan verifikasi Windows minimum. Port dan fondasi 16/89, total 24/97. Berikutnya P03."
+    },
+    {
+      "date": "2026-12-27",
+      "version": "1.2.0",
+      "text": "P01 9/9 sesuai urutan baru yang diminta pengguna. P01-07 mempertahankan bukti paket host, sedangkan uji minimum nyata dan instalasi offline dipisah ke P10-08. ID dan draft lama tetap, centang P01-07 tidak berlaku untuk P10-08. P01-08 lulus dua siklus panel sintetis. P01-09 lulus 8 tes dependensi terpisah. Shell 10 tes, build normal dan smoke Release lulus. 17/97 task, port dan fondasi 9/89. Berikutnya P02 tanpa menunggu VM."
+    },
+    {
+      "date": "2026-12-27",
+      "version": "1.1.6",
+      "text": "P01-07 menunggu Windows 10 1809 x64 dan uji offline pada mesin bersih. Di Windows 11 x64, instalasi dan penghapusan NSIS, resource/helper, penolakan platform sintetis dan tiga uji native WebView2 lulus. Satu dialog pemulihan saat runtime tidak tersedia. Dependensi desktop dan skill Graphify disesuaikan. Delapan tes Rust dan build normal lulus. P01 tetap 6/9, fondasi dan port 6/88. P01-08 dan P01-09 masih terbuka."
+    },
+    {
+      "date": "2026-12-09",
+      "version": "1.1.5",
+      "text": "P01-06 selesai: lifecycle shell, dialog startup failure/recovery dan log JSONL backend terbatas tanpa data privat; startup tidak memuat katalog/provider. Check 8 tes Rust, frontend/fmt/clippy serta normal Debug/Release lulus. Agent-desktop membuktikan 12 run sesuai ekspektasi/36 snapshot, resize/minimize/maximize/restore, Close native/reopen, tiga fault +recovery dan reflow zoom 100–200%; DPI fisik hanya 125%. Fixture inert 64 MiB +proxy eksternal gagal siap 910 ms. close-app timeout tidak dihitung lulus, PID uji dibersihkan; investigasi terminasi terbuka sebelum P13. 623 file harian identik, normal artifact bebas probe. P01 6/9, port/fondasi 6/88; berikutnya P01-07, gate keseluruhan P01/P02 belum lulus/dimulai."
+    },
+    {
+      "date": "2026-12-09",
+      "version": "1.1.4",
+      "text": "P01-05 selesai: AppManifest dan capability lokal main untuk status DTO, validasi native caller/origin dan payload schema version 1, config credential backend runtime tanpa Debug/Serialize. Probe terpisah agent-desktop lulus 11 kasus lokal dan 4 remote (registered canary wajib ACL-denied, tanpa efek file/Steam); 7 tes Rust dan lint all-features, normal Debug/Release smoke lulus. Permission/asset/handler probe dibersihkan dari build normal; 623 file harian tetap sama. P01 5/9; port/fondasi 5/88. P01-06 sampai P01-09 serta gate keseluruhan P01 tetap terbuka, P02 belum dimulai."
+    },
+    {
+      "date": "2026-12-09",
+      "version": "1.1.3",
+      "text": "P01-04 selesai: token netral/Segoe/spacing, sidebar 200/68px dengan enam tujuan, History Back/Forward/reload/branch, dedup halaman aktif, fokus h1 dan skip link. Build Debug/Release dan Check lulus; uji native agent-desktop memverifikasi navigasi, Tab/Enter/Shift+Tab, compact serta Close. 623 file profil harian identik. P01 4/9; port/fondasi 4/88. Kerangka halaman belum menghubungkan fitur bisnis; P01-05 sampai P01-09 dan gate keseluruhan P01 tetap terbuka, P02 belum dimulai."
+    },
+    {
+      "date": "2026-12-09",
+      "version": "1.1.2",
+      "text": "P01-01 sampai P01-03 selesai: keputusan Tauri/Svelte/TypeScript/Vite dan workspace, build native Debug/Release x64, profil migration 9 direktori, tiga tes isolasi dan lint, smoke agent-desktop dengan status Rust siap, resize serta reopen/Close. Hash 623 file data harian tetap. Satu jalur close-app tool menyisakan proses tanpa window; uji tombol Close berikutnya lulus, lifecycle lengkap tetap P01-06. P01 3/9; port/fondasi 3/88. P01-04 sampai P01-09 serta gate keseluruhan P01 belum lulus; P02 belum dimulai."
+    },
+    {
+      "date": "2026-12-09",
+      "version": "1.1.1",
+      "text": "P00-04–P00-08 selesai: baseline Release offline terisolasi 5 cold-data/5 warm-data dan 8 query, capture native 8 halaman + 2 ukuran kecil, 326 observed C# cases pada 12 keluarga, ambang pengguna dan cutover/rollback, ledger unit/dependency. Persiapan 8/8; port 0/88. P01 belum dimulai dan menunggu instruksi pengguna. Bukti fixture tidak menyatakan parity Rust atau produksi."
+    },
+    {
+      "date": "2026-12-09",
+      "version": "1.1.0",
+      "text": "Audit rust-anything/source/Tauri mempertahankan 14 tahap dan menambah 5 butir: peta unit/dependency, 3 probe kelayakan awal, serta bukti satu leaf domain sebelum Games. Kontrak device/license, schema query, updater dan cakupan parity diperjelas. Tidak ada port atau task implementasi yang ditandai selesai."
+    },
+    {
+      "date": "2026-12-09",
+      "version": "1.0.1",
+      "text": "Skill rust-anything v5.2.0 dipasang global/proyek beserta CLI Windows; hash dan analyze C# fixture terverifikasi. Cargo/Rustup masih belum tersedia. Panduan integrasi: RUST_ANYTHING.md. Tidak ada task port yang berubah."
+    },
+    {
+      "date": "2026-12-05",
+      "version": "1.0.0",
+      "text": "Roadmap awal: inventaris kontrak, 14 tahap bergate, diagram, centang lokal dan arahan AI. Belum ada port Rust."
+    }
+  ]
+}
+</script>
+<script>
+'use strict';
+const data = JSON.parse(document.getElementById('roadmap-data').textContent);
+const $ = id => document.getElementById(id);
+const e = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const source = path => `<a href="${encodeURI('../../../' + path)}">${e(path)}</a>`;
+const names = {todo:'Belum dikerjakan',doing:'Sedang dikerjakan',blocked:'Terhambat',done:'Selesai'};
+const tasks = data.phases.flatMap(p=>p.tasks);
+const taskMap = new Map(tasks.map(t=>[t.id,t]));
+const storageKey = 'nexaplay.rust-roadmap.draft.v1';
+let draft = {}, storageAvailable = true;
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+  if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+    for (const [id,value] of Object.entries(saved)) if(taskMap.has(id) && typeof value === 'boolean' && value !== (taskMap.get(id).status==='done')) draft[id] = value;
+  }
+} catch { storageAvailable = false; }
+function checked(task){return Object.hasOwn(draft,task.id) ? draft[task.id] : task.status==='done';}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(draft));}catch{storageAvailable=false;}updateDraftBanner();}
+function updateDraftBanner(){
+  const count=Object.keys(draft).length;
+  const banner=$('draft-banner');
+  banner.hidden=!count&&storageAvailable;
+  banner.classList.toggle('storage-error',!storageAvailable);
+  banner.textContent=storageAvailable ? `${count} catatan centang lokal berbeda dari file resmi. Ringkasan progres resmi tidak berubah. Ekspor sebelum dibawa ke sesi AI.` : `Penyimpanan browser tidak tersedia. ${count} catatan hanya bertahan selama halaman ini terbuka; gunakan Ekspor catatan.`;
+}
+document.querySelectorAll('[data-version]').forEach(el=>el.textContent='v'+data.version);
+$('updated').textContent=`Versi ${data.version} · ${data.updated}`;
+const prep=data.phases[0].tasks;
+const port=data.phases.slice(1).flatMap(p=>p.tasks);
+const portDone=port.filter(t=>t.status==='done').length;
+$('migration-percent').textContent=Math.round(portDone/port.length*100)+'%';
+$('migration-progress').value=portDone/port.length*100;
+$('migration-count').textContent=`${portDone} dari ${port.length} butir port terverifikasi. Persiapan P00 dihitung terpisah.`;
+$('prep-count').textContent=`${prep.filter(t=>t.status==='done').length} / ${prep.length}`;
+$('feature-count').textContent=`${data.features.length} fitur`;
+$('scope-count').textContent=`${data.contracts.length} interface publik · ${data.phases.length} tahap · ${tasks.length} butir kerja. Backend existing dipertahankan.`;
+const next=data.phases.find(p=>p.tasks.some(t=>t.status!=='done'));
+$('next-title').textContent=next ? `${next.id} · ${next.title}` : 'Semua tahap telah selesai';
+$('next-description').textContent=next ? next.outcome : 'Periksa penerimaan akhir dan hasil distribusi.';
+$('next-list').innerHTML=next ? next.tasks.filter(t=>t.status!=='done').slice(0,3).map(t=>`<li><a href="#${t.id}">${e(t.title)}</a><span>${e(t.id)} · ${e(t.accept)}</span></li>`).join('') : '';
+$('route').innerHTML=data.phases.map(p=>`<li><a href="#${p.id}"><strong>${p.id}</strong>${e(p.title)}</a></li>`).join('');
+function taskHTML(t){return `<li class="task" id="${t.id}" data-task="${t.id}" data-done="${t.status==='done'}"><label for="check-${t.id}"><input id="check-${t.id}" type="checkbox" data-check="${t.id}" ${checked(t)?'checked':''} aria-describedby="accept-${t.id}"><span><span class="task-title">${e(t.title)}</span><span class="task-meta"><span class="mono">${t.id}</span><span class="pill ${t.status}">Resmi: ${names[t.status]}</span><span class="pill local-mark" ${Object.hasOwn(draft,t.id)?'':'hidden'}>Catatan lokal</span></span></span></label><span id="accept-${t.id}" class="accept">${e(t.accept)}</span>${t.evidence.length?`<div class="evidence">Bukti resmi:${t.evidence.map(source).join('')}</div>`:''}</li>`;}
+$('phases').innerHTML=data.phases.map((p,i)=>{
+  const done=p.tasks.filter(t=>t.status==='done').length;
+  const unready=p.depends.filter(id=>data.phases.find(x=>x.id===id).tasks.some(t=>t.status!=='done'));
+  const status=done===p.tasks.length?'done':p.tasks.some(t=>t.status==='blocked')?'blocked':p.tasks.some(t=>t.status==='doing')?'doing':'todo';
+  const label=status==='done'?'Gate selesai':unready.length?'Menunggu prasyarat':i===0?'Lengkapi acuan':names[status];
+  return `<article class="phase" id="${p.id}"><div class="phase-head"><span class="phase-index">${String(i).padStart(2,'0')}</span><div><h3>${e(p.title)}</h3><p>${e(p.outcome)}</p></div><span class="pill ${status}">${label}</span></div><div class="phase-meter"><progress value="${done}" max="${p.tasks.length}" aria-label="Progres resmi ${p.id}"></progress><small>${done}/${p.tasks.length} butir resmi selesai</small></div><details ${i===0?'open':''}><summary>Checklist, dependensi & kriteria kelulusan</summary><div class="phase-body"><p class="reason">${e(p.why)}</p><p class="depends"><strong>Prasyarat:</strong> ${p.depends.length?p.depends.map(id=>`<a href="#${id}">${id}</a>`).join(''):'Tidak ada. Mulai di sini.'}${unready.length?' · Gate prasyarat belum lulus.':''}</p><ul class="tasks">${p.tasks.map(taskHTML).join('')}</ul><div class="gate"><strong>Gate ${p.id}</strong>${e(p.gate)}</div><div class="refs"><strong>Acuan source & dokumen:</strong>${p.refs.map(source).join('')}</div></div></details></article>`;
+}).join('');
+$('inventory-summary').textContent=`${data.features.length} kelompok capability memetakan seluruh ${data.contracts.length} interface publik C#, termasuk anggota fungsi/properti/event. Buka kartu untuk melihat alur, lokasi acuan, target Rust dan pengujiannya. Pencarian di atas juga memfilter inventaris ini.`;
+$('features').innerHTML=data.features.map(f=>{
+  const contracts=data.contracts.filter(c=>f.contracts.includes(c.name));
+  return `<details class="feature" id="${f.id}"><summary><span class="mono">${f.id}</span>${e(f.title)}</summary><div class="feature-body"><p>${e(f.description)}</p><div class="invariant"><strong>Yang wajib dipertahankan:</strong> ${e(f.invariant)}</div><dl><dt>Target</dt><dd>${e(f.target)}</dd><dt>Tahap terkait</dt><dd class="feature-stages">${f.phases.map(id=>`<a class="pill" href="#${id}">${id}</a>`).join('')}</dd><dt>Acuan implementasi</dt><dd class="refs">${f.sources.map(source).join('')}</dd><dt>Verifikasi yang dipindahkan</dt><dd>${f.checks.map(e).join(' · ')}</dd></dl>${contracts.length?'<h4>Permukaan kontrak existing</h4>'+contracts.map(c=>`<div class="contract">${source(c.source)}<pre><code>${e(c.members.join('\n'))}</code></pre></div>`).join(''):'<p class="muted">Diorkestrasi oleh page/ViewModel atau helper internal; perilakunya diuji bersama use case terkait.</p>'}</div></details>`;
+}).join('');
+$('decision-list').innerHTML=data.decisions.map(d=>`<article class="panel decision"><span class="pill ${d.state==='Terbuka'?'doing':''}">${e(d.state)}</span><h3>${e(d.title)}</h3><p>${e(d.text)}</p></article>`).join('');
+$('history').innerHTML=data.history.map(h=>`<li><strong>${e(h.version)} · ${e(h.date)}</strong> — ${e(h.text)}</li>`).join('');
+function filter(){
+  const q=$('query').value.toLocaleLowerCase('id').trim();
+  const status=$('status-filter').value;
+  let visibleTasks=0,visiblePhases=0,visibleFeatures=0;
+  for(const p of data.phases){
+    const phaseText=[p.id,p.title,p.outcome,p.why,p.gate,...p.refs].join(' ').toLocaleLowerCase('id');
+    let count=0;
+    for(const t of p.tasks){
+      const match=(!q||(phaseText+' '+t.id+' '+t.title+' '+t.accept).toLocaleLowerCase('id').includes(q))&&(status==='all'||t.status===status);
+      $(t.id).hidden=!match;if(match)count++;
+    }
+    $(p.id).hidden=!count;
+    if(count){visibleTasks+=count;visiblePhases++;if(q||status!=='all')$(p.id).querySelector('details').open=true;}
+  }
+  for(const f of data.features){
+    const members=data.contracts.filter(c=>f.contracts.includes(c.name)).flatMap(c=>c.members);
+    const match=!q||JSON.stringify([f,members]).toLocaleLowerCase('id').includes(q);
+    $(f.id).hidden=!match;if(match){visibleFeatures++;if(q)$(f.id).open=true;}
+  }
+  $('result-count').textContent=`${visiblePhases} tahap · ${visibleTasks} butir · ${visibleFeatures} fitur cocok`;
+  $('empty-phases').hidden=visiblePhases>0;$('empty-features').hidden=visibleFeatures>0;
+}
+$('query').addEventListener('input',filter);$('status-filter').addEventListener('change',filter);
+$('phases').addEventListener('change',event=>{
+  const input=event.target;if(!input.matches('[data-check]'))return;
+  const task=taskMap.get(input.dataset.check);
+  if(input.checked===(task.status==='done'))delete draft[task.id];else draft[task.id]=input.checked;
+  $(task.id).querySelector('.local-mark').hidden=!Object.hasOwn(draft,task.id);persist();
+});
+$('expand').addEventListener('click',()=>document.querySelectorAll('.phase:not([hidden]) details,.feature:not([hidden])').forEach(d=>d.open=true));
+$('collapse').addEventListener('click',()=>document.querySelectorAll('.phase details,.feature').forEach(d=>d.open=false));
+$('reset').addEventListener('click',()=>{
+  if(Object.keys(draft).length&&!window.confirm('Hapus semua catatan centang lokal? Status resmi dalam file tetap tersedia.'))return;
+  draft={};persist();document.querySelectorAll('[data-check]').forEach(input=>{input.checked=taskMap.get(input.dataset.check).status==='done';$(input.dataset.check).querySelector('.local-mark').hidden=true;});
+});
+$('export').addEventListener('click',()=>{
+  const report={type:'nexaplay-roadmap-local-proposals',schemaVersion:1,roadmapVersion:data.version,exportedAt:new Date().toISOString(),note:'Catatan lokal; AI harus memverifikasi bukti sebelum memperbarui status resmi.',proposals:Object.entries(draft).map(([id,done])=>({id,proposedDone:done,officialStatus:taskMap.get(id).status,title:taskMap.get(id).title}))};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download=`nexaplay-roadmap-catatan-${data.version}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+document.querySelectorAll('[data-diagram]').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('[data-diagram]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  $('architecture-current').hidden=button.dataset.diagram!=='current';$('architecture-target').hidden=button.dataset.diagram!=='target';
+}));
+function revealHash(){
+  const id=decodeURIComponent(location.hash.slice(1));const el=$(id);if(!el)return;
+  if(el.hidden||el.closest('[hidden]')){$('query').value='';$('status-filter').value='all';filter();}
+  if(el.matches('.task'))el.closest('details').open=true;
+  if(el.matches('.phase'))el.querySelector('details').open=true;
+  if(el.matches('.feature'))el.open=true;
+  requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));
+}
+window.addEventListener('hashchange',revealHash);
+const navLinks=[...document.querySelectorAll('.sidebar nav a')];
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){navLinks.forEach(a=>a.removeAttribute('aria-current'));navLinks.find(a=>a.hash==='#'+entry.target.id)?.setAttribute('aria-current','location');}
+},{rootMargin:'-10% 0px -65% 0px'});document.querySelectorAll('main>section').forEach(s=>observer.observe(s));}
+let beforePrint=[], beforePrintHidden=[], printing=false;
+window.addEventListener('beforeprint',()=>{if(printing)return;printing=true;beforePrint=[...document.querySelectorAll('details')].map(d=>[d,d.open]);beforePrintHidden=[...document.querySelectorAll('.phase[hidden],.task[hidden],.feature[hidden]')];beforePrintHidden.forEach(el=>el.hidden=false);document.querySelectorAll('details').forEach(d=>d.open=true);});
+window.addEventListener('afterprint',()=>{if(!printing)return;beforePrint.forEach(([d,open])=>d.open=open);beforePrintHidden.forEach(el=>el.hidden=true);printing=false;});
+$('print').addEventListener('click',()=>window.print());
+filter();updateDraftBanner();if(location.hash)revealHash();
+</script>
+</body>
+</html>

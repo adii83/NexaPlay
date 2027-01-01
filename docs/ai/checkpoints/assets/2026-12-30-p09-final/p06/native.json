@@ -1,0 +1,104 @@
+{
+  "probe": "45fd5feeac3efa40940b4ae786faa48af7f233f55e367b1b0b12ee62cdebe208",
+  "statuses": [
+    "banned",
+    "reset",
+    "not_found",
+    "wrong_device",
+    "http",
+    "disconnect",
+    "offline"
+  ],
+  "cancelled": true,
+  "releaseIgnoresDevelopment": true,
+  "standardListAndProtectedDetail": true,
+  "resetSeconds": 35.84,
+  "resetIsolation": true,
+  "premiumDetail": true,
+  "deactivated": true,
+  "invalidCopyRejected": true,
+  "revocations": true,
+  "legacyRevalidated": true,
+  "games": {
+    "initial": [
+      40,
+      "18.936 game"
+    ],
+    "scale": 1.25,
+    "poster": [
+      192,
+      287,
+      300
+    ],
+    "keyboard": true,
+    "searchDebouncedMs": 613.155900000038,
+    "backPageScroll": true,
+    "lastPage": 17,
+    "staleIgnored": true,
+    "retry": true,
+    "tierFilterMs": 1377.8775999999198,
+    "combinedBrowse": "134 game",
+    "framesMs": {
+      "n": 2829,
+      "median": 6.900000000001455,
+      "p95": 7.099999999999454,
+      "maximum": 542.5
+    },
+    "maxLimit": 40,
+    "viewports": [
+      [
+        800,
+        560,
+        1.25,
+        30
+      ],
+      [
+        720,
+        540,
+        1.5000000596046448,
+        30
+      ],
+      [
+        360,
+        480,
+        2.0000000298023224,
+        30
+      ]
+    ]
+  },
+  "events": [
+    "validate-hold",
+    "validate-banned",
+    "validate-reset",
+    "validate-not_found",
+    "validate-wrong_device",
+    "validate-http",
+    "validate-disconnect",
+    "validate-hold",
+    "validate-standard",
+    "fix_games",
+    "steam_games",
+    "overrides",
+    "popular",
+    "website_index",
+    "new_fix",
+    "overrides",
+    "steam_games",
+    "fix_games",
+    "website_index",
+    "new_fix",
+    "popular",
+    "validate-premium",
+    "overrides",
+    "fix_games",
+    "new_fix",
+    "steam_games",
+    "website_index",
+    "popular",
+    "validate-reset",
+    "validate-banned",
+    "validate-not_found",
+    "validate-standard",
+    "validate-premium"
+  ]
+}

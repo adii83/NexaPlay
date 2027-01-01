@@ -1,0 +1,86 @@
+{
+  "profile": "native window fixture Premium",
+  "scale": 1.25,
+  "files": [
+    {
+      "file": "bypass-detail.png",
+      "size": [
+        1824,
+        1140
+      ],
+      "sha256": "6f33c0dfc8d50f99ac187263c6b7b74001be2067116a2c461d48e7a343c1faa1"
+    },
+    {
+      "file": "bypass.png",
+      "size": [
+        1824,
+        1140
+      ],
+      "sha256": "27863679c84304ee0d0fdb6edd3dbebe4890927b0032ae25f79097275814bfb6"
+    },
+    {
+      "file": "detail.png",
+      "size": [
+        1824,
+        1140
+      ],
+      "sha256": "3397e09fc6759410b3061371966ae096ec10ba4ca35dc89a537510d5aecf69df"
+    },
+    {
+      "file": "games-small.png",
+      "size": [
+        1000,
+        700
+      ],
+      "sha256": "7d81af389ecf3803bae2f449199d5fb1b60f8faae8d66ae55a3a88836ef1c08e"
+    },
+    {
+      "file": "games.png",
+      "size": [
+        1824,
+        1140
+      ],
+      "sha256": "d63bded1c9fab80a1bf9e43cfcc5311d627c7a9a25ec4f2806a9a80d4f0588c2"
+    },
+    {
+      "file": "home-small.png",
+      "size": [
+        1000,
+        700
+      ],
+      "sha256": "ce4a124be56f2ea05cc168850cf46e3de152be54b4e3d07bc0b0d751db2eed43"
+    },
+    {
+      "file": "home.png",
+      "size": [
+        1824,
+        1140
+      ],
+      "sha256": "4d248e5b268715d7084b108c3354d14d0ad47685649695902c90f2eda4ce87d6"
+    },
+    {
+      "file": "library.png",
+      "size": [
+        1824,
+        1140
+      ],
+      "sha256": "1d00d4fb1190a051c0175365d87b826f9220f48d7464fc9d89899264d1baf29c"
+    },
+    {
+      "file": "settings.png",
+      "size": [
+        1824,
+        1140
+      ],
+      "sha256": "8e5404417d1bde62c4c719795b963eacbc75b9de608c23ff4866d5e30b89c0b0"
+    },
+    {
+      "file": "sharing.png",
+      "size": [
+        1824,
+        1140
+      ],
+      "sha256": "97a2e3e2ba0f44b362327acb5a2016eaa57bbc4db04f9fa9ddfa6dbfef4b1d73"
+    }
+  ]
+}
